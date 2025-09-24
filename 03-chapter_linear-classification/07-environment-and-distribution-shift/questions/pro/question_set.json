@@ -1,0 +1,342 @@
+{
+  "course": "Deep Learning - Environment and Distribution Shift",
+  "total_questions": 25,
+  "difficulty_distribution": {
+    "foundational": 7,
+    "application": 10,
+    "synthesis_analysis": 5,
+    "coding": 3
+  },
+  "questions": [
+    {
+      "question_number": 1,
+      "difficulty_level": "Easy",
+      "question_type": "Multiple Choice",
+      "learning_objective": "Define and recognize distribution shift",
+      "question_text": "What is distribution shift in machine learning?",
+      "answer_options": {
+        "A": "When the training data is shuffled randomly before model training",
+        "B": "When the training data distribution p_S(x,y) differs from the test/deployment data distribution p_T(x,y)",
+        "C": "When the model parameters shift during training",
+        "D": "When the loss function changes between training and testing"
+      },
+      "correct_answer": "B",
+      "detailed_explanation": "Distribution shift occurs when the distribution of training data p_S(x,y) differs from the distribution of test or deployment data p_T(x,y). This mismatch can severely impact model performance because the model learns patterns from one distribution but is evaluated on another. This is a fundamental challenge in real-world ML deployment where conditions change between training and application.",
+      "estimated_time": 2,
+      "related_concepts": ["Empirical Risk", "Generalization", "Model Deployment"]
+    },
+    {
+      "question_number": 2,
+      "difficulty_level": "Easy",
+      "question_type": "Multiple Choice",
+      "learning_objective": "Distinguish between the three types of distribution shift",
+      "question_text": "In covariate shift, what changes between training and test data?",
+      "answer_options": {
+        "A": "The conditional probability P(y|x) changes while P(x) remains fixed",
+        "B": "The input distribution P(x) changes while P(y|x) remains fixed",
+        "C": "Both P(x) and P(y|x) change simultaneously",
+        "D": "Only the label distribution P(y) changes"
+      },
+      "correct_answer": "B",
+      "detailed_explanation": "Covariate shift occurs when the input distribution P(x) changes between training and test data, but the conditional probability P(y|x) remains fixed. This assumes that 'x causes y' - the relationship between features and labels stays the same, but the feature distributions shift. For example, training a medical diagnostic model on young patients but deploying on elderly patients changes the input distribution while the disease-symptom relationships remain consistent.",
+      "estimated_time": 3,
+      "related_concepts": ["Label Shift", "Concept Shift", "Causality"]
+    },
+    {
+      "question_number": 3,
+      "difficulty_level": "Easy",
+      "question_type": "True/False",
+      "learning_objective": "Understand the difference between empirical risk and true risk",
+      "question_text": "True or False: Empirical risk is the average loss over the training data, while true risk is the expected loss over the entire population.",
+      "answer_options": null,
+      "correct_answer": "True",
+      "detailed_explanation": "This statement is correct. Empirical risk is calculated as (1/n) Σ l(f(x_i), y_i) - the average loss over the finite training dataset. True risk is E_p(x,y)[l(f(x),y)] - the expected loss over the entire population distribution. Empirical risk minimization attempts to approximate the true risk, but this approximation can fail when there's distribution shift between training and test data.",
+      "estimated_time": 2,
+      "related_concepts": ["Loss Functions", "Generalization", "Statistical Learning Theory"]
+    },
+    {
+      "question_number": 4,
+      "difficulty_level": "Easy",
+      "question_type": "Fill in the Blank",
+      "learning_objective": "Identify characteristics of label shift",
+      "question_text": "In label shift, the _______ distribution P(y) changes, but the _______ distribution P(x|y) remains fixed.",
+      "answer_options": null,
+      "correct_answer": "label marginal; class-conditional",
+      "detailed_explanation": "Label shift occurs when the label marginal distribution P(y) changes (class prevalence shifts) but the class-conditional distribution P(x|y) remains fixed (class characteristics stay the same). This assumes 'y causes x' - the classes themselves don't change their defining features, but their relative frequencies in the population shift. An example would be a seasonal change in product demand where product characteristics remain the same but their popularity changes.",
+      "estimated_time": 2,
+      "related_concepts": ["Covariate Shift", "Class Imbalance", "Prior Probability"]
+    },
+    {
+      "question_number": 5,
+      "difficulty_level": "Easy",
+      "question_type": "Multiple Choice",
+      "learning_objective": "Recognize real-world examples of distribution shift",
+      "question_text": "Which scenario best represents concept shift?",
+      "answer_options": {
+        "A": "Training a model on summer weather data and testing on winter data",
+        "B": "Training on high-resolution images and testing on low-resolution images",
+        "C": "Training a spam filter that becomes ineffective as spammers change their tactics",
+        "D": "Training on data from one geographic region and testing on another"
+      },
+      "correct_answer": "C",
+      "detailed_explanation": "Concept shift occurs when the underlying relationship between inputs and outputs changes. The spam filter example represents concept shift because spammers actively adapt their methods, changing the fundamental mapping from email features to spam classification. The relationship itself evolves over time, making previously learned patterns obsolete. Options A, B, and D represent covariate shift where input distributions change but the underlying relationships remain stable.",
+      "estimated_time": 3,
+      "related_concepts": ["Adversarial Examples", "Temporal Shift", "Adaptive Systems"]
+    },
+    {
+      "question_number": 6,
+      "difficulty_level": "Easy",
+      "question_type": "Multiple Choice",
+      "learning_objective": "Understand the purpose of importance reweighting",
+      "question_text": "What is the primary purpose of importance reweighting in distribution shift correction?",
+      "answer_options": {
+        "A": "To increase the training data size",
+        "B": "To adjust the contribution of training examples to better match the target distribution",
+        "C": "To reduce the computational complexity of training",
+        "D": "To eliminate outliers from the training data"
+      },
+      "correct_answer": "B",
+      "detailed_explanation": "Importance reweighting adjusts the contribution of training examples by assigning weights that compensate for distribution differences. Examples that are under-represented in training data but common in target data receive higher weights, while over-represented examples receive lower weights. This mathematical technique helps align the empirical risk calculated on training data with the true risk on the target distribution, improving model performance under distribution shift.",
+      "estimated_time": 3,
+      "related_concepts": ["Weighted Loss", "Sample Weighting", "Distribution Matching"]
+    },
+    {
+      "question_number": 7,
+      "difficulty_level": "Easy",
+      "question_type": "True/False",
+      "learning_objective": "Recognize the limitations of distribution shift correction",
+      "question_text": "True or False: All types of distribution shift can be effectively corrected using mathematical reweighting techniques.",
+      "answer_options": null,
+      "correct_answer": "False",
+      "detailed_explanation": "This statement is false. While covariate shift and label shift can often be corrected using importance reweighting techniques, concept shift is much more challenging. Concept shift involves changes in the fundamental relationship between inputs and outputs, and there are no principled mathematical correction methods for this type of shift. Concept shift typically requires complete model retraining or adaptive learning approaches rather than simple reweighting.",
+      "estimated_time": 2,
+      "related_concepts": ["Concept Drift", "Model Retraining", "Adaptive Learning"]
+    },
+    {
+      "question_number": 8,
+      "difficulty_level": "Medium",
+      "question_type": "Short Answer",
+      "learning_objective": "Apply covariate shift detection methods",
+      "question_text": "A medical AI system trained on data from University Hospital (young, healthy population) is deployed at Regional Medical Center (older patients with comorbidities). Describe how you would detect if covariate shift is occurring and what type of shift this represents.",
+      "answer_options": null,
+      "correct_answer": "This represents covariate shift. Detection methods: (1) Train a binary classifier to distinguish between source (University) and target (Regional) hospital data - if it achieves high accuracy, shift is present. (2) Compare feature distributions statistically using tests like KL divergence or Maximum Mean Discrepancy. (3) Monitor model performance degradation on Regional hospital data. (4) Visualize data distributions using dimensionality reduction techniques like PCA or t-SNE to identify distributional differences.",
+      "detailed_explanation": "This scenario represents covariate shift because the patient population characteristics (age, health status, comorbidities) change between training and deployment, but the underlying disease-diagnosis relationships remain consistent. The medical knowledge doesn't change, but the input distribution P(x) shifts significantly. Detection can be performed through multiple approaches: binary classification between domains (if successful, indicates shift), statistical tests comparing distributions, performance monitoring, and visualization techniques. Early detection is crucial for maintaining model reliability in clinical settings.",
+      "estimated_time": 8,
+      "related_concepts": ["Domain Adaptation", "Medical AI", "Statistical Testing"]
+    },
+    {
+      "question_number": 9,
+      "difficulty_level": "Medium",
+      "question_type": "Scenario Analysis",
+      "learning_objective": "Calculate importance weights for covariate shift",
+      "question_text": "Given a binary classification problem where you have estimated that P(x_i)/Q(x_i) = 2.5 for a particular training example x_i. If the original loss for this example was l(f(x_i), y_i) = 0.3, what should be the weighted loss contribution of this example in the corrected empirical risk?",
+      "answer_options": {
+        "A": "0.12",
+        "B": "0.3",
+        "C": "0.75",
+        "D": "2.8"
+      },
+      "correct_answer": "C",
+      "detailed_explanation": "The weighted loss contribution is calculated as β_i × l(f(x_i), y_i) where β_i = P(x_i)/Q(x_i) is the importance weight. In this case: weighted loss = 2.5 × 0.3 = 0.75. This higher weight reflects that this example is under-represented in the training distribution relative to the target distribution, so it should contribute more to the loss to better approximate the target risk. The importance weight of 2.5 means this example is 2.5 times more likely under the target distribution than the training distribution.",
+      "estimated_time": 5,
+      "related_concepts": ["Importance Sampling", "Weighted Empirical Risk", "Density Ratio Estimation"]
+    },
+    {
+      "question_number": 10,
+      "difficulty_level": "Medium",
+      "question_type": "Problem Solving",
+      "learning_objective": "Apply label shift correction using confusion matrix",
+      "question_text": "You have a 3-class classification problem with confusion matrix C = [[0.8, 0.1, 0.1], [0.1, 0.9, 0.0], [0.2, 0.1, 0.7]] and observed predictions μ(ŷ) = [0.4, 0.3, 0.3] on the target domain. Calculate the estimated true label distribution p(y) in the target domain.",
+      "answer_options": null,
+      "correct_answer": "p(y) = [0.25, 0.39, 0.36]. Calculated by solving Cp(y) = μ(ŷ), so p(y) = C^(-1)μ(ŷ). The inverse of C is approximately [[1.47, 0.21, 0.21], [0.16, 1.23, 0.07], [0.47, 0.32, 1.64]], giving p(y) = [0.25, 0.39, 0.36].",
+      "detailed_explanation": "Label shift correction requires solving the linear system Cp(y) = μ(ŷ) where C is the confusion matrix, p(y) is the unknown true label distribution, and μ(ŷ) is the observed prediction distribution. We need to compute p(y) = C^(-1)μ(ŷ). After matrix inversion and multiplication, we get the corrected label distribution [0.25, 0.39, 0.36], which differs significantly from the observed predictions, indicating substantial label shift. This correction allows us to reweight training examples according to the true target class frequencies.",
+      "estimated_time": 12,
+      "related_concepts": ["Linear Systems", "Matrix Inversion", "Class Rebalancing"]
+    },
+    {
+      "question_number": 11,
+      "difficulty_level": "Medium",
+      "question_type": "Case Study Analysis",
+      "learning_objective": "Analyze real-world distribution shift scenarios",
+      "question_text": "An autonomous vehicle company trained their object detection model using synthetic data from a rendering engine. When deployed on real roads, the model performs poorly. Analyze this scenario: What type of shift is occurring? What are the likely causes? Propose two concrete solutions.",
+      "answer_options": null,
+      "correct_answer": "Type: Covariate shift. Causes: (1) Synthetic textures/lighting differ from real-world complexity, (2) Limited variation in synthetic scenarios, (3) Missing real-world noise and artifacts. Solutions: (1) Domain adaptation using real-world unlabeled data to align feature representations, (2) Fine-tuning on small real-world labeled dataset combined with synthetic data.",
+      "detailed_explanation": "This represents covariate shift because the visual features (textures, lighting, shadows, weather effects) differ significantly between synthetic and real environments, while the fundamental concept of object detection remains the same. The synthetic rendering engine cannot capture all the complexity of real-world visual variation. Solutions include domain adaptation techniques that learn domain-invariant features, progressive fine-tuning strategies, and hybrid training approaches that combine synthetic and real data. The key is bridging the domain gap between simplified synthetic environments and complex real-world conditions.",
+      "estimated_time": 10,
+      "related_concepts": ["Domain Adaptation", "Computer Vision", "Synthetic Data"]
+    },
+    {
+      "question_number": 12,
+      "difficulty_level": "Medium",
+      "question_type": "Mathematical Application",
+      "learning_objective": "Understand the mathematical foundations of importance reweighting",
+      "question_text": "Derive why the importance weight β_i = P(x_i)/Q(x_i) allows us to correct for covariate shift. Start with the target risk integral and show how reweighting under the source distribution approximates it.",
+      "answer_options": null,
+      "correct_answer": "Target risk: ∫∫ l(f(x),y)P(y|x)P(x)dxdy. Since P(y|x) = Q(y|x) in covariate shift: = ∫∫ l(f(x),y)Q(y|x)P(x)dxdy = ∫∫ l(f(x),y)Q(y|x)Q(x)[P(x)/Q(x)]dxdy. This equals the expectation under Q of l(f(x),y) weighted by P(x)/Q(x), which we approximate empirically as (1/n)Σβ_i l(f(x_i),y_i) where β_i = P(x_i)/Q(x_i).",
+      "detailed_explanation": "The mathematical foundation relies on the covariate shift assumption that P(y|x) = Q(y|x) - the conditional distribution doesn't change. We can rewrite the target risk integral by substituting this equality and multiplying by Q(x)/Q(x) = 1. This transforms the integral into an expectation under the source distribution Q, weighted by the density ratio P(x)/Q(x). The empirical approximation replaces the integral with a finite sum over training examples, each weighted by its importance ratio. This mathematical transformation is the foundation for all covariate shift correction algorithms.",
+      "estimated_time": 15,
+      "related_concepts": ["Probability Theory", "Integral Transforms", "Monte Carlo Methods"]
+    },
+    {
+      "question_number": 13,
+      "difficulty_level": "Medium",
+      "question_type": "Scenario-based Multiple Choice",
+      "learning_objective": "Apply distribution shift concepts to recommendation systems",
+      "question_text": "A streaming service recommendation system trained on summer viewing data (lots of light entertainment) is deployed during winter (more serious documentaries preferred). The system recommends inappropriate content. What correction approach would be most effective?",
+      "answer_options": {
+        "A": "Covariate shift correction using importance reweighting",
+        "B": "Label shift correction using confusion matrix estimation",
+        "C": "Complete model retraining with winter data",
+        "D": "No correction needed, just collect more data"
+      },
+      "correct_answer": "B",
+      "detailed_explanation": "This scenario represents label shift - the user preference categories (labels) have different prevalences between summer and winter, but the characteristics that define each content category remain the same. Light entertainment is still light entertainment, and documentaries still have the same defining features, but their relative popularity shifts seasonally. Label shift correction using confusion matrix estimation can reweight the training data to match the winter preference distribution without requiring complete retraining.",
+      "estimated_time": 6,
+      "related_concepts": ["Recommendation Systems", "Temporal Patterns", "User Behavior"]
+    },
+    {
+      "question_number": 14,
+      "difficulty_level": "Medium",
+      "question_type": "Design Problem",
+      "learning_objective": "Design monitoring systems for distribution shift detection",
+      "question_text": "Design a monitoring system for a production ML model that can detect distribution shift in real-time. Specify what metrics to track, how frequently to check, and what actions to take when shift is detected.",
+      "answer_options": null,
+      "correct_answer": "Metrics: (1) KL divergence between recent and training feature distributions, (2) Model confidence scores, (3) Prediction distribution changes, (4) Performance on labeled samples. Frequency: Real-time streaming for critical applications, hourly/daily batches for others. Actions: (1) Alert data science team, (2) Gradual model updates with new data, (3) A/B testing with backup models, (4) Automatic fallback to conservative predictions when shift exceeds thresholds.",
+      "detailed_explanation": "A comprehensive monitoring system needs multiple layers: statistical detection (distribution comparisons), behavioral detection (confidence and prediction changes), and performance monitoring (when ground truth is available). The frequency depends on application criticality and data velocity. Response actions should be graduated - from alerts and gradual adaptation to complete model replacement. Key considerations include false positive rates, computational overhead, and business impact of model degradation versus conservative fallback strategies.",
+      "estimated_time": 12,
+      "related_concepts": ["Model Monitoring", "Production ML", "Statistical Testing"]
+    },
+    {
+      "question_number": 15,
+      "difficulty_level": "Medium",
+      "question_type": "Comparative Analysis",
+      "learning_objective": "Compare different approaches to handling distribution shift",
+      "question_text": "Compare the advantages and disadvantages of (1) importance reweighting, (2) domain adaptation, and (3) complete model retraining for handling covariate shift. When would you use each approach?",
+      "answer_options": null,
+      "correct_answer": "Importance reweighting: Advantages - fast, no architectural changes, theoretically grounded. Disadvantages - requires estimating density ratios, can be unstable with large weights. Use when: shift is moderate, target samples available. Domain adaptation: Advantages - learns transferable features, handles large shifts. Disadvantages - complex implementation, requires both domains. Use when: substantial shift, unlabeled target data available. Retraining: Advantages - optimal for target domain, straightforward. Disadvantages - expensive, requires labeled target data, loses source knowledge. Use when: fundamental shift, sufficient target data available.",
+      "detailed_explanation": "Each approach has distinct trade-offs. Importance reweighting is mathematically elegant and fast but relies on accurate density ratio estimation and can become unstable with extreme weights. Domain adaptation learns domain-invariant representations but requires careful architectural design and both source and target data. Complete retraining gives optimal target performance but is resource-intensive and may lose valuable source domain knowledge. The choice depends on the magnitude of shift, available data, computational constraints, and business requirements. Often, hybrid approaches combining multiple methods work best.",
+      "estimated_time": 10,
+      "related_concepts": ["Domain Adaptation", "Transfer Learning", "Resource Optimization"]
+    },
+    {
+      "question_number": 16,
+      "difficulty_level": "Medium",
+      "question_type": "Practical Application",
+      "learning_objective": "Apply concepts to financial applications",
+      "question_text": "A credit scoring model trained during economic prosperity is deployed during a recession. Loan default rates increase significantly. Analyze the type of shift and propose a correction strategy that considers both statistical and business constraints.",
+      "answer_options": null,
+      "correct_answer": "This represents both label shift (higher default rates) and potential concept shift (changed relationship between features and defaults). Strategy: (1) Immediate label shift correction to adjust for new default base rates, (2) Enhanced monitoring for concept changes, (3) Conservative lending with higher thresholds during transition, (4) Gradual model updates with recession data, (5) Stress testing with historical recession data. Business constraints require maintaining regulatory compliance and managing risk exposure during adaptation.",
+      "detailed_explanation": "Economic shifts create complex distribution changes. Label shift occurs as default rates increase, but concept shift may also happen as the relationship between traditional credit indicators and default risk changes during recessions. The correction strategy must balance statistical accuracy with business risk management and regulatory requirements. Conservative approaches are often preferred in financial applications to prevent catastrophic losses while the model adapts to new economic conditions.",
+      "estimated_time": 10,
+      "related_concepts": ["Financial ML", "Risk Management", "Regulatory Compliance"]
+    },
+    {
+      "question_number": 17,
+      "difficulty_level": "Medium",
+      "question_type": "Algorithm Implementation",
+      "learning_objective": "Understand practical implementation of shift correction",
+      "question_text": "Describe the complete algorithm for implementing covariate shift correction using logistic regression for density ratio estimation. Include numerical stability considerations.",
+      "answer_options": null,
+      "correct_answer": "Algorithm: (1) Create binary dataset: source samples labeled -1, target samples labeled +1. (2) Train logistic regression h(x) to distinguish domains. (3) Calculate importance weights: β_i = exp(h(x_i)) for source samples. (4) Apply weight clipping: β_i = min(β_i, c) for stability (typically c=10-50). (5) Use weighted loss in training: minimize Σ β_i l(f(x_i), y_i). Stability: Clip extreme weights, add regularization to h(x), monitor weight distribution, use cross-validation for hyperparameters.",
+      "detailed_explanation": "The logistic regression approach estimates P(z=1|x) where z indicates domain membership. The theoretical relationship P(z=1|x)/P(z=-1|x) = p(x)/q(x) gives us the importance weights. However, practical implementation requires careful attention to numerical stability: extremely large weights can destabilize training, so weight clipping is essential. Regularization prevents overfitting in the domain classifier, and monitoring weight statistics helps detect problematic cases where the distributions have minimal overlap.",
+      "estimated_time": 12,
+      "related_concepts": ["Logistic Regression", "Numerical Stability", "Regularization"]
+    },
+    {
+      "question_number": 18,
+      "difficulty_level": "Hard",
+      "question_type": "Essay/Critical Analysis",
+      "learning_objective": "Critically evaluate theoretical limitations of distribution shift correction",
+      "question_text": "Analyze the fundamental theoretical limitations of distribution shift correction methods. Under what conditions do these methods fail? Discuss the 'pathological case' and its implications for real-world applications. Propose research directions that could address these limitations.",
+      "answer_options": null,
+      "correct_answer": "Fundamental limitations: (1) Overlap assumption: correction fails when source and target distributions have non-overlapping supports. (2) Pathological case: when P_S(y|x) = 1 - P_T(y|x), no classifier can perform well on both domains regardless of reweighting. (3) Estimation errors: density ratio estimation becomes unreliable with high-dimensional data or limited samples. (4) Concept shift: no principled correction exists when relationships change. Research directions: (1) Causal approaches using invariant predictors, (2) Multi-domain learning for robustness, (3) Uncertainty-aware models that degrade gracefully, (4) Active learning for strategic data collection in shifted domains.",
+      "detailed_explanation": "The theoretical limitations reveal fundamental challenges in distribution shift correction. The overlap assumption requires that wherever the target distribution has positive probability, the source distribution must also have positive probability - often violated in practice. The pathological case demonstrates that when conditional distributions are completely reversed, no reweighting can help. These limitations motivate research into causal inference (finding invariant relationships), robust learning (designing models that perform well across multiple domains), and adaptive systems (continuously learning from new data). Understanding these limitations is crucial for realistic expectations and robust system design.",
+      "estimated_time": 20,
+      "related_concepts": ["Statistical Learning Theory", "Causal Inference", "Robust ML"]
+    },
+    {
+      "question_number": 19,
+      "difficulty_level": "Hard",
+      "question_type": "Integration Problem",
+      "learning_objective": "Integrate multiple concepts for complex system design",
+      "question_text": "Design a comprehensive ML system for medical diagnostics that must work across multiple hospitals with different patient populations, equipment, and protocols. Address all three types of distribution shift and include fairness considerations. Justify your architectural choices.",
+      "answer_options": null,
+      "correct_answer": "Architecture: (1) Federated learning framework allowing hospital-specific adaptation while sharing knowledge. (2) Multi-domain feature extractors with adversarial domain adaptation. (3) Hierarchical models: shared base features, hospital-specific heads. (4) Continuous monitoring: statistical shift detection, performance tracking by demographic groups. (5) Fairness constraints: equitable performance across patient populations, bias detection algorithms. (6) Update mechanisms: gradual adaptation, human-in-the-loop validation. Justification: Federated approach preserves privacy while enabling knowledge sharing. Multi-domain architecture handles covariate shift. Monitoring detects concept shift. Fairness constraints ensure equitable care.",
+      "detailed_explanation": "Medical AI systems face unique challenges requiring sophisticated architectures. Federated learning allows hospitals to benefit from shared knowledge while maintaining data privacy and adapting to local conditions. Multi-domain feature learning addresses covariate shift from different equipment and patient populations. Hierarchical models balance shared knowledge with local adaptation. Continuous monitoring is essential for patient safety, detecting both statistical shifts and fairness violations. The system must balance accuracy with interpretability, efficiency with robustness, and personalization with equity. Regular validation by medical experts ensures clinical relevance as conditions evolve.",
+      "estimated_time": 25,
+      "related_concepts": ["Federated Learning", "Medical AI Ethics", "Multi-domain Learning"]
+    },
+    {
+      "question_number": 20,
+      "difficulty_level": "Hard",
+      "question_type": "Research Design",
+      "learning_objective": "Design experiments to validate distribution shift methods",
+      "question_text": "Design a comprehensive experimental framework to evaluate the effectiveness of different distribution shift correction methods. Include synthetic benchmarks, real-world datasets, evaluation metrics, and statistical testing procedures. Address potential confounding factors.",
+      "answer_options": null,
+      "correct_answer": "Framework: (1) Synthetic benchmarks: Controlled shifts with known ground truth (2D Gaussians, image transformations). (2) Real datasets: Medical (hospital transfer), vision (domain gaps), NLP (temporal drift). (3) Metrics: Target accuracy, calibration, fairness measures, computational cost. (4) Statistical testing: Paired t-tests, Wilcoxon signed-rank, bootstrap confidence intervals. (5) Confounding controls: Cross-validation, multiple random seeds, dataset size normalization. (6) Ablation studies: Component-wise analysis, hyperparameter sensitivity. (7) Baselines: No correction, simple reweighting, domain adaptation, retraining.",
+      "detailed_explanation": "Rigorous evaluation requires multiple layers of validation. Synthetic benchmarks provide controlled environments where ground truth is known, enabling precise measurement of correction effectiveness. Real-world datasets test practical applicability but require careful interpretation due to unknown ground truth. Multiple metrics capture different aspects of performance - accuracy, calibration, and fairness. Statistical testing accounts for randomness in results. Controlling confounding factors like dataset size and random initialization ensures fair comparisons. Ablation studies identify which components contribute most to performance. Comprehensive baselines establish the value added by sophisticated methods over simple alternatives.",
+      "estimated_time": 25,
+      "related_concepts": ["Experimental Design", "Statistical Testing", "Benchmark Design"]
+    },
+    {
+      "question_number": 21,
+      "difficulty_level": "Hard",
+      "question_type": "Theoretical Analysis",
+      "learning_objective": "Analyze the relationship between distribution shift and fairness",
+      "question_text": "Examine the relationship between distribution shift and algorithmic fairness. How can distribution shift exacerbate existing biases? Develop a theoretical framework that connects shift correction with fairness constraints. Discuss trade-offs and propose solutions.",
+      "answer_options": null,
+      "correct_answer": "Distribution shift amplifies bias through: (1) Unequal shift across groups - some demographics may experience larger distribution changes. (2) Historical bias entrenchment - correction methods may preserve training data biases. (3) Performance disparities - shift correction may work better for majority groups. Framework: Constrained optimization with fairness penalties: minimize Σβ_i l(f(x_i), y_i) + λ·fairness_penalty. Trade-offs: Accuracy vs fairness, efficiency vs equity. Solutions: (1) Group-aware importance weighting, (2) Adversarial debiasing during shift correction, (3) Multi-objective optimization, (4) Continuous bias monitoring in production.",
+      "detailed_explanation": "Distribution shift and fairness are deeply interconnected. When distributions shift differently across demographic groups, standard correction methods may inadvertently increase bias. For example, if a model is deployed in a new geographic region where certain groups are underrepresented, importance reweighting might further diminish their influence. The theoretical framework must jointly optimize for accuracy and fairness, recognizing that these objectives may conflict. Solutions require going beyond statistical parity to consider equitable treatment under distribution shift, potentially requiring group-specific correction methods or fairness-aware reweighting schemes.",
+      "estimated_time": 25,
+      "related_concepts": ["Algorithmic Fairness", "Bias Mitigation", "Multi-objective Optimization"]
+    },
+    {
+      "question_number": 22,
+      "difficulty_level": "Hard",
+      "question_type": "Complex Scenario Analysis",
+      "learning_objective": "Apply advanced concepts to multi-faceted real-world problems",
+      "question_text": "A global social media platform deploys a content moderation model trained primarily on English content from Western countries. As it expands globally, the model struggles with cultural context, slang, and different expressions of harmful content. Analyze the multiple types of shifts occurring and design a comprehensive solution addressing technical, cultural, and ethical considerations.",
+      "answer_options": null,
+      "correct_answer": "Multiple shifts: (1) Covariate shift: different languages, writing styles, cultural references. (2) Label shift: varying cultural norms about acceptable content. (3) Concept shift: context-dependent meaning of expressions across cultures. Solution: (1) Multilingual federated learning with cultural adaptation layers. (2) Cultural consultants for training data curation and validation. (3) Hierarchical models: universal harmful patterns + culture-specific context layers. (4) Human-AI collaboration with local moderators. (5) Continuous learning from regional feedback. (6) Transparency mechanisms explaining cultural context to users. (7) Appeal processes respecting cultural differences.",
+      "detailed_explanation": "This scenario exemplifies the complexity of real-world distribution shift where technical, cultural, and ethical dimensions intersect. The technical challenge involves multiple simultaneous shifts: linguistic features (covariate), cultural norms (label), and contextual meanings (concept). The solution must be both technically sophisticated and culturally sensitive. Federated learning allows region-specific adaptation while maintaining global coherence. Human expertise is essential for understanding cultural nuances that algorithms miss. The system must balance global consistency with local appropriateness, requiring careful design of fairness metrics and transparency mechanisms. Success depends on treating this as a socio-technical challenge, not merely a technical one.",
+      "estimated_time": 25,
+      "related_concepts": ["Cultural AI", "Content Moderation", "Global ML Systems"]
+    },
+    {
+      "question_number": 23,
+      "difficulty_level": "Medium",
+      "question_type": "Code Debugging",
+      "learning_objective": "Debug and fix practical implementation of covariate shift correction",
+      "question_text": "The following PyTorch code attempts to implement covariate shift correction but contains several bugs. Identify and fix all issues:\n\n```python\nimport torch\nimport torch.nn as nn\n\ndef covariate_shift_correction(source_data, target_data, labels):\n    # Create domain classification dataset\n    X = torch.cat([source_data, target_data])\n    y = torch.cat([torch.zeros(len(source_data)), torch.ones(len(target_data))])\n    \n    # Train domain classifier\n    classifier = nn.Linear(source_data.shape[1], 1)\n    optimizer = torch.optim.SGD(classifier.parameters(), lr=0.01)\n    \n    for epoch in range(100):\n        logits = classifier(X)\n        loss = nn.BCELoss()(logits, y)\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n    \n    # Calculate importance weights\n    source_logits = classifier(source_data)\n    weights = torch.exp(source_logits)\n    \n    return weights\n```",
+      "answer_options": null,
+      "correct_answer": "Bugs and fixes: (1) Need sigmoid activation: logits = torch.sigmoid(classifier(X)). (2) Labels should be float: y = y.float(). (3) Need to reshape y: y = y.view(-1, 1). (4) Clip weights for stability: weights = torch.clamp(torch.exp(source_logits), max=10.0). (5) Should detach weights: weights = weights.detach(). Corrected code calculates proper density ratios with numerical stability.",
+      "detailed_explanation": "The code has several critical issues: (1) BCELoss expects probabilities, not raw logits, requiring sigmoid activation. (2) PyTorch's BCELoss needs float tensors, not integer labels. (3) Shape mismatch between predictions and labels requires reshaping. (4) Exponential weights can become extremely large, requiring clipping for numerical stability. (5) Weights should be detached from the computation graph to avoid affecting gradient computation in subsequent training. These fixes ensure the algorithm correctly estimates density ratios and maintains numerical stability during training.",
+      "estimated_time": 15,
+      "related_concepts": ["PyTorch Implementation", "Numerical Stability", "Deep Learning Debugging"]
+    },
+    {
+      "question_number": 24,
+      "difficulty_level": "Hard",
+      "question_type": "Algorithm Implementation",
+      "learning_objective": "Implement complete label shift correction system",
+      "question_text": "Implement a complete PyTorch function for label shift correction that: (1) Estimates the confusion matrix from validation data, (2) Calculates target label distribution from observed predictions, (3) Computes importance weights for each class, and (4) Returns weighted loss function. Include error handling for singular matrices.",
+      "answer_options": null,
+      "correct_answer": "The implementation should include: (1) Confusion matrix estimation from validation predictions vs true labels, (2) Matrix inversion to solve Cp(y) = μ(ŷ) for target distribution, (3) Class-wise importance weight calculation, (4) Weighted loss function that applies weights based on sample labels, (5) Error handling using pseudo-inverse for singular matrices, (6) Regularization for numerical stability.",
+      "detailed_explanation": "Label shift correction requires several components working together: confusion matrix estimation captures how the model's predictions relate to true labels, matrix inversion solves the linear system to recover true target distributions, and importance weighting applies class-specific corrections during training. The implementation must handle edge cases like singular matrices (using pseudo-inverse) and numerical instability (through regularization). The final weighted loss function enables the corrected training by rebalancing classes according to estimated target frequencies.",
+      "estimated_time": 25,
+      "related_concepts": ["Matrix Operations", "Error Handling", "Advanced PyTorch"]
+    },
+    {
+      "question_number": 25,
+      "difficulty_level": "Easy",
+      "question_type": "Code Completion",
+      "learning_objective": "Complete basic distribution shift detection code",
+      "question_text": "Complete the following PyTorch function to detect distribution shift by training a binary classifier to distinguish between source and target data:\n\n```python\nimport torch\nimport torch.nn as nn\n\ndef detect_distribution_shift(source_data, target_data, threshold=0.6):\n    # Create binary classification dataset\n    X = torch.cat([source_data, target_data])\n    y = ________  # Create labels: 0 for source, 1 for target\n    \n    # Simple binary classifier\n    classifier = nn.Sequential(\n        nn.Linear(source_data.shape[1], 64),\n        nn.ReLU(),\n        nn.Linear(64, 1),\n        ________  # Add final activation\n    )\n    \n    # Training code here...\n    \n    # Test classifier accuracy\n    with torch.no_grad():\n        predictions = classifier(X)\n        accuracy = ________  # Calculate binary accuracy\n    \n    return accuracy > threshold  # True if shift detected\n```",
+      "answer_options": null,
+      "correct_answer": "Missing code: (1) y = torch.cat([torch.zeros(len(source_data)), torch.ones(len(target_data))]) (2) nn.Sigmoid() (3) accuracy = ((predictions > 0.5).float() == y.unsqueeze(1)).float().mean()",
+      "detailed_explanation": "The function implements distribution shift detection by training a binary classifier to distinguish between source and target data. If the classifier achieves high accuracy (> threshold), it indicates the distributions are sufficiently different to be distinguishable, suggesting distribution shift. The labels assign 0 to source data and 1 to target data. Sigmoid activation converts logits to probabilities for binary classification. Accuracy calculation compares thresholded predictions (> 0.5) with true labels. High accuracy indicates successful domain discrimination, implying distribution shift is present.",
+      "estimated_time": 8,
+      "related_concepts": ["Binary Classification", "Domain Discrimination", "Basic PyTorch"]
+    }
+  ]
+}
