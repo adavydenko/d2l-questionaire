@@ -57,11 +57,12 @@ inputs = inputs.fillna(inputs.mean())
 
 **Resulting structure after preprocessing:**
 ```
-   Feature_A  Feature_B  Feature_C_A  Feature_C_B  Feature_C_C
-0        1.5        2.3            1            0            0
-1        2.1        1.8            0            1            0
-2        3.2        4.1            1            0            0
-3        1.9        3.5            0            0            1
+|   | Feature_A | Feature_B | Feature_C_A | Feature_C_B | Feature_C_C |
+|---|-----------|-----------|-------------|-------------|-------------|
+| 0 |     1.5   |    2.3    |      1      |      0      |      0      |
+| 1 |     2.1   |    1.8    |      0      |      1      |      0      |
+| 2 |     3.2   |    4.1    |      1      |      0      |      0      |
+| 3 |     1.9   |    3.5    |      0      |      0      |      1      |
 ```
 
 ## **Related Concepts/Topics**
