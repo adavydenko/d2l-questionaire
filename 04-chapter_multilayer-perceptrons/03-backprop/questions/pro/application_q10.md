@@ -80,7 +80,7 @@ def batch_norm_backward(dout, cache):
     dmu = np.sum(dx_norm * -1.0 / np.sqrt(var + eps), axis=0) + dvar * np.sum(-2.0 * (x - mu), axis=0) / N
     
     # Gradient for input
-    dx = dx_norm / np.sqrt(var + eps) + dvar * 2.0 * (x - mu) / N + dmu / N
+    dx = dx_norm / np.sqrt(var + eps) + dvar * 2.0 * (x - mu) / N - dmu / N
     
     return dx, dgamma, dbeta
 ```

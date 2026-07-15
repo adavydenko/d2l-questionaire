@@ -5,9 +5,11 @@
 **Learning Objective:** Apply numerical stability concepts to practical deep learning scenarios
 **Estimated Time:** 10 minutes
 
+**Context for students:** This question applies the gradient-stability principles from this chapter (vanishing/exploding gradients, initialization, forward/backward variance) to a convolutional network scenario. You do not need prior knowledge of CNN-specific operations; treat each convolutional layer as an ordinary weight layer for the purpose of gradient analysis. Batch normalization (BN) in this question works by re-centering and re-scaling layer activations using mini-batch statistics (mean and variance); its key property relevant here is that noisy mini-batch statistics with small batches lead to unstable normalization, which in turn shifts activation distributions and destabilizes gradient magnitudes.
+
 ## Question
 
-A computer vision team at a tech company is experiencing training difficulties with their custom 12-layer CNN for autonomous vehicle object detection. They report the following observations:
+A computer vision team at a tech company is experiencing training difficulties with their custom 12-layer network for autonomous vehicle object detection. They report the following observations:
 
 **Training Symptoms:**
 - Model trains normally for first 50 epochs
@@ -18,8 +20,8 @@ A computer vision team at a tech company is experiencing training difficulties w
 - Issue appears worse when batch size is reduced from 64 to 16
 
 **Architecture Details:**
-- 12 convolutional layers with ReLU activations
-- Batch normalization after each layer
+- 12 layers with ReLU activations (treat each as a standard weight layer for gradient analysis)
+- Batch normalization (BN) after each layer — BN re-centers/re-scales activations using mini-batch mean and variance
 - Dropout (0.2) in final layers
 - Adam optimizer with β₁=0.9, β₂=0.999
 - Initial learning rate: 0.001
@@ -117,8 +119,8 @@ A computer vision team at a tech company is experiencing training difficulties w
 
 ## Industry Relevance
 
-This scenario reflects real challenges in deploying deep learning systems:
-- **Autonomous vehicles:** Safety-critical applications require stable training
+This scenario reflects real challenges in deploying deep learning systems (the domain is object detection, but the stability principles are domain-agnostic — no CNN-specific knowledge is required or assessed):
+- **Safety-critical applications:** Require stable, reproducible training
 - **Production constraints:** Limited batch sizes due to real-time requirements
 - **Scale effects:** Research prototypes vs. production deployments
 

@@ -4,6 +4,8 @@
 ## **Learning Objective:** Create innovative solutions by integrating API exploration concepts with emerging technologies
 ## **Topic:** Future-Oriented API Exploration Innovation
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (quantum computing, hardware-aware APIs, interdisciplinary team design). Intended as bonus/project work rather than a timed exam item.
+
 ## **Question:**
 **Innovation Challenge:** The year is 2026, and deep learning has evolved significantly. You're tasked with designing the next generation of API exploration tools for quantum-classical hybrid neural networks. Consider these emerging contexts:
 
@@ -223,7 +225,7 @@ qhelp(qnn.layers.qconv2d, hardware='current')
 
 ## **Reference:** Chapter 2.7 Documentation - Foundational principles applied to future contexts
 
-## **Estimated Time to Answer:** 35-40 minutes
+## **Estimated Time to Answer:** 60-90 minutes (bonus/project, not timed exam)
 
 ## **Related Concepts:**
 - Emerging technology integration

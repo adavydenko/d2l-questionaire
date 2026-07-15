@@ -23,10 +23,10 @@ D) `torch.full()`
 ## **Example Usage:**
 ```python
 # Creates a 1D tensor with 4 ones
-tensor([1., 1., 1., 1.]) = torch.ones(4)
+x = torch.ones(4)   # tensor([1., 1., 1., 1.])
 
 # Creates a 2x3 tensor filled with ones
-tensor([[1., 1., 1.], [1., 1., 1.]]) = torch.ones(2, 3)
+y = torch.ones(2, 3)  # tensor([[1., 1., 1.], [1., 1., 1.]])
 ```
 
 ## **Reference:** Chapter 2.7 Documentation - Code examples and function specifications

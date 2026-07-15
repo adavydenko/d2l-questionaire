@@ -1,6 +1,5 @@
 # Read Write - Question 4
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -66,5 +65,3 @@ model.load_state_dict(torch.load('my_model.pt', map_location='cpu'))
 **Related Concepts:** state dictionary, device mapping, model reconstruction, best practices
 
 ---
-
-#

@@ -6,7 +6,7 @@
 **Estimated Time:** 1.5 minutes
 
 ## Question:
-True or False: When saving a deep learning model using framework-specific save functions, both the model architecture and the learned parameters are saved together in a single file.
+True or False: When saving a deep learning model using the recommended `state_dict`-based approach (e.g., `torch.save(model.state_dict(), ...)` in PyTorch), both the model architecture and the learned parameters are saved together in a single file.
 
 ## Correct Answer:
 False

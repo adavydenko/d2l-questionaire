@@ -219,7 +219,6 @@ The questions are designed to prepare students for:
 
 ---
 
-**Author:** MiniMax Agent  
 **Course Level:** Intermediate (3rd Year Computer Science)  
 **Target Audience:** Students with basic Linux/Python knowledge  
 **Material Source:** Chapter 5.1 - Multilayer Perceptrons, "Dive into Deep Learning"  

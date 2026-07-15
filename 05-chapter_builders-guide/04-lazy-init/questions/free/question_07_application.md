@@ -10,13 +10,14 @@
 
 ## Question
 
-A machine learning engineering team is deploying a text classification model to production. The model needs to handle variable-length text sequences that are tokenized and embedded before being passed to a neural network. The team is considering using lazy initialization but has concerns about production deployment.
+A machine learning engineering team is deploying a text classification model to production. The model uses an embedding lookup followed by two LSTM layers and two fully connected (FC) layers. The team wants to use lazy initialization for the FC layers (whose input dimension depends on the LSTM hidden state size, which may be tuned as a hyperparameter) and has concerns about how this affects production deployment.
 
 **Scenario Details:**
-- Input: Variable-length text sequences (50-512 tokens)
-- Model: Embedding layer + 2 LSTM layers + 2 fully connected layers
+- Input: Variable-length text sequences (50-512 tokens), padded to a fixed length per batch
+- Model: `nn.Embedding` (vocab size and dim known at definition time) + 2 LSTM layers + 2 `nn.LazyLinear` FC layers
 - Deployment: REST API serving predictions
 - Requirements: Low latency, high throughput
+- Note: lazy initialization applies to the FC layers here, not the embedding or LSTM layers, because the embedding vocab size and LSTM input/hidden sizes are all known when the model is defined.
 
 **Part A (3 points):** Analyze the advantages and disadvantages of using lazy initialization in this production scenario.
 
@@ -28,21 +29,18 @@ A machine learning engineering team is deploying a text classification model to 
 
 ### Part A: Advantages and Disadvantages Analysis
 
-**Advantages of Lazy Initialization:**
+**Advantages of Lazy Initialization (for the FC layers):**
 
-1. **Flexible Input Handling:**
-   - Can handle different vocabulary sizes without redefining the network
-   - Embedding layer automatically adapts to tokenizer output dimension
-   - LSTM hidden states adapt to actual sequence lengths
+1. **Flexible FC Input Dimension:**
+   - The first FC layer's input size depends on the LSTM hidden state size, which is a tunable hyperparameter
+   - Using `nn.LazyLinear` means the FC input dimension is inferred automatically from the LSTM output, so changing the LSTM hidden size during hyperparameter search does not require a manual update to the FC definition
 
 2. **Development Efficiency:**
-   - Easier to experiment with different embeddings (word2vec, BERT, etc.)
-   - No need to manually calculate dimensions when changing tokenizers
-   - Simplified model definition and maintenance
+   - Easier to experiment with different LSTM hidden sizes without updating downstream layer definitions
+   - Simplified model definition when stacking components whose output dimensions are configuration-dependent
 
 3. **Memory Optimization:**
-   - Parameters only allocated when needed
-   - Can potentially save memory if not all model paths are used
+   - FC layer parameters are only allocated when the first forward pass is made, deferring memory allocation until initialization is triggered
 
 **Disadvantages in Production:**
 

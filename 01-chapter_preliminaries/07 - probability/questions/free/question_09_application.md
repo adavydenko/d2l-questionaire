@@ -7,13 +7,13 @@
 
 ## Question
 
-You're evaluating a neural network's accuracy on a test set. From previous experiments, you know the true accuracy is 0.85, but you want to estimate it from a random sample of test cases.
+You're evaluating a neural network's accuracy on a test set. A preliminary study established a reference accuracy of 0.85, which you use as a planning estimate for sample size calculations. You now want to estimate the model's true accuracy from a new random sample of test cases.
 
 Given that accuracy estimation error decreases at a rate of 1/√n (Central Limit Theorem), answer the following:
 
-1. If you use 100 test cases and your estimate is 0.82, what's the estimation error?
-2. How many test cases would you need to reduce the estimation error to half of what you got with 100 cases?
-3. If you want your accuracy estimate to be within ±0.02 of the true value with high confidence, approximately how many test cases do you need? (Use the rule of thumb that ~95% of estimates fall within 2 standard deviations)
+1. Using the preliminary study as the reference, if you use 100 test cases and your new estimate is 0.82, what is the absolute estimation error relative to the reference value?
+2. How many test cases would you need to reduce that estimation error to half of what you observed with 100 cases?
+3. If you want your accuracy estimate to be within ±0.02 of the true value with high confidence, approximately how many test cases do you need? Use 0.85 as the planning estimate for accuracy and the rule of thumb that ~95% of estimates fall within 2 standard deviations.
 
 ## Correct Answer
 
@@ -27,7 +27,7 @@ Given that accuracy estimation error decreases at a rate of 1/√n (Central Limi
 - This gives: √n_new = 2√n_old
 - Therefore: n_new = 4n_old = 4 × 100 = 400
 
-### 3. Need approximately 2,500 test cases
+### 3. Need at least 1,275 test cases
 
 ## Solution for Part 3
 
@@ -46,8 +46,7 @@ Given that accuracy estimation error decreases at a rate of 1/√n (Central Limi
 0.1275 / n ≤ 0.0001
 n ≥ 0.1275 / 0.0001 = 1,275
 
-**Step 4:** Conservative estimate considering Central Limit Theorem approximation:
-n ≈ 2,500 test cases
+**Therefore n ≥ 1,275 test cases.** This is the direct mathematical answer. In practice, rounding up to the next convenient number (e.g., 1,300 or 1,500) is common, but the minimum required by the calculation is 1,275.
 
 ## Detailed Explanation
 

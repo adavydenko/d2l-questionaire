@@ -4,6 +4,8 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Evaluate design trade-offs between abstraction levels and justify architectural decisions
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (broad ML framework ecosystem knowledge, software architecture design, API design principles). The five sub-parts together constitute a substantial essay with no word limit; this is best suited as a take-home or project assignment rather than a timed exam item. MXNet is largely deprecated and is not required for this question; references to it in the answer key are illustrative only.
+
 ## Question Text
 
 The material demonstrates both "from scratch" (Section 3.4) and "high-level API" (Section 3.5) implementations of linear regression. As a senior ML engineer designing a new deep learning framework, you must decide on the appropriate level of abstraction for your API.
@@ -181,7 +183,7 @@ class AutoML(DomainAPIs):
 - **No-code/low-code** ML tools expanding market
 
 ## Estimated Time to Answer
-20-25 minutes
+45-60 minutes (take-home/project context)
 
 ## Related Concepts/Topics
 - Software architecture design

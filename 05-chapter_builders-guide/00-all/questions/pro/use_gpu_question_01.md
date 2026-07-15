@@ -1,6 +1,5 @@
 # Use Gpu - Question 1
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -13,7 +12,7 @@
 **Estimated Time:** 3 minutes  
 
 **Question Text:**
-Which of the following best explains why GPUs are generally preferred over CPUs for training deep neural networks?
+Which of the following best explains why GPUs are generally preferred over CPUs for training deep neural networks? Select exactly one answer from the options below.
 
 **Answer Options:**
 A) GPUs have higher clock speeds than CPUs

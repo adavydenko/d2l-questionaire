@@ -6,11 +6,17 @@
 **Estimated Time:** 8 minutes
 
 ## Question:
-Consider the function $f(x) = 3x^2 - 4x$ from the chapter example.
+Consider the function $f(x) = 3x^2 - 4x$.
 
 **Part A:** Calculate $f'(x)$ using the differentiation rules.
 
-**Part B:** Evaluate $f'(1)$ and verify it matches the limit approximation shown in the chapter (where the limit approaches 2.00000).
+**Part B:** Evaluate $f'(1)$ and verify it matches the following numerical limit approximation (obtained by computing $\frac{f(1+h) - f(1)}{h}$ for decreasing values of $h$):
+
+| $h$ | Numerical approximation |
+|-----|------------------------|
+| 0.1 | 2.30000 |
+| 0.01 | 2.03000 |
+| 0.001 | 2.00300 |
 
 **Part C:** Find the equation of the tangent line to $f(x)$ at the point $x = 1$.
 
@@ -34,9 +40,9 @@ Using the power rule and constant multiple rule:
 Substituting $x = 1$:
 $f'(1) = 6(1) - 4 = 2$
 
-This matches the numerical limit computation in the chapter where:
+This matches the numerical limit computation shown in the table above:
 - h = 0.1 → 2.30000
-- h = 0.01 → 2.03000  
+- h = 0.01 → 2.03000
 - h = 0.001 → 2.00300
 - As h → 0, the limit approaches 2.00000
 
@@ -54,4 +60,4 @@ For the tangent line at $x = 1$:
 - Applications to finding optimal points in loss functions
 
 ## Reference Material:
-This directly relates to the chapter example and demonstrates how analytical derivatives provide exact results compared to numerical approximations.
+This question demonstrates how analytical derivatives provide exact results compared to numerical finite-difference approximations.

@@ -50,16 +50,17 @@ You are comparing two MLP architectures for the same image classification task:
 
 **3. Performance prediction for complex image patterns:**
 
-**Architecture B (Deep) would likely perform better.**
+**Architecture B (Deep) would likely perform better for many tasks, though the advantage is not guaranteed.**
 
 **Reasoning:**
-- **Hierarchical feature learning:** Deep networks naturally learn hierarchical representations
+- **Hierarchical feature learning:** Deep networks naturally learn hierarchical representations, which benefits tasks with hierarchical structure:
   - Layer 1: Edge detectors, simple patterns
   - Layer 2: Combinations of edges (shapes, textures)
   - Layer 3: Complex patterns (object parts)
 - **Parameter efficiency:** Uses 2.4× fewer parameters while maintaining representational power
 - **Better generalization:** Less prone to overfitting due to fewer parameters
 - **Compositional representation:** Can build complex features from simpler ones
+- **Caveat:** For fully-connected networks operating on flattened image pixels, the depth-vs-width advantage is task-dependent. The hierarchical inductive bias is most beneficial for data with genuine hierarchical structure (e.g. convolutional architectures on images); for FCNs on raw pixel inputs, empirical results may vary.
 
 **4. Computational complexity:**
 
@@ -81,7 +82,7 @@ You are comparing two MLP architectures for the same image classification task:
 
 ## Detailed Explanation
 
-**Why depth often beats width:**
+**Why depth can outperform width (with caveats):**
 
 **Theoretical foundation:**
 - **Universal Approximation:** Both can approximate any function

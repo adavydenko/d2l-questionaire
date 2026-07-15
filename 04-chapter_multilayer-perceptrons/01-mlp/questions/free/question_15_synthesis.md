@@ -34,9 +34,9 @@ Furthermore, the theorem assumes perfect optimization and infinite data, conditi
 
 **Depth vs. Width Trade-offs:**
 
-Deeper networks offer significant advantages over their wide, shallow counterparts. First, they enable hierarchical representation learning, where early layers capture simple features and deeper layers combine them into complex concepts. This mirrors how humans and biological systems process information. Second, deeper networks often require exponentially fewer parameters than wide networks for the same approximation quality, as referenced in Simonyan and Zisserman (2014).
+Deeper networks offer significant advantages over their wide, shallow counterparts. First, they enable hierarchical representation learning, where early layers capture simple features (edges, textures) and deeper layers combine them into complex concepts (objects, scenes). This mirrors how humans and biological systems process information. Second, deeper networks often require exponentially fewer parameters than wide networks for the same approximation quality, as demonstrated by Simonyan and Zisserman (2014) in their analysis of VGGNet architectures.
 
-The hierarchical structure also provides better generalization through implicit regularization. Each layer acts as a feature detector, creating intermediate representations that can transfer to related tasks. Wide networks lack this compositional structure, making them less interpretable and harder to transfer.
+The hierarchical structure also provides better generalization through implicit regularization. Each layer acts as a feature detector, creating intermediate representations that can transfer to related tasks. Wide networks lack this compositional structure, making them less interpretable, harder to transfer, and more prone to overfitting given that their parameter counts must grow much faster to achieve comparable representational power. Additionally, stochastic gradient descent has been shown to navigate the loss landscapes of deep networks more effectively than those of equivalently expressive shallow networks, partly due to the structured symmetry that depth introduces.
 
 **Empirical Evidence:**
 
@@ -54,30 +54,32 @@ Deep networks represent a paradigm shift from "can we represent this function?" 
 
 ## Evaluation Criteria
 
-**Excellent Response (90-100%):**
-- Clear understanding of universal approximation theorem
-- Distinguishes between theoretical possibility and practical implementation
-- Provides specific examples of depth advantages
+Responses are scored out of **20 points** using the rubric below.
+
+**Excellent (18-20 points):**
+- Clear, accurate understanding of the universal approximation theorem
+- Explicitly distinguishes between theoretical possibility and practical implementation
+- Provides specific, well-chosen examples of depth advantages
 - References empirical evidence appropriately
-- Well-structured argument with logical flow
+- Well-structured argument with logical flow and a justified conclusion
 - Demonstrates critical thinking about theory vs. practice
 
-**Good Response (80-89%):**
+**Good (14-17 points):**
 - Shows understanding of main concepts
-- Addresses most required points
+- Addresses most of the five required points
 - Some examples or evidence provided
 - Clear position with reasonable justification
 - Minor gaps in theoretical understanding
 
-**Adequate Response (70-79%):**
+**Adequate (10-13 points):**
 - Basic understanding demonstrated
-- Addresses some required points
+- Addresses at least two or three of the required points
 - Limited examples or evidence
 - Position stated but weakly justified
 - Some confusion about theoretical concepts
 
-**Poor Response (Below 70%):**
-- Misunderstands universal approximation theorem
+**Poor (0-9 points):**
+- Misunderstands the universal approximation theorem
 - Fails to distinguish theory from practice
 - No concrete examples or evidence
 - Unclear or incorrect position

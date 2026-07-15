@@ -135,7 +135,6 @@ This comprehensive question set is designed for 3rd year computer science studen
 - **Implementation (Bonus/Separate):** Question 10
 
 ## Author
-Created by MiniMax Agent for university-level Deep Learning course instruction.
 
 ## References
 Based on "Dive into Deep Learning" Chapter 5.5: Generalization in Deep Learning

@@ -1,9 +1,11 @@
 # Question 11: Adaptive Overfitting Design Challenge
 
-**Type:** Design Problem  
+**Type:** Synthesis Problem  
 **Difficulty:** Hard  
 **Learning Objective:** Design solutions to prevent adaptive overfitting in iterative model development  
-**Estimated Time:** 15 minutes
+**Estimated Time:** 40 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (MLOps system design, sequential hypothesis testing, production deployment pipelines, and concept-drift monitoring). Intended as bonus/project work rather than a timed exam item. Partial answers addressing two or three of the five areas with sound reasoning are appropriate in an exam setting.
 
 ## Question
 You are designing an automated machine learning system that will:

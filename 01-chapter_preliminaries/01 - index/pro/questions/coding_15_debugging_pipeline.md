@@ -239,49 +239,46 @@ for path in self.image_paths:
 *Fix*:
 ```python
 def process_dataset(self, batch_size=32):
-    # Process in smaller chunks or use generators
+    # Process one batch at a time; never keep the whole dataset in memory.
+    # Statistics are accumulated in a STREAMING fashion (running per-channel
+    # sums and sums of squares) while each image is in memory anyway, so no
+    # second pass over the data and no all_images list is needed.
     print("Loading data...")
     num_images = self.load_data()
     
-    # Process and create batches incrementally
     batches = []
-    all_stats_images = []  # For statistics computation
+    channel_sum = channel_sq_sum = None   # streaming stats accumulators
+    pixels_per_channel = 0
     
-    for i in range(0, len(self.image_paths), batch_size):
+    for i in range(0, num_images, batch_size):
+        end_idx = min(i + batch_size, num_images)
         batch_images = []
-        batch_labels = []
-        
-        # Process one batch at a time
-        end_idx = min(i + batch_size, len(self.image_paths))
         for j in range(i, end_idx):
-            img = self.preprocess_image(self.image_paths[j])
-            batch_images.append(img)
-            batch_labels.append(self.labels[j])
-            all_stats_images.append(img)  # Keep for stats
-        
-        # Apply augmentation to batch
-        aug_images, aug_labels = self.augment_data(batch_images, batch_labels[i:end_idx])
-        
-        # Create batch tensors
-        batch_tensor = torch.stack(aug_images)
-        label_tensor = torch.tensor(aug_labels)
-        batches.append((batch_tensor, label_tensor))
+            img = self.preprocess_image(self.image_paths[j], normalize=False)
+            # ... update running sums from img, then normalize img for the batch
+        # ... augment, stack, append to batches
     
-    # Compute statistics on original (non-augmented) data
-    stats = self.compute_statistics(all_stats_images)
-    
+    # Derive means/stds from the running sums (see full implementation below)
     return batches, stats
 ```
 
-**Bug 5: Label Indexing Error**
+The complete corrected implementation of this pattern appears in the final solution at the end of Part A.
+
+**Bug 5: Type Mismatch in Label Tensor Creation**
 
 *Problem*:
 ```python
-aug_images, aug_labels = self.augment_data(processed_images, self.labels)
-# self.labels used directly, but augment_data expects batch labels
+label_tensor = torch.tensor(batch_labels)  # No dtype specified
 ```
 
-*Fix*: Fixed in the batch processing approach above.
+`self.labels` is a NumPy array of dtype `object` when the CSV contains string class names, and `torch.tensor()` will raise a `RuntimeError` because it cannot convert non-numeric values. Even with integer labels, omitting `dtype=torch.long` can cause shape or type errors in loss functions like `nn.CrossEntropyLoss`.
+
+*Fix*:
+```python
+# Ensure labels are integers before creating a tensor
+batch_labels_int = [int(l) for l in batch_labels]
+label_tensor = torch.tensor(batch_labels_int, dtype=torch.long)
+```
 
 **Bug 6: Statistical Computation on Normalized Data**
 
@@ -324,7 +321,7 @@ import pandas as pd
 import numpy as np
 from PIL import Image
 import torchvision.transforms as transforms
-from torchvision.transforms.functional import hflip, rotate
+from torchvision.transforms.functional import rotate
 
 class ImageDataProcessor:
     def __init__(self, data_path, image_size=224):
@@ -360,23 +357,17 @@ class ImageDataProcessor:
         augmented_labels = []
         
         for i in range(len(images)):
-            # Original image
+            # Original image (already a normalized tensor)
             augmented_images.append(images[i])
             augmented_labels.append(labels[i])
             
-            # Horizontal flip (fixed: use proper function)
-            flipped = hflip(transforms.ToPILImage()(images[i]))
-            flipped = transforms.ToTensor()(flipped)
-            if hasattr(self, 'mean'):  # Re-normalize if needed
-                flipped = transforms.Normalize(mean=self.mean, std=self.std)(flipped)
+            # Horizontal flip: torch.flip works directly on tensors; no re-normalize needed
+            flipped = torch.flip(images[i], dims=[2])
             augmented_images.append(flipped)
             augmented_labels.append(labels[i])
             
-            # Proper rotation (fixed: maintains shape)
-            rotated_pil = rotate(transforms.ToPILImage()(images[i]), angle=90)
-            rotated = transforms.ToTensor()(rotated_pil)
-            if hasattr(self, 'mean'):
-                rotated = transforms.Normalize(mean=self.mean, std=self.std)(rotated)
+            # Proper 90-degree rotation using torchvision functional (maintains C,H,W shape)
+            rotated = rotate(images[i], angle=90)
             augmented_images.append(rotated)
             augmented_labels.append(labels[i])
         
@@ -398,7 +389,7 @@ class ImageDataProcessor:
     
     def compute_statistics(self, images):
         if len(images) == 0:
-            return None
+            return {}
             
         all_images = torch.stack(images)
         
@@ -416,32 +407,43 @@ class ImageDataProcessor:
         num_images = self.load_data()
         
         if num_images == 0:
-            return [], None
+            return [], {}
         
         print(f"Processing {num_images} images...")
         
-        # Process in manageable chunks
         all_batches = []
-        stats_images = []
         
-        for i in range(0, min(100, num_images)):  # Limit for statistics
-            img_normalized = self.preprocess_image(self.image_paths[i], normalize=True)
-            img_unnormalized = self.preprocess_image(self.image_paths[i], normalize=False)
-            stats_images.append(img_unnormalized)
+        # Streaming statistics accumulators: each image is loaded from disk
+        # exactly once, and no copy of the whole dataset is kept in memory
+        mean_t = torch.tensor(self.mean).view(-1, 1, 1)
+        std_t = torch.tensor(self.std).view(-1, 1, 1)
+        pixels_per_channel = 0
+        channel_sum = None
+        channel_sq_sum = None
+        min_value, max_value = float('inf'), float('-inf')
         
-        # Compute statistics on unnormalized data
-        print("Computing statistics...")
-        stats = self.compute_statistics(stats_images)
-        
-        # Process all data in batches
         for i in range(0, num_images, batch_size):
             end_idx = min(i + batch_size, num_images)
             batch_images = []
-            batch_labels = self.labels[i:end_idx].tolist()
+            batch_labels = [int(l) for l in self.labels[i:end_idx]]
             
             for j in range(i, end_idx):
-                img = self.preprocess_image(self.image_paths[j], normalize=True)
-                batch_images.append(img)
+                # Load and preprocess ONCE, without normalization
+                img = self.preprocess_image(self.image_paths[j], normalize=False)
+                
+                # Update running statistics from the unnormalized tensor
+                if channel_sum is None:
+                    channel_sum = torch.zeros(img.shape[0])
+                    channel_sq_sum = torch.zeros(img.shape[0])
+                channel_sum += img.sum(dim=[1, 2])
+                channel_sq_sum += (img ** 2).sum(dim=[1, 2])
+                pixels_per_channel += img.shape[1] * img.shape[2]
+                min_value = min(min_value, img.min().item())
+                max_value = max(max_value, img.max().item())
+                
+                # Normalize the already-loaded tensor for the training batch
+                # (identical to transforms.Normalize: per-channel (x - mean) / std)
+                batch_images.append((img - mean_t) / std_t)
             
             # Augment batch
             aug_images, aug_labels = self.augment_data(batch_images, batch_labels)
@@ -451,6 +453,24 @@ class ImageDataProcessor:
             label_tensor = torch.tensor(aug_labels, dtype=torch.long)
             all_batches.append((batch_tensor, label_tensor))
         
+        # Assemble statistics from the streaming accumulators
+        # (population variance via E[x^2] - E[x]^2; clamp guards tiny negatives
+        # from floating-point rounding)
+        print("Computing statistics...")
+        channel_means = channel_sum / pixels_per_channel
+        channel_vars = channel_sq_sum / pixels_per_channel - channel_means ** 2
+        total_pixels = pixels_per_channel * channel_sum.shape[0]
+        overall_mean = channel_sum.sum() / total_pixels
+        overall_var = channel_sq_sum.sum() / total_pixels - overall_mean ** 2
+        stats = {
+            'overall_mean': overall_mean.item(),
+            'overall_std': torch.sqrt(torch.clamp(overall_var, min=0.0)).item(),
+            'min_value': min_value,
+            'max_value': max_value,
+            'channel_means': channel_means,
+            'channel_stds': torch.sqrt(torch.clamp(channel_vars, min=0.0)),
+        }
+        
         return all_batches, stats
 ```
 
@@ -459,6 +479,8 @@ class ImageDataProcessor:
 **Enhancement 1: Error Handling and Validation**
 
 ```python
+import os
+
 def preprocess_image(self, image_path, normalize=True):
     try:
         if not os.path.exists(image_path):
@@ -601,7 +623,5 @@ This coding question integrates:
 - **Best Practices**: Error handling and maintainable code
 - **Framework Integration**: Working with PyTorch ecosystem
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Practical Implementation*

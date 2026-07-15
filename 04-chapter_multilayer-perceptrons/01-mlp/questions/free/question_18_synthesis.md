@@ -236,6 +236,20 @@ class AutonomousVehiclePerceptionEnsemble:
         # Phase 2: Full ensemble
         ensemble_pred, ensemble_conf = self.full_ensemble_predict(sensor_data)
         return ensemble_pred, ensemble_conf
+    
+    def full_ensemble_predict(self, sensor_data):
+        predictions = []
+        confidences = []
+        with ThreadPoolExecutor() as executor:
+            futures = [executor.submit(m.predict, sensor_data) for m in self.models]
+            for future in futures:
+                pred, conf = future.result()
+                predictions.append(pred)
+                confidences.append(conf)
+        # Weight votes by per-model confidence
+        ensemble_pred = self.meta_learner.predict(predictions, confidences)
+        ensemble_conf = float(np.mean(confidences))
+        return ensemble_pred, ensemble_conf
 ```
 
 **Key Enhancements:**

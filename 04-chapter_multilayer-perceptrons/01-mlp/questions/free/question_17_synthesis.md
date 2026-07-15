@@ -4,6 +4,8 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Test ability to critically evaluate the evolution of ideas and connect historical context to modern practice
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (history of ML, kernel methods, decision trees, information theory of generalisation). Intended as bonus/project work rather than a timed exam item.
+
 ## Question
 
 The material traces the historical development of approaches to nonlinearity, from early work by Fisher (1925) through modern deep learning. Consider this historical trajectory:
@@ -107,7 +109,7 @@ The century-long progression reveals that each generation believes it has solved
 - Paradigm shifts in science
 
 ## Estimated Time to Answer
-30-35 minutes
+60-90 minutes (bonus/project work; not suitable for a timed exam)
 
 ## Reference
 Section 5.1.1.1 and 5.1.1.4: Historical context and references to different approaches to handling nonlinearity

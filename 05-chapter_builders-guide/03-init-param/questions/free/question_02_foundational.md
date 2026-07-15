@@ -11,18 +11,13 @@
 ## Question
 True or False: All deep learning frameworks (PyTorch, MXNet, Jax/Flax, TensorFlow) use identical default parameter initialization strategies.
 
-**Explain your answer in 2-3 sentences.**
+**Explain your answer in 2-3 sentences. You do not need to recall the exact distribution parameters used by each framework — focus on whether the strategies are the same or different and why that matters.**
 
 ## Answer
 **Correct Answer**: False
 
 ## Explanation
-**False**: Different frameworks use different default initialization strategies. For example:
-- **MXNet** initializes weight parameters uniformly from U(−0.07, 0.07) and sets biases to zero
-- **Jax/Flax** uses `jax.nn.initializers.lecun_normal` for weights (truncated normal with std = sqrt(1/fan_in)) and zeros for biases  
-- **PyTorch and TensorFlow** initialize weight matrices uniformly based on input/output dimensions with their own specific formulations
-
-While many frameworks set biases to zero by default, the weight initialization strategies vary significantly between frameworks, which is why understanding and potentially customizing initialization is important for reproducible results across different platforms.
+**False**: Different frameworks use different default initialization strategies for weights; they do not share a single common scheme. For example, some frameworks apply a fixed small uniform or normal distribution regardless of layer size, while others scale initialization based on fan-in or fan-in/fan-out (variants of Xavier/LeCun-style scaling), and yet others use Kaiming/He-style scaling. While many frameworks do set biases to zero by default, the weight initialization strategies vary significantly between frameworks. This means that code relying on default initialization is not automatically portable: the same architecture can start training from a meaningfully different parameter distribution depending on which framework is used, which matters for reproducibility.
 
 ## Reference
 Framework-specific default initialization sections in D2L.ai parameter initialization chapter

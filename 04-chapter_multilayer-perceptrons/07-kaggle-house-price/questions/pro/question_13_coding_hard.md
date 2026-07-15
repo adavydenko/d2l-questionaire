@@ -5,7 +5,9 @@
 - **Question Type**: Code Implementation
 - **Difficulty Level**: Hard
 - **Learning Objective**: Implement a complete end-to-end training pipeline
-- **Estimated Time**: 25 minutes
+- **Estimated Time**: 60 minutes
+
+**Scope note:** Advanced synthesis question requiring full implementation of a 6-method class covering data loading, preprocessing, K-fold cross-validation, ensemble prediction, and submission generation. Completing all methods correctly requires an environment where code can be run and tested. Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 Implement a complete training pipeline that combines all the techniques from the chapter. Your pipeline should include data loading, preprocessing, model training with K-fold CV, and final prediction generation.

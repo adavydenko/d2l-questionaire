@@ -4,7 +4,6 @@
 **Topic:** Linear Regression with High-Level APIs  
 **Target Audience:** 3rd Year Computer Science Students  
 **Source Material:** [d2l.ai Chapter 3.5 - Concise Implementation of Linear Regression](https://d2l.ai/chapter_linear-regression/linear-regression-concise.html)  
-**Created by:** MiniMax Agent  
 **Date:** September 2025
 
 ---

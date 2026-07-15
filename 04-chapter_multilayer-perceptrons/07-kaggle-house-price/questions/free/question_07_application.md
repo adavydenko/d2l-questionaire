@@ -28,11 +28,11 @@ Which approach would you expect to be most robust and why?
 
 ## Correct Answers
 
-**Part A:** $174,894
+**Part A:** $179,872
 
 **Calculation steps:**
 1. Average log prediction: (12.1 + 12.3 + 11.9 + 12.2 + 12.0) ÷ 5 = 12.1
-2. Convert back to price scale: e^12.1 = $174,894
+2. Convert back to price scale: e^12.1 ≈ $179,872
 
 **Part B:** **Weighted averaging (#3) would be most robust**
 

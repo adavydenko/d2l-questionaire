@@ -23,14 +23,14 @@ d) Explain how each row of the weight matrix contributes to the transformation.
 
 ## Correct Answer
 
-**Part a**: $\mathbf{y} = [4, 6, 8]$
+**Part a**: $\mathbf{y} = [-4, 6, 10]$
 
 **Step-by-step calculation**:
 $\mathbf{y} = \mathbf{W}\mathbf{x} = \begin{bmatrix} 1 & 0 & -2 \\\ 2 & 1 & 1 \\\ 0 & -1 & 3 \end{bmatrix} \begin{bmatrix} 2 \\\ -1 \\\ 3 \end{bmatrix}$
 
-- $y_1 = (1)(2) + (0)(-1) + (-2)(3) = 2 + 0 - 6 = -4$ ❌
-  
-**Correction**: $y_1 = 2 + 0 - 6 = -4$, $y_2 = 4 - 1 + 3 = 6$, $y_3 = 0 + 1 + 9 = 10$
+- $y_1 = (1)(2) + (0)(-1) + (-2)(3) = 2 + 0 - 6 = -4$
+- $y_2 = (2)(2) + (1)(-1) + (1)(3) = 4 - 1 + 3 = 6$
+- $y_3 = (0)(2) + (-1)(-1) + (3)(3) = 0 + 1 + 9 = 10$
 
 So $\mathbf{y} = [-4, 6, 10]$
 

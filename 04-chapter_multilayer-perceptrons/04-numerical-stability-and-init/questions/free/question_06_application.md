@@ -3,7 +3,9 @@
 **Difficulty Level:** Medium
 **Question Type:** Short Answer Comparison
 **Learning Objective:** Compare and evaluate different initialization strategies
-**Estimated Time:** 7 minutes
+**Estimated Time:** 12 minutes
+
+**Scope note:** This question covers three networks in sequence; each part builds on chapter material (Xavier/Glorot and He initialization, activation-specific variance analysis). The per-network breakdown keeps each sub-part self-contained. Allocate roughly 3 min per network for Parts 1-2 and 3 min for the Part 3 calculation.
 
 ## Question
 

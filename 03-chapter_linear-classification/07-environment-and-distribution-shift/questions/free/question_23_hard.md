@@ -3,7 +3,9 @@
 **Type:** Complex Integration Problem  
 **Difficulty:** Hard  
 **Learning Objective:** Synthesize temporal modeling with distribution shift concepts  
-**Estimated Time:** 10 minutes
+**Estimated Time:** 30 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond d2l chapter 3.7 (specifically: CUSUM and HMM-based change-point detection from signal processing/econometrics, PELT algorithm from the `ruptures` library, Chow test for structural breaks, and hierarchical temporal neural architectures). Intended as bonus/project work rather than a timed exam item.
 
 ## Question
 
@@ -36,17 +38,37 @@ You're developing a financial forecasting system that must handle multiple types
 
 **A. Regime Change Detection:**
 ```python
+# pip install hmmlearn
+from hmmlearn.hmm import GaussianHMM
+import numpy as np
+
 class RegimeDetector:
     def __init__(self):
-        self.hmm_model = HiddenMarkovModel(n_states=3)  # Bull/Bear/Neutral
-        self.change_point_detector = CUSUM()
+        self.hmm_model = GaussianHMM(n_components=3, covariance_type="diag",
+                                     n_iter=100)  # Bull/Bear/Neutral
+        self._cusum_threshold = 3.0  # standard-deviation units
+        self._cusum_state = 0.0
         
-    def detect_regime_change(self, returns, volatility):
+    def _cusum_detect(self, series: np.ndarray) -> float:
+        """One-sided CUSUM on z-scored series; returns cumulative sum."""
+        z = (series - series.mean()) / (series.std() + 1e-9)
+        s = 0.0
+        for val in z:
+            s = max(0.0, s + val - 0.5)
+        return s
+
+    def detect_regime_change(self, returns: np.ndarray,
+                             volatility: np.ndarray) -> bool:
         # Multi-signal approach
-        hmm_signal = self.hmm_model.predict_state_change(returns)
-        cusum_signal = self.change_point_detector.detect(volatility)
-        regime_score = self.combine_signals(hmm_signal, cusum_signal)
-        return regime_score > threshold
+        obs = np.column_stack([returns, volatility])
+        self.hmm_model.fit(obs)
+        states = self.hmm_model.predict(obs)
+        # Regime change flagged when the most recent state differs from prior
+        hmm_signal = int(states[-1] != states[-2]) if len(states) > 1 else 0
+        cusum_signal = self._cusum_detect(volatility)
+        regime_score = 0.5 * hmm_signal + 0.5 * (cusum_signal /
+                                                    self._cusum_threshold)
+        return regime_score > 1.0
 ```
 
 **B. Seasonal Drift Detection:**
@@ -66,14 +88,19 @@ class SeasonalDriftDetector:
 
 **C. Structural Break Detection:**
 ```python
+# pip install ruptures
+import ruptures as rpt
+
 class StructuralBreakDetector:
-    def __init__(self):
-        self.bai_perron = BaiPerronTest()  # Multiple breakpoint test
-        self.chow_test = ChowTest()       # Single breakpoint test
+    def __init__(self, n_breaks: int = 3, penalty: float = 10.0):
+        self.n_breaks = n_breaks   # expected maximum number of breakpoints
+        self.penalty = penalty     # PELT penalty (BIC-like)
         
     def detect_breaks(self, features, targets, external_events):
-        # Statistical tests for structural breaks
-        statistical_breaks = self.bai_perron.test(features, targets)
+        # Statistical detection via PELT (Pruned Exact Linear Time)
+        signal = np.asarray(targets).reshape(-1, 1)
+        algo = rpt.Pelt(model="rbf").fit(signal)
+        statistical_breaks = algo.predict(pen=self.penalty)  # list of break indices
         
         # Event-driven analysis
         event_breaks = self.analyze_event_impact(external_events, targets)
@@ -143,12 +170,16 @@ class StructuralAdaptiveModel:
 
 **Hierarchical Temporal Architecture:**
 ```python
+import torch
+import torch.nn as nn
+
 class TemporalAdaptiveNet(nn.Module):
     def __init__(self):
         # Multi-scale temporal processing
-        self.short_term_lstm = LSTM(hidden_size=128, num_layers=2)
-        self.medium_term_gru = GRU(hidden_size=64, num_layers=1)
-        self.long_term_transformer = Transformer(d_model=256)
+        self.short_term_lstm = nn.LSTM(input_size=64, hidden_size=128, num_layers=2, batch_first=True)
+        self.medium_term_gru = nn.GRU(input_size=64, hidden_size=64, num_layers=1, batch_first=True)
+        encoder_layer = nn.TransformerEncoderLayer(d_model=256, nhead=8, batch_first=True)
+        self.long_term_transformer = nn.TransformerEncoder(encoder_layer, num_layers=2)
         
         # Adaptive components
         self.regime_attention = RegimeAttention()
@@ -201,7 +232,7 @@ class TemporalCrossValidator:
 **B. Shift-Aware Metrics:**
 ```python
 class ShiftAwareMetrics:
-    def calculate_shift_adjusted_performance(self, predictions, targets, shift_indicators):
+    def calculate_shift_adjusted_performance(self, predictions, targets, shift_indicators, uncertainty_estimates):
         metrics = {}
         
         # Standard performance metrics

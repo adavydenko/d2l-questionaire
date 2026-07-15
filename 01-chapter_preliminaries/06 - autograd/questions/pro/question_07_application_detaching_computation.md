@@ -63,6 +63,3 @@ $\frac{\partial z}{\partial x} = 3x^2 = [3, 12, 27, 48]$
 
 ## Reference Material
 Based on d2l.ai Chapter: Automatic Differentiation
-
----
-*MiniMax Agent - Educational Content Creator*

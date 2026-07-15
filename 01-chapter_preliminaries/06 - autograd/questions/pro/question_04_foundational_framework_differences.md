@@ -46,6 +46,3 @@ D) TensorFlow cannot handle non-scalar gradient computations
 
 ## Reference Material
 Based on d2l.ai Chapter: Automatic Differentiation
-
----
-*MiniMax Agent - Educational Content Creator*

@@ -1,5 +1,7 @@
 # Deep Learning Parameters Chapter - Comprehensive Questions
 
+> **Instructor reference only.** This file is a question bank containing all questions for the Parameters chapter. When assigning individual questions to students, use the standalone files (`parameters_question_00.md`, `parameters_question_01.md`, etc.) rather than this compilation. Students given this file as an exam sheet should answer **only the question(s) explicitly numbered in their assignment instructions**.
+
 ## Question Distribution
 - **Foundational (Easy)**: 3 questions
 - **Application (Medium)**: 4 questions  

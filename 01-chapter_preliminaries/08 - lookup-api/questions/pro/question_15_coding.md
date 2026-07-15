@@ -35,12 +35,11 @@ def create_tensors_comparison():
 
 def explore_random_functions():
     """
-    Find and use a random number generation function from torch.random that:
-    - Generates random numbers from a uniform distribution
-    - Takes min and max parameters
+    Find and use a random number generation function from torch that:
+    - Generates random numbers from a uniform distribution [0, 1)
     - Returns a tensor of shape (2, 3)
     """
-    # TODO: Use API exploration to find the right function
+    # TODO: Use API exploration (dir(torch), help()) to find the right function
     # TODO: Implement the function call
     pass
 
@@ -117,17 +116,18 @@ def create_tensors_comparison():
 
 def explore_random_functions():
     """
-    Find and use a random number generation function from torch.random that:
-    - Generates random numbers from a uniform distribution
-    - Takes min and max parameters
+    Find and use a random number generation function from torch that:
+    - Generates random numbers from a uniform distribution [0, 1)
     - Returns a tensor of shape (2, 3)
     """
-    # API exploration used: dir(torch.random)
-    # Found: uniform, normal, randint, etc.
-    # Used help(torch.random.uniform) to understand parameters
+    # API exploration used: dir(torch)
+    # Found: rand, randn, randint, etc.
+    # Used help(torch.rand) to understand parameters:
+    # torch.random contains only Generator and seeding utilities, not sampling functions.
+    # Uniform sampling lives directly in torch as torch.rand(*size).
     
-    # torch.random.uniform(low, high, size, dtype=None, device=None)
-    random_tensor = torch.random.uniform(0.0, 1.0, (2, 3))
+    # torch.rand(*size, dtype=None, device=None) - samples uniform U[0, 1)
+    random_tensor = torch.rand(2, 3)
     print(f"Random tensor shape: {random_tensor.shape}")
     print(f"Random tensor values: {random_tensor}")
     return random_tensor
@@ -236,8 +236,8 @@ if __name__ == "__main__":
    help(jnp.ones)
    
    # Used to discover random functions:
-   dir(torch.random)
-   help(torch.random.uniform)
+   dir(torch)
+   help(torch.rand)
    
    # Used to check function existence:
    dir(torch)

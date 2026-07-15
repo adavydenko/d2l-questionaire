@@ -4,7 +4,6 @@
 **Chapter**: 2. Preliminaries (d2l.ai)  
 **Target Audience**: 3rd year undergraduate computer science students  
 **Total Questions**: 16  
-**Author**: MiniMax Agent
 
 ## Overview
 
@@ -260,5 +259,4 @@ This question set should be regularly updated to reflect:
 **Quality Validation**: This question set has been designed to meet rigorous educational standards for undergraduate computer science education, with comprehensive coverage of deep learning preliminaries and multiple assessment approaches to ensure thorough evaluation of student understanding.
 
 **Last Updated**: December 12, 2025  
-**Version**: 1.0  
-**Author**: MiniMax Agent
+**Version**: 1.0

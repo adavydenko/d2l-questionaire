@@ -5,10 +5,19 @@
 - **Question Type:** Comparative Analysis and Prediction
 - **Difficulty Level:** Hard (Synthesis & Analysis)
 - **Learning Objective:** Synthesize historical understanding with current trends to predict future developments in MLP technology
-- **Estimated Time:** 12 minutes
+- **Estimated Time:** 20 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond chapter 4.1 (history of neural networks, recent MLP variants, and future directions). Sub-questions 3 and 4 reference architectures (MLP-Mixer, ResMLP, Transformers) and concepts (quantum MLPs, neuromorphic computing) not covered in chapter 4.1. Intended as bonus/project work rather than a timed exam item. The background information below is provided so students can engage with sub-questions 3 and 4 without requiring outside reading.
 
 ## Question Text
-Analyze the evolution of multilayer perceptrons from their theoretical foundations to modern implementations, and project future developments:
+Analyze the evolution of multilayer perceptrons from their theoretical foundations to modern implementations, and project future developments.
+
+**Background information (read before answering sub-questions 3 and 4):**
+
+- **Transformers (2017):** Architecture based on self-attention rather than dense MLP layers; excels at capturing long-range dependencies in sequences. Unlike MLPs, it learns pairwise token interactions directly rather than through depth.
+- **MLP-Mixer (2021):** A pure-MLP image model that replaces convolutions and attention with two types of MLP: a "token-mixing" MLP applied across spatial positions, and a "channel-mixing" MLP applied within each position. Uses residual connections and layer normalization.
+- **ResMLP (2021):** A deep MLP for image classification that uses residual (skip) connections and layer normalization to enable stable training of many MLP layers without attention or convolution.
+- **KAN (Kolmogorov-Arnold Networks, 2024):** Replace fixed activation functions on nodes with learnable univariate functions on edges, inspired by the Kolmogorov-Arnold representation theorem. Unlike standard MLPs, the activation functions themselves are trained.
 
 **Historical Timeline to Consider:**
 - 1943: McCulloch-Pitts neuron model
@@ -16,7 +25,7 @@ Analyze the evolution of multilayer perceptrons from their theoretical foundatio
 - 2006: Hinton's deep learning renaissance
 - 2010: ReLU activation breakthrough
 - 2017: Attention mechanisms and Transformers
-- 2020s: Modern MLP variants (MLP-Mixer, ResMLP)
+- 2020s: Modern MLP variants (MLP-Mixer, ResMLP, KAN)
 
 **Your analysis should address:**
 1. **Evolution patterns:** What theoretical breakthroughs enabled practical advances?

@@ -24,13 +24,15 @@ Consider two different machine learning scenarios:
 - Current approach: Deep neural network with 50M parameters
 - Results: Training accuracy 99%, Validation accuracy 78%
 
-**Answer the following:**
+---
 
-1. **For each scenario, identify whether the current model choice is appropriate and why.** (4 points)
+**Answer all three parts below (both scenarios must be addressed in parts 1 and 2):**
 
-2. **Recommend specific actions for each scenario to improve generalization.** (4 points)
+1. **For each scenario, identify whether the current model choice is appropriate and why.** Address Scenario A and Scenario B separately. Consider the dataset size, the generalization gap, and the risk of overfitting vs. underfitting. (4 points)
 
-3. **Explain how dataset size influenced your recommendations.** (2 points)
+2. **Recommend two or more specific actions for each scenario to improve generalization.** Address Scenario A and Scenario B separately. (4 points)
+
+3. **Explain how dataset size influenced your recommendations** differently for the two scenarios. (2 points)
 
 ## Correct Answer
 

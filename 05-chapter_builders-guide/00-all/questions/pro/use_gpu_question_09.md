@@ -1,6 +1,5 @@
 # Use Gpu - Question 9
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -13,7 +12,7 @@
 **Estimated Time:** 12 minutes  
 
 **Question Text:**
-You're training a transformer model with 1B parameters on a GPU with 16GB memory. The model weights require 4GB, but you're getting out-of-memory errors with a batch size of 8. Analyze this scenario and propose a comprehensive solution that considers: (1) memory allocation breakdown, (2) specific optimization techniques, and (3) trade-offs of your approach.
+You're training a transformer model with 1B parameters on a GPU with 16GB memory. The model uses the Adam optimizer. The model weights require 4GB, but you're getting out-of-memory errors with a batch size of 8. Analyze this scenario and propose a comprehensive solution that considers: (1) memory allocation breakdown, (2) specific optimization techniques, and (3) trade-offs of your approach.
 
 **Correct Answer:**
 **Memory allocation breakdown:**

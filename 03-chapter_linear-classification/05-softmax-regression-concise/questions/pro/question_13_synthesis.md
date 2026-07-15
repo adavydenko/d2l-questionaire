@@ -5,8 +5,10 @@
 - **Type**: Design Problem and Evaluation
 - **Difficulty Level**: Hard
 - **Learning Objective**: Evaluate and compare different approaches to API design and their implications for software engineering
-- **Estimated Time**: 12 minutes
+- **Estimated Time**: 30 minutes
 - **Related Concepts**: API design, software engineering, framework philosophy, user experience, maintainability
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (software engineering, API design principles, and framework internals). Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 Based on the material's presentation of PyTorch and TensorFlow implementations, design and justify an ideal API for softmax regression that balances:

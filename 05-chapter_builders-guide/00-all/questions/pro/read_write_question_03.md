@@ -1,6 +1,5 @@
 # Read Write - Question 3
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -22,7 +21,3 @@ When saving an entire model object using `torch.save(model, 'model.pt')`, PyTorc
 **Related Concepts:** model serialization, state dictionary, model architecture, parameter storage
 
 ---
-
-## APPLICATION QUESTIONS (Medium)
-
-#

@@ -5,7 +5,9 @@
 - **Question Type:** Comparative Analysis
 - **Difficulty Level:** Hard
 - **Learning Objective:** Critically evaluate the tutorial's approach in context of modern data preprocessing practices
-- **Estimated Time:** 7 minutes
+- **Estimated Time:** 20 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this pandas tutorial chapter (MLOps tooling such as Feast, dbt, model registries, and distributed computing frameworks). Intended as a bonus or project-work item rather than a timed in-class exam question.
 
 ## **Question Text**
 The d2l.ai tutorial presents a "crash course" approach to pandas preprocessing for deep learning, focusing on basic techniques like mean imputation and simple one-hot encoding. However, the landscape of data preprocessing has evolved significantly with modern MLOps practices and automated ML pipelines.

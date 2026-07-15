@@ -1,6 +1,5 @@
 # Init Param - Question 3
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -41,7 +40,3 @@ B) False
 The key insight is that initialization methods are designed to maintain appropriate signal variance through the network, and this depends heavily on how the activation function transforms the input distribution. Using the wrong initialization for your activation function can lead to vanishing or exploding gradients.
 
 ---
-
-## APPLICATION QUESTIONS (Medium)
-
-#

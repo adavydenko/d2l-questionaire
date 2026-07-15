@@ -4,7 +4,6 @@
 **Target Audience**: 3rd year Computer Science students (intermediate level)  
 **Chapter Focus**: Predicting House Prices on Kaggle (d2l.ai)  
 **Total Questions**: 15  
-**Author**: MiniMax Agent
 
 ## Question Distribution Summary
 

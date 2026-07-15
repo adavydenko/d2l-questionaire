@@ -5,7 +5,9 @@
 - **Question Type:** Research Design and Hypothesis Formation
 - **Difficulty Level:** Hard (Synthesis & Analysis)
 - **Learning Objective:** Synthesize theoretical knowledge to design rigorous research studies and form testable hypotheses about MLP behavior
-- **Estimated Time:** 14 minutes
+- **Estimated Time:** 35 minutes
+
+**Scope note:** Advanced open-ended research design question drawing on material beyond chapter 4.1 (experimental design methodology, statistical learning theory, information theory). Formulating mathematical hypotheses such as logarithmic or power-law depth-scaling relationships requires background from optimization theory and neural architecture search literature. Intended as a take-home or project assignment rather than a timed exam item. Students are not expected to derive the specific formulas in the answer key under exam conditions; partial credit should be awarded for qualitative hypotheses with sound reasoning.
 
 ## Question Text
 You are leading a research project to investigate the following hypothesis:

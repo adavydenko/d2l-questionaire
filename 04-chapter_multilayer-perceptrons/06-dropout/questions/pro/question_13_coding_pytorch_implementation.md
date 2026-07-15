@@ -62,7 +62,7 @@ def buggy_dropout(x, p=0.5, training=True):
         return x
     
     # Bug 1: Incorrect mask generation
-    mask = torch.rand_like(x) > p
+    mask = torch.rand_like(x) < p
     
     # Bug 2: Missing rescaling
     output = x * mask
@@ -167,13 +167,13 @@ def custom_dropout_bernoulli(x, p=0.5, training=True):
 **Bug 1: Incorrect mask generation**
 ```python
 # BUGGY
+mask = torch.rand_like(x) < p
+
+# FIXED
 mask = torch.rand_like(x) > p
-# This creates a mask where True means "keep" (probability 1-p)
-# But it's actually correct! The bug description was misleading.
 ```
-**Actually, this line is CORRECT.** `torch.rand_like(x) > p` creates a mask where:
-- `True` (keep neuron) with probability `1-p`
-- `False` (drop neuron) with probability `p`
+**Problem**: `torch.rand_like(x) < p` creates a mask where `True` (keep neuron) occurs with probability `p`, the opposite of what is intended. Neurons should be *dropped* with probability `p` and *kept* with probability `1-p`.
+**Fix**: Use `> p` so that `True` (keep) occurs with probability `1-p`.
 
 **Bug 2: Missing rescaling**
 ```python
@@ -211,7 +211,7 @@ def fixed_dropout(x, p=0.5, training=True):
     if p >= 1:
         return torch.zeros_like(x)
     
-    mask = torch.rand_like(x) > p  # This was actually correct
+    mask = torch.rand_like(x) > p  # Fix: use > p (keep with prob 1-p)
     output = x * mask.float() / (1 - p)  # Fix: add rescaling
     
     return output
@@ -235,16 +235,17 @@ def fixed_dropout(x, p=0.5, training=True):
 - Different neurons are dropped in each forward pass
 
 **Answer 3: Output Magnitude Relationships**
-Expected magnitude relationships:
-- **Scenario 2** (eval): Highest magnitude (all neurons active)
-- **Scenarios 1 & 3** (train): Lower magnitude on average, but with rescaling should maintain similar expected value
+Because PyTorch's `nn.Dropout` uses inverted (rescaled) dropout, the expected magnitude is preserved across all scenarios:
+- **Expected**: `|E[output1]| ≈ |E[output2]| ≈ |E[output3]| ≈ |E[output4]|`
+- **Scenario 2** (eval): deterministic output, no stochastic variation
+- **Scenarios 1 & 3** (train): outputs vary randomly around the same expected value due to the random masks; individual samples will differ from each other and from Scenario 2
 
 **Detailed explanation:**
 ```python
 # Expected relationships:
-# |output2| ≈ |E[output1]| ≈ |E[output3]| ≈ |E[output4]|
-# But individual samples will vary:
-# |output1| ≠ |output3| ≠ |output4| (due to random dropout)
+# |E[output1]| ≈ |E[output2]| ≈ |E[output3]| ≈ |E[output4]|  (rescaling preserves expectation)
+# But individual samples in training scenarios vary stochastically:
+# output1, output3, output4 differ across runs; output2 is deterministic
 ```
 
 **Practical Verification:**

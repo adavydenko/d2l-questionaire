@@ -1,6 +1,5 @@
 # Use Gpu - Question 4
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -20,7 +19,7 @@ x = torch.randn(1000, 1000)  # CPU tensor
 y = model(x)
 ```
 
-What is the most likely outcome and the recommended solution?
+What is the most likely outcome and the recommended solution? Select exactly one answer from the options below.
 
 **Answer Options:**
 A) The code works fine; PyTorch automatically handles device transfer

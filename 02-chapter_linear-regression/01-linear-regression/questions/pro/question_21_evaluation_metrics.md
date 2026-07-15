@@ -33,7 +33,7 @@ You've trained linear regression models for three different business application
 - Mean Squared Error (MSE)  
 - Root Mean Squared Error (RMSE)
 - Mean Absolute Percentage Error (MAPE)
-- Weighted Mean Squared Error (custom weights)
+- Weighted Mean Squared Error — where the weight for each observation is a function of the true target value y (e.g., w(y) = 1 + (y/y_max)² for dosage, or any monotone function you justify from the scenario). You must specify your weight function explicitly.
 - R² (coefficient of determination)
 
 **For each scenario:**

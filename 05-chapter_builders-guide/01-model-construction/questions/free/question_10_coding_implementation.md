@@ -14,17 +14,14 @@ Implement a **ResidualBlock** module and a **CustomResNet** that demonstrates ad
 **Requirements:**
 1. **ResidualBlock** with skip connections and optional downsampling
 2. **CustomResNet** that uses multiple ResidualBlocks
-3. **Parameter sharing** between some components
-4. **Conditional computation** in the forward pass
-5. **Proper parameter registration** and initialization
-6. **Support for different input sizes** using LazyLinear
+3. **Parameter sharing** between some components (e.g. a shared `nn.Conv2d(256, 256, 1)` applied conditionally)
+4. **Conditional computation** in the forward pass (e.g. apply the shared conv only when spatial dimensions exceed a threshold)
+5. **Proper parameter registration** and weight initialization (Kaiming for conv layers, Xavier for linear layers)
 
 **Specifications:**
-- ResidualBlock: input → conv/linear → activation → conv/linear → add skip → output
-- Skip connection should handle dimension mismatches
-- Include batch normalization
-- CustomResNet should have 3 ResidualBlocks with different configurations
-- Add a global average pooling and final classifier
+- ResidualBlock: two `nn.Conv2d` + `nn.BatchNorm2d` layers; skip connection uses a 1x1 conv + BN when `stride != 1` or channel dimensions differ
+- CustomResNet: initial conv (3→64, 7x7, stride 2) + BN + MaxPool; three `_make_layer` stages (64→64 stride 1, 64→128 stride 2, 128→256 stride 2, each with 2 blocks); `nn.AdaptiveAvgPool2d((1,1))`; `nn.Linear(256, num_classes)` classifier
+- Note: use standard `nn.Linear` (not `nn.LazyLinear`) for the classifier head; `nn.AdaptiveAvgPool2d` already handles variable spatial input sizes
 
 **Template to complete:**
 
@@ -362,11 +359,8 @@ nn.init.kaiming_normal_(m.weight, mode='fan_out', nonlinearity='relu')
 nn.init.xavier_uniform_(m.weight)
 ```
 
-#### **6. Advanced Concepts Demonstrated**:
-- Attention mechanisms
-- Buffer registration for non-trainable parameters
-- Adaptive pooling for variable input sizes
-- Complex forward pass logic
+#### **6. Variable Input Size Handling**:
+- `nn.AdaptiveAvgPool2d((1, 1))` collapses any spatial size to a fixed 1x1 feature map before the classifier, so `nn.Linear(256, num_classes)` works for any input resolution without using `LazyLinear`
 
 ## Related Concepts
 - ResNet architecture principles

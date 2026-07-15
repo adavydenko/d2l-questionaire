@@ -6,6 +6,8 @@
 **Estimated Time:** 15-18 minutes  
 **Question Format:** Complex Technical Analysis
 
+> **Scope note:** This question bridges backpropagation fundamentals with distributed-systems concepts (AllReduce, parameter servers, gradient compression) that are not covered in the backprop chapter. For each strategy, focus your analysis on the **gradient-communication step** — i.e., what happens after local backprop finishes on each node and before the next forward pass begins. You do not need prior knowledge of distributed ML systems beyond what is described in the scenario; all necessary cluster specifications and strategy descriptions are provided below. The question is intended as a bonus or project-extension item rather than a standard timed exam question.
+
 ## Question
 
 A technology company is scaling their transformer-based language model training from a single machine to a distributed cluster with the following specifications:

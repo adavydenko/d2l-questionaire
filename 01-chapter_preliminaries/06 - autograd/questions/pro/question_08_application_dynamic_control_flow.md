@@ -104,6 +104,3 @@ Result: c = b = 1024.0
 
 ## Reference Material
 Based on d2l.ai Chapter: Automatic Differentiation
-
----
-*MiniMax Agent - Educational Content Creator*

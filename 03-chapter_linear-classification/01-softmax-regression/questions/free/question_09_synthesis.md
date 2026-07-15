@@ -4,6 +4,8 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Test deep understanding of optimization dynamics in softmax regression and ability to analyze convergence properties
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (formal convex-optimization theory, Hessian analysis). Intended as bonus/project work rather than a timed exam item.
+
 ## Question:
 Consider the optimization landscape of softmax regression with cross-entropy loss. 
 
@@ -82,6 +84,6 @@ Understanding softmax optimization provides foundation for analyzing more comple
 - Large-scale optimization
 - Regularization techniques
 
-**Estimated Time:** 15 minutes
+**Estimated Time:** 30-40 minutes (bonus/project)
 
 **Reference:** Optimization theory and gradient analysis in softmax regression training

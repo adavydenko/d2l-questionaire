@@ -3,7 +3,9 @@
 **Difficulty Level:** Hard  
 **Question Type:** Essay/Analysis  
 **Learning Objective:** Synthesize and compare different philosophical approaches to uncertainty in machine learning  
-**Estimated Time:** 15 minutes  
+**Estimated Time:** 30 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond a single probability chapter (Bayesian inference, frequentist statistics, machine learning methodology, clinical AI). Intended as a take-home or project question rather than a timed exam item.  
 
 ## Question
 

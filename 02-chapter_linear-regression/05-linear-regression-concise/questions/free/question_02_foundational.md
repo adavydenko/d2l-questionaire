@@ -6,10 +6,16 @@
 
 ## Question Text
 
-In linear regression, the most commonly used loss function is __________ __________ __________ (MSE), which can be implemented in PyTorch using `nn.________()` or in TensorFlow using `tf.keras.losses.__________()`.
+In linear regression, the most commonly used loss function is **Mean Squared Error (MSE)**. Answer the following:
+
+1. Write out the full name that the abbreviation MSE stands for (three words).
+2. Write the exact PyTorch class name used to compute this loss (from the `torch.nn` module, including parentheses but no arguments).
+3. Write the exact TensorFlow/Keras class name used to compute this loss (from the `tf.keras.losses` module, including parentheses but no arguments).
 
 ## Correct Answer
-Mean Squared Error; MSELoss; MeanSquaredError
+1. Mean Squared Error
+2. `nn.MSELoss()`
+3. `tf.keras.losses.MeanSquaredError()`
 
 ## Detailed Explanation
 

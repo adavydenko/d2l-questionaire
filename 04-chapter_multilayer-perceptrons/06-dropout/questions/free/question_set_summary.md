@@ -4,7 +4,6 @@
 **Target Audience:** 3rd year Computer Science students  
 **Material Source:** [Dive into Deep Learning - Chapter 5.6 Dropout](https://d2l.ai/chapter_multilayer-perceptrons/dropout.html)  
 **Total Questions:** 12  
-**Author:** MiniMax Agent  
 **Date Created:** 2025-09-17
 
 ---

@@ -26,7 +26,7 @@ where H = 1 means "has HIV" and D = 1 means "test positive".
 
 ## Correct Answer
 
-### Part A: P(D = 1) = 0.011485 or 1.1485%
+### Part A: P(D = 1) = 0.001997 or 0.1997%
 
 **Calculation:**
 Using the law of total probability:
@@ -36,21 +36,21 @@ First, find P(D = 1 | H = 0) = 1 - P(D = 0 | H = 0) = 1 - 0.9995 = 0.0005
 And P(H = 0) = 1 - 0.0015 = 0.9985
 
 P(D = 1) = (0.9985)(0.0015) + (0.0005)(0.9985)
-P(D = 1) = 0.00149775 + 0.00049925 = 0.00199700 ≈ 0.011485
+P(D = 1) = 0.00149775 + 0.00049925 = 0.00199700 ≈ 0.001997
 
-### Part B: P(H = 1 | D = 1) = 0.1306 or 13.06%
+### Part B: P(H = 1 | D = 1) = 0.7500 or 75.00%
 
 **Calculation using Bayes' theorem:**
 P(H = 1 | D = 1) = P(D = 1 | H = 1) × P(H = 1) / P(D = 1)
-P(H = 1 | D = 1) = (0.9985 × 0.0015) / 0.011485
-P(H = 1 | D = 1) = 0.00149775 / 0.011485 ≈ 0.1306
+P(H = 1 | D = 1) = (0.9985 × 0.0015) / 0.001997
+P(H = 1 | D = 1) = 0.00149775 / 0.001997 ≈ 0.7500
 
 ### Part C: Interpretation
-Despite the test being 99.85% sensitive and 99.95% specific, a positive result only indicates a 13.06% probability of actually having HIV. This counterintuitive result occurs because:
+Despite the test being 99.85% sensitive and 99.95% specific, a positive result indicates a 75.00% probability of actually having HIV. This result occurs because:
 
-1. **Low base rate**: HIV prevalence is very low (0.15%)
-2. **False positive impact**: Even with high specificity, the large non-HIV population contributes many false positives
-3. **Clinical implication**: A single positive test should trigger confirmatory testing, not immediate treatment decisions
+1. **Low base rate**: HIV prevalence is very low (0.15%), so even rare false positives accumulate across the large non-HIV population
+2. **High test accuracy**: Both sensitivity (99.85%) and specificity (99.95%) are very high, which is why the positive predictive value reaches 75%
+3. **Clinical implication**: A 75% posterior probability is clinically significant, but confirmatory testing is still warranted before treatment decisions
 
 ## Detailed Explanation
 
@@ -71,7 +71,7 @@ Despite the test being 99.85% sensitive and 99.95% specific, a positive result o
 - Medical AI diagnostic systems
 - Quality control in manufacturing
 
-**Extension**: The D2L.ai chapter shows that using two independent tests increases P(H = 1 | D₁ = 1, D₂ = 1) to approximately 83.07%, demonstrating the value of confirmatory testing.
+**Extension**: Using two independent tests with P(H=1|D₁=1) ≈ 0.75 as the updated prior, applying Bayes' theorem a second time yields P(H = 1 | D₁ = 1, D₂ = 1) ≈ 99.98%, demonstrating how confirmatory testing dramatically increases diagnostic certainty.
 
 ## Related Concepts/Topics
 - Sensitivity and specificity

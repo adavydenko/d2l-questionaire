@@ -8,39 +8,34 @@
 - **Estimated Time:** 6 minutes
 
 ## Question Text
-You have a fixed parameter budget of approximately 100,000 parameters for a classification task with 1000 input features and 5 output classes. Compare these two architectural options:
+You are designing a neural network for a classification task with 1000 input features and 5 output classes. Your parameter budget is a ceiling of approximately 100,000 parameters (i.e., both options must stay at or below this limit, but they need not use it fully). A colleague has proposed two candidate architectures:
 
-**Option A (Wide & Shallow):** 
-- Input (1000) → Hidden (2000) → Output (5)
-- Total parameters: ~2,003,005
+**Option A (Wide & Shallow):** Input (1000) → Hidden (95) → Output (5) [~95,575 parameters]
 
-**Option B (Deep & Narrow):**
-- Input (1000) → Hidden1 (200) → Hidden2 (100) → Hidden3 (50) → Output (5)
-- Total parameters: ~221,455
+**Option B (Deep & Narrow):** Input (1000) → Hidden1 (60) → Hidden2 (30) → Output (5) [~62,045 parameters]
 
-**Wait, let me recalculate for the budget constraint...**
-
-**Corrected Option A:** Input (1000) → Hidden (95) → Output (5) [~95,480 parameters]
-**Corrected Option B:** Input (1000) → Hidden1 (60) → Hidden2 (30) → Output (5) [~91,035 parameters]
+Note that both options fit within the 100,000-parameter ceiling, though they use the budget very differently.
 
 **Analyze and compare:**
-1. Calculate the exact parameter count for each option
+1. Calculate the exact parameter count for each option and comment on how much of the budget each uses
 2. Discuss advantages and disadvantages of each approach
 3. Which would you choose for a complex pattern recognition task and why?
 
 ## Correct Answer
 
-**1. Exact parameter calculations:**
+**1. Exact parameter calculations and budget utilization:**
 
 **Option A (Wide & Shallow):**
 - Weights: 1000 × 95 + 95 × 5 = 95,000 + 475 = 95,475
 - Biases: 95 + 5 = 100
-- **Total: 95,575 parameters**
+- **Total: 95,575 parameters** (≈ 96% of the 100,000-parameter ceiling)
 
 **Option B (Deep & Narrow):**
 - Weights: (1000 × 60) + (60 × 30) + (30 × 5) = 60,000 + 1,800 + 150 = 61,950
 - Biases: 60 + 30 + 5 = 95
-- **Total: 62,045 parameters**
+- **Total: 62,045 parameters** (≈ 62% of the 100,000-parameter ceiling)
+
+Both options respect the budget ceiling. Option A uses nearly all of the budget while Option B uses only about 62%, leaving substantial headroom — this difference in budget utilization is itself part of the trade-off analysis.
 
 **2. Advantages and disadvantages:**
 
@@ -96,8 +91,9 @@ Consider image recognition:
 - **Deep network:** Can compose objects from reusable parts
 
 **Parameter budget utilization:**
-- Option B uses ~65% of available parameters, leaving room for regularization techniques
-- Both networks fit comfortably within the 100,000 parameter budget
+- Option A uses ~96% of the 100,000-parameter ceiling, leaving little slack
+- Option B uses ~62% of the budget ceiling, leaving substantial room — this headroom could be used to widen layers later, add regularization, or simply keep the model smaller and faster to train
+- Both networks satisfy the budget constraint, but they use it very differently; budget utilization is therefore part of the architectural trade-off, not just an afterthought
 
 **Practical considerations:**
 - **Dataset size:** Deep networks need more data to avoid overfitting

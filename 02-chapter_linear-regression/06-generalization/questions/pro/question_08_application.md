@@ -9,7 +9,7 @@
 
 ## Question:
 
-You're working on a deep learning project for image classification with 50,000 training examples. Your current model shows signs of overfitting with training accuracy at 95% and validation accuracy at 78%. 
+You're working on a deep learning project for image classification with 50,000 training examples. Your current model shows signs of overfitting with training accuracy at 95% and validation accuracy at 78%. Assume the model architecture and training budget are **fixed** (you can train for as many epochs as needed), so the question is purely about which technique most directly reduces the model's tendency to overfit.
 
 Compare the following four approaches to address this overfitting problem:
 
@@ -18,7 +18,7 @@ Compare the following four approaches to address this overfitting problem:
 **C) Reduce model complexity by removing hidden layers**
 **D) Implement early stopping based on validation loss**
 
-Rank these approaches from most to least effective and justify your reasoning.
+Rank these approaches from most to least effective and justify your reasoning. Note: early stopping merely halts training at a convenient point but does not change what the model is able to learn; weight decay adds an explicit inductive bias that penalises large weights throughout training.
 
 ---
 
@@ -57,11 +57,11 @@ Rank these approaches from most to least effective and justify your reasoning.
 **Implementation:** Loss = Original Loss + λ * Σ(wi²)
 
 ### 3. Early Stopping
-**Why it's third:**
+**Why it's third (below weight decay):**
 - **Simple implementation:** Easy to add to existing training loop
 - **Automatic:** Finds optimal stopping point without manual tuning
 - **Safe:** No risk of degrading model capacity
-- **Limitation:** May not fully utilize model potential; essentially finds a compromise point
+- **Key limitation:** Early stopping does not add any inductive bias; it only stops training before weights grow too large. Given that training budget is unlimited (as stated), early stopping is a compromise that prevents *further* overfitting rather than actively constraining the model. Weight decay, by contrast, applies a regularising pressure at every gradient step regardless of when training stops, making it a more principled and durable solution.
 
 **Implementation:** Monitor validation loss; stop when it starts increasing
 

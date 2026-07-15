@@ -30,7 +30,7 @@ As a deep learning architect, you must choose optimal GPU strategies for three d
 **Analysis Requirements:**
 
 1. **Compare and contrast** the GPU optimization priorities for each scenario
-2. **Evaluate** how the "Global Interpreter Lock and data transfer" principles apply differently
+2. **Evaluate** how CPU-GPU data transfer overhead applies differently across the three scenarios. In particular, consider how synchronization points — such as calling `.item()` to pull a scalar from the GPU back to the CPU inside a tight loop — affect throughput in each context, and explain why this matters more in some scenarios than others.
 3. **Synthesize** a decision framework for choosing between CPU fallback vs. GPU-only approaches
 4. **Critically assess** when the "factor of 1000 GPU performance growth" becomes irrelevant
 5. **Design** monitoring strategies specific to each scenario's constraints
@@ -87,7 +87,7 @@ class EdgeInferenceManager:
             return self._cpu_inference(input_data)
 ```
 
-**GIL/Transfer Impact**: Minimal - single inference calls, no frequent data transfers. Focus on model quantization (INT8/FP16) and pruning rather than batch optimization.
+**CPU-GPU Transfer / Sync Impact**: Minimal - single inference calls mean few synchronization points. Avoid patterns like calling `.item()` inside the inference loop; instead read the result once after inference completes. Focus on model quantization (INT8/FP16) and pruning rather than batch optimization.
 
 ### Scenario B: Research Experimentation
 
@@ -118,7 +118,7 @@ class LabGPUManager:
         pass
 ```
 
-**GIL/Transfer Impact**: Moderate - frequent model loading/saving during experiments. Implement shared model caches and efficient checkpointing.
+**CPU-GPU Transfer / Sync Impact**: Moderate - frequent model checkpointing and result inspection introduce synchronization points. Minimize per-batch `.item()` calls; accumulate loss in a GPU tensor and transfer only at epoch boundaries.
 
 ### Scenario C: Production Training Pipeline
 
@@ -152,7 +152,7 @@ class ProductionTrainingOrchestrator:
         self._migrate_to_on_demand(job_id)
 ```
 
-**GIL/Transfer Impact**: High - massive data movement. Critical to minimize CPU-GPU transfers through streaming data pipelines and gradient compression.
+**CPU-GPU Transfer / Sync Impact**: High - at scale, every unnecessary synchronization point (e.g., a `.item()` call per batch) compounds into significant throughput loss. Use asynchronous data pipelines with `pin_memory` and `non_blocking=True`, accumulate metrics on-GPU, and transfer only aggregated scalars to the host.
 
 ## Comparative Analysis
 

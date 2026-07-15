@@ -58,7 +58,5 @@ This question tests fundamental comprehension of the chapter's scope and objecti
 ### Real-World Relevance:
 In industry practice, data scientists and ML engineers must master these foundational skills before effectively designing and implementing deep learning solutions. The preliminaries establish the mathematical and technical foundation necessary for understanding more advanced concepts.
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries*

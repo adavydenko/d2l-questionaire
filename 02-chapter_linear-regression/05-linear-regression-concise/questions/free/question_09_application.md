@@ -13,7 +13,7 @@ You work at a real estate company and need to implement a house price prediction
 - Dataset size: 50,000 samples
 
 **Design considerations:**
-1. How would you modify the LinearRegression class for this 4-feature problem?
+1. How would you modify the `LinearRegression` class for this 4-feature problem? Follow the d2l concise implementation style (i.e., use `nn.LazyLinear` rather than `nn.Linear` with explicit input dimensions).
 2. What preprocessing steps might be necessary?
 3. How would you evaluate model performance beyond parameter comparison?
 4. What limitations might this approach have for real estate prediction?

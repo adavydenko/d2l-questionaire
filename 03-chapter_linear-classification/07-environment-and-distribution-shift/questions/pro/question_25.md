@@ -56,5 +56,4 @@ Binary Classification, Domain Discrimination, Basic PyTorch
 
 ---
 *Generated for Deep Learning Course - Environment and Distribution Shift*  
-*Author: MiniMax Agent*  
 *Date: 2025-09-19*

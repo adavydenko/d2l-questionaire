@@ -3,8 +3,10 @@
 **Question Type**: Case Study Analysis  
 **Difficulty Level**: Medium  
 **Learning Objective**: Apply linear regression concepts to solve a realistic business problem with practical constraints  
-**Estimated Time**: 8 minutes  
+**Estimated Time**: 20 minutes  
 **Related Concepts**: Business Applications, Feature Engineering, Model Validation, ROI Analysis
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (feature engineering, time-series validation, business metrics, and ML deployment). Intended as bonus/project work rather than a timed exam item.
 
 ## Question:
 

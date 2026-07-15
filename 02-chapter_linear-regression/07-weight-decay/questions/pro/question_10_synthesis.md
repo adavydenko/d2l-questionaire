@@ -5,7 +5,9 @@
 - **Question Type:** Complex Design Problem (Essay)
 - **Difficulty Level:** Hard
 - **Learning Objective:** Test ability to synthesize multiple regularization concepts and design comprehensive solutions
-- **Estimated Time:** 15 minutes
+- **Estimated Time:** 45 minutes
+
+**Scope note:** Advanced synthesis question drawing on material well beyond this chapter (domain adaptation, multi-regularization curricula, Bayesian deep learning, medical AI design). Intended as a take-home assignment or project exercise rather than a timed exam item.
 
 ## Question
 
@@ -195,7 +197,7 @@ search_space = {
 **Experimental design:**
 ```python
 # Multi-objective optimization
-objectuves = {
+objectives = {
     'primary': 'weighted_f1_score',
     'fairness': 'demographic_parity_difference',
     'robustness': 'worst_hospital_sensitivity',

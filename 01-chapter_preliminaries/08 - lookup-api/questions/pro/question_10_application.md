@@ -7,7 +7,7 @@
 ## **Question:**
 **Scenario:** Your research group uses multiple deep learning frameworks. You need to create a reference guide comparing the `ones` function across PyTorch, TensorFlow, and JAX for your team.
 
-**Your task:** Using only the API exploration techniques from the chapter (no external searches), complete the comparison table below:
+**Your task:** Using only the API exploration techniques from the chapter (no external searches), complete the comparison table below. Note: for the purposes of this question, assume a standard JAX installation where JAX's 64-bit mode is **not** enabled (i.e., `jax.config.x64` is `False`), so JAX defaults to `float32` just like PyTorch and TensorFlow.
 
 | Framework | Function Call | Shape Parameter | dtype Parameter | Default dtype |
 |-----------|---------------|-----------------|-----------------|---------------|
@@ -41,11 +41,11 @@ help(jnp.ones)
 |-----------|---------------|-----------------|-----------------|---------------|
 | PyTorch   | torch.ones()  | size (int...)   | dtype           | torch.float32 |
 | TensorFlow| tf.ones()     | shape (list)    | dtype           | tf.float32    |
-| JAX       | jnp.ones()    | shape (tuple)   | dtype           | float64       |
+| JAX       | jnp.ones()    | shape (tuple)   | dtype           | float32       |
 
 **3. Key differences to highlight:**
 - **Shape parameter format:** PyTorch uses variable arguments, TensorFlow uses lists, JAX uses tuples
-- **Default dtype:** JAX defaults to float64, others to float32
+- **Default dtype:** All three default to float32 when JAX 64-bit mode is disabled (the assumed configuration)
 - **Parameter naming:** All use 'dtype' but shape parameter varies
 
 **4. Verification approach:**

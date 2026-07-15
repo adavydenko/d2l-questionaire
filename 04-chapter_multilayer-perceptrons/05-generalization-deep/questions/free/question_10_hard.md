@@ -4,6 +4,8 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Synthesize multiple concepts to analyze fundamental questions about deep learning generalization
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (safety-critical systems engineering, regulatory frameworks for AI, formal verification methods, uncertainty quantification). Intended as bonus/project work rather than a timed exam item. Students who have not studied those areas should treat sub-questions 3 and 4 as optional extensions.
+
 ## Question Text
 The chapter highlights a fundamental puzzle in deep learning: "our understanding of deep learning still resembles the wild west" regarding both optimization and generalization theory.
 
@@ -138,7 +140,7 @@ Analyze how the current "wild west" state of deep learning theory impacts your d
 - Fails to address key requirements
 
 ## Estimated Time to Answer
-45-60 minutes
+90-120 minutes (project/take-home; not suitable for a timed exam)
 
 ## Related Concepts/Topics
 - Generalization theory

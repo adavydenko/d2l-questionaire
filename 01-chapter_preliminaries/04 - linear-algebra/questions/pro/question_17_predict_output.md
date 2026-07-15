@@ -114,7 +114,7 @@ Operation 8 - torch.cumsum(A, dim=0): tensor([[2.0, 1.0],
 
 Operation 9 - torch.norm(torch.mm(A, B), p=1): tensor(12.0)
 
-Operation 10 - A * x.unsqueeze(1): tensor([[2.0, 2.0],
+Operation 10 - A * x.unsqueeze(1): tensor([[2.0, 1.0],
                                           [0.0, 6.0]])
 ```
 

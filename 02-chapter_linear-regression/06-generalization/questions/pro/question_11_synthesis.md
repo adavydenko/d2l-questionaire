@@ -66,11 +66,9 @@ For each company, provide:
 ### Custom Strategy:
 
 **1. Time-Aware Validation:**
-```
-Train: 2020-2021 data
-Validation: 2022 data
-Test: Hold-out recent data
-```
+- Use 2020-2021 data for training
+- Use 2022 data as the validation set
+- Hold out the most recent data as a final test set
 
 **2. Economic Regime Modeling:**
 - Include macroeconomic indicators as features
@@ -192,6 +190,8 @@ Test: Hold-out recent data
 2. **Distribution Shift Awareness:** All three must explicitly model and test for their specific shift types
 3. **Uncertainty Quantification:** High-stakes applications benefit from confidence estimates
 4. **Continuous Monitoring:** All domains require ongoing performance monitoring post-deployment
+
+These strategies synthesize concepts from d2l.ai Chapter 06 (generalization, regularization, and model selection) with domain-specific considerations such as domain adaptation and ensemble methods.
 
 ---
 

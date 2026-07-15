@@ -3,7 +3,9 @@
 **Difficulty Level:** Hard  
 **Question Type:** Essay/Design Problem  
 **Learning Objective:** Evaluate and synthesize API design principles and their implications  
-**Estimated Time:** 12 minutes
+**Estimated Time:** 20 minutes
+
+**Scope note:** Advanced synthesis question. Parts 1-2 draw directly on this chapter's API-exploration techniques (`dir`, `help`, `??`). Parts 3-4 draw on software-engineering experience and curriculum design knowledge that go beyond this chapter's learning objectives. Intended as a take-home or bonus/project exercise rather than a timed exam item.
 
 ## Question
 

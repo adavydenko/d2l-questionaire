@@ -1,6 +1,5 @@
 # Use Gpu - Question 6
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -13,13 +12,13 @@
 **Estimated Time:** 5 minutes  
 
 **Question Text:**
-You have a model with some layers on GPU:0 and others on GPU:1. What is the most efficient approach for handling intermediate tensor transfers during forward pass?
+You have a model with some layers on GPU:0 and others on GPU:1. What is the most efficient approach for handling intermediate tensor transfers during forward pass, assuming the model is too large to fit on a single GPU? Select exactly one answer from the options below.
 
 **Answer Options:**
-A) Keep all intermediate tensors on CPU and transfer only when needed
-B) Use `.to(device)` calls for each intermediate tensor as it's passed between layers
-C) Implement pipeline parallelism with asynchronous transfers and overlapped computation
-D) Move the entire model to a single GPU to avoid transfers
+A) Keep all intermediate tensors on CPU and route transfers through CPU memory
+B) Insert synchronous `.to(device)` calls for each intermediate tensor as it crosses the GPU boundary, blocking until each transfer completes before proceeding
+C) Implement pipeline parallelism with asynchronous transfers, overlapping GPU:0's computation on the next micro-batch with the transfer of the current micro-batch's output to GPU:1
+D) Move the entire model to a single GPU to avoid transfers altogether
 
 **Correct Answer:** C
 

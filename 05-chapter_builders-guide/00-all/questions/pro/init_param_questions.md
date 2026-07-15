@@ -1,5 +1,7 @@
 # Parameter Initialization - Deep Learning Course Questions
 
+> **Instructor/Grader Note:** This file is a complete question bank containing all 10 questions together with their answer keys and detailed explanations. It is **not** a standalone exam question and should not be distributed to students as-is. Individual questions are available as separate files (e.g., `init_param_question_01.md` through `init_param_question_10.md`). This file is intended for instructor reference, exam assembly, and automated grading only.
+
 ## Question Set Overview
 **Target Audience**: 3rd year Computer Science students with basic Python/PyTorch knowledge  
 **Chapter Focus**: Parameter Initialization in Deep Learning  

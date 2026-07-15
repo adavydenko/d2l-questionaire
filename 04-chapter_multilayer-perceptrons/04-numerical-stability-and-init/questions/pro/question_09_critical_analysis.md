@@ -4,8 +4,10 @@
 - **Question Type:** Critical Analysis Essay
 - **Difficulty Level:** Hard (Synthesis & Analysis)
 - **Learning Objective:** Test deep understanding of initialization theory, limitations, and trade-offs
-- **Estimated Time:** 25-30 minutes
+- **Estimated Time:** 45-60 minutes
 - **Related Concepts:** Initialization theory, deep learning assumptions, practical limitations, modern techniques
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (modern normalization techniques, residual architectures, attention mechanisms, and meta-learning). Intended as bonus/project work or a take-home assignment rather than a timed exam item. Five sub-questions together require substantially more than a standard exam time slot; instructors should select individual sub-questions (e.g., parts 1–2) if using this in a timed setting.
 
 ## Question Text
 

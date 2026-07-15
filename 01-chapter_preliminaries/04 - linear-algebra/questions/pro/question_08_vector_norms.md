@@ -24,7 +24,7 @@ e) In the context of regularization, when would you prefer L₁ vs L₂ norm?
 **Part a**: L₁ norm = 24
 $\|\mathbf{x}\|_1 = |4| + |-3| + |0| + |12| + |-5| = 4 + 3 + 0 + 12 + 5 = 24$
 
-**Part b**: L₂ norm ≈ 13.78
+**Part b**: L₂ norm ≈ 13.93
 $\|\mathbf{x}\|_2 = \sqrt{4^2 + (-3)^2 + 0^2 + 12^2 + (-5)^2} = \sqrt{16 + 9 + 0 + 144 + 25} = \sqrt{194} ≈ 13.93$
 
 **Part c**: L∞ norm = 12

@@ -5,7 +5,9 @@
 - **Question Type**: Domain Transfer Problem
 - **Difficulty Level**: Medium
 - **Learning Objective**: Apply learned techniques to related but different domain scenarios
-- **Estimated Time**: 12 minutes
+- **Estimated Time**: 30 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (domain adaptation, transfer learning, multi-market modeling, and MLOps). The core sub-questions (preprocessing modifications and model adaptations) align with chapter content; sub-questions 3 and 4 (new challenges/solutions and validation strategy) draw on production ML knowledge beyond the chapter scope. Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 A real estate company wants to adapt your Kaggle house price model for three different scenarios:
@@ -17,8 +19,8 @@ A real estate company wants to adapt your Kaggle house price model for three dif
 For each scenario, analyze:
 1. What modifications would you make to the preprocessing pipeline?
 2. How would you adapt the model architecture and training approach?
-3. What new challenges would you expect and how would you address them?
-4. How would you validate that your adapted model works well?
+3. (optional bonus) What new challenges would you expect and how would you address them?
+4. (optional bonus) How would you validate that your adapted model works well?
 
 ## Answer
 **Expected Analysis for Each Scenario:**

@@ -20,10 +20,15 @@ import torch.nn as nn
 class AsymmetricLoss(nn.Module):
     def __init__(self, alpha=0.7):
         """
-        Asymmetric loss function.
-        
+        Asymmetric loss function based on weighted squared errors.
+
+        The loss is defined as:
+            L = mean( alpha * r^2  if r >= 0  else  (1-alpha) * r^2 )
+        where r = y_true - y_pred (positive r means under-prediction).
+
         Args:
-            alpha: weight for under-predictions (alpha > 0.5 penalizes under-predictions more)
+            alpha: weight for under-predictions (alpha > 0.5 penalizes under-predictions more);
+                   the complementary weight (1-alpha) is applied to over-predictions.
         """
         super(AsymmetricLoss, self).__init__()
         # TODO: Implement initialization
@@ -32,16 +37,17 @@ class AsymmetricLoss(nn.Module):
     def forward(self, y_pred, y_true):
         """
         Compute asymmetric loss.
-        
+
         Args:
             y_pred: predicted values (log scale)
             y_true: true values (log scale)
-        
+
         Returns:
-            loss: asymmetric loss value
+            loss: scalar mean asymmetric squared-error loss
         """
-        # TODO: Implement asymmetric loss
-        # Hint: Use different weights for positive and negative errors
+        # TODO: Implement asymmetric loss using squared residuals.
+        # Hint: compute r = y_true - y_pred; apply weight alpha when r >= 0
+        #       and weight (1 - alpha) when r < 0, then square each term and average.
         pass
 
 class QuantileLoss(nn.Module):

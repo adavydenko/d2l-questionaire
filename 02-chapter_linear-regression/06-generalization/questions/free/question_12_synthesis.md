@@ -3,7 +3,9 @@
 **Question Type:** Complex Case Study  
 **Difficulty Level:** Hard  
 **Learning Objective:** Synthesize generalization concepts to solve complex real-world problems  
-**Estimated Time:** 15 minutes
+**Estimated Time:** 40 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (domain adaptation, transfer learning, safety-critical ML deployment, project management). Intended as bonus/project work rather than a timed exam item.
 
 ## Question:
 You are the ML lead at a autonomous vehicle company developing a vision system for object detection. Your team faces multiple challenges that connect to generalization principles:
@@ -35,7 +37,7 @@ Analyze the fundamental trade-offs between:
 - Development time vs. robustness
 - California-specific optimization vs. global generalization
 
-**Part 4: Implementation Roadmap (15%)**
+**Part 4: Implementation Roadmap (15%) (optional bonus)**
 Create a 6-month timeline that balances theoretical principles with practical constraints.
 
 ## Model Answer Framework:

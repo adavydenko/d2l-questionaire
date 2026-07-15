@@ -13,16 +13,19 @@ Test ability to apply statistical principles to determine appropriate test set s
 ## Question Text
 A machine learning team is planning their experimental setup and needs to determine the appropriate test set size. Based on the chapter's discussion of sample size requirements, answer the following:
 
-**Part A (3 points)**: According to the text, approximately how many test examples are needed so that the standard deviation of the empirical error estimate corresponds to an interval of ±0.01? 
+**Part A (3 points)**: Using the Central Limit Theorem approximation for empirical error estimation (where the standard deviation of the estimate is σ/√n and σ ≤ 0.5 for any Bernoulli variable), calculate the minimum number of test examples needed so that the standard deviation of the empirical error estimate is at most 0.01.
 
 **Part B (4 points)**: The team wants 95% confidence that their empirical error ϵD(f) is within ±0.005 of the true population error ϵ(f). Using the Central Limit Theorem approximation (where 95% confidence ≈ 2 standard deviations), calculate the minimum test set size needed.
 
-**Part C (2 points)**: A colleague suggests they could achieve the same precision by training 4 different models on smaller test sets of 2,500 examples each and averaging their error estimates. Explain whether this approach would work and why.
+**Part C (2 points)**: A colleague suggests that, instead of evaluating a single model on 10,000 test examples, they could train 4 different models, evaluate each one on its own separate test set of 2,500 examples, average the 4 resulting error estimates, and report that average as the precision-improved estimate for any one of the models. Explain whether this averaging strategy achieves the same estimation precision as using 10,000 examples for a single model, and why.
 
 ## Correct Answer
 
 ### Part A:
-According to the text, approximately **2,500 samples** are needed for the standard deviation to correspond to an interval of ±0.01.
+Set σ/√n ≤ 0.01 with σ = 0.5 (conservative maximum):
+- 0.5/√n = 0.01
+- √n = 0.5/0.01 = 50
+- n = 50² = **2,500 examples**
 
 ### Part B:
 For 95% confidence with ±0.005 precision:

@@ -4,6 +4,8 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Evaluate and synthesize multiple deep learning concepts to design optimal solutions
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (multilingual NLP, enterprise system design, transfer learning with multilingual BERT, regulatory AI compliance). Intended as bonus/project work rather than a timed exam item.
+
 ## Question Text
 
 A startup is building a multi-language document classification system that processes legal documents in 15 different languages into 50 legal categories (contracts, patents, court filings, etc.). They have the following constraints and requirements:
@@ -263,7 +265,7 @@ Reflects actual challenges in enterprise ML deployment where technical excellenc
 Requires students to synthesize multiple concepts and consider factors beyond pure technical performance, developing professional ML engineering judgment.
 
 ## Estimated Time to Answer
-18 minutes
+45-60 minutes (bonus/project context; not suitable for a timed exam)
 
 ## Related Concepts/Topics
 - Multi-lingual NLP challenges

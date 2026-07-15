@@ -102,8 +102,8 @@ U, S, Vt = np.linalg.svd(X_centered, full_matrices=False)  # O(min(nd², n²d))
 **SVD Approach is Superior**:
 
 1. **Computational Complexity**:
-   - **Covariance + Eigen**: $O(nd^2) + O(d^3) = O(500 \times 1000^2) + O(500^3) \approx O(5 \times 10^8)$
-   - **Direct SVD**: $O(\min(nd^2, n^2d)) = O(\min(5 \times 10^8, 5 \times 10^8)) = O(5 \times 10^8)$
+   - **Covariance + Eigen**: $O(nd^2) + O(d^3) = O(1000 \times 500^2) + O(500^3) \approx O(2.5 \times 10^8) + O(1.25 \times 10^8) \approx O(3.75 \times 10^8)$
+   - **Direct SVD**: $O(\min(nd^2, n^2d)) = O(\min(2.5 \times 10^8, 5 \times 10^8)) = O(2.5 \times 10^8)$
    - When $n \ll d$: SVD is $O(n^2d)$, much better than $O(d^3)$
 
 2. **Numerical Stability**:

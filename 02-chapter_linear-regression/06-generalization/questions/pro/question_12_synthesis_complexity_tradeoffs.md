@@ -4,7 +4,9 @@
 - **Question Number:** 12
 - **Type:** Essay/Analysis Question
 - **Difficulty Level:** Hard
-- **Estimated Time:** 15 minutes
+- **Estimated Time:** 35 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (transfer learning, knowledge distillation, real-time inference constraints, regulatory ML requirements). Intended as bonus/project work rather than a timed exam item.
 
 ## Learning Objective
 Test deep understanding of the relationship between model complexity, dataset characteristics, and generalization performance, requiring synthesis of multiple concepts and critical evaluation of trade-offs.
@@ -79,6 +81,7 @@ You are the lead ML engineer at a healthcare AI startup. Your team needs to deve
 ### 3. Specific Generalization Techniques (8 points):
 
 **Application 1 Techniques:**
+- **Feature dimensionality reduction:** With 200 features, apply correlation-based selection or domain-driven feature engineering to reduce to the ~30-50 most predictive features; this balances interpretability with generalization and prevents linear models from being unduly strained by high dimensionality.
 - **Feature selection with domain knowledge:** Use clinical expertise to guide feature engineering
 - **Cross-validation with stratification:** Ensure balanced representation across patient demographics
 - **Elastic Net regularization:** Balance L1 (feature selection) and L2 (stability) regularization

@@ -5,8 +5,10 @@
 - **Difficulty Level**: Hard
 - **Question Type**: Essay/Analysis
 - **Learning Objective**: Critically evaluate and compare different initialization strategies and their theoretical foundations
-- **Estimated Time**: 10 minutes
+- **Estimated Time**: 20 minutes
 - **Related Concepts**: Theoretical analysis, comparative evaluation, initialization theory
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (batch normalization, residual connections, attention mechanisms). Parts 1-3 are within the init-param chapter scope; Part 4 is intended as bonus/project work rather than a timed exam item.
 
 ## Question
 Analyze and compare three initialization strategies (Normal, Xavier, and He initialization) by addressing the following:

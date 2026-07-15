@@ -4,6 +4,8 @@
 ## **Learning Objective:** Synthesize API exploration concepts to design effective learning strategies
 ## **Topic:** API Learning Strategy Design and Evaluation
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (team management, multi-framework production workflows, knowledge-transfer methodology). Intended as bonus/project work rather than a timed exam item.
+
 ## **Question:**
 **Complex Scenario:** You are the technical lead for a machine learning team transitioning from research (primarily using individual frameworks) to production (requiring multi-framework expertise). Your team includes:
 
@@ -121,7 +123,7 @@
 
 ## **Reference:** Chapter 2.7 Documentation - Comprehensive application of all concepts
 
-## **Estimated Time to Answer:** 25-30 minutes
+## **Estimated Time to Answer:** 45-60 minutes (bonus/project, not timed exam)
 
 ## **Related Concepts:**
 - Team management in technical environments

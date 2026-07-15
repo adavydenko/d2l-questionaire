@@ -5,7 +5,11 @@
 **Learning Objective:** Integrate meta-learning concepts with distribution shift correction  
 **Estimated Time:** 10 minutes
 
+**Scope note:** Advanced synthesis question drawing on material beyond d2l chapter 3.7 (specifically: meta-learning / MAML, few-shot learning, Bayesian deep learning, and continual learning). Intended as bonus/project work rather than a timed exam item.
+
 ## Question
+
+**Background:** Meta-learning (also called "learning to learn") is an approach where a model is trained across many tasks so it can quickly adapt to new tasks with few examples. Model-Agnostic Meta-Learning (MAML) is one such algorithm: it uses an *inner loop* that adapts a model's parameters to a specific task with a few gradient steps, and an *outer loop* that updates the shared initialization so inner-loop adaptation is efficient. In the distribution shift context, each "task" is a (source domain, target domain) pair with a known shift type (covariate, label, or concept shift).
 
 Propose a meta-learning framework that can rapidly adapt to new types of distribution shift. Your framework should:
 

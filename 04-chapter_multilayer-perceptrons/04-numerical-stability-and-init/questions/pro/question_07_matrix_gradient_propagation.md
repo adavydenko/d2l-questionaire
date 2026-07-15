@@ -9,21 +9,21 @@
 
 ## Question Text
 
-Consider a simplified 3-layer neural network where the gradient computation involves multiplying three 2×2 matrices representing the Jacobians of each layer:
+Consider a simplified 3-layer neural network. To focus on the linear part of gradient propagation, assume that activation functions at each layer have already been absorbed into the weight matrices; in other words, each matrix below is the **effective Jacobian** ∂h⁽ˡ⁾/∂h⁽ˡ⁻¹⁾ evaluated at a fixed point, combining both the weight matrix and the diagonal activation-derivative matrix for that layer. These matrices are given to you as pre-computed numerical values — you do **not** need to derive them from raw weights or activations.
 
-**Matrix A (Layer 3):**
+**Matrix A (Layer 3 effective Jacobian):**
 ```
 A = [0.8  0.1]
     [0.2  0.7]
 ```
 
-**Matrix B (Layer 2):**
+**Matrix B (Layer 2 effective Jacobian):**
 ```
 B = [0.6  0.3]
     [0.4  0.5]
 ```
 
-**Matrix C (Layer 1):**
+**Matrix C (Layer 1 effective Jacobian):**
 ```
 C = [0.9  0.2]
     [0.1  0.8]

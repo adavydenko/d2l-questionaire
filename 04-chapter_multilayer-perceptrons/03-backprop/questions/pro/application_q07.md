@@ -3,7 +3,9 @@
 **Difficulty Level:** Medium  
 **Learning Objective:** Apply different optimization algorithms to update network parameters during backpropagation  
 **Format:** Implementation Problem  
-**Estimated Time:** 4 minutes
+**Estimated Time:** 8 minutes
+
+**Scope note:** Advanced synthesis question requiring detailed matrix arithmetic and careful tracking of bias-correction denominators for Adam. At t = 100, β₁^100 ≈ 2.66×10⁻⁵ (effectively 0) but β₂^100 ≈ 0.905 (not near 0), so the v̂ bias correction is substantial and must be applied. Intended as a challenging exam item; allow extra time or treat as bonus work in a 4-minute timed setting.
 
 ## Question
 
@@ -35,20 +37,30 @@ m_new = [[0.082, -0.041], [0.0155, 0.123]]
 ```
 v_new = β₂ * v + (1 - β₂) * ∇W²
 v_new = 0.999 * [[0.01, 0.002], [0.0004, 0.018]] + 0.001 * [[0.01, 0.0025], [0.0004, 0.0225]]
-v_new = [[0.009999, 0.001998], [0.0003996, 0.017982]]
+v_new = [[0.01000, 0.00200050], [0.00040, 0.01800450]]
 ```
 
 **Step 3: Bias correction**
 ```
-m_hat = m_new / (1 - β₁^t) = m_new / (1 - 0.9^100) ≈ m_new / 1.0
-v_hat = v_new / (1 - β₂^t) = v_new / (1 - 0.999^100) ≈ v_new / 0.095
+1 - β₁^t = 1 - 0.9^100 ≈ 1.0000   →  m_hat ≈ m_new
+1 - β₂^t = 1 - 0.999^100 ≈ 0.09521 →  v_hat = v_new / 0.09521
+
+m_hat = [[0.0820, -0.0410], [0.0155, 0.1230]]
+v_hat = [[0.10503, 0.02101], [0.00420, 0.18911]]
 ```
 
 **Step 4: Parameter update**
 ```
 W_new = W - α * m_hat / (√v_hat + ε)
-W_new = [[0.5, -0.2], [0.1, 0.8]] - 0.001 * [[0.82, -2.9], [2.45, 0.92]]
-W_new ≈ [[0.4992, -0.1971], [0.0976, 0.7991]]
+
+m_hat / (√v_hat + ε):
+  [0,0]: 0.0820 / (√0.10503 + ε) = 0.0820 / 0.32409 ≈  0.2530
+  [0,1]: -0.0410 / (√0.02101 + ε) = -0.0410 / 0.14496 ≈ -0.2829
+  [1,0]: 0.0155 / (√0.00420 + ε) = 0.0155 / 0.06482 ≈  0.2391
+  [1,1]: 0.1230 / (√0.18911 + ε) = 0.1230 / 0.43487 ≈  0.2829
+
+W_new = [[0.5, -0.2], [0.1, 0.8]] - 0.001 * [[0.2530, -0.2829], [0.2391, 0.2829]]
+W_new ≈ [[0.49975, -0.19972], [0.09976, 0.79972]]
 ```
 
 ## Explanation

@@ -30,10 +30,10 @@ You are designing an AI-powered fraud detection system for a financial instituti
 **Part B (3 points):** Design an optimal sequential testing strategy that minimizes expected cost while meeting the business requirements. At what probability thresholds should the system stop testing and make each type of decision?
 
 **Part C (4 points):** Now assume the tests are NOT conditionally independent. Specifically:
-- Tests 1 and 2 have conditional correlation of 0.4 given fraud status
-- Test 3 is independent of Tests 1 and 2
+- Tests 1 and 2 have conditional correlation of 0.4 given fraud status (both conditional on Fraud and conditional on Not Fraud)
+- Test 3 is independent of Tests 1 and 2 given fraud status
 
-How would this change your analysis? Recalculate the probability for the scenario where all three tests are positive, and discuss the implications for system design.
+Because only the pairwise correlation (not the full joint distribution) is provided, an exact closed-form recalculation is not possible. Instead: (a) explain qualitatively how positive correlation between Tests 1 and 2 reduces the additional information provided by running both tests, (b) use the following approximation — reduce the joint sensitivity P(T1+, T2+ | Fraud) from 0.90 × 0.85 = 0.765 to 0.80 and the joint false-positive rate P(T1+, T2+ | Not Fraud) from 0.05 × 0.08 = 0.004 to 0.0045, then apply sequential Bayes with Test 3 as before — and (c) discuss the implications for system design.
 
 **Part D (4 points):** Critically evaluate this sequential testing approach from multiple perspectives:
 - **Statistical**: What are the advantages and risks of sequential testing?

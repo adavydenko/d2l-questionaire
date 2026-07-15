@@ -5,10 +5,10 @@
 ## **Topic:** Jupyter Notebook Documentation Features
 
 ## **Question:**
-Complete the following statements about Jupyter notebook documentation shortcuts:
+Complete the following statements about Jupyter notebook documentation shortcuts. Each `[?]` represents exactly one question-mark character that you must fill in.
 
-1. To display documentation for a function in a new window, use: `function_name____`
-2. To display both documentation AND source code for a function, use: `function_name______`
+1. To display documentation for a function in a new window, use: `function_name[?]`
+2. To display both documentation AND source code for a function, use: `function_name[?][?]`
 
 ## **Correct Answer:** 
 1. `function_name?`

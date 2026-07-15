@@ -6,7 +6,7 @@
 ## Estimated Time: 6-8 minutes
 
 ## Question:
-A student attempted to implement the forward pass for an MLP but made several errors. Analyze the following code and identify all issues:
+A student attempted to implement the forward pass for an MLP but made several errors. Analyze the following code and identify all issues. Assume input `X` arrives with shape `(batch_size, height, width)` as raw (unflattened) image data.
 
 ```python
 class BuggyMLP(d2l.Classifier):
@@ -43,16 +43,17 @@ class BuggyMLP(d2l.Classifier):
 - **Problem:** For image data, input comes as `(batch_size, height, width)` but needs to be `(batch_size, num_inputs)`
 - **Solution:** Add `X = X.reshape((-1, self.num_inputs))`
 
-**Error 4: Missing Hyperparameter Saving**
+**Best Practice: Missing Hyperparameter Saving**
 - **Issue:** No `self.save_hyperparameters()` call
-- **Problem:** Framework won't properly track and save model configuration
+- **Note:** This is not a runtime bug, but omitting it means the d2l framework will not automatically store constructor arguments as instance attributes (e.g., `self.num_inputs`), which is required for the input-reshaping fix in Error 3 to work correctly
 
 ### Corrected Version:
 ```python
 class CorrectedMLP(d2l.Classifier):
     def __init__(self, num_inputs, num_outputs, num_hiddens, lr):
         super().__init__()
-        self.save_hyperparameters()  # Fix 4: Save hyperparameters
+        self.save_hyperparameters()  # Best practice: saves args as attributes
+        self.num_inputs = num_inputs  # Required for reshaping in forward()
         # Fix 1 & 2: Correct weight matrix dimensions
         self.W1 = nn.Parameter(torch.randn(num_inputs, num_hiddens) * 0.01)
         self.b1 = nn.Parameter(torch.zeros(num_hiddens))

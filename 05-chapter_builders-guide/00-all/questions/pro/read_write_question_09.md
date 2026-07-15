@@ -1,6 +1,5 @@
 # Read Write - Question 9
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -9,7 +8,9 @@
 **Question Type:** Critical Analysis  
 **Difficulty Level:** Hard  
 **Learning Objective:** Analyze and optimize large-scale model I/O performance  
-**Estimated Time:** 15 minutes  
+**Estimated Time:** 35 minutes  
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (production MLOps, distributed systems, hardware-aware I/O tuning, LLM-scale engineering). It assumes familiarity with concurrent I/O, compression algorithms, network topology, and large-scale checkpoint management — topics not covered in the introductory d2l read/write chapter. Intended as bonus or project work rather than a timed exam item.
 
 **Question Text:**
 You're working with a large language model (10B parameters) that needs to be:

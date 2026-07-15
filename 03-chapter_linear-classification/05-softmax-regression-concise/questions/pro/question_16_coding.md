@@ -5,15 +5,17 @@
 - **Type**: Code Analysis and Prediction
 - **Difficulty Level**: Medium-Hard
 - **Learning Objective**: Analyze code behavior across frameworks and predict performance characteristics
-- **Estimated Time**: 10 minutes
+- **Estimated Time**: 20 minutes
 - **Related Concepts**: Framework differences, performance analysis, memory usage, computational efficiency
+
+**Scope note:** Part C draws on material beyond this chapter (hierarchical softmax and sampled softmax for large output vocabularies). Parts A and B are within scope; Part C is intended as optional bonus work.
 
 ## Question Text
 Analyze the following equivalent implementations of softmax regression in PyTorch and TensorFlow. 
 
 **Part A**: Predict what would happen if you run each implementation with the given input
 **Part B**: Explain the key differences in memory usage and computational efficiency
-**Part C**: Modify both implementations to handle a scenario with 50,000 classes efficiently
+**Part C (optional bonus)**: Describe (in prose or pseudocode) how you would adapt a softmax regression model to handle 50,000 classes efficiently. Name at least two strategies, explain the memory/compute trade-offs of each, and identify any accuracy costs.
 
 ```python
 # PyTorch Implementation
@@ -185,7 +187,7 @@ tf_loss = tf_model.train_step(tf_x, tf_y)
 # Total: ~50.4 million FLOPs
 ```
 
-### Part C: Scalable Implementation for 50,000 Classes
+### Part C: Scalable Approaches for 50,000 Classes
 
 #### Challenge Analysis
 ```python
@@ -196,59 +198,34 @@ tf_loss = tf_model.train_step(tf_x, tf_y)
 # This becomes computationally and memory intensive
 ```
 
-#### Solution 1: Hierarchical Softmax
+#### Solution 1: Hierarchical Softmax (Pseudocode Outline)
 
-```python
-# PyTorch Hierarchical Implementation
-import math
+Hierarchical softmax organises the C classes in a binary tree (depth ≈ log₂ C). Each internal node holds a small binary classifier. To predict class c, the model traverses the unique root-to-leaf path for c and multiplies the binary probabilities along that path.
 
-class HierarchicalSoftmax(nn.Module):
-    def __init__(self, input_size, num_classes):
-        super().__init__()
-        self.num_classes = num_classes
-        # Use binary tree structure
-        self.tree_depth = int(math.ceil(math.log2(num_classes)))
-        
-        # Create internal node classifiers
-        self.internal_nodes = nn.ModuleList([
-            nn.Linear(input_size, 2) for _ in range(num_classes - 1)
-        ])
-        
-    def forward(self, x, target_path=None):
-        # For training, use target path; for inference, traverse tree
-        if target_path is not None:
-            # Training: compute loss for path to target
-            return self._compute_path_loss(x, target_path)
-        else:
-            # Inference: traverse tree to find most likely class
-            return self._traverse_tree(x)
-            
-    def _compute_path_loss(self, x, target_paths):
-        total_loss = 0
-        for node_idx, target in zip(target_paths, [0, 1]):  # Simplified
-            logits = self.internal_nodes[node_idx](x)
-            loss = F.cross_entropy(logits, target)
-            total_loss += loss
-        return total_loss / len(target_paths)
-
-# TensorFlow Hierarchical Implementation
-class TensorFlowHierarchical(tf.keras.Model):
-    def __init__(self, input_size, num_classes):
-        super().__init__()
-        self.num_classes = num_classes
-        self.tree_depth = int(math.ceil(math.log2(num_classes)))
-        
-        # Internal node classifiers
-        self.internal_nodes = [
-            tf.keras.layers.Dense(2) for _ in range(num_classes - 1)
-        ]
-        
-    def call(self, x, target_path=None):
-        if target_path is not None:
-            return self._compute_path_loss(x, target_path)
-        else:
-            return self._traverse_tree(x)
 ```
+# Pseudocode — not runnable; illustrates the design
+HierarchicalSoftmax(input_size, num_classes):
+    tree_depth = ceil(log2(num_classes))
+    # num_classes - 1 internal nodes, each a binary classifier
+    node_classifiers = [Linear(input_size, 2) for _ in range(num_classes - 1)]
+
+    train(x, target_class):
+        path = precomputed_path[target_class]   # list of (node_idx, direction) pairs
+        loss = 0
+        for (node_idx, direction) in path:
+            logit = node_classifiers[node_idx](x)   # shape [batch, 2]
+            loss += binary_cross_entropy(logit, direction)
+        return loss / len(path)
+
+    infer(x):
+        node = root
+        while node is not leaf:
+            direction = argmax(node_classifiers[node](x))
+            node = node.children[direction]
+        return node.class_label
+```
+
+**Key points:** training cost is O(log C) binary decisions instead of one O(C) softmax; inference is also O(log C) but requires tree traversal. Full implementations exist in libraries such as `gensim` (Word2Vec) and `fastText`.
 
 #### Solution 2: Sampled Softmax
 
@@ -376,4 +353,4 @@ def optimize_tensorflow_large_classes():
 ```
 
 ### Reference to Material:
-This analysis extends the material's framework comparison and numerical stability concepts to large-scale scenarios, demonstrating how the basic softmax regression principles must be adapted for real-world applications with massive output vocabularies while maintaining the numerical stability principles discussed in the tutorial.
+This analysis extends Section 4.5 (Concise Implementation of Softmax Regression) of d2l.ai, which introduces the PyTorch and TensorFlow softmax implementations and discusses numerical stability via log-sum-exp. Part C applies those foundations to large-output-vocabulary scenarios not covered in that section.

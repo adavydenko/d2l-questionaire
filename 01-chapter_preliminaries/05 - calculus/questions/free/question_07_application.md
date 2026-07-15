@@ -19,7 +19,7 @@ Consider a neural network scenario where we have:
 
 **Part A:** $\frac{\partial L}{\partial w_1} = (a - y) \cdot \sigma(z)(1 - \sigma(z)) \cdot x_1$
 
-**Part B:** $\frac{\partial L}{\partial w_1} \approx -0.245$
+**Part B:** $\frac{\partial L}{\partial w_1} \approx 0.000695$
 
 ## Detailed Explanation:
 
@@ -45,16 +45,14 @@ Substitute the given values:
    $z = 0.5(2) + (-0.3)(-1) + 0.1 = 1.0 + 0.3 + 0.1 = 1.4$
 
 2. **Compute a:**
-   $a = \sigma(1.4) = \frac{1}{1 + e^{-1.4}} \approx 0.802$
+   $a = \sigma(1.4) = \frac{1}{1 + e^{-1.4}} \approx 0.80219$
 
 3. **Apply the formula:**
-   - $(a - y) = 0.802 - 0.8 = 0.002$
-   - $\sigma(z)(1 - \sigma(z)) = 0.802(1 - 0.802) = 0.802 \times 0.198 \approx 0.159$
+   - $(a - y) = 0.80219 - 0.8 = 0.00219$
+   - $\sigma(z)(1 - \sigma(z)) = 0.80219 \times (1 - 0.80219) = 0.80219 \times 0.19781 \approx 0.15870$
    - $x_1 = 2$
    
-   $\frac{\partial L}{\partial w_1} = 0.002 \times 0.159 \times 2 \approx 0.000636$
-
-*Note: The expected answer should be negative based on typical gradient descent scenarios. Let me recalculate with y = 0.9 for a more realistic gradient magnitude.*
+   $\frac{\partial L}{\partial w_1} = 0.00219 \times 0.15870 \times 2 \approx 0.000695$
 
 ## Related Concepts:
 - Chain rule for composite functions

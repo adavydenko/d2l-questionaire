@@ -47,6 +47,7 @@ import torch
 import weakref
 from typing import Dict, Any, Optional, Callable
 import threading
+import time
 
 class DeploymentMode(Enum):
     EDGE = "edge"
@@ -54,7 +55,7 @@ class DeploymentMode(Enum):
     PRODUCTION = "production"
 
 class ParameterStorageStrategy(ABC):
-    \"\"\"Abstract base for parameter storage strategies\"\"\"
+    """Abstract base for parameter storage strategies"""
     
     @abstractmethod
     def store_parameter(self, key: str, value: torch.Tensor) -> Any:
@@ -69,60 +70,44 @@ class ParameterStorageStrategy(ABC):
         pass
 
 class EdgeParameterStorage(ParameterStorageStrategy):
-    \"\"\"Memory-optimized storage for edge deployment\"\"\"
+    """Memory-optimized storage for edge deployment"""
     
     def __init__(self):
         self._parameter_registry = {}
-        self._shared_tensors = {}
         self._compression_enabled = True
         self._lazy_loading = True
     
     def store_parameter(self, key: str, value: torch.Tensor) -> str:
-        # Check for existing identical tensors (automatic sharing)
-        tensor_hash = self._compute_tensor_hash(value)
-        
-        if tensor_hash in self._shared_tensors:
-            # Reuse existing tensor
-            self._parameter_registry[key] = self._shared_tensors[tensor_hash]
-            return f\"shared:{tensor_hash}\"
-        
-        # Store new tensor with compression if beneficial
+        # Store tensor with compression if beneficial
         if self._compression_enabled and value.numel() > 1000:
-            compressed_value = self._compress_tensor(value)
-            self._shared_tensors[tensor_hash] = compressed_value
+            stored_value = self._compress_tensor(value)
         else:
-            self._shared_tensors[tensor_hash] = value
+            stored_value = value
         
-        self._parameter_registry[key] = self._shared_tensors[tensor_hash]
-        return f\"new:{tensor_hash}\"
+        self._parameter_registry[key] = stored_value
+        return f"edge:{key}"
     
     def load_parameter(self, key: str) -> torch.Tensor:
         tensor_ref = self._parameter_registry[key]
         
         # Decompress if needed
-        if hasattr(tensor_ref, '_compressed'):
+        if tensor_ref.dtype == torch.float16:
             return self._decompress_tensor(tensor_ref)
         return tensor_ref
-    
-    def _compute_tensor_hash(self, tensor: torch.Tensor) -> str:
-        # Simple hash based on shape and a few values (not cryptographically secure)
-        return f\"{tensor.shape}_{tensor.flatten()[:5].sum().item():.6f}\"
     
     def _compress_tensor(self, tensor: torch.Tensor) -> torch.Tensor:
         # Implement quantization/compression
         # Simplified: convert to half precision
-        compressed = tensor.half()
-        compressed._compressed = True
-        return compressed
+        return tensor.half()
     
     def _decompress_tensor(self, tensor: torch.Tensor) -> torch.Tensor:
         return tensor.float()
     
     def get_memory_usage(self) -> int:
-        return sum(t.element_size() * t.numel() for t in self._shared_tensors.values())
+        return sum(t.element_size() * t.numel() for t in self._parameter_registry.values())
 
 class ResearchParameterStorage(ParameterStorageStrategy):
-    \"\"\"Flexible storage optimized for research workflows\"\"\"
+    """Flexible storage optimized for research workflows"""
     
     def __init__(self):
         self._parameters = {}
@@ -137,7 +122,7 @@ class ResearchParameterStorage(ParameterStorageStrategy):
             'shape': value.shape,
             'dtype': value.dtype,
             'device': value.device,
-            'creation_time': torch.utils.data.get_worker_info(),
+            'creation_time': time.time(),
             'requires_grad': value.requires_grad
         }
         
@@ -147,7 +132,7 @@ class ResearchParameterStorage(ParameterStorageStrategy):
         else:
             self._version_history[key] = [value.clone()]
         
-        return f\"research:{key}\"
+        return f"research:{key}"
     
     def load_parameter(self, key: str) -> torch.Tensor:
         return self._parameters[key]
@@ -167,7 +152,7 @@ class ResearchParameterStorage(ParameterStorageStrategy):
         return param_size + history_size
 
 class ProductionParameterStorage(ParameterStorageStrategy):
-    \"\"\"High-performance storage optimized for inference\"\"\"
+    """High-performance storage optimized for inference"""
     
     def __init__(self):
         self._parameters = {}
@@ -185,7 +170,7 @@ class ProductionParameterStorage(ParameterStorageStrategy):
             # Initialize access tracking
             self._access_patterns[key] = {'count': 0, 'last_access': 0}
             
-            return f\"production:{key}\"
+            return f"production:{key}"
     
     def load_parameter(self, key: str) -> torch.Tensor:
         with self._lock:
@@ -224,13 +209,14 @@ class ProductionParameterStorage(ParameterStorageStrategy):
         return param_size + cache_size
 
 class UnifiedParameterManager:
-    \"\"\"Unified parameter management system\"\"\"
+    """Unified parameter management system"""
     
     def __init__(self, mode: DeploymentMode):
         self.mode = mode
         self.storage = self._create_storage_strategy(mode)
         self.shared_registry = {}
         self.parameter_groups = {}
+        self.name_to_key = {}  # every registered name resolves to its storage key
     
     def _create_storage_strategy(self, mode: DeploymentMode) -> ParameterStorageStrategy:
         if mode == DeploymentMode.EDGE:
@@ -240,34 +226,41 @@ class UnifiedParameterManager:
         elif mode == DeploymentMode.PRODUCTION:
             return ProductionParameterStorage()
         else:
-            raise ValueError(f\"Unknown deployment mode: {mode}\")
+            raise ValueError(f"Unknown deployment mode: {mode}")
     
     def register_parameter(self, name: str, tensor: torch.Tensor, 
                           share_group: Optional[str] = None) -> str:
-        \"\"\"Register a parameter with optional sharing\"\"\"
+        """Register a parameter with optional sharing"""
         
         if share_group:
             # Handle parameter sharing
             if share_group in self.shared_registry:
-                # Reuse existing shared parameter
+                # Alias this name to the group's already-stored tensor.
+                # No new storage is allocated - all names in the group map to
+                # ONE storage key, which is what makes this true sharing.
                 existing_key = self.shared_registry[share_group]
+                self.parameter_groups[share_group].append(name)
+                self.name_to_key[name] = existing_key
                 return existing_key
             else:
-                # Create new shared parameter
+                # First member of the group: store the tensor once
                 storage_key = self.storage.store_parameter(name, tensor)
                 self.shared_registry[share_group] = storage_key
                 self.parameter_groups[share_group] = [name]
+                self.name_to_key[name] = storage_key
                 return storage_key
         else:
             # Individual parameter
-            return self.storage.store_parameter(name, tensor)
+            storage_key = self.storage.store_parameter(name, tensor)
+            self.name_to_key[name] = storage_key
+            return storage_key
     
     def get_parameter(self, name: str) -> torch.Tensor:
-        \"\"\"Retrieve a parameter\"\"\"
-        return self.storage.load_parameter(name)
+        """Retrieve a parameter; all names in a share group resolve to the same tensor"""
+        return self.storage.load_parameter(self.name_to_key[name])
     
     def get_memory_report(self) -> dict:
-        \"\"\"Generate comprehensive memory usage report\"\"\"
+        """Generate comprehensive memory usage report"""
         return {
             'total_memory_bytes': self.storage.get_memory_usage(),
             'total_memory_mb': self.storage.get_memory_usage() / (1024 * 1024),
@@ -279,7 +272,7 @@ class UnifiedParameterManager:
     def _get_active_optimizations(self) -> list:
         optimizations = []
         if isinstance(self.storage, EdgeParameterStorage):
-            optimizations.extend(['compression', 'automatic_sharing', 'lazy_loading'])
+            optimizations.extend(['compression', 'explicit_sharing', 'lazy_loading'])
         elif isinstance(self.storage, ResearchParameterStorage):
             optimizations.extend(['version_tracking', 'metadata_storage', 'debugging_support'])
         elif isinstance(self.storage, ProductionParameterStorage):
@@ -293,24 +286,24 @@ def demonstrate_unified_system():
     
     # Create shared parameters for memory efficiency
     shared_weight = torch.randn(256, 256)
-    edge_manager.register_parameter(\"layer1_weight\", shared_weight, share_group=\"hidden_transform\")
-    edge_manager.register_parameter(\"layer3_weight\", shared_weight, share_group=\"hidden_transform\")
+    edge_manager.register_parameter("layer1_weight", shared_weight, share_group="hidden_transform")
+    edge_manager.register_parameter("layer3_weight", shared_weight, share_group="hidden_transform")
     
     # Research scenario  
     research_manager = UnifiedParameterManager(DeploymentMode.RESEARCH)
     research_weight = torch.randn(512, 256, requires_grad=True)
-    research_manager.register_parameter(\"experimental_layer\", research_weight)
+    research_manager.register_parameter("experimental_layer", research_weight)
     
     # Production scenario
     prod_manager = UnifiedParameterManager(DeploymentMode.PRODUCTION)
     prod_weight = torch.randn(128, 64)
-    prod_manager.register_parameter(\"inference_layer\", prod_weight)
+    prod_manager.register_parameter("inference_layer", prod_weight)
     
     # Compare memory usage
-    print(\"Memory Usage Comparison:\")
-    print(f\"Edge: {edge_manager.get_memory_report()['total_memory_mb']:.2f} MB\")
-    print(f\"Research: {research_manager.get_memory_report()['total_memory_mb']:.2f} MB\")
-    print(f\"Production: {prod_manager.get_memory_report()['total_memory_mb']:.2f} MB\")
+    print("Memory Usage Comparison:")
+    print(f"Edge: {edge_manager.get_memory_report()['total_memory_mb']:.2f} MB")
+    print(f"Research: {research_manager.get_memory_report()['total_memory_mb']:.2f} MB")
+    print(f"Production: {prod_manager.get_memory_report()['total_memory_mb']:.2f} MB")
 ```
 
 ### **3. Trade-off Analysis**
@@ -318,7 +311,7 @@ def demonstrate_unified_system():
 | Design Decision | Benefits | Drawbacks | Justification |
 |----------------|----------|-----------|---------------|
 | **Strategy Pattern for Storage** | Clean separation, mode-specific optimization | Additional complexity | Enables targeted optimizations per use case |
-| **Automatic Parameter Sharing** | Memory efficiency, reduced redundancy | Potential debugging complexity | Critical for edge deployment constraints |
+| **Explicit Parameter Sharing (share_group)** | Memory efficiency, no hash-collision bugs | Developer must declare sharing intent | Reliable and predictable for edge deployment constraints |
 | **Version Tracking in Research** | Experiment reproducibility, debugging | Memory overhead | Essential for research workflows |
 | **Caching in Production** | Faster inference, better throughput | Memory overhead | Justified by performance requirements |
 | **Unified Interface** | Consistent API, easier adoption | Potential feature limitations | Balances usability with specialization |

@@ -1,8 +1,8 @@
 # Model Construction - Question 10
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
+**Author:** Course Staff
 
 ---
 
@@ -79,6 +79,10 @@ if __name__ == "__main__":
     print(model)
 ```
 
+---
+
+> **Instructor answer key — do not distribute to students.**
+
 **Complete Solution:**
 
 ```python
@@ -132,6 +136,7 @@ class DynamicMLP(nn.Module):
         self.layers = nn.ModuleList()
         self.batch_norms = nn.ModuleList()
         self.dropouts = nn.ModuleList()
+        self.activation_modules = nn.ModuleList()
         
         for i in range(len(layer_sizes) - 1):
             # Linear layer
@@ -142,13 +147,17 @@ class DynamicMLP(nn.Module):
             if use_batch_norm and i < len(layer_sizes) - 2:
                 self.batch_norms.append(nn.BatchNorm1d(layer_sizes[i + 1]))
             else:
-                self.batch_norms.append(None)
+                self.batch_norms.append(nn.Identity())
             
             # Dropout (only for hidden layers)
             if dropout_rate > 0.0 and i < len(layer_sizes) - 2:
                 self.dropouts.append(nn.Dropout(dropout_rate))
             else:
-                self.dropouts.append(None)
+                self.dropouts.append(nn.Identity())
+            
+            # Pre-construct activation modules (Identity acts as no-op for None)
+            act_name = self.activations[i] if i < len(self.activations) else None
+            self.activation_modules.append(self._build_activation(act_name))
         
         # Initialize weights
         self._initialize_weights()
@@ -169,12 +178,12 @@ class DynamicMLP(nn.Module):
             if layer.bias is not None:
                 nn.init.constant_(layer.bias, 0.01)
     
-    def _get_activation(self, name: Optional[str]) -> Optional[nn.Module]:
-        """Get activation function by name."""
+    def _build_activation(self, name: Optional[str]) -> nn.Module:
+        """Build and return an activation module by name. Called once during __init__."""
         if name is None:
-            return None
+            return nn.Identity()
         
-        activations = {
+        activation_map = {
             'relu': nn.ReLU(),
             'leaky_relu': nn.LeakyReLU(),
             'tanh': nn.Tanh(),
@@ -183,10 +192,10 @@ class DynamicMLP(nn.Module):
             'swish': nn.SiLU()
         }
         
-        if name.lower() not in activations:
+        if name.lower() not in activation_map:
             raise ValueError(f"Unsupported activation: {name}")
         
-        return activations[name.lower()]
+        return activation_map[name.lower()]
     
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """Forward pass through the network."""
@@ -208,18 +217,14 @@ class DynamicMLP(nn.Module):
                 layer_input.size(1) == x.size(1)):
                 x = x + layer_input
             
-            # Batch normalization
-            if self.batch_norms[i] is not None:
-                x = self.batch_norms[i](x)
+            # Batch normalization (nn.Identity() when disabled)
+            x = self.batch_norms[i](x)
             
-            # Activation function
-            activation_fn = self._get_activation(self.activations[i] if i < len(self.activations) else None)
-            if activation_fn is not None:
-                x = activation_fn(x)
+            # Activation function (nn.Identity() when activation is None)
+            x = self.activation_modules[i](x)
             
-            # Dropout
-            if self.dropouts[i] is not None:
-                x = self.dropouts[i](x)
+            # Dropout (nn.Identity() when disabled)
+            x = self.dropouts[i](x)
         
         return x
     
@@ -265,7 +270,7 @@ if __name__ == "__main__":
 ```
 
 **Detailed Explanation:**  
-This implementation demonstrates mastery of PyTorch module construction principles. Key features include: comprehensive input validation with meaningful error messages, flexible architecture specification with proper parameter management, correct handling of training/evaluation states for dropout and batch normalization, strategic use of skip connections to improve gradient flow, proper weight initialization based on activation functions, modular design with clear separation of concerns, and comprehensive documentation and testing. The code showcases advanced PyTorch patterns like ModuleList for dynamic architectures, proper parameter registration, and state management. This represents production-quality code that could be used in real deep learning projects.
+This implementation demonstrates mastery of PyTorch module construction principles. Key features include: comprehensive input validation with meaningful error messages, flexible architecture specification with proper parameter management, correct handling of training/evaluation states for dropout and batch normalization, strategic use of skip connections to improve gradient flow, and proper weight initialization based on activation functions. Activation modules are pre-constructed once in `__init__` and stored in a `ModuleList` (`self.activation_modules`), so `forward()` simply calls the already-registered modules - this avoids creating throwaway objects on every pass and ensures activations are visible to `state_dict()`, `parameters()`, and `.to(device)`. Layers with no activation or with disabled batch norm/dropout use `nn.Identity()` as a no-op placeholder, keeping the forward loop uniform. The code showcases advanced PyTorch patterns like `ModuleList` for dynamic architectures, proper parameter registration, and state management.
 
 ---
 

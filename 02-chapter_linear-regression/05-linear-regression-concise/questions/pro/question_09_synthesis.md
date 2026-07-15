@@ -10,7 +10,9 @@
 Students will be able to critically evaluate different approaches to implementing machine learning models and synthesize insights from multiple sources to make informed technical decisions.
 
 ## Estimated Time
-**18-22 minutes**
+**35-45 minutes**
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (conference-paper review methodology, automatic differentiation theory, numerical stability analysis, software engineering pedagogy, and production ML systems). The paper-review framing and 15-point total make this far heavier than a timed exam item. Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 You are conducting a technical review for a machine learning conference paper titled "Efficiency Gains in Linear Regression: High-Level APIs vs. From-Scratch Implementations." The paper claims that from-scratch implementations always outperform high-level API implementations in terms of both computational efficiency and model interpretability.

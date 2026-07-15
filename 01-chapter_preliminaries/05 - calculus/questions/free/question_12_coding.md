@@ -82,24 +82,25 @@ def train_model(model, x_train, y_train, epochs=1000):
 ### Part C: Gradient Analysis (7 points)
 
 ```python
-def analyze_gradients(model, x_sample):
+def analyze_gradients(model, x_sample, y_sample):
     """
     Analyze gradients computed by PyTorch's autodiff
     vs manual analytical computation
     """
-    # TODO: Compute gradients using PyTorch's autograd
+    # TODO: Compute gradients using PyTorch's autograd (MSE loss)
     # Compare with analytical gradients from PolynomialLayer
     # Print comparison and compute relative error
     pass
 
-def visualize_results(model, x_train, y_train, x_test, y_test):
+def visualize_results(loss_history, model, x_train, y_train, x_test, y_test):
     """
     Visualize the learned function and gradients
     """
     # TODO: Create plots showing:
     # 1. Training data and learned function
-    # 2. Gradient flow through the polynomial layer
-    # 3. Parameter evolution during training
+    # 2. Loss history during training
+    # 3. Parameter distributions of the polynomial layer
+    # 4. Learned polynomial activation shapes
     pass
 ```
 
@@ -177,33 +178,53 @@ def train_model(model, x_train, y_train, epochs=1000):
 
 ### Part C Solution:
 ```python
-def analyze_gradients(model, x_sample):
-    # Get the polynomial layer (second layer)
+def analyze_gradients(model, x_sample, y_sample):
+    # Get the polynomial layer (index 1) and output layer (index 2)
     poly_layer = model[1]
     
-    # Enable gradient computation
-    x_sample.requires_grad_(True)
+    # Enable gradient computation on input
+    x_sample = x_sample.detach().requires_grad_(True)
     
-    # Forward pass through first layer
-    hidden = model[0](x_sample)
+    # Forward pass through entire model using MSE loss (same as training)
+    criterion = nn.MSELoss()
+    y_pred = model(x_sample)
+    loss = criterion(y_pred, y_sample)
     
-    # Apply polynomial layer
-    poly_output = poly_layer(hidden)
+    # PyTorch autograd gradient of loss w.r.t. x_sample
+    loss.backward()
+    pytorch_grad = x_sample.grad.clone()
     
-    # Compute gradients using autograd
-    dummy_loss = poly_output.sum()  # Simple scalar for backprop
-    dummy_loss.backward()
-    
-    # PyTorch computed gradients
-    pytorch_grad = x_sample.grad
-    
-    # Analytical gradients
+    # Analytical gradient via full chain rule:
+    # hidden = W1 @ x + b1         (shape: [N, 10])
+    # poly   = poly_layer(hidden)   (element-wise, shape: [N, 10])
+    # out    = W2 @ poly + b2       (shape: [N, 1])
+    # L      = MSE(out, y)
+    #
+    # dL/dx = (dL/d_out) * W2 * f'(hidden) * W1
+    #       = (2/N * (out - y)) broadcasted through W2, f'(hidden), W1
     with torch.no_grad():
-        analytical_grad = poly_layer.analytical_gradient(hidden)
-        # Chain rule: multiply by gradient from first layer
-        first_layer_grad = model[0].weight
-        analytical_total = (analytical_grad.unsqueeze(-1) * first_layer_grad).sum(dim=1, keepdim=True)
-    
+        hidden = model[0](x_sample)
+        poly_out = poly_layer(hidden)
+        out = model[2](poly_out)
+        N = x_sample.shape[0]
+
+        # dL/d_out: shape [N, 1]
+        dl_dout = 2.0 / N * (out - y_sample)
+
+        # dout/d_poly = W2 (output linear weight), shape [1, 10]
+        W2 = model[2].weight           # [1, 10]
+        # dL/d_poly: shape [N, 10]
+        dl_dpoly = dl_dout * W2        # broadcast: [N, 1] * [1, 10] -> [N, 10]
+
+        # dpoly/d_hidden = f'(hidden) (element-wise), shape [N, 10]
+        fprime = poly_layer.analytical_gradient(hidden)   # [N, 10]
+        dl_dhidden = dl_dpoly * fprime  # [N, 10]
+
+        # dhidden/dx = W1, shape [10, 1]
+        W1 = model[0].weight           # [10, 1]
+        # dL/dx: shape [N, 1]
+        analytical_total = dl_dhidden @ W1   # [N, 10] @ [10, 1] -> [N, 1]
+
     print(f"PyTorch gradient shape: {pytorch_grad.shape}")
     print(f"PyTorch gradient (first 5): {pytorch_grad[:5].flatten()}")
     print(f"Analytical gradient shape: {analytical_total.shape}")
@@ -214,7 +235,7 @@ def analyze_gradients(model, x_sample):
     print(f"Max relative error: {rel_error.max().item():.2e}")
     print(f"Mean relative error: {rel_error.mean().item():.2e}")
 
-def visualize_results(model, x_train, y_train, x_test, y_test):
+def visualize_results(loss_history, model, x_train, y_train, x_test, y_test):
     model.eval()
     
     # Create plots
@@ -289,11 +310,11 @@ def main():
     
     # Analyze gradients
     print("\nAnalyzing gradients...")
-    analyze_gradients(model, x_test[:10])
+    analyze_gradients(model, x_test[:10], y_test[:10])
     
     # Visualize results
     print("\nCreating visualizations...")
-    visualize_results(model, x_train, y_train, x_test, y_test)
+    visualize_results(loss_history, model, x_train, y_train, x_test, y_test)
     
     # Final performance
     model.eval()

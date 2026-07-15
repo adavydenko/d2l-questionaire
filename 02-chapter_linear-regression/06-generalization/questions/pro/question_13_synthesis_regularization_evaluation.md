@@ -29,7 +29,7 @@ Your team proposes four different regularization strategies:
 
 1. **Evaluates each strategy's theoretical foundation and expected effectiveness for this specific problem.** (10 points)
 
-2. **Ranks the strategies from most to least promising and justifies your ranking.** (5 points)
+2. **Ranks the strategies from most to least promising based on their theoretical effectiveness at resolving the root cause of overfitting (not implementation speed or short-term practicality) and justifies your ranking.** (5 points)
 
 3. **Proposes a combined approach that integrates multiple strategies, explaining the synergies and potential conflicts.** (5 points)
 
@@ -126,10 +126,12 @@ Your team proposes four different regularization strategies:
 
 ## Detailed Explanation
 
+**Note on ranking criterion:** Strategy B (dropout + early stopping) is quicker to deploy than Strategy A, which makes B>A defensible on *practical* grounds. However, Part 2 explicitly asks for ranking by theoretical effectiveness at resolving the root cause of overfitting. Strategy A addresses the root cause directly — the model has too little data relative to its capacity — whereas B adds implicit regularization without changing that fundamental imbalance. Therefore A>B is the only correct answer for Part 2. A student who ranks B>A must acknowledge that this is a pragmatic rather than a root-cause argument; partial credit may be awarded if the student demonstrates clear awareness of this distinction and states a practical rationale explicitly.
+
 **Key evaluation criteria applied:**
 1. **Theoretical soundness:** Based on established ML principles
 2. **Problem specificity:** Relevance to fraud detection domain
-3. **Implementation feasibility:** Time and resource requirements
+3. **Implementation feasibility:** Time and resource requirements (note: this criterion applies to Part 3, not Part 2)
 4. **Risk assessment:** Potential for unintended consequences
 5. **Synergy potential:** How strategies work together
 

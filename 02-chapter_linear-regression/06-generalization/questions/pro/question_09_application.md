@@ -32,19 +32,20 @@ As a machine learning engineer at a startup, you need to select the best model f
 ## Recommended Model Selection Strategy:
 
 ### 1. Data Splitting Approach:
-**Use Stratified 3-Fold Cross-Validation with Hold-out Test Set**
+**Use Stratified 3-Fold Cross-Validation on the Full Dataset**
 
 ```
 Total: 10,000 customers
-├── Development Set: 8,000 customers (80%)
-│   └── 3-fold CV: 5,333 train / 2,667 validation per fold
-└── Final Test Set: 2,000 customers (20%)
+└── 3-fold CV on all 10,000 samples
+    └── Each fold: ~6,667 train / ~3,333 validation
+        (stratified to maintain 15% churn rate in every split)
 ```
 
 **Rationale:**
-- Stratified sampling maintains 15% churn rate in each fold
-- 80-20 split provides reasonable training data while preserving test independence
-- Despite "limited data" constraint, some test set is essential for unbiased evaluation
+- No held-out test set is created, in accordance with the "cannot afford a separate test set" constraint
+- Stratified sampling maintains the 15% churn rate in each fold
+- Using all 10,000 samples for CV maximizes data utilization and yields more reliable performance estimates than a smaller development set would
+- Cross-validation mean and standard deviation across folds serve as the sole model selection criterion
 
 ### 2. Model Evaluation Strategy:
 
@@ -67,7 +68,7 @@ Apply explainability filter:
 
 **Phase 3: Final Selection**
 
-From explainable models, select top 2 based on CV performance and evaluate on test set.
+From explainable models, select the best model based on mean CV AUC-ROC. Retrain that model on all 10,000 samples for deployment (no separate test evaluation is available given the data constraint).
 
 ### 3. Expected Results Analysis:
 
@@ -85,13 +86,12 @@ From explainable models, select top 2 based on CV performance and evaluate on te
 
 **Cross-Validation Setup:**
 ```python
-from sklearn.model_selection import StratifiedKFold
-from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import StratifiedKFold, cross_val_score
 
 skf = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
 for model in models:
-    cv_scores = cross_val_score(model, X_dev, y_dev, 
-                               cv=skf, scoring='roc_auc')
+    cv_scores = cross_val_score(model, X, y,
+                                cv=skf, scoring='roc_auc')
     print(f"{model}: {cv_scores.mean():.3f} (+/- {cv_scores.std()*2:.3f})")
 ```
 
@@ -101,7 +101,7 @@ for model in models:
 
 ### Why This Strategy Works:
 
-1. **Addresses Limited Data:** 3-fold CV maximizes training data utilization while providing reliable estimates
+1. **Addresses Limited Data:** Running 3-fold CV on all 10,000 samples (no held-out test set) fully respects the binding constraint while maximizing training data utilization in each fold
 
 2. **Handles Class Imbalance:** Stratified sampling and AUC-ROC metric appropriate for 15% churn rate
 
@@ -109,11 +109,11 @@ for model in models:
 
 4. **Computational Efficiency:** Only 3 folds × 5 models = 15 training runs
 
-5. **Maintains Scientific Rigor:** Still reserves independent test set for final evaluation
+5. **Honest Limitation:** Without a separate test set, the CV estimate is the best available proxy for generalization error; this trade-off should be communicated to stakeholders
 
 ### Risk Mitigation:
 
-- **Small test set risk:** Mitigated by using CV for primary model selection
+- **No held-out test set:** Accepted as a binding constraint; CV variance across folds signals estimate reliability
 - **Limited CV folds:** Compensated by stratification and careful statistical analysis
 - **Explainability trade-off:** Balanced with performance requirements
 

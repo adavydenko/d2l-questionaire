@@ -3,7 +3,9 @@
 ## Question Type: Theoretical Analysis and Mathematical Reasoning
 ## Difficulty Level: Hard
 ## Learning Objective: Synthesize understanding of gradient flow, parameter optimization, and architectural choices
-## Estimated Time: 12-15 minutes
+## Estimated Time: 20-25 minutes
+
+**Scope note:** Advanced synthesis question; Part C in particular draws on computational complexity theory (NP-hardness, combinatorial optimization) and neural architecture search (NAS) that are not covered in this chapter. Parts A and B are appropriate for a timed exam; Part C is intended as bonus/project work rather than a timed exam item.
 
 ## Question:
 The chapter demonstrates that MLP training uses the same loop as softmax regression, despite the increased complexity. This raises important theoretical questions about optimization dynamics and architectural scaling.

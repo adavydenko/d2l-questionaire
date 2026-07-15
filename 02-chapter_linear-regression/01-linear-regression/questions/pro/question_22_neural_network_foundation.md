@@ -6,6 +6,8 @@
 **Estimated Time**: 12 minutes  
 **Related Concepts**: Neural Networks, Deep Learning Architecture, Mathematical Foundations, Gradient Flow
 
+**Scope note:** Parts A and B draw directly on linear regression and gradient descent concepts from this chapter. Part C item 3 (dropout and batch normalization) involves deep-learning regularization techniques not covered in the d2l linear regression chapter and is intended as bonus/project work rather than a timed exam item.
+
 ## Question:
 
 Linear regression can be viewed as the simplest neural network - a single layer with no activation function. This foundational perspective connects classical statistics with modern deep learning.
@@ -26,7 +28,7 @@ Analyze how the principles learned in linear regression extend to deep networks:
 Explore deeper theoretical relationships:
 1. How does the "universal approximation theorem" relate to linear regression's limitations?
 2. Compare the probabilistic interpretation of linear regression (Gaussian likelihood) to modern deep learning loss functions.
-3. What aspects of modern regularization techniques (dropout, batch normalization) have roots in linear regression concepts?
+3. **(Optional bonus)** What aspects of modern regularization techniques (dropout, batch normalization) have roots in linear regression concepts? (These techniques are covered in later chapters, not in the linear regression chapter.)
 
 ## Correct Answer:
 

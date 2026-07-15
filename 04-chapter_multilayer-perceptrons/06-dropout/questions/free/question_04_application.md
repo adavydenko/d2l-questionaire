@@ -15,7 +15,7 @@ You are designing a 3-layer MLP for image classification with the following arch
 - Hidden layer 2: 256 neurons  
 - Output layer: 10 classes
 
-Based on best practices mentioned in the material, which dropout configuration would be most appropriate?
+Based on best practices for layer-wise dropout selection, which dropout configuration would be most appropriate?
 
 A) dropout_1 = 0.8, dropout_2 = 0.8 (high dropout for both hidden layers)
 B) dropout_1 = 0.2, dropout_2 = 0.5 (lower dropout closer to input)
@@ -28,25 +28,21 @@ D) dropout_1 = 0.0, dropout_2 = 0.0 (no dropout)
 ## Detailed Explanation
 
 **Why B is correct:**
-The material states: "A common choice is to set a lower dropout probability closer to the input layer." This principle suggests:
-- Early layers (closer to input) should have lower dropout rates
-- Later layers (closer to output) can have higher dropout rates
-- Option B follows this pattern: 0.2 < 0.5
+A common heuristic is to use lower dropout probabilities in layers closer to the input and higher probabilities in deeper layers. This is the exact configuration the d2l.ai dropout chapter uses in its own implementation (`dropout1, dropout2 = 0.2, 0.5`), and it goes back to Srivastava et al. (2014), who applied roughly p=0.2 near the input and p=0.5 on hidden layers. The rationale:
+- Early layers extract low-level features directly from the raw input; excessive dropout here destroys too much signal before any useful representation is built
+- Deeper layers learn increasingly abstract, redundant representations that can tolerate—and benefit from—stronger regularization
+- Option B (dropout_1=0.2, dropout_2=0.5) follows this gradient: 0.2 near the input, 0.5 deeper
 
-**Reasoning behind this practice:**
-1. **Input preservation:** Early layers extract fundamental features from raw input data
-2. **Feature hierarchy:** Later layers combine these features into more complex representations
-3. **Redundancy increase:** Deeper layers often have more redundant representations that can tolerate higher dropout
+Note: this is a starting heuristic, not a law — final rates should always be tuned on validation data.
 
 **Why other options are incorrect:**
-- **A) Incorrect:** 0.8 dropout is extremely high and would likely hurt performance significantly
-- **C) Incorrect:** This violates the principle of lower dropout closer to input (0.5 > 0.2)
-- **D) Incorrect:** No regularization could lead to overfitting, especially with this architecture size
+- **A) Incorrect:** 0.8 dropout in both layers is far too aggressive and would destroy too many activations, severely hurting training
+- **C) Incorrect:** Sets higher dropout (0.5) in the layer closer to the input and lower dropout (0.2) in the deeper layer — the reverse of the recommended pattern
+- **D) Incorrect:** No regularization risks overfitting on a network of this size relative to many standard datasets
 
 **Practical considerations:**
-- The example in the material uses dropout_1=0.5, dropout_2=0.5 for demonstration
-- Real applications often use values like 0.1-0.3 for early layers and 0.3-0.7 for later layers
-- The exact values should be tuned based on validation performance
+- Common starting ranges: 0.1–0.3 for layers closer to the input, 0.3–0.5 for deeper hidden layers
+- The exact values should always be tuned based on validation performance
 
 **Related Concepts:**
 - Hyperparameter tuning

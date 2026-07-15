@@ -9,13 +9,12 @@
 - **Related Concepts**: Floating-point formats, model deployment, numerical precision, memory constraints
 
 ## Question Text
-You are deploying a softmax regression model for real-time inference on a mobile device with limited memory and computational resources. The model needs to maintain reasonable accuracy while minimizing resource usage. Based on the material's discussion of number formats, which approach would be most appropriate?
+You are deploying a softmax regression model for real-time inference on a mobile device with limited memory and computational resources. The model needs to maintain reasonable accuracy while minimizing resource usage. The deployment pipeline does not include a quantization step, so INT8 is not an option. FP64 uses 64 bits per value; FP32 uses 32 bits; FP16 and BFLOAT16 each use 16 bits (BFLOAT16 retains the 8-bit exponent of FP32, while FP16 uses a 5-bit exponent and is known to be numerically unstable). Which number format would be most appropriate for this deployment scenario?
 
 A) Use FP64 (double precision) for maximum accuracy
 B) Use FP32 (single precision) as the safe standard choice
 C) Use BFLOAT16 for compressed representation with acceptable accuracy
 D) Use FP16 for maximum compression despite stability concerns
-E) Use INT8 with careful range management
 
 ## Correct Answer
 **C) Use BFLOAT16 for compressed representation with acceptable accuracy**
@@ -27,13 +26,13 @@ BFLOAT16 offers the optimal balance for mobile deployment:
 - **Reduced memory usage**: 16 bits vs 32 bits (50% reduction)
 - **Reasonable numerical stability**: Better than FP16, acceptable for most applications
 - **Hardware support**: Increasingly supported by mobile processors
-- **Good for compressed representations**: As specifically mentioned in the material
+- **Good for compressed representations**: Halves storage vs. FP32 while preserving dynamic range
 
 ### Analysis of Other Options:
 
 **A) FP64 - Overkill and Resource-Intensive**
 - Double the memory usage of FP32
-- Extremely rare in practice (as material notes)
+- Extremely rare in inference practice
 - Unnecessary precision for mobile applications
 - Significantly slower on mobile hardware
 
@@ -43,20 +42,14 @@ BFLOAT16 offers the optimal balance for mobile deployment:
 - Misses opportunity for memory/computational savings
 
 **D) FP16 - Too Unstable**
-- Material explicitly warns that FP16 is "very unstable"
-- Risk of numerical issues outweighs memory savings
+- FP16's 5-bit exponent gives a much smaller dynamic range than FP32 or BFLOAT16, making it numerically unstable for softmax computations
+- Risk of overflow/underflow outweighs memory savings
 - Can lead to degraded model performance
-
-**E) INT8 - Requires Advanced Techniques**
-- Most aggressive compression
-- Requires quantization techniques not covered in basic softmax material
-- Complex to implement correctly
-- May need special handling for softmax computation
 
 ### Practical Considerations:
 - Mobile inference prioritizes efficiency over perfect accuracy
 - BFLOAT16 maintains the dynamic range of FP32 while halving memory usage
 - Most modern mobile devices have optimized support for 16-bit operations
 
-### Reference to Material:
-This question draws from Exercise 1, which asks students to consider different number formats and their implications for numerical computation, connecting theoretical knowledge to practical deployment decisions.
+### Key Principle:
+BFLOAT16 is preferred over FP16 for deep learning inference because it reuses FP32's 8-bit exponent, preserving the same dynamic range while halving memory; the trade-off is fewer mantissa bits (7 vs. 10 for FP16), which is acceptable for inference accuracy.

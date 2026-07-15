@@ -32,7 +32,7 @@ Implement a complete MLP training pipeline that demonstrates the concepts learne
 - Use only PyTorch primitives (no nn.Sequential)
 - Include comprehensive logging and visualization
 - Demonstrate at least 3 different activation functions
-- Show statistical significance in comparisons
+- Report mean and standard deviation of final validation accuracy across at least 5 independent random seeds per activation function; "statistical significance" here means reporting these summary statistics and noting whether the mean accuracy ranges overlap, NOT running a formal hypothesis test
 
 ## Correct Answer
 
@@ -326,11 +326,17 @@ def load_and_prepare_data(test_size: float = 0.2, batch_size: int = 64) -> Tuple
     
     return train_loader, test_loader, X.shape[1], len(np.unique(y))
 
-def compare_activation_functions():
+def compare_activation_functions(seeds: List[int] = None):
     """
-    Compare different activation functions on the digits dataset
+    Compare different activation functions on the digits dataset.
+    Each activation config is trained with multiple seeds; results are
+    reported as mean ± std of final validation accuracy so that
+    variability across runs can be assessed without a formal test.
     """
-    # Load data
+    if seeds is None:
+        seeds = [42, 123, 7, 2024, 999]  # At least 5 seeds required
+
+    # Load data (split is fixed by stratify + random_state in loader)
     train_loader, test_loader, input_size, num_classes = load_and_prepare_data()
     
     # Define activation functions to compare
@@ -345,36 +351,55 @@ def compare_activation_functions():
     results = {}
     
     print("Comparing Activation Functions on Digits Dataset")
+    print(f"Running each configuration with {len(seeds)} seeds: {seeds}")
     print("=" * 60)
     
     for name, activations in activation_configs.items():
         print(f"\nTraining with {name} activation...")
+        seed_accs = []
+        seed_results = []
+
+        for seed in seeds:
+            torch.manual_seed(seed)
+            np.random.seed(seed)
+
+            # Create model
+            model = FlexibleMLP(
+                input_size=input_size,
+                hidden_sizes=[128, 64],
+                output_size=num_classes,
+                activations=activations,
+                dropout_rates=[0.3, 0.2],
+                use_batch_norm=True
+            )
+            
+            # Train model
+            trainer = MLPTrainer(model)
+            result = trainer.train(
+                train_loader=train_loader,
+                val_loader=test_loader,
+                epochs=100,
+                learning_rate=0.001,
+                patience=15
+            )
+            seed_accs.append(result['final_val_acc'])
+            seed_results.append(result)
+
+        mean_acc = float(np.mean(seed_accs))
+        std_acc = float(np.std(seed_accs))
+        results[name] = {
+            'mean_val_acc': mean_acc,
+            'std_val_acc': std_acc,
+            'seed_accs': seed_accs,
+            # Use the last seed's history for curve plots
+            'history': seed_results[-1]['history'],
+            'training_time': seed_results[-1]['training_time'],
+            'epochs_trained': seed_results[-1]['epochs_trained'],
+            'final_val_acc': mean_acc,
+        }
         
-        # Create model
-        model = FlexibleMLP(
-            input_size=input_size,
-            hidden_sizes=[128, 64],
-            output_size=num_classes,
-            activations=activations,
-            dropout_rates=[0.3, 0.2],
-            use_batch_norm=True
-        )
-        
-        # Train model
-        trainer = MLPTrainer(model)
-        result = trainer.train(
-            train_loader=train_loader,
-            val_loader=test_loader,
-            epochs=100,
-            learning_rate=0.001,
-            patience=15
-        )
-        
-        results[name] = result
-        
-        print(f"Final Validation Accuracy: {result['final_val_acc']:.4f}")
-        print(f"Training Time: {result['training_time']:.2f} seconds")
-        print(f"Epochs Trained: {result['epochs_trained']}")
+        print(f"Validation Accuracy: {mean_acc:.4f} ± {std_acc:.4f} over {len(seeds)} seeds")
+        print(f"Training Time (last run): {seed_results[-1]['training_time']:.2f} seconds")
     
     # Visualize results
     plot_comparison_results(results)
@@ -452,35 +477,39 @@ def plot_comparison_results(results: Dict):
     plt.tight_layout()
     plt.show()
     
-    # Statistical analysis
-    print("\nStatistical Analysis:")
-    print("=" * 40)
+    # Statistical analysis (mean ± std across seeds)
+    print("\nStatistical Analysis (mean ± std over seeds):")
+    print("=" * 50)
+    
+    stds = [results[name].get('std_val_acc', 0.0) for name in names]
     
     best_accuracy = max(accuracies)
     best_activation = names[accuracies.index(best_accuracy)]
     fastest_training = min(times)
     fastest_activation = names[times.index(fastest_training)]
     
-    print(f"Best Accuracy: {best_activation} ({best_accuracy:.4f})")
-    print(f"Fastest Training: {fastest_activation} ({fastest_training:.2f}s)")
+    print(f"Best Mean Accuracy: {best_activation} ({best_accuracy:.4f} ± {results[best_activation].get('std_val_acc', 0.0):.4f})")
+    print(f"Fastest Training (last run): {fastest_activation} ({fastest_training:.2f}s)")
     
-    # Accuracy ranking
-    accuracy_ranking = sorted(zip(names, accuracies), key=lambda x: x[1], reverse=True)
-    print("\nAccuracy Ranking:")
-    for i, (name, acc) in enumerate(accuracy_ranking, 1):
-        print(f"  {i}. {name}: {acc:.4f}")
+    # Accuracy ranking with std
+    accuracy_ranking = sorted(
+        [(name, acc, std) for name, acc, std in zip(names, accuracies, stds)],
+        key=lambda x: x[1], reverse=True
+    )
+    print("\nAccuracy Ranking (mean ± std):")
+    for i, (name, acc, std) in enumerate(accuracy_ranking, 1):
+        print(f"  {i}. {name}: {acc:.4f} ± {std:.4f}")
+    
+    print("\nNote: ranges that do not overlap suggest a meaningful difference;")
+    print("overlapping ranges indicate results may not be reliably distinct.")
 
 # Main execution
 if __name__ == "__main__":
-    # Set random seeds for reproducibility
-    torch.manual_seed(42)
-    np.random.seed(42)
-    
     print("MLP Implementation and Comparative Study")
     print("=" * 50)
     
-    # Run comparison study
-    results = compare_activation_functions()
+    # Run comparison study with 5 seeds per activation config
+    results = compare_activation_functions(seeds=[42, 123, 7, 2024, 999])
     
     print("\nStudy completed successfully!")
     print("\nKey Insights:")
@@ -488,6 +517,7 @@ if __name__ == "__main__":
     print("- Tanh may provide more stable training for smaller networks")
     print("- Proper initialization is crucial for all activation functions")
     print("- Mixed activations can sometimes provide benefits")
+    print("- Mean ± std accuracy across seeds reveals whether differences are consistent or seed-dependent")
 ```
 
 ## Detailed Explanation

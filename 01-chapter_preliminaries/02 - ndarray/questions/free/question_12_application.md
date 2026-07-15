@@ -69,9 +69,10 @@ X = X + 10
 
 **TensorFlow:**
 ```python
-# Option 1: Use Variable
-X = tf.Variable([[1, 2], [3, 4]])
-X[0, 0].assign(X[0, 0] + 10)
+# Option 1: Use Variable with scatter update (indexing a Variable returns
+# an immutable Tensor, so element-wise .assign() is not supported directly)
+X = tf.Variable([[1.0, 2.0], [3.0, 4.0]])
+X.assign(tf.tensor_scatter_nd_update(X, [[0, 0]], [X[0, 0] + 10]))
 
 # Option 2: Create new tensor
 X = tf.constant([[1, 2], [3, 4]])

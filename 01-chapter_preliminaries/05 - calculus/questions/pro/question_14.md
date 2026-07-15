@@ -5,6 +5,8 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Students will design comprehensive optimization strategies by integrating calculus concepts with practical deep learning considerations
 
+**Scope note:** Advanced synthesis question drawing on material beyond the d2l.ai calculus chapter (specifically: focal loss, adaptive gradient-clipping schedules, and cosine annealing with warm restarts). Parts B and D (marked "(optional bonus)" below) are intended as bonus/project work rather than timed-exam items; Parts A, C, and E can be answered using calculus and basic optimization concepts covered in this chapter.
+
 ## Question Text
 
 As a machine learning consultant, you've been hired to optimize a challenging deep learning problem with the following characteristics:
@@ -26,13 +28,13 @@ Using your deep understanding of calculus and optimization principles, create a 
 **Part A - Mathematical Analysis (200 words):**
 Analyze the root causes of each problem using calculus concepts. Explain how gradient behavior, loss function properties, and optimization dynamics contribute to the observed issues.
 
-**Part B - Loss Function Design (150 words):**
+**Part B - Loss Function Design (150 words) (optional bonus):**
 Propose a custom loss function that addresses the class imbalance and instability issues. Derive its gradient properties and explain why it's better suited for this problem.
 
 **Part C - Gradient Management Strategy (200 words):**
 Design a comprehensive gradient management approach including clipping, normalization, and flow analysis. Justify your choices using mathematical principles.
 
-**Part D - Learning Rate Strategy (150 words):**
+**Part D - Learning Rate Strategy (150 words) (optional bonus):**
 Propose an adaptive learning rate strategy that responds to the gradient behavior. Explain how it connects to the mathematical properties of your optimization landscape.
 
 **Part E - Integration and Monitoring (100 words):**
@@ -145,7 +147,7 @@ where $\mu_g, \sigma_g$ are running statistics of gradient norms.
 - **Justification quality:** Mathematical reasoning for design choices
 
 ## Estimated Time to Answer
-40-45 minutes
+25-30 minutes (core Parts A, C, E); add 20-25 minutes if attempting the optional bonus Parts B and D
 
 ## Related Concepts/Topics
 - Multi-objective optimization

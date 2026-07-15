@@ -1,6 +1,5 @@
 # Read Write - Question 8
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -9,7 +8,9 @@
 **Question Type:** Design Problem  
 **Difficulty Level:** Hard  
 **Learning Objective:** Design a comprehensive model versioning and compatibility system  
-**Estimated Time:** 12 minutes  
+**Estimated Time:** 25 minutes  
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (software versioning patterns, cross-framework interoperability, TensorFlow API). Sub-parts 1–3 are within reach of the d2l read/write chapter; sub-part 4 (PyTorch ↔ TensorFlow exchange) is **(optional bonus)** requiring knowledge of TensorFlow and framework-specific weight conventions not covered in this chapter. Intended as a project or take-home item rather than a timed exam question.
 
 **Question Text:**
 Design a model versioning system that can handle:
@@ -25,6 +26,7 @@ Provide the class structure and key methods with explanations.
 ```python
 import torch
 import json
+import numpy as np
 from typing import Dict, Any, Optional
 from abc import ABC, abstractmethod
 

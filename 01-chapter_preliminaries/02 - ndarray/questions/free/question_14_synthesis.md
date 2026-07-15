@@ -3,7 +3,9 @@
 **Question Type:** Comparative Evaluation  
 **Difficulty Level:** Hard  
 **Learning Objective:** Students can critically evaluate framework trade-offs and make informed technical decisions  
-**Estimated Time:** 12 minutes  
+**Estimated Time:** 25 minutes  
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (MLOps, edge deployment pipelines, framework production toolchains). Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 
@@ -106,7 +108,11 @@ class OptimizedModel:
     def predict(self, preprocessed_frame):
         # Convert JAX → NumPy → TFLite
         np_frame = np.array(preprocessed_frame)
-        return self.interpreter.predict(np_frame)
+        input_details = self.interpreter.get_input_details()
+        output_details = self.interpreter.get_output_details()
+        self.interpreter.set_tensor(input_details[0]['index'], np_frame)
+        self.interpreter.invoke()
+        return self.interpreter.get_tensor(output_details[0]['index'])
 
 # Stage 3: Post-processing (PyTorch for flexibility)
 def postprocess_results(predictions):
@@ -138,10 +144,10 @@ class HybridVideoProcessor:
 **Primary Choice: TensorFlow + TensorFlow Lite**
 
 **Quantitative Justification:**
-- **Edge deployment:** TFLite provides 2-3x better performance on mobile GPUs
-- **Memory efficiency:** TFLite models typically 75% smaller than PyTorch Mobile
-- **Latency:** TFLite inference <10ms vs >15ms for alternatives on target hardware
-- **Power consumption:** 30% lower power usage crucial for edge devices
+- **Edge deployment:** TFLite typically provides 2-3x better throughput on common mobile GPUs (e.g., Qualcomm Adreno with NNAPI delegation), though gains vary significantly across hardware (Apple Neural Engine, MediaTek, Snapdragon) and model architecture
+- **Memory efficiency:** TFLite models are often substantially smaller than PyTorch Mobile equivalents after quantization (e.g., 75% reduction under INT8), but exact savings depend on the model and quantization scheme used
+- **Latency:** On representative hardware (e.g., Snapdragon 888), TFLite inference can achieve <10ms for lightweight detection models, whereas unoptimized alternatives may exceed 15ms; results are highly hardware- and model-dependent
+- **Power consumption:** Delegate-accelerated TFLite inference can reduce power usage compared to CPU-only execution, a key consideration for battery-constrained edge devices
 
 **Development Strategy:**
 1. **Research phase:** Use PyTorch for experimentation and model development

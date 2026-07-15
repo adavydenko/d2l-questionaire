@@ -6,7 +6,11 @@
 
 ## Question Text
 
-According to the material, numerical instability in softmax computation occurs when the largest term in the logits vector **o** lies outside the interval **[______, ______]** for single precision floating point numbers.
+The d2l.ai textbook states (verbatim): "As such, if the largest term in **o** lies outside the interval [-90, 90], the result will not be stable." This bound is derived from the fact that single-precision float32 can represent values up to approximately 10^38, and exp(90) ≈ 10^39 already exceeds that range.
+
+Using the textbook's stated bound, complete the following: numerical instability in softmax computation occurs when the largest term in the logits vector **o** lies outside the interval **[______, ______]** for single precision floating point numbers.
+
+*(Note: the textbook quotes [-90, 90] as a round-number safe interval; the exact threshold where exp overflows float32 is closer to ±87.3. Use the textbook's stated value [-90, 90] as your answer.)*
 
 ## Correct Answer
 [-90, 90]

@@ -70,8 +70,10 @@ class MultiOutputLinearRegression(nn.Module):
 **Scale Difference Issue:**
 - Temperature range: 50°C span (-10 to 40)
 - Humidity range: 100% span (0 to 100)
-- MSE loss gives equal weight to both, but larger values dominate
-- Humidity errors contribute more to total loss due to larger magnitude
+- MSE averages losses across both outputs equally, but absolute error magnitude determines each output's contribution to the numerical loss value
+- A 5% relative error yields ±2.5°C for temperature (contributing 6.25 per sample to MSE) versus ±5% for humidity (contributing 25 per sample to MSE)
+- Humidity errors numerically dominate the loss, so the model receives stronger gradient signals to reduce humidity error; temperature receives weaker gradient signals and is easier for the optimizer to fit given its smaller absolute error scale
+- Despite the stronger optimization pressure on humidity, its wider and noisier range makes it inherently harder to predict accurately, so humidity predictions remain less accurate in relative terms — while temperature, with a smaller span, achieves lower absolute errors more easily
 
 **Suggested Solution - Feature/Target Scaling:**
 

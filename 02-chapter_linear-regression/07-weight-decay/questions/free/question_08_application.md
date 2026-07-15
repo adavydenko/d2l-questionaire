@@ -25,13 +25,15 @@ optimizer = torch.optim.SGD(model.parameters(),
 loss = torch.mean((y_pred - y_true)**2)
 ```
 
-Answer the following questions:
+**Answer all three parts below:**
 
 **Part A**: What is the relationship between `lambda_reg` in Approach A and `weight_decay` in Approach B?
 
 **Part B**: Which approach would you choose for a production system and why?
 
 **Part C**: When might you prefer Approach A over Approach B?
+
+*(This question has three required parts: A, B, and C. All three must be answered.)*
 
 ## Correct Answers
 

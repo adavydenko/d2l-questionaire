@@ -25,11 +25,9 @@ from torch.utils.data import DataLoader, TensorDataset
 
 class LinearRegression(nn.Module):
     def __init__(self, input_dim):
-        # Bug 1: Missing super().__init__()
         self.linear = nn.Linear(input_dim, 1)
     
     def forward(self, x):
-        # Bug 2: Wrong tensor operation
         return torch.matmul(x, self.linear.weight) + self.linear.bias
 
 def train_model(model, X, y, epochs, learning_rate):
@@ -37,11 +35,9 @@ def train_model(model, X, y, epochs, learning_rate):
     criterion = nn.MSELoss()
     
     for epoch in range(epochs):
-        # Bug 3: No zero_grad()
         predictions = model(X)
         loss = criterion(predictions, y)
         
-        # Bug 4: Wrong order of operations
         optimizer.step()
         loss.backward()
         
@@ -49,13 +45,10 @@ def train_model(model, X, y, epochs, learning_rate):
             print(f"Epoch {epoch}, Loss: {loss.item()}")
 
 def evaluate_model(model, X, y):
-    # Bug 5: Model not in eval mode
     predictions = model(X)
     
-    # Bug 6: Gradients not disabled
     mse = nn.MSELoss()(predictions, y)
     
-    # Bug 7: Wrong R² calculation
     r_squared = 1 - torch.sum((y - predictions)**2) / torch.sum(y**2)
     
     return mse.item(), r_squared.item()
@@ -65,14 +58,12 @@ torch.manual_seed(42)
 X = torch.randn(100, 1)
 y = 3 * X + 2 + 0.1 * torch.randn(100, 1)
 
-# Bug 8: Incorrect tensor shapes
-X = X.squeeze()  # This makes X 1D instead of 2D
-y = y.squeeze()  # This makes y 1D instead of 2D
+X = X.squeeze()
+y = y.squeeze()
 
 # Initialize and train model
 model = LinearRegression(1)
 
-# Bug 9: Missing data preprocessing
 train_model(model, X, y, epochs=100, learning_rate=0.01)
 
 # Evaluate

@@ -15,10 +15,11 @@ Test ability to conduct practical experiments with dropout, analyze its effects,
 ### Part A: Dropout Effect Analysis (6 minutes)
 Write a Python script that demonstrates the statistical properties of dropout. Your code should:
 
-1. Create a simple network layer simulation
-2. Apply dropout with different probabilities
-3. Analyze the effect on activation statistics
-4. Visualize the results
+1. Create a tensor of shape `(1000, 100)` representing layer activations (use `torch.manual_seed(42)`).
+2. Apply **inverted (rescaled) dropout** with dropout probabilities `p ∈ [0.1, 0.3, 0.5, 0.7, 0.9]`; also include the baseline `p=0.0`.
+3. For each `p`, compute and report: **mean**, **variance**, and **zero fraction** of the resulting tensor.
+4. Produce one histogram per probability value (six subplots total, arranged in a 2×3 grid) showing the activation distribution after dropout.
+5. Your answer must confirm two key properties: (a) the **mean is preserved** (approximately constant across all `p`) and (b) the **variance increases** with higher `p`.
 
 ```python
 import torch
@@ -27,28 +28,37 @@ import matplotlib.pyplot as plt
 
 def analyze_dropout_effects():
     """
-    Analyze how dropout affects activation statistics
+    Analyze how dropout affects activation statistics.
+    Must return a dict keyed by p with sub-keys: mean, variance, zero_fraction.
     """
     # TODO: Implement this function
-    # 1. Create a tensor representing layer activations
-    # 2. Apply dropout with different probabilities [0.1, 0.3, 0.5, 0.7]
-    # 3. Calculate mean, variance, and distribution shape for each
-    # 4. Return statistics for analysis
+    # 1. Create a (1000, 100) tensor with torch.manual_seed(42)
+    # 2. Apply inverted dropout at p in [0.0, 0.1, 0.3, 0.5, 0.7, 0.9]
+    # 3. For each p compute mean, variance, zero_fraction
+    # 4. Return the statistics dict
     pass
 
 def visualize_dropout_distribution():
     """
-    Visualize how dropout changes activation distributions
+    Visualize how dropout changes activation distributions.
+    Must produce one histogram per p value and display mean/variance in the title.
     """
-    # TODO: Create histograms showing activation distributions
-    # with and without dropout
+    # TODO: Call analyze_dropout_effects() and plot one histogram per p value
     pass
 ```
 
 ### Part B: Adaptive Dropout Implementation (9 minutes)
-Implement an adaptive dropout layer that adjusts its dropout probability based on the training progress and validation performance.
+Implement an adaptive dropout layer that adjusts its dropout probability based on the validation loss trend. Requirements:
+
+- `__init__` must store `current_p`, `min_p`, and `max_p`.
+- `update_dropout_rate(validation_loss_history)` receives the **full list of validation losses seen so far**. Use the **last three values** (or fewer if not yet available) to detect a trend: if the loss is **rising** (last value > first of the three), **increase** `current_p` by a fixed `step=0.05`; if the loss is **falling**, **decrease** `current_p` by `step=0.05`. Clamp `current_p` to `[min_p, max_p]` after each update.
+- `forward(x)` must apply inverted dropout at `current_p` during training and return `x` unchanged during inference.
 
 ```python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
 class AdaptiveDropout(nn.Module):
     def __init__(self, initial_p=0.5, min_p=0.1, max_p=0.8):
         super().__init__()
@@ -57,18 +67,21 @@ class AdaptiveDropout(nn.Module):
     
     def update_dropout_rate(self, validation_loss_history):
         """
-        Update dropout probability based on validation performance
-        
+        Update dropout probability based on validation loss trend.
+
         Args:
-            validation_loss_history: List of recent validation losses
+            validation_loss_history: List of all validation losses seen so far.
+        Overfitting criterion: loss is rising over the last 3 values
+            (validation_loss_history[-1] > validation_loss_history[-3]).
+        Underfitting criterion: loss is falling over the last 3 values.
+        Step size for each update: 0.05. Always clamp to [min_p, max_p].
         """
-        # TODO: Implement adaptive logic
-        # Increase dropout if overfitting detected
-        # Decrease dropout if underfitting detected
+        # TODO: Implement adaptive logic using last-3-values trend
         pass
     
     def forward(self, x):
-        # TODO: Apply dropout with current probability
+        # TODO: Apply inverted dropout at current_p during training;
+        # return x unchanged during inference.
         pass
 
 # Usage example:
@@ -80,9 +93,10 @@ def test_adaptive_dropout():
     
     # Simulate training with changing validation loss
     val_losses = [1.0, 0.8, 0.7, 0.75, 0.8, 0.85]  # Overfitting pattern
-    
+    history = []
     for loss in val_losses:
-        adaptive_layer.update_dropout_rate([loss])
+        history.append(loss)
+        adaptive_layer.update_dropout_rate(history)
         print(f"Val Loss: {loss:.2f}, Dropout Rate: {adaptive_layer.current_p:.3f}")
 ```
 

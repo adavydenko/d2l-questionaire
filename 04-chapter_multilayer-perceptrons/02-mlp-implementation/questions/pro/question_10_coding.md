@@ -13,7 +13,7 @@
 **Scenario:** A student has attempted to implement the Fashion-MNIST MLP from scratch using PyTorch, following the chapter guidelines. However, their code contains several bugs that prevent it from working correctly. 
 
 **Your Task:** 
-1. **Identify** at least 4 bugs in the code below
+1. **Identify** the 4 bugs in the code below
 2. **Fix** the bugs and provide the corrected code
 3. **Explain** why each bug would cause problems and how your fix addresses it
 
@@ -28,28 +28,23 @@ from torchvision import datasets, transforms
 class MLP(nn.Module):
     def __init__(self, input_size, hidden_size, output_size):
         super(MLP, self).__init__()
-        # Bug 1: Incorrect parameter initialization
         self.W1 = torch.randn(input_size, hidden_size) * 0.1
         self.b1 = torch.randn(hidden_size) * 0.1
         self.W2 = torch.randn(hidden_size, output_size) * 0.1
         self.b2 = torch.randn(output_size) * 0.1
     
     def forward(self, x):
-        # Bug 2: Missing data preprocessing
         h1 = torch.matmul(x, self.W1) + self.b1
-        # Bug 3: Missing activation function
         output = torch.matmul(h1, self.W2) + self.b2
         return output
 
 # Training setup
 def train_model():
-    # Bug 4: Incorrect dataset setup
     transform = transforms.Compose([transforms.ToTensor()])
     train_dataset = datasets.FashionMNIST(root='./data', train=True, 
                                          download=True, transform=transform)
     train_loader = DataLoader(train_dataset, batch_size=256, shuffle=True)
     
-    # Bug 5: Model instantiation error
     model = MLP(28*28, 256, 10)
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
@@ -116,26 +111,25 @@ output = torch.matmul(h1_activated, self.W2) + self.b2
 **Problem:** Without activation, the network is equivalent to a single linear layer
 **Impact:** Severely limited representational capacity
 
-**Bug 4: Missing Model Registration with Optimizer**
+**Bug 4: Incorrect Initialization Values (wrong std for weights; random instead of zero biases)**
 ```python
-# BUGGY - Optimizer can't find model parameters
-model = MLP(28*28, 256, 10)
-optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+# BUGGY - Weight std is 0.1 instead of the chapter-specified 0.01;
+#         biases are random (randn * 0.1) instead of zeros
+self.W1 = torch.randn(input_size, hidden_size) * 0.1   # std should be 0.01
+self.b1 = torch.randn(hidden_size) * 0.1               # should be zeros
+self.W2 = torch.randn(hidden_size, output_size) * 0.1  # std should be 0.01
+self.b2 = torch.randn(output_size) * 0.1               # should be zeros
 
-# ISSUE: This actually works, but the real bug is in parameter initialization
-# The optimizer.step() won't update anything because parameters aren't nn.Parameter
-```
-
-**Bug 5: Incorrect Bias Initialization**
-```python
-# BUGGY - Biases should be initialized to zero, not random values
-self.b1 = torch.randn(hidden_size) * 0.1
-self.b2 = torch.randn(output_size) * 0.1
-
-# FIXED - Initialize biases to zero as per chapter specifications
+# FIXED - Weight std=0.01 and zero-initialized biases as per chapter specifications
+self.W1 = nn.Parameter(torch.randn(input_size, hidden_size) * 0.01)
 self.b1 = nn.Parameter(torch.zeros(hidden_size))
+self.W2 = nn.Parameter(torch.randn(hidden_size, output_size) * 0.01)
 self.b2 = nn.Parameter(torch.zeros(output_size))
 ```
+**Problem:** The chapter specifies `sigma=0.01` for weight initialization and `zeros` for biases. Using `std=0.1` can cause unstable training (activations blow up), and random biases introduce unnecessary asymmetry at initialization.
+**Impact:** Slower or unstable convergence; results will not match the chapter's expected accuracy baseline.
+
+Note: Bug 1 (missing `nn.Parameter`) and Bug 4 (wrong initialization values) both appear in the `__init__` block. They are distinct issues: Bug 1 prevents gradients from being tracked at all; Bug 4 concerns the numerical values used even when parameters are correctly registered.
 
 ### Complete Corrected Code:
 
@@ -148,7 +142,7 @@ from torchvision import datasets, transforms
 class MLP(nn.Module):
     def __init__(self, input_size, hidden_size, output_size):
         super(MLP, self).__init__()
-        # FIX 1 & 5: Proper parameter initialization with nn.Parameter
+        # FIX 1 & 4: Proper parameter initialization with nn.Parameter
         # Weights: normal distribution with std=0.01, Biases: zeros
         self.W1 = nn.Parameter(torch.randn(input_size, hidden_size) * 0.01)
         self.b1 = nn.Parameter(torch.zeros(hidden_size))
@@ -170,7 +164,6 @@ class MLP(nn.Module):
         return output
 
 def train_model():
-    # Dataset setup (this was actually correct)
     transform = transforms.Compose([transforms.ToTensor()])
     train_dataset = datasets.FashionMNIST(root='./data', train=True, 
                                          download=True, transform=transform)

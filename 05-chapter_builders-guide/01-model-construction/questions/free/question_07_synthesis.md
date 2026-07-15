@@ -5,7 +5,9 @@
 - **Type**: Comparative Analysis Essay
 - **Difficulty Level**: Hard
 - **Learning Objective**: Test deep understanding of framework differences and ability to synthesize design principles
-- **Estimated Time**: 15 minutes
+- **Estimated Time**: 45 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (cross-framework API knowledge for JAX/Flax, TensorFlow/Keras, and MXNet; framework-agnostic abstraction design). Intended as bonus/project work rather than a timed exam item.
 
 ## Question
 

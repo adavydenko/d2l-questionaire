@@ -137,7 +137,10 @@ def reconstruct_similarity_matrix(X: torch.Tensor,
     
     # Fill matrix from chunks
     for row_indices, col_indices, similarities in chunked_cosine_similarity(X, chunk_size, device):
-        # Extract the ranges
+        # Extract the ranges.
+        # row_indices has shape (chunk_size_i, chunk_size_j) with each row filled with
+        # the same row index; col_indices has each column filled with the same column index.
+        # Use the first/last corners to recover the contiguous ranges.
         min_row, max_row = row_indices[0, 0].item(), row_indices[-1, 0].item() + 1
         min_col, max_col = col_indices[0, 0].item(), col_indices[0, -1].item() + 1
         
@@ -218,8 +221,8 @@ def test_chunked_cosine_similarity():
     
     # Reference implementation (naive but correct)
     def reference_cosine_similarity(X):
-        # Normalize vectors
-        X_norm = X / torch.norm(X, dim=1, keepdim=True)
+        # Normalize vectors (add epsilon for numerical stability, consistent with main implementation)
+        X_norm = X / (torch.norm(X, dim=1, keepdim=True) + 1e-8)
         return torch.matmul(X_norm, X_norm.T)
     
     # Compare results

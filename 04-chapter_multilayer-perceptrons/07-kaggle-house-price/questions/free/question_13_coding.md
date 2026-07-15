@@ -2,6 +2,11 @@
 
 ## Difficulty Level: Medium-Hard (Coding)
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (stratified/temporal cross-validation, ensemble uncertainty quantification, scipy.stats, matplotlib subplots). Intended as a take-home project or bonus assignment rather than a timed exam item.
+
+## Estimated Time to Answer
+90-120 minutes (take-home / bonus)
+
 ## Learning Objective
 Test advanced coding skills in implementing custom cross-validation strategies and ensemble methods for the house price prediction problem.
 
@@ -325,7 +330,7 @@ class AdvancedKFold:
         # Calculate summary statistics
         avg_scores = {}
         for metric in ['mse', 'mae', 'r2']:
-            scores = [fold['mse'] for fold in results['fold_scores']]
+            scores = [fold[metric] for fold in results['fold_scores']]
             avg_scores[metric] = {
                 'mean': np.mean(scores),
                 'std': np.std(scores),
@@ -540,9 +545,6 @@ This advanced implementation addresses several limitations of the basic cross-va
 - Uncertainty quantification for risk assessment
 - Model performance tracking across folds
 - Robust error handling for edge cases
-
-## Estimated Time to Answer
-40-45 minutes
 
 ## Related Concepts/Topics
 - Advanced cross-validation strategies

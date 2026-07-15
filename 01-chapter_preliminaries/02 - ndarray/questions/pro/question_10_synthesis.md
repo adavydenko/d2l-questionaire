@@ -14,7 +14,7 @@ You are leading a team that needs to choose between PyTorch, MXNet, JAX, and Ten
 - Memory-constrained environments
 - Requirement for reproducible results
 
-Based on the tensor/ndarray implementations and design philosophies you've learned, write a comprehensive analysis addressing:
+Based on the tensor/ndarray implementations and design philosophies you've learned, write a comprehensive analysis addressing the five points below. A solid answer requires roughly 1-2 pages (300-500 words); you do not need to match the length of the grading key.
 
 1. **Mutability Trade-offs:** Analyze how each framework's approach to tensor mutability (PyTorch/MXNet mutable, JAX immutable, TensorFlow Variables) impacts memory management, debugging, and gradient computation for your use case.
 

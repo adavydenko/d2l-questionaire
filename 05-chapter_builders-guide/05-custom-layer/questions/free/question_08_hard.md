@@ -8,12 +8,12 @@
 
 Design a sophisticated custom layer called "AdaptiveWeightedSum" that meets the following requirements:
 
-1. **Input:** Takes multiple input tensors of the same shape (variable number, minimum 2)
+1. **Input:** Takes multiple input tensors of the same shape. Fix a maximum number of inputs `max_inputs` at construction time; the `forward` method accepts a Python list of between 2 and `max_inputs` tensors.
 2. **Functionality:** Computes a weighted sum of all inputs where weights are learned parameters
 3. **Constraints:** 
    - Weights must sum to 1 (probability constraint)
    - Weights must be non-negative
-   - Include a temperature parameter to control the "sharpness" of the weighting
+   - Include a temperature parameter to control the "sharpness" of the weighting. Treat temperature as a **learnable** `nn.Parameter` (not a fixed hyperparameter); clamp it to a minimum of 0.1 during the forward pass to keep it numerically stable.
 
 **Your design should address:**
 1. How would you ensure the probability constraints on weights?
@@ -55,12 +55,22 @@ class AdaptiveWeightedSum(nn.Module):
         return sum(w * inp for w, inp in zip(weights, inputs))
 ```
 
-B) **Dynamic registration approach:**
+B) **ParameterList approach** (when the exact number of inputs is known at init but varies across instances):
 ```python
-def forward(self, inputs):
-    if not hasattr(self, 'raw_weights') or self.raw_weights.size(0) != len(inputs):
-        self.raw_weights = nn.Parameter(torch.randn(len(inputs)))
+class AdaptiveWeightedSum(nn.Module):
+    def __init__(self, n_inputs, temperature=1.0):
+        super().__init__()
+        self.raw_weights = nn.ParameterList(
+            [nn.Parameter(torch.randn(1)) for _ in range(n_inputs)]
+        )
+        self.temperature = nn.Parameter(torch.tensor(temperature))
+
+    def forward(self, inputs):
+        raw = torch.cat(list(self.raw_weights))
+        weights = F.softmax(raw / torch.clamp(self.temperature, min=0.1), dim=0)
+        return sum(w * inp for w, inp in zip(weights, inputs))
 ```
+Note: PyTorch does not support registering new `nn.Parameter` objects inside `forward()`. Parameters assigned to plain attributes during the forward pass are not tracked by the module's parameter registry, do not appear in `module.parameters()`, are not moved with `.to()`, and are not saved in `state_dict()`. Use `nn.ParameterList` or fix `n_inputs` at construction time instead.
 
 ### 3. Potential Applications
 
@@ -111,10 +121,10 @@ class AdaptiveWeightedSum(nn.Module):
         raw_weights = self.raw_weights[:n_inputs]
         weights = F.softmax(raw_weights / torch.clamp(self.temperature, min=0.1), dim=0)
         
-        # Compute weighted sum
-        weighted_sum = torch.zeros_like(inputs[0])
-        for i, inp in enumerate(inputs):
-            weighted_sum += weights[i] * inp
+        # Compute weighted sum (vectorized)
+        # Stack inputs: shape (n_inputs, *input_shape), scale each by its weight, sum over dim 0
+        stacked = torch.stack(inputs)  # (n_inputs, *input_shape)
+        weighted_sum = (weights.view(n_inputs, *([1] * inputs[0].dim())) * stacked).sum(0)
         
         return weighted_sum, weights  # Return weights for interpretability
 ```

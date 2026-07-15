@@ -1,6 +1,5 @@
 # Parameters - Question 1
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -14,7 +13,7 @@
 **Estimated Time**: 5 minutes  
 
 **Question Text**:
-In PyTorch, what is the key difference between `model.parameters()` and `model.named_parameters()`?
+In PyTorch, what is the key difference between `model.parameters()` and `model.named_parameters()`? Select the single best answer from options A–D below.
 
 **Answer Options**:
 A) `parameters()` returns only weights, while `named_parameters()` returns only biases

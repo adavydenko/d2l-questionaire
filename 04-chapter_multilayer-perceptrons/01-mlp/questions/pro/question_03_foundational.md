@@ -8,7 +8,7 @@
 - **Estimated Time:** 4 minutes
 
 ## Question Text
-**True or False:** Linear models assume a monotonic relationship between input features and output predictions.
+**True or False:** In a linear model, the relationship between any single input feature and the output prediction is monotonic — that is, holding all other features fixed, increasing that feature will always cause the output to either consistently increase or consistently decrease (never reverse direction).
 
 **Explain your answer in 2-3 sentences.**
 
@@ -17,7 +17,7 @@
 
 ## Detailed Explanation
 
-**True.** Linear models assume monotonic relationships, meaning that as an input feature increases, the output prediction must consistently either increase or decrease (based on the weight's sign). This assumption fails for many real-world scenarios where optimal values exist in the middle range, such as body temperature for health prediction or income levels for loan default risk.
+**True.** In a linear model each feature has a fixed weight, so holding all other features constant, increasing one feature causes the output to move in exactly one direction (up if the weight is positive, down if negative) without ever reversing — this is the per-feature monotonicity constraint. This assumption fails for many real-world scenarios where a single feature has an optimal value in the middle of its range, such as body temperature for health prediction or income levels for loan default risk.
 
 **Why this is a limitation:**
 - **U-shaped relationships:** Cannot model scenarios where both very low and very high values of a feature lead to poor outcomes

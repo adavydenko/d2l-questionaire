@@ -13,7 +13,7 @@ You are implementing an MLP for a new image classification task with the followi
 
 **Part A:** Calculate the total number of parameters (weights + biases) needed for this MLP.
 
-**Part B:** The chapter mentions that "layer widths are chosen to be divisible by larger powers of 2" for computational efficiency. Explain why this is the case and suggest an alternative hidden layer size that would be more computationally efficient than 512.
+**Part B:** The chapter mentions that "layer widths are chosen to be divisible by larger powers of 2" for computational efficiency. Explain why this is the case. Then, suppose the original design had used a hidden layer size of **400** instead of 512. Would you recommend changing it to a nearby power of 2, and if so, which one? Justify your choice.
 
 ## Correct Answer:
 
@@ -37,10 +37,11 @@ You are implementing an MLP for a new image classification task with the followi
 3. **Vectorization:** SIMD (Single Instruction, Multiple Data) operations work better with aligned data
 4. **Hardware optimization:** GPU warps and memory coalescing work optimally with power-of-2 dimensions
 
-**Alternative hidden layer size:** 
-- Current: 512 (already a power of 2, actually efficient)
-- If 512 wasn't efficient: **1024** (next power of 2 up) or **256** (power of 2 down)
-- Note: 512 = 2^9, so it's already optimally sized
+**Recommendation for a hidden size of 400:**
+- 400 is not a power of 2 (the nearest powers of 2 are 256 = 2^8 and 512 = 2^9)
+- Changing from 400 → **512** is the recommended adjustment: it is only 28% larger and gains the alignment benefits above without a major capacity reduction
+- Changing from 400 → 256 would reduce model capacity by 36%, which may hurt accuracy more than alignment gains are worth
+- Conclusion: yes, replace 400 with 512 for better hardware efficiency at modest parameter cost
 
 ## Extended Analysis:
 **Memory considerations:** With ~1.58M parameters using float32 (4 bytes each), the model requires approximately 6.3 MB just for parameters, not including activations and gradients.

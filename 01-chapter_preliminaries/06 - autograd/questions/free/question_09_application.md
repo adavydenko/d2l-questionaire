@@ -25,8 +25,9 @@ y = x * x
 import jax.numpy as jnp
 from jax import grad
 x = jnp.array([1.0, 2.0, 3.0, 4.0])
-# Missing: Define differentiable function
-# Missing: Apply grad transformation
+# Missing: Define a *scalar-valued* differentiable function over x
+#          (JAX's grad requires a scalar output; reduce x*x to a scalar first)
+# Missing: Apply grad transformation and call it on x
 ```
 
 **Part B:** Explain the key philosophical differences between PyTorch's and JAX's approaches to automatic differentiation.

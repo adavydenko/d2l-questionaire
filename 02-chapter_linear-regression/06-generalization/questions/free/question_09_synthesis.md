@@ -19,7 +19,7 @@ Consider a polynomial regression problem where you fit polynomials of different 
 
 2. **Variance Analysis:** Rank the polynomial degrees from lowest to highest expected variance. Justify using the relationship between model complexity and parameter count.
 
-3. **Sample Complexity:** If you want the degree-5 polynomial to achieve similar generalization error to the degree-2 polynomial, approximately how much more training data would you need? Use the general principle that sample complexity scales with model complexity.
+3. **Sample Complexity:** If you want the degree-5 polynomial to achieve similar generalization error to the degree-2 polynomial, approximately how much more training data would you need? Use the approximation that variance scales as $O(p/n)$ where $p$ is the number of parameters and $n$ is the number of training examples. Express your answer as a multiplicative factor (e.g., "about $k$ times more data") and show the calculation.
 
 4. **Optimal Degree:** For small sample sizes ($n = 50$), predict which degree will have the lowest generalization error and explain your reasoning using bias-variance decomposition.
 
@@ -56,21 +56,20 @@ $$\text{Variance} = E[(\hat{f}_d(x) - E[\hat{f}_d(x)])^2]$$
 
 ### 3. Sample Complexity Analysis:
 
-**Approximate Answer:** ~3-4 times more data needed
+**Answer:** Exactly 2 times more data needed
 
 **Reasoning:**
-- **Parameter ratio:** Degree-5 has 6 parameters vs degree-2's 3 parameters (2× more)
-- **General rule:** Sample complexity often scales superlinearly with parameters
-- **Conservative estimate:** $n_{\text{degree-5}} \approx 3-4 \times n_{\text{degree-2}}$
+Since both degree-2 and degree-5 polynomials have zero bias (they both include the true quadratic), achieving similar generalization error requires matching their variances.
 
-**Mathematical Framework:**
-For similar generalization error, we need:
-$$\text{Bias}^2 + \text{Variance} + \text{Noise} \approx \text{constant}$$
+Using the $O(p/n)$ scaling rule:
+$$\text{Variance}_d \approx C \cdot \frac{p_d}{n_d}$$
 
-Since both have zero bias, we need similar variance:
-$$\text{Variance}_{\text{degree-5}}(n_5) \approx \text{Variance}_{\text{degree-2}}(n_2)$$
+Setting $\text{Variance}_{\text{degree-5}}(n_5) = \text{Variance}_{\text{degree-2}}(n_2)$:
+$$\frac{p_5}{n_5} = \frac{p_2}{n_2}$$
 
-Variance typically scales as $O(p/n)$ where $p$ is parameter count.
+$$n_5 = n_2 \cdot \frac{p_5}{p_2} = n_2 \cdot \frac{6}{3} = 2\,n_2$$
+
+**Conclusion:** Under the $O(p/n)$ variance approximation, the degree-5 polynomial requires **twice as much training data** as the degree-2 polynomial to achieve the same generalization error.
 
 ### 4. Optimal Degree for n=50:
 

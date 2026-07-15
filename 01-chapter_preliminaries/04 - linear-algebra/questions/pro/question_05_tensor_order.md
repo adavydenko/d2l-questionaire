@@ -3,14 +3,14 @@
 ## Question Details
 - **Question Number**: 5
 - **Difficulty Level**: Easy
-- **Question Type**: Multiple Choice with Multiple Answers
+- **Question Type**: Multiple Choice
 - **Learning Objective**: Test understanding of tensor orders and their corresponding mathematical objects
 - **Estimated Time**: 3 minutes
 - **Related Concepts**: Tensors, tensor order, scalars, vectors, matrices, dimensionality
 
 ## Question
 
-Match each mathematical object with its correct tensor order (select all that apply):
+Match each mathematical object with its correct tensor order. Select the option where all mappings are correct:
 
 1. Scalar (single number like 42)
 2. Vector with 10 elements  

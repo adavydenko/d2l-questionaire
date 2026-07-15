@@ -4,7 +4,9 @@
 - **Question Type**: Complex Scenario / Design Problem
 - **Difficulty Level**: Hard (Synthesis & Analysis)
 - **Learning Objective**: Students will integrate knowledge from multiple frameworks to solve complex interoperability problems and evaluate design decisions
-- **Estimated Time**: 25 minutes
+- **Estimated Time**: 45 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (JAX and TensorFlow autograd internals, DLPack cross-framework tensor protocols, multi-framework system design). Intended as bonus/project work rather than a timed exam item.
 
 ## Question
 
@@ -60,23 +62,43 @@ class MultiFrameworkAutograd:
 
 #### **Tensor Conversion Protocol**
 ```python
-def convert_tensor(tensor, source_framework, target_framework):
+import torch
+import numpy as np
+import jax.numpy as jnp
+import tensorflow as tf
+
+def convert_tensor(self, tensor, source_framework, target_framework):
     """Unified tensor conversion with gradient preservation"""
     conversion_key = (id(tensor), source_framework, target_framework)
-    
+
     if conversion_key in self.conversion_cache:
         return self.conversion_cache[conversion_key]
-    
+
     if source_framework == "pytorch" and target_framework == "jax":
         # PyTorch -> JAX: detach, convert to numpy, then JAX array
         numpy_array = tensor.detach().cpu().numpy()
-        jax_array = jnp.array(numpy_array)
-        
+        converted_tensor = jnp.array(numpy_array)
+
     elif source_framework == "jax" and target_framework == "tensorflow":
         # JAX -> TensorFlow: convert via numpy
         numpy_array = np.array(tensor)
-        tf_tensor = tf.convert_to_tensor(numpy_array)
-        
+        converted_tensor = tf.convert_to_tensor(numpy_array)
+
+    elif source_framework == "jax" and target_framework == "pytorch":
+        # JAX -> PyTorch: convert via numpy
+        numpy_array = np.array(tensor)
+        converted_tensor = torch.from_numpy(numpy_array)
+
+    elif source_framework == "tensorflow" and target_framework == "pytorch":
+        # TensorFlow -> PyTorch: convert via numpy
+        numpy_array = tensor.numpy()
+        converted_tensor = torch.from_numpy(numpy_array)
+
+    else:
+        raise ValueError(
+            f"Unsupported conversion: {source_framework} -> {target_framework}"
+        )
+
     # Cache conversion for efficiency
     self.conversion_cache[conversion_key] = converted_tensor
     return converted_tensor
@@ -84,37 +106,52 @@ def convert_tensor(tensor, source_framework, target_framework):
 
 #### **Gradient Flow Management**
 ```python
+import torch
+import tensorflow as tf
+
 class CrossFrameworkGradient:
     def forward_pass(self, input_data):
         # Component A (PyTorch)
         pytorch_output = self.pytorch_model(input_data)
-        
+
         # Convert PyTorch -> JAX
         jax_input = self.convert_tensor(pytorch_output, "pytorch", "jax")
-        
+
         # Component B (JAX)
         jax_output = self.jax_optimizer(jax_input)
-        
+
         # Convert JAX -> TensorFlow
         tf_input = self.convert_tensor(jax_output, "jax", "tensorflow")
-        
+
         # Component C (TensorFlow)
         tf_output = self.tf_nlp_model(tf_input)
-        
+
         return tf_output
-    
+
     def backward_pass(self, loss):
         # TensorFlow gradients
         with tf.GradientTape() as tape:
             tf_grads = tape.gradient(loss, self.tf_params)
-        
+
         # Convert and propagate to JAX
         jax_grads = self.convert_gradients(tf_grads, "tensorflow", "jax")
         jax_grads = self.apply_jax_chain_rule(jax_grads)
-        
+
         # Convert and propagate to PyTorch
         pytorch_grads = self.convert_gradients(jax_grads, "jax", "pytorch")
         self.apply_pytorch_gradients(pytorch_grads)
+
+    def convert_gradients(self, grads, source_framework, target_framework):
+        """Convert gradient tensors between frameworks (same protocol as tensors)."""
+        raise NotImplementedError("Subclasses must implement convert_gradients")
+
+    def apply_jax_chain_rule(self, jax_grads):
+        """Apply JAX-side chain rule corrections before passing gradients upstream."""
+        raise NotImplementedError("Subclasses must implement apply_jax_chain_rule")
+
+    def apply_pytorch_gradients(self, pytorch_grads):
+        """Inject converted gradients into PyTorch parameters' .grad attributes."""
+        raise NotImplementedError("Subclasses must implement apply_pytorch_gradients")
 ```
 
 #### **Memory Optimization**
@@ -149,6 +186,9 @@ def verify_gradient_consistency(self, input_tensor, expected_grad):
 - Consider direct tensor memory sharing where frameworks support it (e.g., DLPack protocol)
 
 ```python
+import torch
+import logging
+
 def monitor_precision_loss(self, original, converted):
     precision_loss = torch.abs(original - converted).max()
     if precision_loss > self.precision_threshold:
@@ -190,6 +230,3 @@ def cleanup_conversion_cache(self):
 
 ## Reference Material
 Based on d2l.ai Chapter: Automatic Differentiation + Advanced Framework Integration Concepts
-
----
-*MiniMax Agent - Educational Content Creator*

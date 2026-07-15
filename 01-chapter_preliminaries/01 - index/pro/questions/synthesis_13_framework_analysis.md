@@ -30,14 +30,16 @@ You are consulting for two different organizations:
 - Significant budget but tight deadlines
 
 Both organizations are choosing between implementing their preliminary deep learning infrastructure using:
-- **Framework X**: Research-focused, high-level abstractions, extensive documentation
-- **Framework Y**: Production-focused, low-level control, performance-optimized
+- **Framework X — PyTorch** (Meta AI): Dynamic computation graph ("define-by-run"), Pythonic API, research-oriented ecosystem, large academic community, strong autograd debugging tools.
+- **Framework Y — TensorFlow 2 / Keras** (Google): Static and eager execution modes, production deployment tooling (TFLite, TF Serving, TFX pipelines), enterprise support via Google Cloud, Keras high-level API with performance-optimized back-end options.
+
+These characterisations reflect the state of both frameworks as of the D2L textbook edition used in this course. Students should draw on these stated properties rather than personal preference or anecdotal experience.
 
 ### Your Task:
 
 **Part A: Comparative Analysis (50% of response)**
 
-For **each of the 7 preliminary areas**, analyze how the choice between Framework X vs Framework Y would impact both organizations. Consider:
+For **each of the 7 preliminary areas**, analyze how the choice between **Framework X (PyTorch)** vs **Framework Y (TensorFlow/Keras)** would impact both organizations. Base your analysis on the framework characterisations provided above. Consider:
 
 1. **Data Manipulation (2.1)**: Memory management, tensor operations, debugging capabilities
 2. **Data Preprocessing (2.2)**: Built-in tools vs custom implementations, data pipeline flexibility
@@ -67,13 +69,13 @@ Analyze the broader implications:
 
 **Data Manipulation (2.1)**:
 
-*Framework X (Research-focused)*:
+*Framework X — PyTorch (Research-focused)*:
 - **Pros**: Intuitive tensor operations, excellent debugging tools, memory leak detection
 - **Cons**: May have performance overhead, less fine-grained memory control
 - **Academic Lab Impact**: Enables rapid experimentation, students can focus on research rather than low-level optimization
 - **Financial Services Impact**: Memory overhead could affect latency-critical applications
 
-*Framework Y (Production-focused)*:
+*Framework Y — TensorFlow/Keras (Production-focused)*:
 - **Pros**: Optimized memory management, zero-copy operations, predictable performance
 - **Cons**: Steeper learning curve, more verbose code, harder debugging
 - **Academic Lab Impact**: Longer development cycles, may hinder rapid prototyping
@@ -81,67 +83,67 @@ Analyze the broader implications:
 
 **Data Preprocessing (2.2)**:
 
-*Framework X*:
+*Framework X — PyTorch*:
 - **Academic**: Rich ecosystem of preprocessing tools, easy integration with research datasets
 - **Financial**: May lack specialized financial data preprocessing (time series, market data formats)
 
-*Framework Y*:
+*Framework Y — TensorFlow/Keras*:
 - **Academic**: May require custom implementations of common research preprocessing steps
 - **Financial**: Better control over data pipelines, custom financial data transformations
 
 **Linear Algebra (2.3)**:
 
-*Framework X*:
+*Framework X — PyTorch*:
 - **Academic**: High-level operations hide complexity, good for exploring new mathematical concepts
 - **Financial**: May not expose low-level optimizations needed for HFT algorithms
 
-*Framework Y*:
+*Framework Y — TensorFlow/Keras*:
 - **Academic**: Students may get lost in implementation details rather than focusing on research
 - **Financial**: Direct control over numerical precision, custom BLAS operations, hardware-specific optimizations
 
 **Calculus (2.4)**:
 
-*Framework X*:
+*Framework X — PyTorch*:
 - **Academic**: Wide variety of pre-implemented optimizers, easy to try different approaches
 - **Financial**: Limited control over optimization convergence criteria and custom loss functions
 
-*Framework Y*:
+*Framework Y — TensorFlow/Keras*:
 - **Academic**: May need to implement custom optimizers, adding development overhead
 - **Financial**: Can implement domain-specific optimization constraints (risk limits, regulatory constraints)
 
 **Automatic Differentiation (2.5)**:
 
-*Framework X*:
+*Framework X — PyTorch*:
 - **Academic**: Abstracts away complexity, excellent debugging tools for gradient issues
 - **Financial**: Gradient computation overhead may impact real-time performance
 
-*Framework Y*:
+*Framework Y — TensorFlow/Keras*:
 - **Academic**: Harder to debug gradient flow issues, steeper learning curve
 - **Financial**: More efficient gradient computation, better memory management during training
 
 **Probability and Statistics (2.6)**:
 
-*Framework X*:
+*Framework X — PyTorch*:
 - **Academic**: Rich statistical libraries, easy uncertainty quantification experiments
 - **Financial**: May not have specialized financial risk modeling distributions
 
-*Framework Y*:
+*Framework Y — TensorFlow/Keras*:
 - **Academic**: May need to implement custom probability distributions
 - **Financial**: Can implement proprietary risk models and custom sampling methods
 
 **Documentation (2.7)**:
 
-*Framework X*:
+*Framework X — PyTorch*:
 - **Academic**: Extensive tutorials, large research community, easy onboarding for students
 - **Financial**: May lack enterprise support, compliance documentation
 
-*Framework Y*:
+*Framework Y — TensorFlow/Keras*:
 - **Academic**: Steeper learning curve, smaller community, less educational resources
 - **Financial**: Enterprise support, compliance documentation, professional training
 
 ### Part B: Strategic Recommendations
 
-**Recommendation for Academic Research Lab: Framework X**
+**Recommendation for Academic Research Lab: Framework X — PyTorch**
 
 *Justification*:
 - **Critical Concepts**: Documentation (2.7) and Data Preprocessing (2.2) are most important for research
@@ -151,10 +153,10 @@ Analyze the broader implications:
 
 *Mitigation Strategies*:
 - Use profiling tools to identify performance bottlenecks when needed
-- Implement critical sections in Framework Y for production-ready research contributions
+- Implement critical sections in Framework Y (TensorFlow/Keras) for production-ready research contributions
 - Establish coding standards to prevent bad habits from carrying to production work
 
-**Recommendation for Financial Services: Framework Y**
+**Recommendation for Financial Services: Framework Y — TensorFlow/Keras**
 
 *Justification*:
 - **Critical Concepts**: Linear Algebra (2.3) and Automatic Differentiation (2.5) are performance-critical
@@ -165,7 +167,7 @@ Analyze the broader implications:
 *Mitigation Strategies*:
 - Invest in extensive developer training and internal documentation
 - Create internal high-level APIs wrapping common operations
-- Establish partnerships with Framework Y for enterprise support
+- Establish partnerships with Framework Y (TensorFlow/Keras/Google) for enterprise support
 - Gradual migration strategy to minimize disruption
 
 ### Part C: Critical Evaluation
@@ -188,8 +190,8 @@ Analyze the broader implications:
 - **Regulatory Changes**: New AI regulations may standardize certain implementation approaches
 
 **Alternative Considerations**:
-- **Multi-framework Strategy**: Use Framework X for research, Framework Y for production
-- **Migration Path**: Start with Framework X, migrate critical components to Framework Y
+- **Multi-framework Strategy**: Use Framework X (PyTorch) for research, Framework Y (TensorFlow/Keras) for production
+- **Migration Path**: Start with Framework X (PyTorch), migrate critical components to Framework Y (TensorFlow/Keras)
 - **Specialization**: Different teams use different frameworks based on their specific needs
 - **Vendor Lock-in**: Long-term costs of committing to proprietary vs open-source solutions
 
@@ -230,7 +232,5 @@ This question synthesizes:
 - **Communication**: Explaining complex technical trade-offs to diverse stakeholders
 - **Strategic Planning**: Considering long-term implications of foundational decisions
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Framework Analysis*

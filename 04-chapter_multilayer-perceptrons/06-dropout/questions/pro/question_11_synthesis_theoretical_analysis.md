@@ -5,7 +5,9 @@
 - **Question Type**: Essay/Theoretical Analysis
 - **Difficulty Level**: Hard
 - **Category**: Synthesis & Analysis (20%)
-- **Estimated Time**: 15-20 minutes
+- **Estimated Time**: 25-30 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (Tikhonov/Bishop regularization theory, ensemble learning theory, and deep network optimization dynamics). Intended as bonus/project work rather than a timed exam item.
 
 ## Learning Objective
 Test deep understanding of the theoretical foundations of dropout and ability to synthesize connections with mathematical regularization theory.

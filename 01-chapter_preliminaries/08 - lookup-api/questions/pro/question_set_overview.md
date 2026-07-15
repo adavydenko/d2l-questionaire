@@ -4,7 +4,6 @@
 **Target Audience:** 3rd year computer science students  
 **Chapter:** 2.7 Documentation (API Exploration Techniques)  
 **Total Questions:** 16 questions  
-**Created by:** MiniMax Agent  
 
 ---
 

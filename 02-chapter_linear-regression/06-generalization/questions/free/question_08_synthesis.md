@@ -95,26 +95,34 @@ For each approach, analyze:
 
 ### Final Recommendation:
 
-**Primary Choice: Approach 1 (Simple Linear Model + Feature Engineering)**
+**Acceptable primary choices: Approach 1 or Approach 3**
 
-**Justification:**
-- **Perfect alignment** with all four constraints
-- **Theoretical soundness** for small data regime
-- **Regulatory compliance** likely due to interpretability
-- **Risk minimization** appropriate for high-stakes application
+Either may be argued as the primary recommendation; the key distinction is which constraint the student weights most heavily:
 
-**Hybrid Strategy:**
-Combine Approach 1 with elements of Approach 3:
-- Use linear/logistic regression as base model
-- Apply nested cross-validation for robust performance estimates
-- Invest heavily in domain-expert feature engineering
+**If interpretability and high-stakes risk minimization are weighted highest → Approach 1**
+- **Perfect alignment** with interpretability and medical-regulatory requirements
+- **Theoretical soundness** for small data regime (low parameter count)
+- **Regulatory compliance** likely due to fully transparent model
+- Cross-validation should still be applied (hybrid with Approach 3 elements) for robust estimates
+
+**If the "robust performance estimates" constraint is weighted highest → Approach 3**
+- Aggressive cross-validation directly addresses the requirement for statistically reliable estimates
+- Moderate complexity avoids the worst overfitting risks of Approach 2 while being more expressive than Approach 1
+- Student must acknowledge the interpretability limitation and propose a mitigation (e.g., choosing an inherently interpretable moderate-complexity model such as regularized logistic regression or a shallow decision tree)
+
+**Full credit requires:** Correctly identifying Approach 2 as poorly suited (due to black-box nature, high sample complexity, and regulatory risk), providing a coherent justification for the chosen primary approach that addresses *all four* constraints, and proposing a hybrid or mitigation strategy for the primary approach's weaknesses.
+
+**Hybrid Strategy (applies to both primary choices):**
+- Use an interpretable base model (linear regression or regularized logistic regression) as the core
+- Apply nested cross-validation for robust, unbiased performance estimates
+- Invest in domain-expert feature engineering
 - Include confidence intervals and uncertainty quantification
+- Reserve 20% of data as a final hold-out test set (never touched until final evaluation)
 
 **Implementation Details:**
 - Use 10-fold CV with multiple repeats for stability
 - Apply statistical tests to validate generalization claims
 - Document all modeling decisions for regulatory review
-- Reserve 20% of data as final hold-out test (never touched until final evaluation)
 
 ## Related Concepts:
 - Sample complexity theory

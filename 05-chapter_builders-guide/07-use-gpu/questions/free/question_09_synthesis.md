@@ -29,7 +29,7 @@ Design a comprehensive GPU utilization strategy that addresses:
 5. **Fault Tolerance**: How would you handle GPU failures during long training runs?
 
 **Deliverables:**
-- Architecture diagram (describe in text)
+- System layout description: list each server (1-4), its two GPUs, and which model replica or role is assigned to each GPU (a simple numbered list or table is sufficient — no diagram software required)
 - Resource allocation strategy
 - Performance optimization plan
 - Risk mitigation approach

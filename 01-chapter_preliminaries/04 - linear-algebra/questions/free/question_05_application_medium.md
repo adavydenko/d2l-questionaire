@@ -18,7 +18,7 @@ So your tensor `temperature_data` has shape `(5, 30, 24)`.
 
 **Your tasks:**
 
-1. **Calculate the average daily temperature** for each city across all days. What operation would you use, and what would be the resulting tensor shape?
+1. **Calculate the overall mean temperature** for each city, averaged across all days and all hourly readings (i.e., collapse both the days axis and the hours axis). What operation would you use, and what would be the resulting tensor shape?
 
 2. **Find the maximum temperature recorded in each city** during the entire month. What operation and resulting shape?
 
@@ -26,13 +26,13 @@ So your tensor `temperature_data` has shape `(5, 30, 24)`.
 
 4. **Create a normalized version** where each city's temperatures are normalized by subtracting that city's mean temperature and dividing by its standard deviation. Explain the broadcasting behavior.
 
-5. **Calculate the city-to-city temperature correlation** by computing the dot product of daily average temperatures. What preprocessing is needed?
+5. **Calculate the city-to-city temperature covariance** by computing the dot product of daily average temperatures. What preprocessing is needed?
 
 ## Correct Answer
 
-### 1. Average Daily Temperature per City
+### 1. Overall Mean Temperature per City
 
-**Operation**: Sum over days (axis 1) and hours (axis 2), then divide by total measurements
+**Operation**: Mean over days (axis 1) and hours (axis 2), collapsing both axes to produce one scalar per city
 
 **Mathematical expression**: 
 ```python
@@ -43,7 +43,7 @@ daily_avg_per_city = temperature_data.sum(axis=[1, 2]) / (30 * 24)
 
 **Resulting shape**: `(5,)` - one average temperature per city
 
-**Interpretation**: Each element represents the overall average temperature for one city across the entire month.
+**Interpretation**: Each of the 5 scalar values represents the single overall mean temperature for one city, averaged across all 30 days and all 24 hourly readings (720 measurements per city).
 
 ### 2. Maximum Temperature per City
 
@@ -98,7 +98,7 @@ normalized_data = (temperature_data - city_means) / city_stds
 
 **Resulting interpretation**: Each city now has mean=0 and std=1, making cities comparable despite different climate conditions.
 
-### 5. City-to-City Temperature Correlation
+### 5. City-to-City Temperature Covariance
 
 **Preprocessing needed**:
 1. Calculate daily averages for each city: shape `(5, 30)`
@@ -113,14 +113,14 @@ daily_temps = temperature_data.mean(axis=2)  # Shape: (5, 30)
 # Step 2: Center the data
 centered_temps = daily_temps - daily_temps.mean(axis=1, keepdims=True)
 
-# Step 3: Correlation matrix via dot product
-correlation_matrix = centered_temps @ centered_temps.T / 29  # Shape: (5, 5)
-# Divide by (n-1) for sample correlation
+# Step 3: Sample covariance matrix via dot product
+covariance_matrix = centered_temps @ centered_temps.T / 29  # Shape: (5, 5)
+# Divide by (n-1) for unbiased sample covariance
 ```
 
-**Resulting shape**: `(5, 5)` - correlation matrix between all city pairs
+**Resulting shape**: `(5, 5)` - covariance matrix between all city pairs
 
-**Interpretation**: Element (i,j) shows how correlated city i and city j's daily average temperatures are.
+**Interpretation**: Element (i,j) shows the sample covariance between city i and city j's daily average temperatures. Diagonal entries are each city's sample variance.
 
 ## Detailed Explanation
 
@@ -129,7 +129,7 @@ correlation_matrix = centered_temps @ centered_temps.T / 29  # Shape: (5, 5)
 1. **Reduction with axis specification**: `mean(axis=[1, 2])` reduces along multiple axes
 2. **keepdims parameter**: Maintains tensor structure for broadcasting
 3. **Broadcasting**: Automatic expansion of smaller tensors
-4. **Matrix multiplication**: `@` operator for correlation computation
+4. **Matrix multiplication**: `@` operator for covariance computation
 
 ### Broadcasting Rules Demonstrated
 
@@ -156,6 +156,6 @@ These operations are common in:
 
 ## Related Concepts
 - **Data normalization**: Z-score, min-max scaling
-- **Statistical analysis**: Correlation, variance, aggregation
+- **Statistical analysis**: Covariance, correlation, variance, aggregation
 - **Dimensionality reduction**: PCA often uses similar operations
 - **Time series analysis**: Rolling windows, seasonal decomposition

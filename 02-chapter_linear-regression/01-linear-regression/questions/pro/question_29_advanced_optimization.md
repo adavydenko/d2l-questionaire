@@ -3,8 +3,10 @@
 **Question Type**: Advanced Coding Challenge  
 **Difficulty Level**: Hard  
 **Learning Objective**: Implement advanced optimization features including regularization, adaptive learning rates, and convergence monitoring  
-**Estimated Time**: 25 minutes  
+**Estimated Time**: 90+ minutes (bonus/project scope; this is a take-home or lab exercise, not a timed exam item)  
 **Related Concepts**: Regularization, Learning Rate Scheduling, Early Stopping, Cross-Validation, Advanced Optimization
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (full production ML framework implementation with gradient clipping, learning rate schedulers, k-fold cross-validation with per-fold model reinitialization, grid-search hyperparameter tuning, and comprehensive monitoring). Writing production-ready Python at this level requires knowledge of PyTorch internals, scikit-learn model selection APIs, and software engineering patterns not covered in the d2l linear regression chapter. Intended as bonus/project work rather than a timed exam item.
 
 ## Question:
 
@@ -136,7 +138,7 @@ class EarlyStopping:
         self.best_loss = float('inf')
         self.best_weights = None
         self.wait = 0
-        self.stopped_epoch = 0
+        self.stopped_epoch = False
     
     def __call__(self, val_loss: float, model: nn.Module) -> bool:
         """

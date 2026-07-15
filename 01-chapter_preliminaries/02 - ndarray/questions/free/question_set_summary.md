@@ -4,7 +4,6 @@
 **Level:** Intermediate (3rd year Computer Science)  
 **Material Covered:** [D2L Chapter 2.1 - Data Manipulation](https://d2l.ai/chapter_preliminaries/ndarray.html)  
 **Total Questions:** 16  
-**Author:** MiniMax Agent  
 
 ## Distribution Overview
 

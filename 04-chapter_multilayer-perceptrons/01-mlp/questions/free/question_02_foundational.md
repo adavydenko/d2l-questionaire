@@ -10,10 +10,12 @@ Complete the following statement:
 
 "Without activation functions, adding hidden layers to a neural network would be _______ because the composition of _______ transformations is still a _______ transformation."
 
-Options for blanks: {useless, linear, affine, nonlinear, beneficial, exponential}
+Options for blanks: {useless, affine, nonlinear, beneficial, exponential}
+
+> **Note:** An *affine* transformation is a linear transformation plus a bias term (e.g. **y = Wx + b**). Use the most precise term that applies: because each layer includes a bias, the correct term here is *affine*, not merely *linear*.
 
 ## Correct Answer
-"Without activation functions, adding hidden layers to a neural network would be **useless** because the composition of **affine** transformations is still a **affine** transformation."
+"Without activation functions, adding hidden layers to a neural network would be **useless** because the composition of **affine** transformations is still an **affine** transformation."
 
 ## Explanation
 

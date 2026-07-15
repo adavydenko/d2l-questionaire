@@ -8,7 +8,7 @@
 
 ## Question:
 
-What is the mathematical expression for the squared error loss function for a single example in linear regression?
+As defined in d2l.ai, which expression gives the squared error loss for a single training example i in linear regression? (d2l.ai includes a conventional scaling factor in its definition to simplify gradient computation.)
 
 A) l^(i)(w, b) = |ŷ^(i) - y^(i)|  
 B) l^(i)(w, b) = (ŷ^(i) - y^(i))^2  

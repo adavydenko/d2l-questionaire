@@ -47,7 +47,7 @@ print(result)
 - Testing with simple examples to verify behavior
 - Understanding parameter differences between frameworks (TensorFlow uses lists/tuples for shape)
 
-## **Reference:** Chapter 2.7 Documentation - API exploration techniques
+## **Reference:** d2l.ai Chapter 2 (Preliminaries) - Section "Documentation" (lookup-api): API exploration techniques
 
 ## **Estimated Time to Answer:** 8 minutes
 

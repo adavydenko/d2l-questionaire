@@ -19,15 +19,15 @@ Based on extensive experiments, the joint probability distribution is:
 
 | P(X, Y, Z) | Z=4GB | Z=6GB | Z=8GB |
 |------------|-------|-------|-------|
-| **X=0.7, Y=10** | 0.15 | 0.10 | 0.05 |
-| **X=0.7, Y=15** | 0.08 | 0.05 | 0.02 |
-| **X=0.7, Y=20** | 0.03 | 0.02 | 0.01 |
-| **X=0.8, Y=10** | 0.05 | 0.12 | 0.08 |
-| **X=0.8, Y=15** | 0.02 | 0.08 | 0.06 |
-| **X=0.8, Y=20** | 0.01 | 0.04 | 0.03 |
-| **X=0.9, Y=10** | 0.01 | 0.05 | 0.10 |
-| **X=0.9, Y=15** | 0.00 | 0.02 | 0.08 |
-| **X=0.9, Y=20** | 0.00 | 0.01 | 0.04 |
+| **X=0.7, Y=10** | 0.12 | 0.07 | 0.04 |
+| **X=0.7, Y=15** | 0.06 | 0.04 | 0.01 |
+| **X=0.7, Y=20** | 0.02 | 0.01 | 0.01 |
+| **X=0.8, Y=10** | 0.04 | 0.09 | 0.06 |
+| **X=0.8, Y=15** | 0.02 | 0.06 | 0.05 |
+| **X=0.8, Y=20** | 0.01 | 0.03 | 0.02 |
+| **X=0.9, Y=10** | 0.01 | 0.04 | 0.08 |
+| **X=0.9, Y=15** | 0.00 | 0.02 | 0.06 |
+| **X=0.9, Y=20** | 0.00 | 0.01 | 0.02 |
 
 **Part A (2 points):** Calculate P(X = 0.8) and P(Z = 6GB).
 
@@ -45,31 +45,31 @@ Based on extensive experiments, the joint probability distribution is:
 
 **P(X = 0.8):**
 Sum all joint probabilities where X = 0.8:
-P(X = 0.8) = 0.05 + 0.12 + 0.08 + 0.02 + 0.08 + 0.06 + 0.01 + 0.04 + 0.03 = 0.49
+P(X = 0.8) = 0.04 + 0.09 + 0.06 + 0.02 + 0.06 + 0.05 + 0.01 + 0.03 + 0.02 = 0.38
 
 **P(Z = 6GB):**
 Sum all joint probabilities where Z = 6GB:
-P(Z = 6GB) = 0.10 + 0.05 + 0.02 + 0.12 + 0.08 + 0.04 + 0.05 + 0.02 + 0.01 = 0.49
+P(Z = 6GB) = 0.07 + 0.04 + 0.01 + 0.09 + 0.06 + 0.03 + 0.04 + 0.02 + 0.01 = 0.37
 
 ### Part B: Conditional Probability and Interpretation
 
 **P(X = 0.9 | Z = 8GB):**
 First, calculate P(Z = 8GB):
-P(Z = 8GB) = 0.05 + 0.02 + 0.01 + 0.08 + 0.06 + 0.03 + 0.10 + 0.08 + 0.04 = 0.47
+P(Z = 8GB) = 0.04 + 0.01 + 0.01 + 0.06 + 0.05 + 0.02 + 0.08 + 0.06 + 0.02 = 0.35
 
 Next, calculate P(X = 0.9, Z = 8GB):
-P(X = 0.9, Z = 8GB) = 0.10 + 0.08 + 0.04 = 0.22
+P(X = 0.9, Z = 8GB) = 0.08 + 0.06 + 0.02 = 0.16
 
 Apply conditional probability:
-P(X = 0.9 | Z = 8GB) = P(X = 0.9, Z = 8GB) / P(Z = 8GB) = 0.22 / 0.47 ≈ 0.468
+P(X = 0.9 | Z = 8GB) = P(X = 0.9, Z = 8GB) / P(Z = 8GB) = 0.16 / 0.35 ≈ 0.457
 
 **Interpretation for Resource Allocation:**
-When 8GB GPU memory is available, there's a 46.8% chance of achieving 90% accuracy. This suggests that higher memory allocation significantly increases the probability of achieving top performance, making 8GB a strategic investment for teams prioritizing accuracy.
+When 8GB GPU memory is available, there's roughly a 45.7% chance of achieving 90% accuracy. This suggests that higher memory allocation significantly increases the probability of achieving top performance, making 8GB a strategic investment for teams prioritizing accuracy.
 
 ### Part C: Most Likely Configuration (Mode)
 
 **Examining all joint probabilities:**
-The highest probability is 0.15 for P(X = 0.7, Y = 10min, Z = 4GB)
+The highest probability is 0.12 for P(X = 0.7, Y = 10min, Z = 4GB)
 
 **Mode: Accuracy = 70%, Training time = 10 minutes, GPU memory = 4GB**
 
@@ -81,23 +81,23 @@ This represents the most resource-efficient configuration, though with lower acc
 
 **Step 1: Calculate P(X ≥ 0.8)**
 P(X ≥ 0.8) = P(X = 0.8) + P(X = 0.9)
-From Part A: P(X = 0.8) = 0.49
-P(X = 0.9) = 0.01 + 0.05 + 0.10 + 0.00 + 0.02 + 0.08 + 0.00 + 0.01 + 0.04 = 0.31
-P(X ≥ 0.8) = 0.49 + 0.31 = 0.80
+From Part A: P(X = 0.8) = 0.38
+P(X = 0.9) = 0.01 + 0.04 + 0.08 + 0.00 + 0.02 + 0.06 + 0.00 + 0.01 + 0.02 = 0.24
+P(X ≥ 0.8) = 0.38 + 0.24 = 0.62
 
 **Step 2: Calculate P(X ≥ 0.8, Z > 4GB)**
 Configurations where X ≥ 0.8 AND Z > 4GB:
-- (X=0.8, Z=6GB): 0.12 + 0.08 + 0.04 = 0.24
-- (X=0.8, Z=8GB): 0.08 + 0.06 + 0.03 = 0.17
-- (X=0.9, Z=6GB): 0.05 + 0.02 + 0.01 = 0.08
-- (X=0.9, Z=8GB): 0.10 + 0.08 + 0.04 = 0.22
+- (X=0.8, Z=6GB): 0.09 + 0.06 + 0.03 = 0.18
+- (X=0.8, Z=8GB): 0.06 + 0.05 + 0.02 = 0.13
+- (X=0.9, Z=6GB): 0.04 + 0.02 + 0.01 = 0.07
+- (X=0.9, Z=8GB): 0.08 + 0.06 + 0.02 = 0.16
 
-P(X ≥ 0.8, Z > 4GB) = 0.24 + 0.17 + 0.08 + 0.22 = 0.71
+P(X ≥ 0.8, Z > 4GB) = 0.18 + 0.13 + 0.07 + 0.16 = 0.54
 
 **Step 3: Apply conditional probability**
-P(Z > 4GB | X ≥ 0.8) = P(X ≥ 0.8, Z > 4GB) / P(X ≥ 0.8) = 0.71 / 0.80 = 0.8875
+P(Z > 4GB | X ≥ 0.8) = P(X ≥ 0.8, Z > 4GB) / P(X ≥ 0.8) = 0.54 / 0.62 ≈ 0.871
 
-**Answer: 88.75%**
+**Answer: 87.1%**
 
 ### Part E: Trade-off Analysis
 
@@ -109,7 +109,7 @@ P(Z > 4GB | X ≥ 0.8) = P(X ≥ 0.8, Z > 4GB) / P(X ≥ 0.8) = 0.71 / 0.80 = 0.
 
 3. **Diminishing Returns**: Moving from 70% to 80% accuracy requires moderate resource increases, but achieving 90% demands significant additional memory and time.
 
-4. **Resource Planning Insights**: Teams targeting high accuracy (≥80%) should expect to need more than 4GB memory 88.75% of the time.
+4. **Resource Planning Insights**: Teams targeting high accuracy (≥80%) should expect to need more than 4GB memory approximately 87.1% of the time.
 
 ## Detailed Explanation
 
@@ -129,7 +129,7 @@ P(Z > 4GB | X ≥ 0.8) = P(X ≥ 0.8, Z > 4GB) / P(X ≥ 0.8) = 0.71 / 0.80 = 0.
 - Demonstrates why probabilistic models are valuable for ML infrastructure planning
 
 **Verification Check:**
-All probabilities sum to 1.00, and each individual probability is between 0 and 1 ✓
+All probabilities sum to 1.00 (0.23+0.11+0.04+0.19+0.13+0.06+0.13+0.08+0.03 = 1.00), and each individual probability is between 0 and 1 ✓
 
 ## Related Concepts/Topics
 - Multi-dimensional probability distributions

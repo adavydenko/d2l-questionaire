@@ -3,8 +3,10 @@
 **Question Type**: Mathematical Analysis Essay  
 **Difficulty Level**: Hard  
 **Learning Objective**: Demonstrate deep understanding of the mathematical foundations underlying linear regression  
-**Estimated Time**: 15 minutes  
+**Estimated Time**: 40-60 minutes (bonus/project scope; in-exam focus on Part A items 1-2 and Part C items 1-3: ~15 minutes)  
 **Related Concepts**: Linear Algebra, Probability Theory, Optimization Theory, Statistical Inference
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (Bayesian prior derivations for Ridge/Lasso, sampling distributions of OLS estimators, confidence intervals using the t-distribution, and condition number error-amplification analysis). These topics belong to mathematical statistics and numerical linear algebra courses and are not covered in the d2l linear regression chapter. Parts A items 3-4, Part B items 3-4, and all of Part D are beyond chapter scope. Intended as bonus/project work rather than a timed exam item. Parts A items 1-2 and Part C items 1-3 are within chapter scope.
 
 ## Question:
 

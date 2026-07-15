@@ -10,7 +10,7 @@ Consider the following model classes for binary classification:
 
 1. **Linear classifiers in 2D:** Lines that separate the plane into two regions
 2. **Axis-aligned rectangles in 2D:** Rectangles whose sides are parallel to the coordinate axes
-3. **Single decision trees with depth 1:** Trees that make one binary split on any feature
+3. **Single decision stumps (depth-1 trees) in 2D:** Trees that make one binary split by thresholding a single chosen feature (either x₁ or x₂); the split produces two axis-aligned half-planes
 
 For each model class:
 a) Determine the VC dimension
@@ -41,16 +41,16 @@ b) **Proof sketch:**
 
 c) **Why not 5:** With 5 points in general position, we cannot always find an axis-aligned rectangle to achieve certain labelings (e.g., when positive points are in a checkerboard pattern).
 
-**3. Single decision trees (depth 1): VC dimension = 2**
+**3. Single decision stumps (depth-1 trees) in 2D: VC dimension = 2**
 
 a) **VC dimension = 2**
 
 b) **Proof sketch:**
-- A single split on any feature creates two regions
-- Can shatter any 2 points by choosing appropriate feature and threshold
-- Example: Two points with different values on any feature
+- A single threshold split on one chosen feature (x₁ or x₂) partitions 2D space into two half-planes separated by a vertical or horizontal line
+- Can shatter any 2 points: if the two points differ on at least one feature, choose that feature and place the threshold between them to achieve either labeling
+- Even though there are two features to choose from, each choice still produces exactly two half-planes, so the class remains decision stumps
 
-c) **Why not 3:** A single binary split creates only 2 regions, so we can achieve only 2 distinct classifications. With 3 points, we need to be able to create 8 different labelings, but we can only create 4 (both sides of the split, with each point being positive or negative on its side).
+c) **Why not 3:** With 3 points, consider any ordering along the selected feature axis. The stump assigns one class to all points below the threshold and the other class to all points above it. This means the middle point (by feature value) always receives the same label as one of its neighbors — the labeling where the middle point differs from both neighbors cannot be achieved by any single threshold on any single feature. Therefore no set of 3 points in 2D can be shattered.
 
 **General Insights:**
 - VC dimension relates directly to model complexity

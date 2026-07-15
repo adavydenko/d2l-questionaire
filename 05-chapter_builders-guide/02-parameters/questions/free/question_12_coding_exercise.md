@@ -3,7 +3,9 @@
 ## **Question Type:** Practical Coding Challenge with Progressive Difficulty
 ## **Difficulty Level:** Basic to Hard (Multi-part)
 ## **Learning Objective:** Test practical implementation skills and deep understanding of parameter management concepts
-## **Estimated Time:** 25 minutes
+## **Estimated Time:** 40 minutes (Parts A + B); Part C is an optional bonus with no fixed time limit.
+
+**Scope note:** Advanced coding question spanning forward hooks, dynamic parameter registration, gradient-hook internals, and lifecycle management — topics that go beyond the parameter access and sharing material introduced in this chapter. Parts A and B are suitable for a timed exam; Part C is intended as bonus/project work rather than a timed exam item.
 
 ---
 
@@ -18,8 +20,8 @@ Create a function that takes any PyTorch model and returns a comprehensive param
 ### **Part B (Medium - 8 minutes):** Implement Parameter Sharing
 Implement the `AdaptiveSharedLayer` that can share parameters between multiple sub-layers based on configuration.
 
-### **Part C (Hard - 12 minutes):** Advanced Parameter Management
-Extend your implementation to support dynamic parameter creation, gradient analysis, and parameter lifecycle management.
+### **Part C (optional bonus):** Advanced Parameter Management
+Extend your implementation to support dynamic parameter creation, gradient analysis, and parameter lifecycle management. This part is out of scope for timed exam conditions and is intended as bonus/project work drawing on hook internals and dynamic parameter registration beyond what this chapter covers.
 
 ---
 
@@ -35,7 +37,7 @@ from collections import defaultdict
 from typing import Dict, List, Tuple, Any
 
 def analyze_model_parameters(model: nn.Module) -> Dict[str, Any]:
-    \"\"\"
+    """
     Comprehensive parameter analysis for any PyTorch model
     
     Args:
@@ -43,7 +45,7 @@ def analyze_model_parameters(model: nn.Module) -> Dict[str, Any]:
         
     Returns:
         Dictionary with detailed parameter information
-    \"\"\"
+    """
     
     analysis = {
         'total_parameters': 0,
@@ -112,7 +114,7 @@ def analyze_model_parameters(model: nn.Module) -> Dict[str, Any]:
 
 # Test function for Part A
 def test_parameter_analysis():
-    \"\"\"Test the parameter analysis function\"\"\"
+    """Test the parameter analysis function"""
     
     # Create a simple test model
     test_model = nn.Sequential(
@@ -126,14 +128,14 @@ def test_parameter_analysis():
     # Analyze the model
     analysis = analyze_model_parameters(test_model)
     
-    print(\"=== MODEL PARAMETER ANALYSIS ===\")
-    print(f\"Total parameters: {analysis['total_parameters']:,}\")
-    print(f\"Trainable parameters: {analysis['trainable_parameters']:,}\")
-    print(f\"Memory usage (parameters): {analysis['memory_usage']['parameters_mb']:.2f} MB\")
+    print("=== MODEL PARAMETER ANALYSIS ===")
+    print(f"Total parameters: {analysis['total_parameters']:,}")
+    print(f"Trainable parameters: {analysis['trainable_parameters']:,}")
+    print(f"Memory usage (parameters): {analysis['memory_usage']['parameters_mb']:.2f} MB")
     
-    print(\"\\nLayer-wise summary:\")
+    print("\nLayer-wise summary:")
     for layer, stats in analysis['layer_summary'].items():
-        print(f\"  {layer}: {stats['params']:,} parameters ({stats['trainable']:,} trainable)\")
+        print(f"  {layer}: {stats['params']:,} parameters ({stats['trainable']:,} trainable)")
     
     return analysis
 
@@ -145,13 +147,13 @@ def test_parameter_analysis():
 
 ```python
 class AdaptiveSharedLayer(nn.Module):
-    \"\"\"
+    """
     Neural network layer with intelligent parameter sharing capabilities
-    \"\"\"
+    """
     
     def __init__(self, input_size: int, output_size: int, num_sublayers: int = 3, 
                  sharing_strategy: str = 'full', activation: str = 'relu'):
-        \"\"\"
+        """
         Initialize adaptive shared layer
         
         Args:
@@ -160,7 +162,7 @@ class AdaptiveSharedLayer(nn.Module):
             num_sublayers: Number of sub-layers to create
             sharing_strategy: 'full', 'partial', or 'none'
             activation: Activation function to use
-        \"\"\"
+        """
         super().__init__()
         
         self.input_size = input_size
@@ -182,7 +184,7 @@ class AdaptiveSharedLayer(nn.Module):
             self.activation = nn.Identity()
     
     def _create_parameters(self):
-        \"\"\"Create parameters based on sharing strategy\"\"\"
+        """Create parameters based on sharing strategy"""
         
         if self.sharing_strategy == 'full':
             # All sublayers share the same parameters
@@ -221,10 +223,10 @@ class AdaptiveSharedLayer(nn.Module):
             self.sublayer_biases = list(self.individual_biases)
         
         else:
-            raise ValueError(f\"Unknown sharing strategy: {self.sharing_strategy}\")
+            raise ValueError(f"Unknown sharing strategy: {self.sharing_strategy}")
     
     def forward(self, x: torch.Tensor, sublayer_idx: int = 0) -> torch.Tensor:
-        \"\"\"
+        """
         Forward pass through specified sublayer
         
         Args:
@@ -233,26 +235,26 @@ class AdaptiveSharedLayer(nn.Module):
             
         Returns:
             Output tensor
-        \"\"\"
+        """
         if sublayer_idx >= self.num_sublayers:
-            raise ValueError(f\"Sublayer index {sublayer_idx} >= num_sublayers {self.num_sublayers}\")
+            raise ValueError(f"Sublayer index {sublayer_idx} >= num_sublayers {self.num_sublayers}")
         
         # Get parameters for the specified sublayer
         weight = self.sublayer_weights[sublayer_idx]
         bias = self.sublayer_biases[sublayer_idx]
         
-        # Linear transformation
-        output = torch.mm(x, weight.t()) + bias
+        # Linear transformation (matmul supports arbitrary batch dimensions)
+        output = x @ weight.t() + bias
         
         # Apply activation
         return self.activation(output)
     
     def forward_all_sublayers(self, x: torch.Tensor) -> List[torch.Tensor]:
-        \"\"\"Forward pass through all sublayers\"\"\"
+        """Forward pass through all sublayers"""
         return [self.forward(x, i) for i in range(self.num_sublayers)]
     
     def get_sharing_info(self) -> Dict[str, Any]:
-        \"\"\"Get information about parameter sharing\"\"\"
+        """Get information about parameter sharing"""
         
         info = {
             'sharing_strategy': self.sharing_strategy,
@@ -289,16 +291,16 @@ class AdaptiveSharedLayer(nn.Module):
 
 # Test function for Part B
 def test_adaptive_shared_layer():
-    \"\"\"Test the AdaptiveSharedLayer implementation\"\"\"
+    """Test the AdaptiveSharedLayer implementation"""
     
-    print(\"=== TESTING ADAPTIVE SHARED LAYER ===\")
+    print("=== TESTING ADAPTIVE SHARED LAYER ===")
     
     # Test different sharing strategies
     strategies = ['full', 'partial', 'none']
     input_size, output_size, num_sublayers = 10, 5, 3
     
     for strategy in strategies:
-        print(f\"\\nTesting strategy: {strategy}\")
+        print(f"\nTesting strategy: {strategy}")
         
         layer = AdaptiveSharedLayer(input_size, output_size, num_sublayers, strategy)
         
@@ -307,16 +309,16 @@ def test_adaptive_shared_layer():
         
         # Single sublayer forward
         output_0 = layer.forward(x, 0)
-        print(f\"Output shape (sublayer 0): {output_0.shape}\")
+        print(f"Output shape (sublayer 0): {output_0.shape}")
         
         # All sublayers forward
         all_outputs = layer.forward_all_sublayers(x)
-        print(f\"Number of outputs (all sublayers): {len(all_outputs)}\")
+        print(f"Number of outputs (all sublayers): {len(all_outputs)}")
         
         # Sharing info
         sharing_info = layer.get_sharing_info()
-        print(f\"Total parameters: {sharing_info['total_parameters']}\")
-        print(f\"Memory efficiency: {sharing_info['memory_efficiency']:.2%}\")
+        print(f"Total parameters: {sharing_info['total_parameters']}")
+        print(f"Memory efficiency: {sharing_info['memory_efficiency']:.2%}")
         
         # Verify parameter sharing works
         if strategy == 'full':
@@ -327,7 +329,7 @@ def test_adaptive_shared_layer():
             # Check that all sublayers use the same modified weight
             assert torch.equal(layer.sublayer_weights[0], layer.sublayer_weights[1])
             assert torch.equal(layer.sublayer_weights[0], layer.sublayer_weights[2])
-            print(\"✓ Parameter sharing verified\")
+            print("✓ Parameter sharing verified")
             
             # Restore original weight
             layer.shared_weight.data = original_weight
@@ -340,9 +342,9 @@ def test_adaptive_shared_layer():
 
 ```python
 class AdvancedParameterManager:
-    \"\"\"
+    """
     Advanced parameter management system with lifecycle tracking and analysis
-    \"\"\"
+    """
     
     def __init__(self, model: nn.Module):
         self.model = model
@@ -354,29 +356,30 @@ class AdvancedParameterManager:
         # Register hooks for automatic tracking
         self._register_hooks()
     
+    def _create_param_hook(self, name: str):
+        """Create a gradient tracking hook for a named parameter"""
+        def hook(grad):
+            if grad is not None:
+                self.gradient_history[name].append({
+                    'timestamp': len(self.gradient_history[name]),
+                    'norm': grad.norm().item(),
+                    'mean': grad.mean().item(),
+                    'std': grad.std().item()
+                })
+            return grad
+        return hook
+    
     def _register_hooks(self):
-        \"\"\"Register hooks to track parameter and gradient changes\"\"\"
-        
-        def create_param_hook(name):
-            def hook(grad):
-                if grad is not None:
-                    self.gradient_history[name].append({
-                        'timestamp': len(self.gradient_history[name]),
-                        'norm': grad.norm().item(),
-                        'mean': grad.mean().item(),
-                        'std': grad.std().item()
-                    })
-                return grad
-            return hook
+        """Register hooks to track parameter and gradient changes"""
         
         # Register backward hooks for gradient tracking
         for name, param in self.model.named_parameters():
             if param.requires_grad:
-                hook = param.register_hook(create_param_hook(name))
+                hook = param.register_hook(self._create_param_hook(name))
                 self.hooks.append(hook)
     
-    def snapshot_parameters(self, event_name: str = \"snapshot\"):
-        \"\"\"Take a snapshot of current parameter state\"\"\"
+    def snapshot_parameters(self, event_name: str = "snapshot"):
+        """Take a snapshot of current parameter state"""
         
         snapshot = {
             'event': event_name,
@@ -407,7 +410,7 @@ class AdvancedParameterManager:
     
     def add_dynamic_parameter(self, name: str, shape: Tuple[int, ...], 
                              init_method: str = 'normal') -> nn.Parameter:
-        \"\"\"
+        """
         Dynamically add a new parameter to the model
         
         Args:
@@ -417,7 +420,7 @@ class AdvancedParameterManager:
             
         Returns:
             The created parameter
-        \"\"\"
+        """
         
         # Create parameter with specified initialization
         if init_method == 'normal':
@@ -430,7 +433,7 @@ class AdvancedParameterManager:
         elif init_method == 'ones':
             param_data = torch.ones(*shape)
         else:
-            raise ValueError(f\"Unknown initialization method: {init_method}\")
+            raise ValueError(f"Unknown initialization method: {init_method}")
         
         # Create parameter
         new_param = nn.Parameter(param_data)
@@ -454,7 +457,7 @@ class AdvancedParameterManager:
         return new_param
     
     def analyze_gradient_flow(self) -> Dict[str, Any]:
-        \"\"\"Analyze gradient flow patterns across parameters\"\"\"
+        """Analyze gradient flow patterns across parameters"""
         
         analysis = {
             'gradient_stats': {},
@@ -469,28 +472,37 @@ class AdvancedParameterManager:
             norms = [entry['norm'] for entry in grad_history]
             means = [entry['mean'] for entry in grad_history]
             
+            # Use linear regression slope for trend (robust to non-monotone sequences)
+            n = len(norms)
+            if n >= 2:
+                xs = np.arange(n, dtype=float)
+                slope = np.polyfit(xs, norms, 1)[0]
+                trend = 'increasing' if slope > 0 else 'decreasing'
+            else:
+                trend = 'insufficient_data'
+            
             analysis['gradient_stats'][name] = {
                 'avg_norm': np.mean(norms),
                 'norm_std': np.std(norms),
                 'avg_mean': np.mean(means),
-                'trend': 'increasing' if norms[-1] > norms[0] else 'decreasing',
+                'trend': trend,
                 'stability': 'stable' if np.std(norms) < 0.1 else 'volatile'
             }
             
             # Detect potential issues
             if np.mean(norms) < 1e-6:
-                analysis['potential_issues'].append(f\"Vanishing gradients in {name}\")
+                analysis['potential_issues'].append(f"Vanishing gradients in {name}")
             elif np.mean(norms) > 10:
-                analysis['potential_issues'].append(f\"Exploding gradients in {name}\")
+                analysis['potential_issues'].append(f"Exploding gradients in {name}")
             elif np.std(norms) > np.mean(norms):
-                analysis['potential_issues'].append(f\"Unstable gradients in {name}\")
+                analysis['potential_issues'].append(f"Unstable gradients in {name}")
         
         return analysis
     
     def optimize_parameter_sharing(self) -> Dict[str, Any]:
-        \"\"\"
+        """
         Analyze parameters and suggest sharing opportunities
-        \"\"\"
+        """
         
         sharing_opportunities = {
             'identical_parameters': [],
@@ -520,46 +532,46 @@ class AdvancedParameterManager:
         return sharing_opportunities
     
     def generate_lifecycle_report(self) -> str:
-        \"\"\"Generate a comprehensive lifecycle report\"\"\"
+        """Generate a comprehensive lifecycle report"""
         
-        report = \"=== PARAMETER LIFECYCLE REPORT ===\\n\\n\"
+        report = "=== PARAMETER LIFECYCLE REPORT ===\n\n"
         
         # Parameter creation events
         if 'parameter_creation' in self.lifecycle_events:
-            report += \"Dynamic Parameter Creation:\\n\"
+            report += "Dynamic Parameter Creation:\n"
             for event in self.lifecycle_events['parameter_creation']:
-                report += f\"  - {event['name']}: {event['shape']} ({event['init_method']})\\n\"
-            report += \"\\n\"
+                report += f"  - {event['name']}: {event['shape']} ({event['init_method']})\n"
+            report += "\n"
         
         # Gradient analysis
         grad_analysis = self.analyze_gradient_flow()
         if grad_analysis['potential_issues']:
-            report += \"Gradient Flow Issues:\\n\"
+            report += "Gradient Flow Issues:\n"
             for issue in grad_analysis['potential_issues']:
-                report += f\"  - {issue}\\n\"
-            report += \"\\n\"
+                report += f"  - {issue}\n"
+            report += "\n"
         
         # Sharing opportunities
         sharing_analysis = self.optimize_parameter_sharing()
         if sharing_analysis['identical_parameters']:
-            report += \"Parameter Sharing Opportunities:\\n\"
+            report += "Parameter Sharing Opportunities:\n"
             for pair in sharing_analysis['identical_parameters']:
-                report += f\"  - {pair[0]} ↔ {pair[1]}\\n\"
-            report += f\"  Potential memory savings: {sharing_analysis['potential_savings']:,} parameters\\n\\n\"
+                report += f"  - {pair[0]} ↔ {pair[1]}\n"
+            report += f"  Potential memory savings: {sharing_analysis['potential_savings']:,} parameters\n\n"
         
         return report
     
     def cleanup(self):
-        \"\"\"Remove all hooks and clean up resources\"\"\"
+        """Remove all hooks and clean up resources"""
         for hook in self.hooks:
             hook.remove()
         self.hooks.clear()
 
 # Comprehensive test for all parts
 def comprehensive_test():
-    \"\"\"Test all parts of the implementation together\"\"\"
+    """Test all parts of the implementation together"""
     
-    print(\"=== COMPREHENSIVE PARAMETER MANAGEMENT TEST ===\")
+    print("=== COMPREHENSIVE PARAMETER MANAGEMENT TEST ===")
     
     # Create a model with the adaptive shared layer
     model = nn.Sequential(
@@ -573,7 +585,7 @@ def comprehensive_test():
     param_manager = AdvancedParameterManager(model)
     
     # Take initial snapshot
-    param_manager.snapshot_parameters(\"initial\")
+    param_manager.snapshot_parameters("initial")
     
     # Simulate some training steps
     x = torch.randn(4, 20)
@@ -601,23 +613,23 @@ def comprehensive_test():
         optimizer.step()
         
         if epoch % 2 == 0:
-            param_manager.snapshot_parameters(f\"epoch_{epoch}\")
+            param_manager.snapshot_parameters(f"epoch_{epoch}")
     
     # Add a dynamic parameter
-    dynamic_param = param_manager.add_dynamic_parameter(\"custom_weight\", (5, 3), \"xavier\")
+    dynamic_param = param_manager.add_dynamic_parameter("custom_weight", (5, 3), "xavier")
     
     # Generate comprehensive analysis
-    print(\"\\n\" + param_manager.generate_lifecycle_report())
+    print("\n" + param_manager.generate_lifecycle_report())
     
     # Analyze the adaptive layer specifically
     adaptive_layer = model[1]
     sharing_info = adaptive_layer.get_sharing_info()
-    print(f\"Adaptive layer memory efficiency: {sharing_info['memory_efficiency']:.2%}\")
+    print(f"Adaptive layer memory efficiency: {sharing_info['memory_efficiency']:.2%}")
     
     # Analyze overall model
     model_analysis = analyze_model_parameters(model)
-    print(f\"Total model parameters: {model_analysis['total_parameters']:,}\")
-    print(f\"Model memory usage: {model_analysis['memory_usage']['parameters_mb']:.2f} MB\")
+    print(f"Total model parameters: {model_analysis['total_parameters']:,}")
+    print(f"Model memory usage: {model_analysis['memory_usage']['parameters_mb']:.2f} MB")
     
     # Cleanup
     param_manager.cleanup()

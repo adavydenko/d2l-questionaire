@@ -5,6 +5,8 @@
 **Learning Objective:** Test understanding of memory efficiency and in-place operations across frameworks
 **Estimated Time:** 7 minutes
 
+**Scope note:** Parts 3 and 4 (JAX and TensorFlow) draw on framework knowledge beyond the PyTorch/MXNet ndarray chapter. They are intended as **optional bonus** questions rather than timed exam items.
+
 ## Question
 
 You're optimizing a deep learning training loop and need to understand memory management. Consider this scenario:
@@ -39,8 +41,8 @@ result = Y
 **Questions:**
 1. Which approach is most memory efficient and why?
 2. What are the trade-offs of each approach?
-3. How would this differ in JAX (immutable arrays)?
-4. Write equivalent code for TensorFlow using Variables
+3. (Optional bonus) How would this differ in JAX (immutable arrays)?
+4. (Optional bonus) Write equivalent code for TensorFlow using Variables
 
 ## Correct Answers
 

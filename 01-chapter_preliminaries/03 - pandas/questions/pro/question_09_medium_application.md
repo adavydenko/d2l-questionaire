@@ -63,10 +63,10 @@ print(f"y tensor: {y}")
 
 **Key Preprocessing Decisions:**
 
-1. **Categorical Handling:** Used `dummy_na=True` for both Subject and Previous_Grade because:
-   - Missing subjects might indicate "no preferred subject" or "undeclared"
-   - Missing previous grades might indicate "new student" or "transferred student"
-   - This preserves potentially meaningful missingness patterns
+1. **Categorical Handling:** Used `dummy_na=True` when calling `get_dummies()` because:
+   - Previous_Grade has missing values (rows 2 and 4), so a `Previous_Grade_nan` indicator column is created
+   - Subject has no missing values, so no `Subject_nan` column is generated
+   - Preserving the missingness pattern for Previous_Grade may carry meaning (e.g., "new student" or "transferred student")
 
 2. **Numerical Handling:** Used mean imputation for StudyHours:
    - Missing study hours likely represents random missingness (data entry issues)
@@ -80,12 +80,12 @@ print(f"y tensor: {y}")
 
 **Expected Output Structure:**
 ```
-StudyHours  Subject_English  Subject_Math  Subject_Science  Subject_nan  Previous_Grade_A  Previous_Grade_B  Previous_Grade_C  Previous_Grade_nan
-     5.5              0             1                0            0                 1                 0                 0                   0
-    5.27              0             0                1            0                 0                 1                 0                   0
-     7.2              0             1                0            0                 0                 0                 0                   1
-     3.1              1             0                0            0                 0                 0                 1                   0
-    5.27              0             0                1            0                 0                 0                 0                   1
+StudyHours  Subject_English  Subject_Math  Subject_Science  Previous_Grade_A  Previous_Grade_B  Previous_Grade_C  Previous_Grade_nan
+     5.5              0             1                0                 1                 0                 0                   0
+    5.27              0             0                1                 0                 1                 0                   0
+     7.2              0             1                0                 0                 0                 0                   1
+     3.1              1             0                0                 0                 0                 1                   0
+    5.27              0             0                1                 0                 0                 0                   1
 ```
 
 ## **Related Concepts/Topics**

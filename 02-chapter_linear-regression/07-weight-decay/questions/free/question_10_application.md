@@ -32,13 +32,15 @@ optimizer = optax.chain(
 )
 ```
 
-Answer the following:
+**Answer all three parts below:**
 
 **Part A**: What are the key differences in how these frameworks handle weight decay?
 
 **Part B**: Which approach gives you the most flexibility and why?
 
 **Part C**: In which scenarios might each approach be preferable?
+
+*(This question has three required parts: A, B, and C. All three must be answered.)*
 
 ## Correct Answers
 

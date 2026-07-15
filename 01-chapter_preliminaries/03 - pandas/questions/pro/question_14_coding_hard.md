@@ -5,7 +5,9 @@
 - **Question Type:** Advanced Implementation Challenge
 - **Difficulty Level:** Hard
 - **Learning Objective:** Implement a robust preprocessing pipeline with error handling and multiple framework support
-- **Estimated Time:** 12 minutes
+- **Estimated Time:** 35 minutes
+
+**Scope note:** Advanced implementation question extending well beyond the pandas tutorial chapter (production class design, multi-framework dispatch, type hints, logging, preprocessing statistics, and reverse one-hot encoding). Intended as a bonus or take-home project item rather than a timed in-class exam question. Requirement 7 (reverse one-hot encoding) may be treated as **(optional bonus)** in a timed setting.
 
 ## **Question Text**
 Implement a **production-ready preprocessing class** that extends the tutorial's basic approach with robust error handling, validation, and multi-framework support.
@@ -412,6 +414,14 @@ Age,Department,Salary,Experience,Performance
 7. **Production Ready**: Type hints, documentation, comprehensive testing
 
 **Expected Output for Test Data:**
+
+Column order after `pd.get_dummies`: Age, Salary, Experience, Department_Engineering, Department_Marketing, Department_nan.
+
+Imputed means (computed from non-missing rows):
+- Age: (25 + 35 + 28) / 3 = 29.333
+- Salary: (75000 + 65000 + 58000 + 62000) / 4 = 65000.0
+- Experience: (2.5 + 1.0 + 4.0 + 1.5) / 4 = 2.25
+
 ```
 Testing AdvancedPreprocessor...
 
@@ -419,11 +429,11 @@ Successful preprocessing:
 X shape: (5, 6)
 y shape: (5,)
 X tensor:
-[[25.    0.    1.    0.   75000.    2.5 ]
- [26.75  0.    0.    1.   65000.    1.  ]
- [35.    0.    1.    0.   66600.    4.  ]
- [28.    1.    0.    0.   58000.    1.5 ]
- [26.75  0.    0.    1.   62000.    2.25]]
+[[2.5000e+01 7.5000e+04 2.5000e+00 1.0000e+00 0.0000e+00 0.0000e+00]
+ [2.9333e+01 6.5000e+04 1.0000e+00 0.0000e+00 1.0000e+00 0.0000e+00]
+ [3.5000e+01 6.5000e+04 4.0000e+00 1.0000e+00 0.0000e+00 0.0000e+00]
+ [2.8000e+01 5.8000e+04 1.5000e+00 0.0000e+00 0.0000e+00 1.0000e+00]
+ [2.9333e+01 6.2000e+04 2.2500e+00 0.0000e+00 1.0000e+00 0.0000e+00]]
 y tensor: [8.5 7.2 9.1 6.8 8. ]
 
 Preprocessing Statistics:

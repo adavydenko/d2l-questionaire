@@ -25,7 +25,9 @@ Automatic differentiation is fundamental to modern deep learning optimization, b
 2. Propose a methodology to quantify the impact
 3. Suggest potential improvements or workarounds
 
-**Part D:** Critically evaluate this statement: "Automatic differentiation will eventually make manual mathematical analysis obsolete in machine learning research." Support your argument with specific examples.
+**Part D (optional bonus):** Critically evaluate this statement: "Automatic differentiation will eventually make manual mathematical analysis obsolete in machine learning research." Support your argument with specific examples drawn from published ML research or your broader knowledge of the field.
+
+*Note: This part asks for an opinion grounded in ML research practice. It reaches beyond the autograd chapter's technical content and will not appear on timed exams. Full credit for a well-reasoned argument in either direction, as long as it references concrete examples.*
 
 ## Correct Answer:
 

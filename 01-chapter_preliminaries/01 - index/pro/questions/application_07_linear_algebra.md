@@ -139,7 +139,5 @@ This problem integrates multiple linear algebra concepts:
 - **Computer vision**: Feature matching and image retrieval
 - **Neural architecture search**: Comparing network representations
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Linear Algebra*

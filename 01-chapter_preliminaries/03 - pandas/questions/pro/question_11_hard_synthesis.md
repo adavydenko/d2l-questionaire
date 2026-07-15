@@ -5,7 +5,9 @@
 - **Question Type:** Design Problem
 - **Difficulty Level:** Hard
 - **Learning Objective:** Integrate multiple preprocessing concepts to design a comprehensive data pipeline
-- **Estimated Time:** 10 minutes
+- **Estimated Time:** 25 minutes
+
+**Scope note:** Advanced synthesis question drawing on material well beyond this pandas tutorial chapter (real-time sensor fusion, Kalman filtering, autonomous-vehicle safety engineering, multimodal deep-learning architectures, edge computing). Intended as a bonus or project-work item rather than a timed in-class exam question.
 
 ## **Question Text**
 You are the lead data scientist for a autonomous vehicle company. Your team needs to process sensor data from multiple sources for a deep learning model that predicts driving decisions. The data challenges include:

@@ -3,7 +3,9 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Test deep understanding of autograd design trade-offs and ability to evaluate different approaches  
 **Question Type:** Critical Analysis and Design  
-**Estimated Time:** 15-20 minutes  
+**Estimated Time:** 35-45 minutes  
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (programming language design, compiler optimization, systems-level memory management, and API design). Intended as bonus/project work rather than a timed exam item. A rubric for Part A through Part D is provided below each part's answer.
 
 ## Question:
 You are tasked with designing a new automatic differentiation system for a specialized application domain. Your system needs to balance the following requirements:
@@ -33,6 +35,8 @@ You are tasked with designing a new automatic differentiation system for a speci
 
 **Part A - Trade-off Analysis:**
 
+*Rubric (4 points): 1 point per clearly-stated advantage/disadvantage for each framework; any well-reasoned trade-off is acceptable — the examples below are representative, not exhaustive.*
+
 **PyTorch Eager Execution:**
 
 *Advantages:*
@@ -54,6 +58,8 @@ You are tasked with designing a new automatic differentiation system for a speci
 2. **Dynamic Limitations**: grad() function must be pure, complex control flow requires special handling
 
 **Part B - Hybrid Design: "FlexGrad"**
+
+*Rubric (4 points): 1 point each for addressing API design, gradient computation, dynamic control flow, and memory management. Specific design choices are open — credit any internally consistent design that explains the mechanism.*
 
 **1. Core API Design Principles:**
 ```python
@@ -134,6 +140,8 @@ class AdaptiveMemoryManager:
 
 **Part C - Critical Evaluation:**
 
+*Rubric (3 points): 1 point each for identifying at least one new problem, one correctness-validation strategy, and a realistic assessment of the learning curve.*
+
 **1. New Problems Introduced:**
 - **Complexity**: Dual-mode system increases implementation complexity
 - **Debugging difficulty**: Mode switches might make error tracking harder
@@ -174,6 +182,8 @@ def test_gradient_properties(x, use_compiled):
 - **Comprehensive documentation**: Explain when to use each mode
 
 **Part D - Concrete Example:**
+
+*Rubric (3 points): 1 point each for naming a realistic scenario that exercises dynamic control flow, explaining how gradients flow through both execution modes, and showing or describing the memory strategy used.*
 
 ```python
 # Complex NLP model with dynamic control flow and memory constraints

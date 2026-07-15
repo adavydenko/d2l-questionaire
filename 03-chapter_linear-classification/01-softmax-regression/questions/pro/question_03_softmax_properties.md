@@ -40,18 +40,18 @@ This formulation **guarantees** two essential properties:
 
 ### Mathematical Proof
 
-**Given**: Raw outputs (logits) o = [o₁, o₂, ..., oᵩ]
-**Softmax transformation**: ŷᵢ = exp(oᵢ) / Σⱼ₌₁ᵩ exp(oⱼ)
+**Given**: Raw outputs (logits) o = [o₁, o₂, ..., oₙ]
+**Softmax transformation**: ŷᵢ = exp(oᵢ) / Σⱼ₌₁ⁿ exp(oⱼ)
 
 **Proof of non-negativity**:
 - For any real oᵢ: exp(oᵢ) > 0
-- For positive denominator: Σⱼ₌₁ᵩ exp(oⱼ) > 0
+- For positive denominator: Σⱼ₌₁ⁿ exp(oⱼ) > 0
 - Therefore: ŷᵢ > 0 ∀i
 
 **Proof of normalization**:
-Σᵢ₌₁ᵩ ŷᵢ = Σᵢ₌₁ᵩ [exp(oᵢ) / Σⱼ₌₁ᵩ exp(oⱼ)]
-= [1 / Σⱼ₌₁ᵩ exp(oⱼ)] × Σᵢ₌₁ᵩ exp(oᵢ)
-= [1 / Σⱼ₌₁ᵩ exp(oⱼ)] × [Σⱼ₌₁ᵩ exp(oⱼ)]
+Σᵢ₌₁ⁿ ŷᵢ = Σᵢ₌₁ⁿ [exp(oᵢ) / Σⱼ₌₁ⁿ exp(oⱼ)]
+= [1 / Σⱼ₌₁ⁿ exp(oⱼ)] × Σᵢ₌₁ⁿ exp(oᵢ)
+= [1 / Σⱼ₌₁ⁿ exp(oⱼ)] × [Σⱼ₌₁ⁿ exp(oⱼ)]
 = 1
 
 ### Probability Interpretation

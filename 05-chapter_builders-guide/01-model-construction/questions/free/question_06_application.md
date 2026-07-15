@@ -9,11 +9,15 @@
 
 ## Question
 
-You need to implement a custom module that demonstrates the flexibility of forward propagation methods. Based on the chapter's `FixedHiddenMLP` example, complete the following adaptive network that:
+You need to implement a custom module that demonstrates the flexibility of forward propagation methods. Based on the chapter's `FixedHiddenMLP` example, complete the following adaptive network.
 
-1. Uses a shared linear layer twice in the forward pass
-2. Includes conditional processing based on input magnitude
-3. Implements parameter sharing and constant parameters
+**Constraints (use exactly these choices):**
+- `shared_layer`: a `nn.LazyLinear` with hidden size **64**
+- `output_layer`: a `nn.LazyLinear` with output size **10**
+- `transform_matrix`: a **64x64** random tensor registered as a non-trainable buffer via `register_buffer`
+- Conditional: trigger when `torch.abs(transformed).mean() > 1.0`; normalize by dividing `transformed` by `torch.abs(transformed).mean()`
+- Second shared-layer call: pass `transformed` through `self.shared_layer` (this is the parameter-sharing step)
+- While-loop condition: `torch.abs(output).sum() > 1`; scale down by dividing `output` by `2` each iteration
 
 ```python
 class AdaptiveNetwork(nn.Module):
@@ -33,24 +37,24 @@ class AdaptiveNetwork(nn.Module):
         transformed = torch.matmul(hidden, self.transform_matrix)
         
         # Conditional processing
-        if ___________:  # Condition based on transformed values
-            # High activation case: apply normalization
+        if ___________:  # Condition: mean absolute value > 1.0
+            # High activation case: divide by mean absolute value
             transformed = ___________
         
-        # Second pass through the same shared layer
+        # Second pass through the same shared layer (parameter sharing)
         hidden2 = ___________
         
         # Final output
         output = self.output_layer(hidden2)
         
-        # Adaptive scaling based on output magnitude
-        while ___________:  # Condition to prevent exploding values
+        # Adaptive scaling: divide by 2 while absolute sum exceeds 1
+        while ___________:
             output = ___________
             
         return output
 ```
 
-**Fill in the blanks with appropriate code.**
+**Fill in the six blanks according to the constraints above.**
 
 ## Answer
 
@@ -59,8 +63,8 @@ class AdaptiveNetwork(nn.Module):
     def __init__(self):
         super().__init__()
         # Initialize layers and constant parameters
-        self.shared_layer = nn.LazyLinear(64)  # or specific size like nn.Linear(input_size, 64)
-        self.output_layer = nn.LazyLinear(10)  # or specific output size
+        self.shared_layer = nn.LazyLinear(64)
+        self.output_layer = nn.LazyLinear(10)
         # Constant transformation matrix (not trainable)
         self.register_buffer('transform_matrix', torch.randn(64, 64))
         
@@ -83,8 +87,11 @@ class AdaptiveNetwork(nn.Module):
         output = self.output_layer(hidden2)
         
         # Adaptive scaling based on output magnitude
-        while torch.abs(output).sum() > 1:  # Condition to prevent exploding values
+        # Note: dividing by 2 guarantees convergence; max_iters guards against edge cases
+        max_iters = 0
+        while torch.abs(output).sum() > 1 and max_iters < 10:  # Condition to prevent exploding values
             output = output / 2
+            max_iters += 1
             
         return output
 ```
@@ -116,13 +123,7 @@ class AdaptiveNetwork(nn.Module):
 - Continues until output magnitude is within bounds
 - Demonstrates that loops and complex control structures are allowed
 - Similar to the chapter's example with `while X.abs().sum() > 1:`
-
-### Alternative Valid Solutions:
-
-**Different layer sizes**: `nn.LazyLinear(32)`, `nn.LazyLinear(128)`, etc.
-**Different conditions**: `torch.max(transformed) > 2.0`, `transformed.norm() > 1.5`
-**Different normalizations**: `F.normalize(transformed)`, `transformed - transformed.mean()`
-**Different scaling**: `output *= 0.5`, `output = torch.clamp(output, -1, 1)`
+- Dividing by 2 each iteration guarantees convergence (sum halves every step); the `max_iters < 10` guard is an additional safeguard recommended for production code
 
 ### Framework Integration:
 - **Automatic Differentiation**: Despite complex control flow, gradients are computed automatically

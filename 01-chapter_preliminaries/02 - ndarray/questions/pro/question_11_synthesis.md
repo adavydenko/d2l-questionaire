@@ -5,6 +5,8 @@
 **Learning Objective:** Test ability to synthesize knowledge across frameworks and design integration solutions
 **Estimated Time:** 10 minutes
 
+> **Prerequisite note:** This question goes beyond Chapter 2 (NDArray basics). It requires familiarity with multiple ML frameworks, gradient handling, and production system design patterns covered in later chapters. Review Chapters on automatic differentiation, deep learning frameworks, and model training before attempting this question.
+
 ## Question
 
 Your organization has multiple teams using different frameworks:
@@ -176,7 +178,8 @@ class MemoryEfficientConverter:
         """Check if frameworks can share memory"""
         source = self._detect_framework(tensor)
         
-        # PyTorch <-> NumPy can share memory on CPU
+        # PyTorch <-> NumPy can share memory on CPU only;
+        # GPU tensors must be moved to CPU first (.cpu()) before sharing memory.
         if ((source == 'pytorch' and target_framework == 'numpy') or
             (source == 'numpy' and target_framework == 'pytorch')):
             return hasattr(tensor, 'is_cuda') and not tensor.is_cuda

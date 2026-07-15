@@ -1,6 +1,5 @@
 # Model Construction - Question 7
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -8,9 +7,9 @@
 
 **Question Type:** Debug and Fix  
 **Difficulty Level:** Medium (Application)  
-**Learning Objective:** Identify and resolve common issues in Sequential module usage  
+**Learning Objective:** Identify and resolve incorrect layer ordering in Sequential module usage  
 **Estimated Time:** 10 minutes  
-**Related Concepts:** nn.Sequential limitations, module ordering, forward pass debugging
+**Related Concepts:** nn.Sequential, layer ordering, BatchNorm, forward pass debugging
 
 **Question Text:**  
 A student created the following model but it's producing unexpected results. Identify the issues and provide a corrected version:
@@ -42,7 +41,6 @@ class BrokenModel(nn.Module):
 Issues identified:
 1. **Incorrect ordering**: ReLU should come after BatchNorm2d
 2. **Missing pooling**: No pooling after second conv layer
-3. **Suboptimal structure**: Mixed feature extraction and classification in one Sequential
 
 **Corrected version:**
 ```python
@@ -59,22 +57,16 @@ class CorrectedModel(nn.Module):
             nn.Conv2d(64, 128, 3, padding=1),
             nn.BatchNorm2d(128),
             nn.ReLU(),
-            nn.MaxPool2d(2),
-            nn.AdaptiveAvgPool2d(1)
-        )
-        
-        self.classifier = nn.Sequential(
+            nn.AdaptiveAvgPool2d(1),
             nn.Flatten(),
             nn.Linear(128, 10)
         )
     
     def forward(self, x):
-        x = self.features(x)
-        x = self.classifier(x)
-        return x
+        return self.features(x)
 ```
 
 **Detailed Explanation:**  
-The main issues were: incorrect layer ordering (ReLU should follow BatchNorm2d for proper normalization), missing pooling after the second convolutional layer (could cause dimension issues), and mixing feature extraction with classification in a single Sequential block. The corrected version follows the standard conv-bn-relu-pool pattern, separates feature extraction from classification for better modularity, and ensures proper information flow. This separation also makes the model more interpretable and easier to modify. Sequential modules work best when the data flow is truly linear and doesn't require complex branching or skip connections.
+The two bugs were: (1) incorrect layer ordering — in the first conv block, ReLU appeared after MaxPool2d instead of after BatchNorm2d, and in the second conv block, ReLU appeared before BatchNorm2d; the standard pattern is Conv → BN → ReLU so that normalization acts on pre-activation values; (2) missing spatial downsampling after the second convolutional layer — the original code relies solely on AdaptiveAvgPool2d, omitting an intermediate MaxPool2d that would normally reduce spatial dimensions after the second conv block. Sequential modules work well here because the data flow is fully linear.
 
 ---

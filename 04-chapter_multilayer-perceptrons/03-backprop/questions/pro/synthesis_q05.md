@@ -3,8 +3,10 @@
 **Difficulty Level:** Hard  
 **Bloom's Level:** Create  
 **Learning Objective:** Students will synthesize knowledge of backpropagation, architectural constraints, and performance optimization to design a novel neural network architecture that satisfies multiple competing objectives simultaneously  
-**Estimated Time:** 20 minutes  
+**Estimated Time:** 60 minutes (see scope note)  
 **Question Format:** Design Problem with Justification
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (multi-modal deep learning, continual learning / EWC, multi-objective optimization, embedded-system deployment, and medical AI regulatory constraints). Intended as bonus/project work rather than a timed exam item. In a standard backprop exam setting, students are expected to address only Part 1 (Architecture Specification) at a high level, focusing on how gradients flow through a multi-branch network — the remaining parts are optional bonus.
 
 ## Question
 
@@ -133,7 +135,7 @@ The system uses adaptive weighted sum approach with performance-based weight adj
 
 ```python
 class MultiObjectiveLoss:
-    def __init__(self):
+    def __init__(self, ewc_lambda=0.4, efficiency_scale=1e-6):
         # Initialize objective weights
         self.weights = {
             'accuracy': 0.3,      # Primary clinical objective
@@ -143,16 +145,61 @@ class MultiObjectiveLoss:
             'efficiency': 0.1,    # Memory/compute penalty
             'adaptability': 0.1   # Continual learning metrics
         }
-        
-    def compute_loss(self, predictions, targets, auxiliary_info):
+        self.ewc_lambda = ewc_lambda
+        self.efficiency_scale = efficiency_scale
+        # EWC state: populated by store_fisher_information() after each task
+        self.fisher = {}   # param_name -> Fisher diagonal estimate
+        self.params_old = {}  # param_name -> param values at task boundary
+
+    def compute_modal_dropout_loss(self, predictions, targets):
+        """Return the cross-entropy of the risk head under the current predictions.
+
+        In a full implementation this would re-run the forward pass with randomly
+        zeroed-out modality embeddings to measure robustness to missing data.
+        Here it is approximated by the risk classification loss on the available
+        predictions, which still drives the model to be robust via the main
+        accuracy objective.
+        """
+        return F.cross_entropy(predictions['risk'], targets['risk'])
+
+    def compute_efficiency_penalty(self, model):
+        """Return a scalar penalty proportional to the total number of live parameters.
+
+        A lower parameter count reduces memory footprint and inference FLOPS.
+        The scale factor (efficiency_scale) keeps this term commensurate with
+        the other loss components.
+        """
+        total_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+        return torch.tensor(total_params * self.efficiency_scale, dtype=torch.float32)
+
+    def compute_ewc_loss(self, model):
+        """Elastic Weight Consolidation penalty to prevent catastrophic forgetting.
+
+        Penalizes deviation from the parameter values recorded at the end of the
+        previous task, weighted by the Fisher information diagonal.  Call
+        store_fisher_information(model, dataloader) after each task boundary to
+        update self.fisher and self.params_old.
+        """
+        if not self.fisher:
+            return torch.tensor(0.0)
+        ewc_loss = torch.tensor(0.0)
+        for name, param in model.named_parameters():
+            if name in self.fisher:
+                fisher_diag = self.fisher[name].to(param.device)
+                old_param = self.params_old[name].to(param.device)
+                ewc_loss = ewc_loss + (fisher_diag * (param - old_param) ** 2).sum()
+        return self.ewc_lambda * ewc_loss
+
+    def compute_loss(self, predictions, targets, auxiliary_info, model):
         losses = {}
         
         # Primary accuracy loss
         losses['accuracy'] = F.cross_entropy(predictions['risk'], targets['risk']) + \
                            F.binary_cross_entropy_with_logits(predictions['conditions'], targets['conditions'])
         
-        # Speed penalty (gradient magnitude as proxy for complexity)
-        losses['speed'] = torch.norm(torch.cat([p.grad.flatten() for p in self.model.parameters() if p.grad is not None]))
+        # Speed penalty (gradient magnitude as proxy for computational complexity)
+        grads = [p.grad.flatten() for p in model.parameters() if p.grad is not None]
+        losses['speed'] = torch.norm(torch.cat(grads)) if grads else torch.tensor(0.0)
         
         # Robustness loss (performance with modal dropout)
         losses['robustness'] = self.compute_modal_dropout_loss(predictions, targets)
@@ -162,10 +209,10 @@ class MultiObjectiveLoss:
         losses['interpretability'] = -torch.sum(attention_weights * torch.log(attention_weights + 1e-8))
         
         # Efficiency penalty (parameter count and activation memory)
-        losses['efficiency'] = self.compute_efficiency_penalty()
+        losses['efficiency'] = self.compute_efficiency_penalty(model)
         
         # Adaptability loss (EWC regularization)
-        losses['adaptability'] = self.compute_ewc_loss()
+        losses['adaptability'] = self.compute_ewc_loss(model)
         
         # Dynamic weight adjustment
         self.update_weights(losses)

@@ -3,7 +3,9 @@
 **Type:** Coding Exercise with Analysis  
 **Difficulty:** Medium-Hard  
 **Learning Objective:** Explore the generalization puzzle in deep learning through experimentation  
-**Estimated Time:** 25 minutes
+**Estimated Time:** 50 minutes
+
+**Scope note:** Advanced implementation question that requires familiarity with PyTorch CNN design, data loading, and full training loops — material that goes beyond what is covered in this chapter alone. Intended as a bonus/project task rather than a timed exam item. In an exam setting, a high-quality written description of each function's design and the expected experimental outcome is an acceptable substitute for working code.
 
 ## Question
 Implement an experiment to demonstrate the generalization puzzle mentioned in the chapter: that deep networks can memorize random labels but still generalize well on real data.

@@ -15,24 +15,31 @@ You're working on a computer vision project where you need to normalize image pi
 The normalization formula is: `normalized = (pixel_values - mean_values) / std_values`
 
 1. What type of operation is this normalization formula using?
-2. If `pixel_values` has shape (3, 224, 224) and `mean_values` has shape (3,), explain how the operation works
-3. Write PyTorch code to perform this normalization
-4. What would happen if the shapes were incompatible?
+2. If `pixel_values` has shape (3, 224, 224) and `mean_values` has shape (3,), explain why a direct subtraction `pixel_values - mean_values` would raise a `RuntimeError`, and what explicit reshape is required before the operation can proceed.
+3. Write PyTorch code to perform this normalization (include the necessary reshape).
+4. What would happen if the shapes were incompatible even after any attempted reshape?
 
 ## Correct Answers
 
 **1. Type of operation:** This uses **elementwise binary operations** with **broadcasting**
 
-**2. Shape compatibility explanation:**
+**2. Why direct subtraction fails, and what reshape is required:**
 - `pixel_values`: (3, 224, 224) - RGB channels × height × width
 - `mean_values`: (3,) - one value per channel
-- `std_values`: (3,) - one value per channel
 
-Broadcasting works by:
-- Expanding `mean_values` from (3,) to (3, 1, 1) conceptually
-- Expanding `std_values` from (3,) to (3, 1, 1) conceptually  
-- Now all tensors have compatible shapes for elementwise operations
-- Each channel gets normalized by its respective mean and std
+PyTorch broadcasting aligns shapes **from the right**:
+```
+pixel_values: (3, 224, 224)
+mean_values:        (3,)   → treated as (1, 1, 3)
+```
+The last dimension of `mean_values` is 3, but the last dimension of `pixel_values` is 224. Because 3 ≠ 224 and neither is 1, PyTorch raises a `RuntimeError: The size of tensor a (224) must match the size of tensor b (3) at non-singleton dimension 2`.
+
+To fix this, `mean_values` (and `std_values`) must be explicitly reshaped to **(3, 1, 1)** before the operation:
+```
+pixel_values:  (3, 224, 224)
+mean_values:   (3,   1,   1)  ← explicit reshape via .view(3,1,1) or unsqueeze
+```
+Now dimensions align correctly: the first dim is 3 vs 3 (equal), the second is 224 vs 1 (broadcast), and the third is 224 vs 1 (broadcast). Each channel is normalized by its own mean/std across all 224×224 pixel locations.
 
 **3. PyTorch normalization code:**
 ```python
@@ -58,10 +65,10 @@ std_expanded = std_values.unsqueeze(1).unsqueeze(2)    # (3,) -> (3, 1, 1)
 normalized = (pixel_values - mean_expanded) / std_expanded
 ```
 
-**4. Incompatible shapes:** If shapes were incompatible for broadcasting, PyTorch would raise a `RuntimeError`. For shapes to be broadcast-compatible, dimensions must either:
+**4. Incompatible shapes after reshape:** If the reshaped tensors still have dimensions that are incompatible for broadcasting (for example, if `mean_values` had 4 values instead of 3 and was reshaped to (4, 1, 1) while `pixel_values` has shape (3, 224, 224)), PyTorch would raise a `RuntimeError`. For dimensions to be broadcast-compatible they must either:
 - Be equal, or
-- One of them is 1, or  
-- One of them doesn't exist (can be expanded)
+- One of them is 1 (the size-1 dimension is virtually replicated to match the other), or
+- One of them doesn't exist in the smaller-rank tensor (treated as size 1)
 
 ## Detailed Explanation
 

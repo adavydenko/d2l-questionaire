@@ -5,14 +5,16 @@
 - **Question Type**: Essay/Design Problem
 - **Difficulty Level**: Hard
 - **Learning Objective**: Test deep understanding of backpropagation principles and ability to design solutions for complex scenarios
-- **Estimated Time**: 20 minutes
+- **Estimated Time**: 45 minutes
 - **Related Concepts**: Gradient computation, memory optimization, computational efficiency, automatic differentiation, advanced architectures
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (modern residual architectures, gradient-checkpointing techniques, shared-weight models such as RNNs). Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 You are tasked with designing a backpropagation algorithm for a novel neural network architecture that includes:
 
 1. **Skip connections** (like ResNet): Some layers receive input from non-adjacent previous layers
-2. **Shared weights**: Multiple layers use the same weight matrix Wₜʰᵃʳᵉᵈᵈᵉᵒᵉ
+2. **Shared weights**: Multiple layers use the same weight matrix W_shared
 3. **Dynamic branching**: At layer k, the computation splits into two parallel paths that merge at layer k+3
 4. **Memory constraints**: The system has limited GPU memory and cannot store all intermediate values
 
@@ -43,7 +45,7 @@ You are tasked with designing a backpropagation algorithm for a novel neural net
 **Modified Gradient Computation:**
 With a skip connection from layer i to layer j, the gradient becomes:
 
-∂J/∂W⁽ⁱ⁾ = ∂J/∂h⁽ⁱ⁾ h⁽ⁱ⁻¹⁾ᵀ + ∑ₖ₍ⱼₐ₀ₚₐₚₚ₝₍ₑ₅ₒₙₐ₍ₗₐₛ₂ₙ ∂J/∂h⁽ₖ⁾ × (∂h⁽ₖ⁾/∂W⁽ⁱ⁾)
+∂J/∂W⁽ⁱ⁾ = ∂J/∂h⁽ⁱ⁾ · h⁽ⁱ⁻¹⁾ᵀ + ∑ₖ ∈ skip_paths(i) (∂J/∂h⁽ᵏ⁾ · ∂h⁽ᵏ⁾/∂W⁽ⁱ⁾)
 
 **Additional Chain Rule Terms:**
 - **Direct path**: Standard gradient through sequential layers
@@ -61,7 +63,7 @@ With a skip connection from layer i to layer j, the gradient becomes:
 
 **Gradient Accumulation:**
 ```
-∂J/∂Wₜʰᵃʳᵉᵈ = ∑ᵢ ∂J/∂W⁽ⁱ⁾   (sum over all layers i using Wₜʰᵃʳᵉᵈ)
+∂J/∂W_shared = ∑ᵢ ∂J/∂W⁽ⁱ⁾   (sum over all layers i using W_shared)
 ```
 
 **Implementation Strategy:**

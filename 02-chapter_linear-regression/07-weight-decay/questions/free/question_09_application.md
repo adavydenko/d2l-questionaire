@@ -14,13 +14,15 @@ You're working for a medical AI company developing a model to predict patient tr
 - **Constraint**: Model must be interpretable for regulatory approval
 - **Current issue**: Model achieves 99% training accuracy but only 60% test accuracy
 
-Answer the following questions:
+**Answer all three parts below:**
 
 **Part A**: Why is weight decay particularly relevant for this scenario?
 
 **Part B**: Beyond just applying weight decay, what other considerations should influence your regularization strategy?
 
 **Part C**: How would you set up an experiment to find the optimal regularization approach?
+
+*(This question has three required parts: A, B, and C. All three must be answered.)*
 
 ## Correct Answers
 

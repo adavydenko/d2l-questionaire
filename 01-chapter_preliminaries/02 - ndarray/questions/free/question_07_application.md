@@ -26,10 +26,10 @@ for i in range(100):
 The operation `X = X + Y` allocates new memory for the result on each iteration. The original `X` tensor is not reused, and new memory is allocated for each addition result. With 100 iterations, this creates many intermediate tensors that consume significant memory before garbage collection.
 
 **Part B: Memory-efficient alternatives:**
-1. **In-place addition:** `X += Y` or `X.add_(Y)`
-2. **Slice assignment:** `X[:] = X + Y`
+1. **Augmented assignment:** `X += Y`
+2. **In-place method:** `X.add_(Y)`
 
-Both methods modify the existing tensor in place rather than creating new memory allocations.
+Both operations modify `X` in place without allocating a new tensor for the result. Note: slice assignment such as `X[:] = X + Y` is *not* a true in-place alternative — `X + Y` still creates a temporary tensor before the result is copied back, so it does not save peak memory.
 
 **Part C: Verification function:**
 The `id()` function in Python can track memory addresses to verify if the same memory location is being reused.
@@ -48,7 +48,7 @@ print(id(X) == original_id)  # Should print True for in-place operations
 - This is particularly important for large tensors and iterative algorithms
 
 **Framework Differences:**
-- **PyTorch/MXNet:** Support in-place operations with `+=` and slice notation
+- **PyTorch/MXNet:** Support true in-place operations with `+=` and trailing-underscore methods (e.g. `add_()`)
 - **JAX:** Arrays are immutable, so true in-place operations aren't supported
 - **TensorFlow:** `Variables` support `assign()` for mutable operations
 

@@ -1,20 +1,20 @@
 # Question 6: Application - Minibatch Selection
 
 **Difficulty Level:** Medium  
-**Question Type:** Scenario-based Multiple Choice  
+**Question Type:** Ranking Exercise  
 **Learning Objective:** Test understanding of minibatch size selection in practice  
 **Estimated Time:** 4 minutes
 
 ## Question
 
-You're training a linear regression model on a dataset with 10,000 examples. You need to choose an appropriate minibatch size for minibatch stochastic gradient descent. Consider the following options:
+You are training a linear regression model on a dataset with 10,000 examples using a modern GPU. Each example has 50 features. Assume the full dataset does **not** fit in GPU memory at once, training speed (wall-clock time per epoch) is your primary concern, and you will run many epochs until convergence. You need to choose an appropriate minibatch size for minibatch stochastic gradient descent. Consider the following options:
 
 A) Minibatch size = 1 (pure SGD)  
 B) Minibatch size = 50  
 C) Minibatch size = 128  
-D) Minibatch size = 10,000 (full batch)
+D) Minibatch size = 10,000 (full batch gradient descent)
 
-Rank these options from most to least appropriate, explaining your reasoning.
+Rank these options from most to least appropriate **for this GPU training scenario**, explaining your reasoning for each choice.
 
 ## Correct Answer
 Ranking: C > B > A > D
@@ -33,16 +33,15 @@ Ranking: C > B > A > D
 - Still provides reasonable balance
 
 **Third Choice - A) Minibatch size = 1 (SGD):**
-- Very noisy gradient estimates
-- Slow convergence despite fast individual updates
-- Doesn't leverage vectorization effectively
-- Can be useful in some specialized cases
+- Very noisy gradient estimates require many more updates to converge
+- Processes examples one-by-one, almost entirely eliminating GPU parallelism
+- Extremely high kernel-launch overhead relative to useful computation
+- Wall-clock time per epoch is far worse than any minibatch alternative on GPU hardware
 
-**Worst Choice - D) Minibatch size = 10,000 (full batch):**
-- Requires entire dataset in memory
-- Very slow updates
-- May get stuck in poor local minima
-- Computationally expensive per iteration
+**Worst Choice - D) Minibatch size = 10,000 (full batch gradient descent):**
+- Exceeds available GPU memory in this scenario, requiring slow host-to-device transfers or CPU fallback
+- Produces only one parameter update per epoch, dramatically slowing convergence in wall-clock time
+- Note: on a convex problem like linear regression there are no local minima concerns - full batch is slow here purely due to memory pressure and infrequent updates, not optimization landscape issues
 
 ## Related Concepts
 - Bias-variance tradeoff in gradient estimation

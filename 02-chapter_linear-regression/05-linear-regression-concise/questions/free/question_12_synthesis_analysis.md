@@ -4,6 +4,8 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Integrate mathematical optimization theory with practical implementation
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (spectral analysis of the Hessian, eigenvalue-based convergence bounds from convex optimization theory). Parts 1 and 3-4 are accessible from the concise API section; Part 2 (deriving the theoretical convergence condition via Hessian eigenvalues) requires knowledge from numerical analysis and optimization chapters. Intended as bonus/project work rather than a timed exam item; Part 2 may be treated as an optional bonus sub-part.
+
 ## Question Text
 
 A machine learning engineer observes that their linear regression model using SGD shows different convergence behaviors under various conditions:
@@ -135,7 +137,7 @@ The convergence analysis relies on the quadratic nature of linear regression los
 - **Cross-validation:** Tune on held-out data
 
 ## Estimated Time to Answer
-18-22 minutes
+30-40 minutes (bonus/project context; timed exam use should omit Part 2)
 
 ## Related Concepts/Topics
 - Convex optimization theory

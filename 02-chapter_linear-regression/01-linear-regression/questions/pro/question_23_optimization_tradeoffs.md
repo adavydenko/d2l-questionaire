@@ -3,8 +3,10 @@
 **Question Type**: Comparative Analysis Essay  
 **Difficulty Level**: Hard  
 **Learning Objective**: Critically evaluate different optimization approaches for linear regression and understand their trade-offs  
-**Estimated Time**: 15 minutes  
+**Estimated Time**: 30-45 minutes (bonus/project scope; in-exam focus on Part C only: ~10 minutes)  
 **Related Concepts**: Optimization Theory, Computational Complexity, Convergence Analysis, Practical Implementation
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (formal convergence rate analysis in O-notation, Robbins-Monro conditions for SGD, condition-number-dependent convergence rates). Part A items 2 and 3 in particular require background from numerical optimization courses. Intended as bonus/project work rather than a timed exam item. Part C (practical decision framework) is fully within chapter scope and is the recommended focus for in-exam use.
 
 ## Question:
 

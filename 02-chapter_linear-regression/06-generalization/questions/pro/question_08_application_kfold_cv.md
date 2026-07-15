@@ -18,13 +18,15 @@ You have a dataset with only 500 samples for a medical diagnosis problem (classi
 - You want to use 5-fold cross-validation
 - After cross-validation, you'll still need to reserve some data for final testing
 
-**Answer the following:**
+---
+
+**Answer all three parts below:**
 
 1. **Explain why K-fold cross-validation is appropriate for this scenario.** (3 points)
 
-2. **Describe the complete procedure:** How would you split the 500 samples and execute the cross-validation? (4 points)
+2. **Describe the complete procedure:** How would you split the 500 samples and execute the 5-fold cross-validation across all three models? Include fold sizes and what is computed at each step. (4 points)
 
-3. **How would you interpret the results** to select the best model? (3 points)
+3. **How would you interpret the results** to select the best model, and what do you do with the reserved test set? (3 points)
 
 ## Correct Answer
 

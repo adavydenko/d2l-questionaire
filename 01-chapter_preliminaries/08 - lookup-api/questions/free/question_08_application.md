@@ -7,13 +7,23 @@
 
 ## Question
 
-Compare the output patterns you would expect when running `dir()` on random number generation modules across the four frameworks mentioned. Based on the material's examples, what similarities and differences would you observe between:
-- `dir(torch.distributions)`
-- `dir(np.random)` (MXNet)
-- `dir(jax.random)`
-- `dir(tf.random)`
+Compare the output patterns of `dir()` on random number generation modules across the four frameworks. Use the representative excerpts below (taken from the d2l.ai notebook environment) as your reference — you do not need a live Python session.
 
-What does this tell you about framework design consistency?
+**Reference: representative `dir()` outputs**
+
+`dir(torch.distributions)` (selected names):
+`Bernoulli`, `Beta`, `Categorical`, `Dirichlet`, `Exponential`, `Gamma`, `MultivariateNormal`, `Normal`, `Poisson`, `Uniform`, `kl_divergence`, `transforms`
+
+`dir(mxnet.random)` (selected names):
+`exponential`, `gamma`, `multinomial`, `normal`, `poisson`, `shuffle`, `uniform`
+
+`dir(jax.random)` (selected names):
+`PRNGKey`, `bernoulli`, `categorical`, `exponential`, `fold_in`, `gamma`, `normal`, `split`, `uniform`
+
+`dir(tf.random)` (selected names):
+`Generator`, `create_rng_state`, `experimental`, `gamma`, `normal`, `set_global_generator`, `set_seed`, `shuffle`, `stateless_normal`, `stateless_uniform`, `uniform`
+
+Based on these excerpts, what similarities and differences do you observe, and what does this tell you about framework design consistency?
 
 ## Correct Answer
 
@@ -34,11 +44,11 @@ What does this tell you about framework design consistency?
 - Advanced features: transforms, mixture distributions
 - Mathematical rigor: KL divergence, constraints
 
-**MXNet (`np.random`):**
-- Simplest interface: ~20 functions
-- Function-based approach (similar to NumPy)
-- Basic distributions only
-- Most lightweight
+**MXNet (`mxnet.random`):**
+- Compact interface with standard distributions
+- Function-based approach (similar to NumPy's random API)
+- Basic distributions: `normal`, `uniform`, `poisson`, `shuffle`, etc.
+- Lightweight and straightforward
 
 **JAX (`jax.random`):**
 - Unique features: PRNG key management (`PRNGKey`, `split`)
@@ -54,7 +64,7 @@ What does this tell you about framework design consistency?
 
 This comparison reveals different design philosophies:
 - **PyTorch:** Academic/research focus with comprehensive statistical tools
-- **MXNet:** Simplicity and ease of use
+- **MXNet:** Simplicity and NumPy-style ease of use
 - **JAX:** Functional programming and reproducibility
 - **TensorFlow:** Industrial-strength with production features
 

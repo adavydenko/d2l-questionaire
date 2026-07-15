@@ -10,7 +10,7 @@
 
 ## Question
 
-You are designing a CNN for image classification that needs to handle images of different resolutions (224x224, 256x256, and 299x299) without redefining the network architecture. The CNN should have:
+You are designing a CNN for image classification. You want to reuse the same Python class definition across projects that use different input resolutions (224x224, 256x256, or 299x299) without editing the network code each time. Note: each resolution still requires its own separate model instance and training run; a single trained checkpoint cannot be shared across resolutions because the fully-connected layer weights depend on the flattened feature size. The CNN should have:
 
 - 2 convolutional layers (32 and 64 filters, 3x3 kernels)
 - MaxPooling after each conv layer
@@ -92,10 +92,10 @@ class FlexibleCNNSequential(nn.Module):
 
 **Why Lazy Initialization is Beneficial Here:**
 
-1. **Variable Input Dimensions:** Different image resolutions lead to different feature map sizes after convolution and pooling operations
-2. **Automatic Size Calculation:** No need to manually calculate the flattened feature size before the first FC layer
-3. **Architecture Flexibility:** Same network definition works for multiple input sizes
-4. **Maintenance Simplicity:** Changing conv layers or pooling doesn't require updating FC layer input dimensions
+1. **Variable Input Dimensions:** Different image resolutions lead to different feature map sizes after convolution and pooling operations, so the flattened size fed to FC1 changes with resolution.
+2. **Automatic Size Calculation:** With `nn.LazyLinear`, there is no need to manually compute the flattened feature size before defining FC1. The size is inferred on the first forward pass.
+3. **Architecture Reusability:** The same class definition instantiates correctly for any resolution; only a new model instance (and fresh training) is needed per resolution.
+4. **Maintenance Simplicity:** Changing conv layers, kernel sizes, or pooling strides does not require updating the FC layer input dimension by hand.
 
 ### Part B: Parameter Shapes for Different Input Sizes
 

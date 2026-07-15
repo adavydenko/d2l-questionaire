@@ -92,6 +92,9 @@ def integrated_tensor_pipeline(data_size, target_shape, channel_means,
     3. Applies gradient updates
     4. Handles all potential errors gracefully
     
+    Args:
+        gradients: A single array whose shape matches the normalized tensor,
+                   or a list containing exactly one such array.
     Returns:
         dict with keys: 'success', 'result', 'error_message'
     """
@@ -264,7 +267,7 @@ def integrated_tensor_pipeline(data_size, target_shape, channel_means,
         normalized = normalize_by_channel(tensor, channel_means, channel_stds, framework)
         
         # Step 3: Apply gradient updates
-        # For this example, we'll update the normalized tensor with gradients
+        # gradients may be a single array or a one-element list; normalise to list
         if not isinstance(gradients, list):
             gradients = [gradients]
         

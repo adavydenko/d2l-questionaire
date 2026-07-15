@@ -123,28 +123,28 @@ def analyze_model_parameters(model):
     return result
 
 def print_parameter_summary(model):
-    \"\"\"Pretty print parameter analysis results\"\"\"
+    """Pretty print parameter analysis results"""
     
     analysis = analyze_model_parameters(model)
     
-    print(f\"Framework: {analysis['framework']}\")
-    print(f\"Total Parameters: {analysis['total_params']:,}\")
+    print(f"Framework: {analysis['framework']}")
+    print(f"Total Parameters: {analysis['total_params']:,}")
     
     if 'error' in analysis:
-        print(f\"Error: {analysis['error']}\")
+        print(f"Error: {analysis['error']}")
         return
     
-    print(\"\\nParameter Breakdown:\")
+    print("\nParameter Breakdown:")
     for param in analysis['parameters']:
-        print(f\"  {param['name']}: {param['shape']} -> {param['num_params']:,} params\")
+        print(f"  {param['name']}: {param['shape']} -> {param['num_params']:,} params")
     
     if 'parameter_details' in analysis:
         details = analysis['parameter_details']
-        print(f\"\\nSummary:\")
-        print(f\"  Number of parameter tensors: {details['num_layers']}\")
-        print(f\"  Largest layer: {details['largest_layer']['name']} ({details['largest_layer']['num_params']:,} params)\")
-        print(f\"  Smallest layer: {details['smallest_layer']['name']} ({details['smallest_layer']['num_params']:,} params)\")
-        print(f\"  Trainable parameters: {details['trainable_params']:,}\")
+        print(f"\nSummary:")
+        print(f"  Number of parameter tensors: {details['num_layers']}")
+        print(f"  Largest layer: {details['largest_layer']['name']} ({details['largest_layer']['num_params']:,} params)")
+        print(f"  Smallest layer: {details['smallest_layer']['name']} ({details['smallest_layer']['num_params']:,} params)")
+        print(f"  Trainable parameters: {details['trainable_params']:,}")
 
 # Example usage:
 # For PyTorch model:

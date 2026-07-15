@@ -15,14 +15,14 @@ You are designing a deep neural network for image classification with the follow
 **Requirements:**
 - Input: 32×32 RGB images (3072 features when flattened)
 - Output: 100 classes
-- Hidden layers: Exactly 3 hidden layers
+- Hidden layers: Exactly 3 hidden layers (i.e., 4 weight matrices total: W₁, W₂, W₃ connect to hidden layers; W₄ is the output layer weight matrix connecting the last hidden layer to the 100-class output)
 - Computational budget: Maximum 50 million multiplication operations per forward pass
 - Memory constraint: Parameter count should be minimized while maintaining expressiveness
 
 **Design Challenge:**
 Propose an architecture that satisfies these constraints and analyze your design choices. Your response should address:
 
-a) **Architecture Specification**: Define the exact dimensions of each weight matrix (W₁, W₂, W₃, W₄) and justify your choices.
+a) **Architecture Specification**: Define the exact dimensions of each weight matrix (W₁, W₂, W₃, W₄) and justify your choices. Note: W₄ is the output-layer weight matrix; it does not define a hidden layer.
 
 b) **Computational Analysis**: Calculate the total number of multiplication operations for a single forward pass and verify it meets the budget.
 

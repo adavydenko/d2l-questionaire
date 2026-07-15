@@ -72,8 +72,9 @@ def mystery_autograd_behavior():
     x = torch.tensor([1.0, 2.0, 3.0], requires_grad=True)
     y = x * x  # Element-wise: [1, 4, 9]
     
-    # What happens here and why?
-    y.backward()
+    # NOTE: the line below raises a RuntimeError at runtime.
+    # What error occurs and why? Provide two corrected versions.
+    y.backward()  # This will raise an error!
     
     return x.grad
 ```

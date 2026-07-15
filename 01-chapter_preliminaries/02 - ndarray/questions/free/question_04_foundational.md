@@ -7,28 +7,25 @@
 
 ## Question Text
 
-Given a 3D tensor `X` with shape (4, 3, 2), which of the following indexing operations is correct for accessing the first two rows of the tensor?
+Given a 3D tensor `X` with shape (4, 3, 2), which of the following indexing operations correctly selects the first two slices along axis 0?
 
-A) `X[0:2]`  
-B) `X[:2, :, :]`  
-C) `X[0:2, :, :]`  
-D) Both A and C are correct  
+A) `X[:2, :, :]`  
+B) `X[0:2, :, :]`  
+C) `X[0:2]`  
+D) All of A, B, and C are correct  
 
 ## Answer Options
-- **Correct Answer:** D) Both A and C are correct
+- **Correct Answer:** D) All of A, B, and C are correct
 
 ## Detailed Explanation
 
-**Correct Answer (D):** Both indexing methods are equivalent and correct.
+**Correct Answer (D):** All three indexing expressions produce the same result — a tensor of shape (2, 3, 2) containing the first two slices of `X` along axis 0.
 
-**Why both A and C work:**
-- **A) `X[0:2]`:** When only one index/slice is specified for a k-th order tensor, it applies along axis 0 (the first dimension). This selects the first two elements along the first axis.
-- **C) `X[0:2, :, :]`:** This explicitly specifies the slice for all three dimensions - first two elements of axis 0, all elements of axes 1 and 2.
+- **A) `X[:2, :, :]`:** The idiomatic Python form. Omitting the start index in a slice defaults it to 0, so `:2` is exactly equivalent to `0:2`. Explicitly listing `, :, :` for the remaining axes is not required but makes the rank of the tensor clear.
+- **B) `X[0:2, :, :]`:** The fully explicit form. Specifying `0:2` and `, :, :` leaves no ambiguity about which axes are being sliced.
+- **C) `X[0:2]`:** When fewer indices than dimensions are provided, the unspecified trailing dimensions are implicitly treated as `:` (select all). This is equivalent to `X[0:2, :, :]`.
 
-**Why B is technically correct but less common:**
-- **B) `X[:2, :, :]`:** This also works (`:2` means from start to index 2, exclusive), but option A is more commonly seen in practice.
-
-**Key principle:** The material states "When only one index/slice is specified for a k-th order tensor, it applies along axis 0."
+**Key principle:** In Python (and PyTorch/NumPy), a slice index applied to fewer dimensions than the tensor has is automatically broadcast to "select all" for the remaining dimensions. Additionally, omitting the start of a slice (`start:stop` → `:stop`) defaults `start` to 0.
 
 ## Related Concepts/Topics
 - Multi-dimensional tensor indexing

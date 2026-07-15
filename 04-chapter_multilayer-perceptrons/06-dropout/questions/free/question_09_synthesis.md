@@ -16,12 +16,12 @@ The material mentions that researchers have explored different variations of dro
 - The implications for gradient computation during backpropagation
 - Which approach might be more effective and why
 
-**Part B:** Design your own novel dropout variant that could potentially outperform standard dropout on image classification tasks. Your design should:
-- Have a clear theoretical justification
+**Part B:** Propose your own dropout variant designed to potentially outperform standard dropout on image classification tasks. Your proposal does not need to be entirely unprecedented in the literature, but it must be something you reason through yourself rather than simply naming an existing method. Your design should:
+- Have a clear theoretical justification for why it suits image data
 - Address a specific limitation of standard dropout
-- Be implementable in practice
+- Be implementable in practice (sketch the key idea; code is not required)
 
-Provide a detailed explanation of your approach and why you believe it would be effective.
+Provide a detailed explanation of your approach and why you believe it would be effective. Full credit requires a coherent theoretical argument, not just a name or label.
 
 ## Answer
 
@@ -50,10 +50,12 @@ Provide a detailed explanation of your approach and why you believe it would be 
 
 **Conclusion:** DropConnect might be more effective for highly parameterized models where fine-grained control is beneficial, while standard dropout is more practical for most applications.
 
-**Part B: Novel Dropout Variant - "Adaptive Spatial Dropout"**
+**Part B: Proposed Dropout Variant - "Adaptive Spatial Dropout"**
 
 **Core Idea:**
-For image classification, apply dropout with spatial awareness - higher dropout rates for central regions and lower rates for edge regions, with adaptive probabilities based on the learned importance of spatial locations.
+For image classification, apply dropout with spatial awareness — higher dropout rates for less-informative regions and lower rates for regions with higher learned importance, with probabilities adapted based on gradient magnitudes or activation strengths.
+
+**Grading note:** Full credit for any design that (a) articulates which limitation of standard dropout it targets, (b) provides a coherent theoretical reason why the proposed mechanism helps, and (c) is implementable in principle. Students should not simply name an existing method (e.g., DropBlock, Cutout) without reasoning through it themselves; however, a design that resembles a published technique receives full credit if the student derives the reasoning independently.
 
 **Theoretical Justification:**
 1. **Spatial bias:** Standard dropout treats all spatial locations equally, but edge features might be more critical for certain object classes
@@ -67,7 +69,8 @@ def adaptive_spatial_dropout(feature_map, base_prob=0.3, adaptation_rate=0.1):
     importance_map = compute_spatial_importance(feature_map)
     
     # Adapt dropout probability: less dropout for important regions
-    spatial_dropout_prob = base_prob * (1 - adaptation_rate * importance_map)
+    # Clamp to [0, 1] to ensure valid probability range
+    spatial_dropout_prob = (base_prob * (1 - adaptation_rate * importance_map)).clamp(0, 1)
     
     # Apply spatially-varying dropout
     return apply_spatial_dropout(feature_map, spatial_dropout_prob)
@@ -92,7 +95,7 @@ def adaptive_spatial_dropout(feature_map, base_prob=0.3, adaptation_rate=0.1):
 ## Detailed Explanation
 
 **Research Context:**
-This question encourages students to think beyond standard techniques and consider how domain knowledge (image structure) could improve regularization methods.
+This question encourages students to think beyond standard techniques and reason about how domain knowledge (image structure) could improve regularization methods. Part B is intentionally open-ended: credit is based on the quality of the theoretical argument and practical feasibility, not on whether the proposed design is entirely unprecedented in the research literature.
 
 **Key Skills Demonstrated:**
 - Critical analysis of existing methods

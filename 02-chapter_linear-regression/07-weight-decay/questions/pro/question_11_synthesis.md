@@ -5,7 +5,9 @@
 - **Question Type:** Analytical Essay
 - **Difficulty Level:** Hard
 - **Learning Objective:** Test deep theoretical understanding and critical analysis of weight decay principles
-- **Estimated Time:** 12 minutes
+- **Estimated Time:** 40 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (Neural Tangent Kernel theory, lottery ticket hypothesis, PAC-Bayes analysis, information-theoretic regularization). Intended as a take-home or project assignment rather than a timed exam item.
 
 ## Question
 

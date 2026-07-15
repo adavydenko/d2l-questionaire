@@ -25,10 +25,16 @@ Complete the following statements about calculus concepts in deep learning:
 
 **Word Bank**: gradients, chain rule, partial, gradient
 
+---
+
+*Answer key and explanations are provided in the instructor version of this document only. Do not include this section on the student exam sheet.*
+
 ## Correct Answers
 
+*(Instructor-only — remove this section before distributing to students.)*
+
 1. **gradients**
-2. **chain rule**  
+2. **chain rule**
 3. **partial**
 4. **gradient**
 
@@ -79,7 +85,5 @@ In practice, these concepts enable:
 - Not understanding the relationship between partial derivatives and gradients
 - Mixing up chain rule application in complex nested functions
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Calculus*

@@ -3,7 +3,9 @@
 **Difficulty Level:** Hard
 **Question Type:** Design and Justification
 **Learning Objective:** Synthesize multiple concepts to design robust initialization strategies
-**Estimated Time:** 15 minutes
+**Estimated Time:** 30 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (adaptive input layers, Layer Normalization, Swish/GELU activations, continuous/online learning, and production ML systems). Intended as bonus/project work rather than a timed exam item. Part 4 ("prove mathematically") in particular requires graduate-level derivation; for a standard exam setting, substitute "explain conceptually" for "prove mathematically" in Part 4.
 
 ## Question
 
@@ -72,6 +74,9 @@ Input (50-500) → Adaptive Layer → Hidden1 (256) → Hidden2 (128) → Hidden
 
 **Stage 1: Feature-Aware Input Layer (3 points)**
 ```python
+import math
+import torch
+
 def adaptive_input_init(input_dims, output_dim=256):
     # Account for variable input dimensionality
     if input_dims <= 100:
@@ -81,7 +86,7 @@ def adaptive_input_init(input_dims, output_dim=256):
     else:
         variance = 1.5 / input_dims  # More conservative for high-dim
     
-    return torch.normal(0, sqrt(variance), (output_dim, input_dims))
+    return torch.normal(0, math.sqrt(variance), (output_dim, input_dims))
 ```
 
 **Justification:**
@@ -92,15 +97,15 @@ def adaptive_input_init(input_dims, output_dim=256):
 **Stage 2: Hidden Layer Initialization (3 points)**
 ```python
 def stability_aware_init(layer_idx, n_in, n_out, total_layers=4):
-    # Depth-dependent variance scaling
-    depth_factor = sqrt(total_layers / (total_layers - layer_idx))
+    # Depth-dependent variance scaling (decays for deeper layers to prevent gradient explosion)
+    depth_factor = math.sqrt((total_layers - layer_idx) / total_layers)
     base_variance = 2.0 / (n_in + n_out)  # Xavier base
     
     # Financial domain scaling (conservative)
     financial_factor = 0.8  # Reduced variance for stability
     
     variance = base_variance * depth_factor * financial_factor
-    return torch.normal(0, sqrt(variance), (n_out, n_in))
+    return torch.normal(0, math.sqrt(variance), (n_out, n_in))
 ```
 
 **Stage 3: Continuous Learning Adaptation (2 points)**
@@ -136,7 +141,7 @@ class StabilityMonitor:
             return "EXPLODING"
         elif total_norm < 1e-6:  # Vanishing gradients
             return "VANISHING"
-        elif max(layer_norms.values()) / min(layer_norms.values()) > 1000:
+        elif min(layer_norms.values()) > 0 and max(layer_norms.values()) / min(layer_norms.values()) > 1000:
             return "IMBALANCED"  # Layer gradient imbalance
         else:
             return "HEALTHY"
@@ -166,7 +171,7 @@ class StabilityMonitor:
 
 **Mathematical Proof of Gradient Flow (4 points):**
 
-**Theorem:** Our adaptive initialization maintains E[||∇W^(l)||²] ≈ constant across layers.
+**Theorem:** Our adaptive initialization maintains E[||∇W^(l)||²] decreasing smoothly (rather than exponentially) across layers.
 
 **Proof sketch:**
 
@@ -177,12 +182,12 @@ Var[h^(l)] = Var[W^(l)] × Var[h^(l-1)] × n_in^(l)
 
 With our depth-factor adjustment:
 ```
-Var[W^(l)] = (2/(n_in + n_out)) × sqrt(L/(L-l)) × 0.8
+Var[W^(l)] = (2/(n_in + n_out)) × sqrt((L-l)/L) × 0.8
 ```
 
 This gives:
 ```
-Var[h^(l)] ≈ Var[h^(l-1)] × sqrt(L/(L-l))
+Var[h^(l)] ≈ Var[h^(l-1)] × sqrt((L-l)/L)
 ```
 
 For backward propagation:

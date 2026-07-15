@@ -29,5 +29,4 @@ Domain Adaptation, Transfer Learning, Resource Optimization
 
 ---
 *Generated for Deep Learning Course - Environment and Distribution Shift*  
-*Author: MiniMax Agent*  
 *Date: 2025-09-19*

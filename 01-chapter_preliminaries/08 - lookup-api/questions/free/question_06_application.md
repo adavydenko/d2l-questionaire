@@ -7,27 +7,25 @@
 
 ## Question
 
-Based on the material's examples with the `ones()` function, explain why the following code snippets might produce different default data types, and what this tells us about each framework's design philosophy:
+The `ones()` function exists in NumPy and in every major deep learning framework. Consider the default data types returned by each call below:
 
 ```python
-# PyTorch
-torch.ones(3)  # Returns float32
+import numpy as np
+import torch
+import jax.numpy as jnp
+import tensorflow as tf
 
-# MXNet  
-np.ones(3)     # Returns float32 (explicitly mentioned as default)
-
-# JAX
-jax.numpy.ones(3)  # Returns float32
-
-# TensorFlow
-tf.ones(3)     # Default is float32
+np.ones(3).dtype          # NumPy
+torch.ones(3).dtype       # PyTorch
+jnp.ones(3).dtype         # JAX
+tf.ones(3).dtype          # TensorFlow
 ```
 
-What does this consistency suggest about deep learning framework design?
+NumPy returns `float64`, while PyTorch, JAX, and TensorFlow all return `float32`. Explain why deep learning frameworks deliberately diverge from NumPy's default, and what this tells us about each ecosystem's design philosophy.
 
 ## Correct Answer
 
-The consistency in using `float32` as the default data type across all these deep learning frameworks (as opposed to NumPy's `float64` default) reflects several important design considerations:
+NumPy defaults to `float64` for general-purpose numerical accuracy, while deep learning frameworks (PyTorch, JAX, TensorFlow) default to `float32`. This deliberate divergence reflects several important design considerations:
 
 1. **Memory Efficiency:** `float32` uses half the memory of `float64`, which is crucial when training large neural networks with millions of parameters.
 
@@ -37,7 +35,7 @@ The consistency in using `float32` as the default data type across all these dee
 
 4. **Performance:** `float32` operations are typically faster than `float64` on most hardware.
 
-The material explicitly notes this for MXNet: "float32 is considered as the default data type in deep learning," which explains why it differs from NumPy's default.
+Deep learning frameworks treat `float32` as the standard because it offers the best balance of memory, speed, and GPU compatibility for training neural networks, whereas NumPy targets general scientific computing where `float64` precision is often required.
 
 ## Explanation Details
 

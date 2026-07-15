@@ -11,7 +11,7 @@
 
 ## Question
 
-**True or False**: According to the D2L preliminaries chapter, the primary advantage of automatic differentiation is that it allows you to "forget much of the calculus you just learned" because it can automatically compute derivatives without manual calculation.
+**True or False**: Automatic differentiation frameworks (such as those used throughout D2L) automatically compute exact derivatives of arbitrarily complex computational graphs, eliminating the need for practitioners to manually derive and implement gradient formulas by hand.
 
 ## Correct Answer
 **True**
@@ -20,7 +20,7 @@
 
 ### Why This Statement is True:
 
-The D2L preliminaries chapter explicitly mentions automatic differentiation as survival skill (v): "the ability to automatically compute derivatives so that you can forget much of the calculus you just learned." This statement directly reflects the chapter's description.
+Automatic differentiation (autograd) works by decomposing any computation into a graph of elementary operations whose derivatives are known, and then applying the chain rule mechanically in reverse (backpropagation). The result is exact gradients — not numerical approximations — for any differentiable function expressible in the framework, regardless of how many layers of composition it involves. Practitioners never need to derive or code gradient formulas by hand; the framework does so automatically.
 
 ### Key Aspects of Automatic Differentiation:
 
@@ -80,7 +80,5 @@ This concept bridges:
 - **Practical Application**: Actual implementation without manual calculation
 - **Future Topics**: Optimization algorithms and neural network training
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Automatic Differentiation*

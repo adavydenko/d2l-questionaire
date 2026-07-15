@@ -280,7 +280,6 @@
 
 ---
 
-**Created by**: MiniMax Agent  
 **Based on**: d2l.ai Linear Regression Chapter  
 **Date**: 2025-09-13  
 **Version**: 1.0

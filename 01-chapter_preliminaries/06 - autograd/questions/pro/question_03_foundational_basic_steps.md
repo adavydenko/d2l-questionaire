@@ -59,6 +59,3 @@ List the four basic steps required to perform automatic differentiation in the c
 
 ## Reference Material
 Based on d2l.ai Chapter: Automatic Differentiation
-
----
-*MiniMax Agent - Educational Content Creator*

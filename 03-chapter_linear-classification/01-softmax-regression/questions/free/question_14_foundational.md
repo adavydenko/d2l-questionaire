@@ -9,7 +9,7 @@ Explain the connection between cross-entropy loss in softmax regression and info
 
 **Part A:** What does cross-entropy measure in the context of information theory?
 
-**Part B:** Why is cross-entropy a natural choice for measuring the \"distance\" between probability distributions?
+**Part B:** Why is cross-entropy a natural choice for measuring the "distance" between probability distributions?
 
 **Part C:** What happens to the cross-entropy loss when:
    - The model is completely confident and correct?

@@ -10,7 +10,9 @@
 Students will be able to synthesize knowledge from multiple concepts to design a comprehensive solution that addresses real-world constraints and requirements.
 
 ## Estimated Time
-**20-25 minutes**
+**35-45 minutes**
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (production system design, robust preprocessing pipelines, edge-deployment engineering, and software architecture patterns). Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 You are the lead ML engineer for a renewable energy startup that needs to predict solar panel power output based on weather conditions. The system must meet several complex requirements:
@@ -84,7 +86,7 @@ class MissingDataHandler:
         
     def handle_missing(self, X, feature_names):
         # Strategy 1: Forward fill for time series
-        X_filled = X.fillna(method='ffill', limit=3)
+        X_filled = X.ffill(limit=3)
         
         # Strategy 2: Predictive imputation for correlated features
         for col in X_filled.columns:
@@ -143,36 +145,15 @@ class CompactLinearRegression(nn.Module):
 
 #### 4. Training Strategy for Variable Data Sizes (2 points)
 
-**Adaptive Training Pipeline:**
-```python
-class AdaptiveTrainer:
-    def __init__(self):
-        self.training_strategies = {
-            'large': self.large_data_strategy,    # >10k samples
-            'medium': self.medium_data_strategy,  # 1k-10k samples
-            'small': self.small_data_strategy     # <1k samples
-        }
-    
-    def large_data_strategy(self, model, data):
-        # Standard training with validation split
-        optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
-        scheduler = StepLR(optimizer, step_size=10, gamma=0.5)
-        return self.train_with_validation(model, data, optimizer, scheduler)
-    
-    def medium_data_strategy(self, model, data):
-        # Cross-validation + early stopping
-        optimizer = torch.optim.Adam(model.parameters(), lr=0.01, 
-                                   weight_decay=1e-4)  # Regularization
-        return self.k_fold_train(model, data, optimizer, k=5)
-    
-    def small_data_strategy(self, model, data):
-        # Heavy regularization + data augmentation
-        optimizer = torch.optim.SGD(model.parameters(), lr=0.01, 
-                                  weight_decay=1e-2)  # Strong regularization
-        # Simple noise-based augmentation
-        augmented_data = self.add_gaussian_noise(data, std=0.01)
-        return self.train_with_augmentation(model, augmented_data, optimizer)
-```
+**Key considerations based on dataset size:**
+
+| Dataset size | Strategy |
+|---|---|
+| Large (>10k samples) | Standard train/validation split; Adam with learning-rate scheduler |
+| Medium (1k–10k) | k-fold cross-validation + early stopping; mild L2 regularization (`weight_decay=1e-4`) |
+| Small (<1k) | Strong L2 regularization (`weight_decay=1e-2`); Gaussian noise augmentation |
+
+The core training loop (MSE loss, gradient update) is identical in all cases — only the optimizer hyperparameters and validation protocol change with data size.
 
 ### Part B (4 points)
 

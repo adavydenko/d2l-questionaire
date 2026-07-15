@@ -15,9 +15,9 @@ You are implementing early stopping for a deep neural network. Design an early s
 - Dataset: 50,000 training samples, 10,000 validation samples
 - Model: Deep CNN for image classification
 - Training planned for maximum 200 epochs
-- Validation accuracy is monitored after each epoch
+- Validation accuracy is monitored and recorded **after every single epoch** (the table below shows a representative subset every 10 epochs for readability; assume the intermediate per-epoch values follow a smooth trend consistent with these checkpoints)
 
-**Validation Accuracy Progress:**
+**Validation Accuracy Progress (selected epochs shown; all 100 epochs are available to the early-stopping algorithm):**
 ```
 Epoch 10: 78.5%
 Epoch 20: 82.1%
@@ -41,8 +41,10 @@ Epoch 100: 85.8%
 
 ### 1. Stopping Criteria Design:
 - **Improvement threshold (ε):** 0.1% (or 0.001)
-- **Patience:** 3-5 epochs
+- **Patience:** 3-5 epochs (i.e., 3-5 consecutive per-epoch measurements without improvement; since validation is recorded every epoch, patience is measured in individual epochs, not in 10-epoch reporting blocks)
 - **Criteria:** Stop training when validation accuracy hasn't improved by more than ε for patience consecutive epochs
+
+> **Note on patience granularity:** Because the early-stopping algorithm checks the metric after *every* epoch, patience should be expressed in epochs. A patience of 3-5 is standard for this scale of problem — it is large enough to ignore single-epoch noise but small enough to terminate promptly once overfitting begins. A patience of 20 epochs would delay stopping by an additional 15-17 epochs beyond the optimal point shown in the data, resulting in unnecessary computation and slightly degraded weights.
 
 ### 2. Stopping Decision:
 - **Peak performance:** Epoch 60 (86.4%)

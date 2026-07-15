@@ -27,7 +27,7 @@ Fully Connected Layer 2 (128 → 64)
 Output Layer (64 → num_classes)
 ```
 
-Which dropout configuration would be most appropriate?
+Assume the goal is to apply regularization at **every trainable layer** (embedding, LSTM, FC1, FC2) to reduce co-adaptation throughout the full network hierarchy, and that dropout rates should increase progressively from input-adjacent layers toward the output. Which configuration best satisfies both constraints?
 
 **A)** Apply 0.5 dropout to all layers uniformly
 **B)** Apply 0.2 dropout to embedding, 0.3 to LSTM, 0.4 to FC1, 0.5 to FC2
@@ -68,7 +68,7 @@ Which dropout configuration would be most appropriate?
 ### Why Other Options are Incorrect:
 
 - **A) Incorrect**: Uniform dropout ignores the different roles of layers
-- **C) Incorrect**: Misses regularization opportunities in embedding and LSTM layers
+- **C) Incorrect**: Applies dropout only to FC layers and therefore violates the question's explicit requirement to regularize *every* trainable layer. While FC-only dropout is sometimes used in practice, it leaves embedding and LSTM co-adaptation unaddressed and does not satisfy the progressively increasing rate constraint.
 - **D) Incorrect**: Decreasing dropout toward output is counterproductive
 
 ### General Principle:

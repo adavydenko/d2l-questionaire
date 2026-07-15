@@ -5,7 +5,9 @@
 - **Question Type**: Complex Design Problem
 - **Difficulty Level**: Hard
 - **Category**: Synthesis & Analysis (20%)
-- **Estimated Time**: 12-15 minutes
+- **Estimated Time**: 20-25 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (Vision Transformer / ViT architecture internals, cross-attention mechanisms, and learnable/adaptive dropout). Intended as bonus/project work rather than a timed exam item.
 
 ## Learning Objective
 Test ability to integrate dropout knowledge with modern deep learning architecture design and make informed decisions about regularization strategies.

@@ -44,6 +44,3 @@ $\frac{\partial y}{\partial \mathbf{x}} = 4[1, 2, 3, 4]^T = [4, 8, 12, 16]^T$
 
 ## Reference Material
 Based on d2l.ai Chapter: Automatic Differentiation
-
----
-*MiniMax Agent - Educational Content Creator*

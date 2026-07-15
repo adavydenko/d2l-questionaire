@@ -21,10 +21,10 @@ A retail company built a linear regression model to predict monthly sales revenu
 - parking_spaces: Number of parking spots (mean=45, std=15)
 
 **Questions:**
-1. Interpret each coefficient in business terms
+1. Interpret each coefficient in business terms. For each feature, state (a) what a one-standard-deviation change means in the feature's original units, and (b) the corresponding dollar impact on monthly revenue.
 2. Rank the features by importance and justify
-3. Calculate the impact of opening a new 3,000 sq ft store vs 2,000 sq ft
-4. What happens to sales if a competitor opens nearby (competition_score increases by 1)?
+3. Calculate the impact on monthly revenue of opening a new 3,000 sq ft store vs a 2,000 sq ft store, all else equal. Show each conversion step: raw value → standardized value → revenue impact.
+4. What happens to monthly revenue if one new competitor opens nearby (competition_score increases by exactly 1 store)? Show each conversion step: raw change → standardized change → revenue impact.
 5. Provide actionable business recommendations
 
 ## Correct Answer:

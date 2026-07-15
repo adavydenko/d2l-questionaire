@@ -1,6 +1,5 @@
 # Init Param - Question 4
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -44,5 +43,3 @@ D) Constant initialization with value 0.01
 The mathematical foundation ensures that the variance of outputs remains stable as signals propagate through the deep network.
 
 ---
-
-#

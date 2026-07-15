@@ -4,7 +4,6 @@
 **Topic:** Softmax Regression (Chapter 4.1 from d2l.ai)  
 **Target Audience:** 3rd year Computer Science students  
 **Course Level:** Intermediate  
-**Author:** MiniMax Agent  
 **Created:** September 2025
 
 ## Question Distribution Summary

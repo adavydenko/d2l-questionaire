@@ -11,7 +11,7 @@ A research team is developing a real-time image classification system for autono
 **Part A:** Analyze the trade-offs between these approaches specifically in the context of this real-time, safety-critical application.  
 **Part B:** Evaluate whether softmax regression is an appropriate choice for this problem, considering both technical and practical constraints.  
 **Part C:** Design a comprehensive evaluation strategy that addresses both performance metrics and safety requirements.  
-**Part D:** Propose how the LogSumExp trick's benefits extend beyond numerical stability in this specific context.
+**Part D:** Identify and briefly explain **at least two distinct benefits** of the LogSumExp trick that go beyond numerical stability, in the specific context of this real-time, safety-critical autonomous-vehicle application. For each benefit, state why it matters for this deployment scenario (one or two sentences each).
 
 ## Correct Answer
 

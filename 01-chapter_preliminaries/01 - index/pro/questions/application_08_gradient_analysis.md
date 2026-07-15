@@ -135,7 +135,5 @@ This question integrates:
 - Knowledge of common deep learning pitfalls
 - Ability to propose targeted solutions
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Calculus & Automatic Differentiation*

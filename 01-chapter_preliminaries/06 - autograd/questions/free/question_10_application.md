@@ -86,28 +86,33 @@ def translation_model(source_tokens, target_tokens):
         )
         predictions.append(prediction)
     
+    # predictions: list of per-step tensors (one per target token), each shape [vocab_size]
     return predictions, aux_loss
 
 # Training loop
 def train_step(batch):
+    optimizer.zero_grad()
     total_loss = 0
     
     for source, target in batch:
-        # Each sample gets its own dynamic graph
+        # Each sample gets its own dynamic graph (sample-level processing)
         predictions, aux_loss = translation_model(source, target)
         
-        # Main loss with full gradients
-        main_loss = criterion(predictions, target)
+        # Stack per-step prediction tensors into a single batch tensor
+        # predictions: list of T tensors [vocab_size] -> tensor [T, vocab_size]
+        predictions_tensor = torch.stack(predictions)  # shape: [T, vocab_size]
+        
+        # Main loss with full gradients (batch-level loss over all time steps)
+        main_loss = criterion(predictions_tensor, target)
         
         # Auxiliary loss (gradients only for aux classifier)
         aux_loss = aux_loss * 0.1  # Weight auxiliary loss
         
-        # Combined loss
-        total_loss = main_loss + aux_loss
-        total_loss.backward()
+        # Accumulate combined loss across samples in the batch
+        total_loss = total_loss + main_loss + aux_loss
     
+    total_loss.backward()
     optimizer.step()
-    optimizer.zero_grad()
 ```
 
 **Part D - Challenges and Mitigation:**

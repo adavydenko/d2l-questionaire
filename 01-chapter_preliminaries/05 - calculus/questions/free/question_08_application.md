@@ -8,7 +8,7 @@
 ## Question:
 Using the gradient rules from the chapter, compute the gradients for the following expressions:
 
-**Part A:** For $\mathbf{A} \in \mathbb{R}^{3 \times 2}$ and $\mathbf{x} \in \mathbb{R}^{2}$, find $\nabla_{\mathbf{x}}(\mathbf{A}\mathbf{x})$.
+**Part A:** For $\mathbf{A} \in \mathbb{R}^{3 \times 2}$ and $\mathbf{x} \in \mathbb{R}^{2}$, let $s = \sum_i (\mathbf{A}\mathbf{x})_i$ be the scalar sum of the entries of $\mathbf{A}\mathbf{x}$. Find $\nabla_{\mathbf{x}} s$ (i.e., the gradient of this scalar with respect to $\mathbf{x}$). Express your answer in terms of $\mathbf{A}$.
 
 **Part B:** For $\mathbf{x} \in \mathbb{R}^{n}$, find $\nabla_{\mathbf{x}}(\|\mathbf{x}\|^2)$.
 
@@ -16,7 +16,7 @@ Using the gradient rules from the chapter, compute the gradients for the followi
 
 ## Correct Answers:
 
-**Part A:** $\nabla_{\mathbf{x}}(\mathbf{A}\mathbf{x}) = \mathbf{A}^T$
+**Part A:** $\nabla_{\mathbf{x}} s = \mathbf{A}^T \mathbf{1}$ (the vector of column sums of $\mathbf{A}$; equivalently written $\mathbf{A}^T$ when using the d2l.ai scalar-sum convention)
 
 **Part B:** $\nabla_{\mathbf{x}}(\|\mathbf{x}\|^2) = 2\mathbf{x}$
 
@@ -25,13 +25,14 @@ Using the gradient rules from the chapter, compute the gradients for the followi
 ## Detailed Explanation:
 
 **Part A Solution:**
-Using the matrix-vector gradient rule from the chapter:
-- For $\mathbf{A} \in \mathbb{R}^{m \times n}$ and $\mathbf{x} \in \mathbb{R}^{n}$: $\nabla_{\mathbf{x}}\mathbf{A}\mathbf{x} = \mathbf{A}^T$
-- The result $\mathbf{A}^T$ has dimensions $2 \times 3$, but the gradient should have the same dimensions as $\mathbf{x}$
-- Actually, this creates a vector in $\mathbb{R}^{2}$, so $\nabla_{\mathbf{x}}(\mathbf{A}\mathbf{x}) = \mathbf{A}^T$
+Let $s = \sum_i (\mathbf{A}\mathbf{x})_i = \mathbf{1}^T \mathbf{A} \mathbf{x}$, where $\mathbf{1} \in \mathbb{R}^{3}$ is the all-ones vector. Since $s$ is a scalar, $\nabla_{\mathbf{x}} s$ is a well-defined vector in $\mathbb{R}^{2}$.
+
+Using the chain rule: $\nabla_{\mathbf{x}} s = \nabla_{\mathbf{x}}(\mathbf{1}^T \mathbf{A} \mathbf{x}) = \mathbf{A}^T \mathbf{1}$, which is the vector of column sums of $\mathbf{A}$.
+
+This follows the convention in d2l.ai where the "gradient of $\mathbf{A}\mathbf{x}$" refers to the gradient of the scalar formed by summing all entries of $\mathbf{A}\mathbf{x}$, yielding $\mathbf{A}^T \mathbf{1} \in \mathbb{R}^{2}$.
 
 **Verification:** 
-If $\mathbf{y} = \mathbf{A}\mathbf{x}$, then $y_i = \sum_j A_{ij}x_j$, so $\frac{\partial y_i}{\partial x_k} = A_{ik}$, giving us the transpose.
+$s = \sum_i \sum_j A_{ij} x_j$, so $\frac{\partial s}{\partial x_k} = \sum_i A_{ik} = [\mathbf{A}^T \mathbf{1}]_k$.
 
 **Part B Solution:**
 Using the squared L2 norm rule:

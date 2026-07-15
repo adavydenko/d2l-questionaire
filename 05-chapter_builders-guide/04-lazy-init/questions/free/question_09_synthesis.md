@@ -5,8 +5,10 @@
 - **Question Type:** Complex Design Problem
 - **Difficulty Level:** Hard
 - **Learning Objective:** Integrate lazy initialization concepts with performance optimization and memory management strategies
-- **Estimated Time:** 15-20 minutes
+- **Estimated Time:** 40-60 minutes
 - **Related Concepts:** Memory optimization, computational efficiency, distributed training, model scaling
+
+**Scope note:** Advanced synthesis question requiring knowledge well beyond the lazy-initialization chapter, including distributed training systems (FSDP, DeepSpeed, model parallelism), GPU memory management, and large-scale transformer architecture. The d2l.ai lazy-init chapter does not cover distributed coordination, parameter sharding, or fault-tolerance protocols. Intended as a bonus/project item rather than a timed exam question. Students without distributed-systems background should treat Part B as optional.
 
 ## Question
 
@@ -34,7 +36,7 @@ Design a comprehensive lazy initialization strategy that addresses the memory is
 - Support distributed parameter initialization
 - Provide mechanisms for memory usage prediction and monitoring
 
-**Part B (3 points): Distributed Training Integration**
+**Part B (3 points): Distributed Training Integration** *(optional bonus — requires distributed-systems knowledge beyond this chapter)*
 Explain how your lazy initialization strategy integrates with distributed training, addressing:
 - Parameter sharing and synchronization across GPUs
 - Load balancing considerations
@@ -106,18 +108,35 @@ class MemoryAwareLazyTransformer:
                         self._trigger_memory_optimization()
     
     def _expand_initialization(self, sample_input):
-        """Progressively expand parameter initialization"""
-        # Expand attention mechanisms for longer sequences
-        # Reallocate position embeddings if needed
-        # Update parameter shapes for new sequence length
-        pass
-    
+        """Progressively expand parameter initialization to handle longer sequences."""
+        with torch.no_grad():
+            for layer in self.layers:
+                # Trigger lazy parameter materialization for this sequence length
+                layer.partial_forward(sample_input)
+                # Expand position embedding buffer if the layer uses one
+                if hasattr(layer, 'position_embedding'):
+                    seq_len = sample_input.size(1)
+                    if layer.position_embedding.weight.size(0) < seq_len:
+                        new_weight = torch.zeros(
+                            seq_len, self.config.hidden_size,
+                            device=sample_input.device,
+                            dtype=layer.position_embedding.weight.dtype
+                        )
+                        new_weight[:layer.position_embedding.weight.size(0)] = \
+                            layer.position_embedding.weight.data
+                        layer.position_embedding.weight = nn.Parameter(new_weight)
+
     def _trigger_memory_optimization(self):
-        """Emergency memory optimization procedures"""
-        # Convert to FP16 where possible
-        # Apply parameter sharing
-        # Move infrequently used parameters to CPU
-        pass
+        """Emergency memory optimization: cast eligible parameters to FP16 and
+        offload rarely-used layers to CPU to stay within the memory budget."""
+        for i, layer in enumerate(self.layers):
+            # Keep the first two layers in FP32 for numerical stability;
+            # cast the rest to FP16 to halve their memory footprint.
+            if i >= 2:
+                layer.half()
+            # Move the last half of the layers to CPU if memory is critically low
+            if i >= len(self.layers) // 2:
+                layer.to('cpu')
 
 class LazyTransformerBlock(nn.Module):
     def __init__(self, config):
@@ -222,6 +241,27 @@ class DistributedLazyInitializer:
                 # This GPU holds a reference/proxy
                 self._create_parameter_proxy(param_name, owner_rank)
     
+    def _resolve_shape_conflicts(self, all_shapes):
+        """Reconcile per-rank shape dictionaries into a single global mapping.
+
+        Each rank reports the shapes it inferred locally.  For shared parameters
+        every rank should agree; if they do not it indicates a data-dependent
+        shape (e.g. variable-length position embeddings) and we take the maximum
+        along each dimension so that every rank can accommodate the largest input
+        seen across the cluster.
+        """
+        merged = {}
+        for rank_shapes in all_shapes:
+            for name, shape in rank_shapes.items():
+                if name not in merged:
+                    merged[name] = list(shape)
+                else:
+                    # Element-wise maximum to cover all observed input sizes
+                    merged[name] = [
+                        max(a, b) for a, b in zip(merged[name], shape)
+                    ]
+        return {name: tuple(shape) for name, shape in merged.items()}
+
     def _handle_fault_tolerance(self, failed_rank):
         """Handle GPU failure during initialization"""
         # Redistribute parameters from failed GPU

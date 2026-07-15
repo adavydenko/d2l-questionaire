@@ -192,7 +192,6 @@ All questions align with concepts from:
 
 ---
 
-*Question Set Created by: MiniMax Agent*  
 *Created: 2025-09-12*  
 *Course Level: Intermediate (3rd Year Computer Science)*  
 *Subject: Introduction to Deep Learning - Linear Algebra Foundations*

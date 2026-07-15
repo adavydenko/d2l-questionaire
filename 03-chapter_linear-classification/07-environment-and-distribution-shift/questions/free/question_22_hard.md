@@ -5,7 +5,11 @@
 **Learning Objective:** Integrate causal reasoning with distribution shift correction  
 **Estimated Time:** 12 minutes
 
+**Scope note:** Advanced synthesis question drawing on material beyond d2l chapter 3.7 (specifically: causal graphical models, do-calculus, instrumental variables, structural causal models, and Pearl's causal hierarchy). Intended as bonus/project work rather than a timed exam item.
+
 ## Question
+
+**Background:** A *causal graph* (directed acyclic graph, DAG) represents variables as nodes and direct causal influences as directed edges. A *confounder* is a variable that causes both a predictor and the outcome, creating a spurious correlation between them. A *mediator* lies on the causal path from a cause to its effect. An *instrumental variable (IV)* is a variable that affects the treatment (here: the recommendation) but has no direct effect on the outcome except through the treatment, allowing unbiased causal effect estimation even with unmeasured confounders. Traditional distribution shift corrections (e.g., importance weighting for covariate shift) assume the conditional P(Y|X) is stable across domains; this assumption breaks when unmeasured confounders whose distributions differ across domains influence both X and Y.
 
 Consider a recommendation system that suggests products to users. The system exhibits strong performance in A/B tests but fails when deployed globally. Analysis reveals complex causal relationships:
 

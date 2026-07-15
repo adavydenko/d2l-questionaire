@@ -3,7 +3,9 @@
 ## Question Type: Critical Analysis and Design Problem
 ## Difficulty Level: Hard
 ## Learning Objective: Integrate multiple concepts and evaluate design trade-offs in deep learning systems
-## Estimated Time: 15-20 minutes
+## Estimated Time: 30-40 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (convolutional networks, mobile/edge deployment, residual networks, attention mechanisms). Intended as bonus/project work rather than a timed exam item.
 
 ## Question:
 You are designing a production machine learning system for a fashion e-commerce company that needs to classify clothing items in real-time. Based on the MLP implementation concepts from the chapter, analyze the following multi-faceted scenario:

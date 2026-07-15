@@ -5,8 +5,10 @@
 - **Difficulty Level**: Hard
 - **Question Type**: Complex Problem Solving with Critical Analysis
 - **Learning Objective**: Test ability to analyze numerical stability issues in deep learning through linear algebra lens and propose solutions
-- **Estimated Time**: 18 minutes
+- **Estimated Time**: 40 minutes
 - **Related Concepts**: Numerical stability, matrix conditioning, norms, regularization, gradient flow, optimization challenges
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (SVD-level matrix conditioning, matrix factorization design, and hybrid optimization strategies). Intended as bonus/project work rather than a timed exam item. Sub-parts (d) and (e) are particularly out of scope for a standard linear algebra chapter exam and may be treated as optional bonus.
 
 ## Question
 
@@ -122,7 +124,7 @@ $\mathbf{W}\mathbf{x} = \begin{bmatrix} 100 & 0.1 & 0 \\\ 0.1 & 0.01 & 0.1 \\\ 0
 
 **Benefits**:
 1. **Controlled conditioning**: Factorization naturally regularizes singular values
-2. **Reduced parameters**: 12 parameters instead of 9, but with better structure
+2. **Increased parameters**: 12 parameters instead of 9, but the factored form improves conditioning and enables norm constraints on each factor
 3. **Improved gradients**: Gradients flow through two smaller matrices
 4. **Flexibility**: Can impose different constraints on $\mathbf{U}$ and $\mathbf{V}$
 

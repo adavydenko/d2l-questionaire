@@ -81,29 +81,29 @@ d) Add one additional test case that would help catch these types of errors in t
 
 **Part a): Bug Identification**
 
-**Bug 1 (Line 17)**: `torch.dot(x, y.T)`
+**Bug 1 (Line 34)**: `torch.dot(x, y.T)`
 - **Problem**: `y.T` is incorrect - vectors don't have transpose in the traditional sense, and `torch.dot` expects 1D tensors
 - **Issue**: For 1D tensors, `.T` doesn't change anything, but it's conceptually wrong
 
-**Bug 2 (Line 21)**: `torch.norm(x, p=1, dim=1)`
+**Bug 2 (Line 38)**: `torch.norm(x, p=1, dim=1)`
 - **Problem**: `dim=1` is incorrect - vector `x` is 1D (shape [d]), so dimension 1 doesn't exist
 - **Error**: Will cause runtime error or unexpected behavior
 
-**Bug 3 (Line 25)**: This line is actually **correct**
+**Bug 3 (Line 42)**: This line is actually **correct**
 - L2 norm calculation is proper for 1D tensor
 
-**Bug 4 (Line 28)**: `torch.mm(W, x)`
+**Bug 4 (Line 46)**: `torch.mm(W, x)`
 - **Problem**: `torch.mm` expects 2D tensors, but `x` is 1D
 - **Solution**: Use `torch.mv` for matrix-vector multiplication or reshape `x`
 
-**Bug 5 (Line 32)**: `torch.norm(W, p='fro', dim=[0, 1])`
+**Bug 5 (Line 50)**: `torch.norm(W, p='fro', dim=[0, 1])`
 - **Problem**: When computing Frobenius norm, `dim` parameter shouldn't be specified (or should be `None`)
 - **Issue**: Frobenius norm is over all elements, not along specific dimensions
 
-**Bug 6 (Line 36)**: This line is **correct**
+**Bug 6 (Line 54)**: This line is **correct**
 - Broadcasting works properly here
 
-**Bug 7 (Line 40)**: `W * W.transpose(0, 1)`
+**Bug 7 (Line 58)**: `W * W.transpose(0, 1)`
 - **Problem**: This isn't element-wise multiplication of W with itself
 - **Issue**: `W.transpose(0, 1)` changes dimensions from [m,d] to [d,m], so shapes don't match for element-wise multiplication
 - **Intent**: Should be `W * W` for Hadamard square

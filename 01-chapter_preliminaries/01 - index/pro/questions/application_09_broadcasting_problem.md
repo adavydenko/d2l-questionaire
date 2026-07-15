@@ -85,7 +85,7 @@ final output: (32, 64, 28, 28) + (64,) → (32, 64, 28, 28)
 ### Part B: Implementation Strategy
 
 **1. Error Diagnosis**:
-The implementation fails because the 1D parameter tensors (64,) cannot be directly broadcast with 4D feature maps (32, 64, 28, 28) in the way PyTorch expects. The broadcasting alignment rules might not work as intended depending on the framework's specific implementation.
+The implementation fails because PyTorch aligns dimensions from the right. A 1D tensor of shape (64,) is implicitly treated as (1, 1, 1, 64), so it aligns against the width dimension (size 28), not the channel dimension (size 64). Since 64 != 28, PyTorch raises a RuntimeError. Explicit reshaping to (1, 64, 1, 1) is required so that the parameter is broadcast across the batch, height, and width dimensions while matching the channel dimension exactly.
 
 **2. Corrected Implementation**:
 ```python
@@ -191,7 +191,5 @@ This problem integrates:
 - **Feature Scaling**: Data preprocessing in various ML pipelines
 - **Computer Vision**: Essential for CNN training stability
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Linear Algebra*

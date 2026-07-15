@@ -17,7 +17,7 @@ You are designing a convolutional neural network for deployment on a mobile devi
 - Global Average Pool → Output: 1×1×128
 - Fully Connected: 128 → 10 (classification)
 
-**Task:** Calculate the total memory required to store all intermediate activations for one forward pass, assuming 32-bit floating point numbers (4 bytes each).
+**Task:** Calculate the total memory required to store all intermediate activations for one forward pass of a **single image (batch size = 1)**, assuming 32-bit floating point numbers (4 bytes each).
 
 ## Answer
 

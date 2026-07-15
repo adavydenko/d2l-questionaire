@@ -1,9 +1,11 @@
 # Question 11: Synthesis & Analysis - Neural Network Connection
 
 **Difficulty Level:** Hard  
-**Question Type:** Design Problem  
+**Question Type:** Synthesis & Analysis  
 **Learning Objective:** Test understanding of linear regression as a neural network and ability to extend concepts  
-**Estimated Time:** 12 minutes
+**Estimated Time:** 35 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (multi-task learning, backpropagation, binary classification, and connections to Transformers/CNNs/ResNets). Intended as bonus/project work rather than a timed exam item.
 
 ## Question
 

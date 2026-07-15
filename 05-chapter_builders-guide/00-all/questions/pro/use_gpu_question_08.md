@@ -1,6 +1,5 @@
 # Use Gpu - Question 8
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -29,5 +28,3 @@ Low GPU utilization typically indicates that the GPU is waiting for something el
 **Related Concepts:** Performance profiling, data pipeline optimization, GPU utilization, bottleneck analysis
 
 ---
-
-## SYNTHESIS/ANALYSIS QUESTIONS (Hard)

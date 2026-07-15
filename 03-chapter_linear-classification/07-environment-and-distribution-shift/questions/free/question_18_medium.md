@@ -10,9 +10,9 @@
 For each scenario below, determine the likely causal relationship and predict which type of distribution shift correction would be most appropriate:
 
 1. **Email classification:** Classifying emails as work/personal based on content, sender, time
-2. **Plant disease detection:** Identifying disease from leaf images
+2. **Plant disease detection:** Identifying disease from leaf images. *(Assume the biological mechanism: a pathogen or deficiency causes characteristic visual symptoms — i.e., the disease state physically produces the leaf appearance.)*
 3. **Customer purchase prediction:** Predicting if customer will buy based on browsing history
-4. **Speech emotion recognition:** Detecting emotion from audio features
+4. **Speech emotion recognition:** Detecting emotion from audio features. *(Assume the psychological mechanism: a speaker's internal emotional state causes them to produce speech with particular acoustic patterns — i.e., the emotion drives the audio output.)*
 
 For each:
 - Identify the causal direction (does X cause Y or Y cause X?)

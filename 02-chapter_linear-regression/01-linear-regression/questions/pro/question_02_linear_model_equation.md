@@ -8,19 +8,19 @@
 
 ## Question:
 
-Complete the following linear regression model equation in vector form:
+Complete the following linear regression model equation using **transposed-weight vector notation** (as used in d2l.ai):
 
 ŷ = _______ * x + _______
 
 Where:
 - ŷ is the predicted output
-- x is the input feature vector
+- x is the input feature vector (column vector, d dimensions)
+- The first blank is a row vector (the transposed weight vector)
+- The second blank is a scalar representing the offset parameter
 - Fill in the missing components that represent the model parameters
 
 ## Correct Answer:
 ŷ = **w^T** * x + **b**
-
-(Alternative acceptable answers: ŷ = **w·x** + **b** or ŷ = **⟨w,x⟩** + **b**)
 
 ## Explanation:
 

@@ -3,7 +3,9 @@
 **Question Type:** Essay Question  
 **Difficulty Level:** Hard  
 **Learning Objective:** Test deep understanding of real-world data preprocessing challenges and integration of multiple concepts  
-**Estimated Time:** 10 minutes  
+**Estimated Time:** 20 minutes  
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (data engineering, distributed computing, MLOps, and system architecture). Intended as bonus/project work rather than a timed exam item.
 
 ## Question:
 The material mentions several advanced challenges in real-world data processing: "Data spread across multiple files or relational databases", "Myriad data types beyond categorical and numeric", and "Data quality issues: outliers, faulty measurements, recording errors".

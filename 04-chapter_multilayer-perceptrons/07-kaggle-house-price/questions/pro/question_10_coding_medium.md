@@ -8,7 +8,7 @@
 - **Estimated Time**: 12 minutes
 
 ## Question Text
-The following code attempts to preprocess house price data but contains several bugs that will cause incorrect results or runtime errors. Identify and fix all the bugs:
+The following code attempts to preprocess house price data but contains **exactly four bugs**. At least one bug is a **structural/design-level error** (i.e., the overall sequence of operations is wrong, not just a single API call). The remaining bugs are API-misuse or missing-argument errors. Identify and fix all four bugs:
 
 ```python
 import pandas as pd
@@ -121,18 +121,19 @@ def fixed_preprocess(train_data, test_data):
 
 **Fix**: Use `pd.get_dummies(dummy_na=True)`
 
-### Bug 4: No Train/Test Split After Processing
-**Problem**: Function processes data but doesn't split back
+### Bug 4: Separate One-Hot Encoding Creates Feature Mismatch
+**Problem**: `pd.get_dummies()` called independently on train and test features
 **Issue**: 
-- Would return wrong shaped arrays
-- Train and test data would be mixed
+- If train and test have different categorical values, they produce different column sets
+- The model expects consistent feature counts; train might have columns that test lacks, or vice versa
+- This causes runtime shape errors when the trained model is applied to test data
 
-**Fix**: Split processed features back using original train size
+**Fix**: Combine datasets before one-hot encoding, then split back using the original train size to ensure both sets have identical columns
 
 ### Additional Considerations
-- Original code might have column mismatch issues if train/test have different categorical values
 - Order of operations matters: handle missing values before standardization
-- Always validate shapes match expected dimensions
+- Always validate that train and test feature shapes match after preprocessing
+- Combining datasets before any encoding step is the safest way to guarantee feature alignment
 
 ## Related Concepts
 - Data leakage prevention

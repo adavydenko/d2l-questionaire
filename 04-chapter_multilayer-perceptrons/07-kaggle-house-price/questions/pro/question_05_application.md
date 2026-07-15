@@ -33,7 +33,7 @@ D) Train all models on full dataset, select based on training error
 
 **Why other options are wrong:**
 - A) Single train/test split is unreliable - results can vary significantly based on random split
-- B) 10-fold CV would leave only 120 examples per validation fold, which may be too small for reliable estimates
+- B) 10-fold CV leaves only 120 examples per validation fold and 1,080 for training per fold; while technically valid, it is more computationally expensive (twice as many folds) and provides no meaningful accuracy advantage over 5-fold CV at this dataset size. 5-fold CV is the standard recommended for datasets in the low-thousands range and matches the chapter methodology directly
 - D) Training error is useless for model selection - more complex models will always have lower training error
 
 **Additional considerations:**

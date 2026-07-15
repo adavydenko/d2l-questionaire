@@ -102,7 +102,7 @@ $$\mathbf{w}^* = (\mathbf{X}^\top\mathbf{X} + \lambda \mathbf{I})^{-1}\mathbf{X}
 **Algorithm**:
 ```python
 # Step 1: Compute X^T X
-A = X.T @ X  # Shape: (10000, 10000), Cost: O(n*d^2) = O(10^10)
+A = X.T @ X  # Shape: (10000, 10000), Cost: O(n*d^2) = O(10^13)
 # Step 2: Add regularization
 A_reg = A + lambda * I  # Cost: O(d^2) = O(10^8)
 # Step 3: Compute X^T y
@@ -112,7 +112,7 @@ w = np.linalg.solve(A_reg, b)  # Cost: O(d^3) = O(10^12)
 ```
 
 **Complexity Analysis**:
-- **Time**: $O(nd^2 + d^3) = O(10^{10} + 10^{12}) = O(10^{12})$ operations
+- **Time**: $O(nd^2 + d^3) = O(10^{13} + 10^{12}) = O(10^{13})$ operations
 - **Space**: $O(d^2) = O(10^8)$ for storing $\mathbf{X}^\top\mathbf{X}$
 - **Bottleneck**: Matrix inversion/solving $O(d^3)$
 
@@ -170,12 +170,12 @@ def cg_solve(X, y, lambda_reg, max_iter=1000, tol=1e-6):
 
 | Method | Time Complexity | Space Complexity | Numerical Stability |
 |--------|----------------|------------------|--------------------|
-| Normal Equations | $O(10^{12})$ | $O(10^8)$ | Poor (condition number squared) |
+| Normal Equations | $O(10^{13})$ | $O(10^8)$ | Poor (condition number squared) |
 | SVD | $O(10^{13})$ | $O(10^9)$ | Excellent |
 | Iterative (CG) | $O(k \cdot 10^9)$ | $O(10^9)$ | Good |
 
 **Recommendation**: **Iterative methods** (Conjugate Gradient) are most suitable:
-- **Lower time complexity**: If $k < 1000$ iterations, faster than normal equations
+- **Lower time complexity**: If $k < 10{,}000$ iterations, faster than normal equations
 - **Better space efficiency**: Don't need to form $\mathbf{X}^\top\mathbf{X}$
 - **Numerical stability**: Avoid condition number squaring
 

@@ -1,6 +1,5 @@
 # Parameters - Question 9
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -11,7 +10,9 @@
 **Question Type**: Synthesis/Analysis  
 **Difficulty Level**: Hard  
 **Learning Objective**: Understand the complete parameter lifecycle and optimize memory usage  
-**Estimated Time**: 30 minutes  
+**Estimated Time**: 60 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (distributed training, ZeRO/FSDP optimizer sharding, ONNX export, TorchScript compilation, dynamic quantization). Intended as bonus/project work rather than a timed exam item. For a standard exam, students should address only the initialization and checkpointing phases; the billion-parameter strategy section is optional bonus.  
 
 **Question Text**:
 Analyze the complete lifecycle of parameters in a PyTorch model from initialization through training to deployment. Consider: initialization strategies, gradient accumulation patterns, memory allocation/deallocation, checkpointing implications, and optimization for deployment. Propose a comprehensive parameter management strategy for a large-scale model with billions of parameters.
@@ -42,42 +43,75 @@ def initialize_large_model(model_class, init_config):
 
 **2. Training Phase Management**:
 ```python
+import types
+
 class ParameterManager:
-    def __init__(self, model, config):
+    def __init__(self, model, config, optimizer, dataloader, loss_fn):
         self.model = model
         self.config = config
+        self.optimizer = optimizer        # optimizer must be provided
+        self.dataloader = dataloader      # iterable of (inputs, targets) batches
+        self.loss_fn = loss_fn
+        self._data_iter = iter(dataloader)
         self.gradient_checkpoints = []
         self.memory_tracker = {}
     
     def setup_gradient_checkpointing(self):
-        """Enable gradient checkpointing for memory efficiency"""
+        """Enable gradient checkpointing for memory efficiency.
+
+        Wraps the forward method of each Transformer layer so that activations
+        are recomputed during the backward pass instead of stored, trading
+        compute for memory.  types.MethodType is used so that the replacement
+        function receives the module as its first argument (i.e. it behaves
+        like a proper bound method).
+        """
+        def make_checkpointed_forward(mod):
+            original_forward = mod.forward
+            def checkpointed_forward(self_mod, *args, **kwargs):
+                # use_reentrant=False is preferred in PyTorch >= 2.0
+                return torch.utils.checkpoint.checkpoint(
+                    original_forward, *args, use_reentrant=False, **kwargs
+                )
+            return types.MethodType(checkpointed_forward, mod)
+
         for module in self.model.modules():
-            if isinstance(module, (nn.TransformerBlock, nn.ResidualBlock)):
-                module = torch.utils.checkpoint.checkpoint(module)
+            if isinstance(module, (nn.TransformerEncoderLayer, nn.TransformerDecoderLayer)):
+                module.forward = make_checkpointed_forward(module)
     
+    def _forward_pass(self):
+        """Compute loss on the next mini-batch from the dataloader."""
+        try:
+            inputs, targets = next(self._data_iter)
+        except StopIteration:
+            self._data_iter = iter(self.dataloader)
+            inputs, targets = next(self._data_iter)
+        outputs = self.model(inputs)
+        return self.loss_fn(outputs, targets)
+
     def accumulate_gradients(self, steps):
-        """Gradient accumulation for large batch simulation"""
+        """Gradient accumulation for large batch simulation."""
         self.model.zero_grad()
         accumulated_loss = 0
         
         for step in range(steps):
             # Process mini-batch
-            loss = self.forward_pass()
-            loss = loss / steps  # Scale loss
+            loss = self._forward_pass()
+            loss = loss / steps  # Scale loss for consistent gradient magnitude
             loss.backward()
             accumulated_loss += loss.item()
         
-        # Update after accumulation
+        # Update parameters after accumulation
         self.optimizer.step()
+        self.optimizer.zero_grad()
         return accumulated_loss
     
     def memory_efficient_backward(self, loss):
-        """Custom backward pass with memory optimization"""
-        # Clear intermediate activations not needed for gradients
+        """Custom backward pass with memory optimization."""
+        # Clear cached allocations before backward to reclaim fragmented memory
         torch.cuda.empty_cache()
         loss.backward()
         
-        # Optionally clear gradients of frozen parameters
+        # Clear gradients of frozen parameters to save memory
         for param in self.model.parameters():
             if not param.requires_grad:
                 param.grad = None
@@ -123,17 +157,24 @@ class SmartCheckpointer:
 class DeploymentOptimizer:
     @staticmethod
     def optimize_for_inference(model):
-        # Remove dropout, batch norm in eval mode
+        # Remove dropout, set batch norm to use running statistics
         model.eval()
-        
-        # Fuse operations where possible
-        model = torch.jit.script(model)  # TorchScript compilation
-        
-        # Quantization for edge deployment
-        quantized_model = torch.quantization.quantize_dynamic(
+
+        # Attempt TorchScript compilation; fall back to eager mode for models
+        # with dynamic control flow that torch.jit.script() cannot handle
+        try:
+            model = torch.jit.script(model)
+        except torch.jit.frontend.UnsupportedNodeError:
+            # Dynamic control flow detected — trace a representative input
+            # instead, or leave the model in eager mode
+            print("TorchScript scripting failed; model will run in eager mode.")
+
+        # Quantization for edge deployment (dynamic quantization works on
+        # both scripted and eager models as long as they contain nn.Linear)
+        quantized_model = torch.ao.quantization.quantize_dynamic(
             model, {nn.Linear}, dtype=torch.qint8
         )
-        
+
         return quantized_model
     
     @staticmethod

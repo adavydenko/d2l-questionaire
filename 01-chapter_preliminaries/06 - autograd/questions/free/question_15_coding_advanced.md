@@ -3,7 +3,9 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Test advanced understanding of autograd mechanisms and ability to implement complex features  
 **Question Type:** Advanced Programming Challenge  
-**Estimated Time:** 25-30 minutes  
+**Estimated Time:** 90-120 minutes  
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (gradient checkpointing, quantization-aware training, Gumbel-Softmax discrete relaxation, and second-order optimization via Hessian-vector products). Intended as bonus/project work rather than a timed exam item. Each part (A through D) can be assigned independently as a standalone mini-project.  
 
 ## Question:
 You're working on a specialized deep learning framework that needs custom automatic differentiation features. Implement the following advanced autograd functionality:
@@ -271,10 +273,14 @@ class QuantizedLinear(torch.autograd.Function):
         
         # Compute gradients as if quantization didn't happen (straight-through)
         if ctx.needs_input_grad[0]:  # input gradient
-            grad_input = grad_output.mm(weight)  # Use original weight!
+            # @ (torch.matmul) works for any batch shape: (..., out) @ (out, in) -> (..., in)
+            grad_input = grad_output @ weight  # Use original weight!
         
-        if ctx.needs_input_grad[1]:  # weight gradient  
-            grad_weight = grad_output.t().mm(input)
+        if ctx.needs_input_grad[1]:  # weight gradient
+            # Flatten all batch dimensions, then compute (out, batch)^T @ (batch, in) -> (out, in)
+            go = grad_output.reshape(-1, grad_output.shape[-1])  # (N, out_features)
+            inp = input.reshape(-1, input.shape[-1])             # (N, in_features)
+            grad_weight = go.t() @ inp
         
         if bias is not None and ctx.needs_input_grad[2]:  # bias gradient
             grad_bias = grad_output.sum(0)
@@ -472,24 +478,34 @@ def efficient_approximate_hessian(model, loss_fn, data, target, method='gauss_ne
         return gauss_newton_hessian
     
     elif method == 'fisher':
-        # Fisher Information Matrix approximation
+        # Empirical Fisher Information Matrix diagonal approximation.
+        # FIM = E_{x,y~p_model}[ (d log p(y|x) / d theta)^2 ]
+        # We approximate this expectation by sampling one class label per
+        # example from the model's predicted distribution and squaring the
+        # resulting per-sample score (gradient of log-likelihood).
         outputs = model(data)
-        log_probs = torch.log_softmax(outputs, dim=1)
-        
-        fisher_diagonal = []
-        for param in params:
-            param_fisher = torch.zeros_like(param)
-            for i in range(outputs.size(0)):
-                for j in range(outputs.size(1)):
-                    if param.grad is not None:
-                        param.grad.zero_()
-                    
-                    log_probs[i, j].backward(retain_graph=True)
-                    if param.grad is not None:
-                        param_fisher += param.grad ** 2
-            
-            fisher_diagonal.append(param_fisher / outputs.size(0))
-        
+        log_probs = torch.log_softmax(outputs, dim=1)  # (N, C)
+        probs = log_probs.exp().detach()               # (N, C), no grad needed here
+
+        # Sample one class per example from the predicted distribution.
+        sampled_classes = torch.multinomial(probs, num_samples=1).squeeze(1)  # (N,)
+
+        # Accumulate squared per-sample gradients for each parameter.
+        fisher_diagonal = [torch.zeros_like(p) for p in params]
+
+        for i in range(outputs.size(0)):
+            # Log-likelihood of sampled class for example i.
+            log_likelihood_i = log_probs[i, sampled_classes[i]]
+
+            # Per-sample gradient via autograd (does not touch param.grad).
+            sample_grads = torch.autograd.grad(
+                log_likelihood_i, params, retain_graph=True
+            )
+            for k, sg in enumerate(sample_grads):
+                fisher_diagonal[k] += sg ** 2
+
+        # Average over the batch.
+        fisher_diagonal = [fd / outputs.size(0) for fd in fisher_diagonal]
         return fisher_diagonal
     
     else:

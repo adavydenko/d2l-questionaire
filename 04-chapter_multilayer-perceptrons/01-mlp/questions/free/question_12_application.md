@@ -16,7 +16,7 @@ Consider a deep neural network with L hidden layers, where each hidden layer use
 
 **Part A:** For each activation function below, calculate the gradient magnitude at the input layer after flowing through all 10 hidden layers. Assume the worst-case scenario for sigmoid and tanh:
 
-1. ReLU (assume 50% neurons are active)
+1. ReLU (assume 50% of neurons are active at each layer; active neurons pass a gradient of exactly 1, inactive neurons pass a gradient of 0 — so the expected gradient scaling factor per layer is 0.5)
 2. Sigmoid (gradient = 0.25 at each layer)
 3. Tanh (gradient = 0.5 at each layer)
 

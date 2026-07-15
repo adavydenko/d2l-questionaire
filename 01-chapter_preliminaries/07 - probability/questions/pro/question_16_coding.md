@@ -5,7 +5,7 @@
 - **Question Type**: Coding Exercise (Advanced Debugging)
 - **Difficulty Level**: Hard (Coding - Basic to Hard range)
 - **Learning Objective**: Debug complex probabilistic code and analyze convergence behavior
-- **Estimated Time**: 15 minutes
+- **Estimated Time**: 35 minutes
 - **Bloom's Taxonomy Level**: Analyze/Evaluate/Create
 
 ## Question Text
@@ -50,13 +50,12 @@ class SimpleFrequentist(ProbabilityEstimator):
         self.total_samples = 0
     
     def update(self, new_samples: torch.Tensor) -> float:
-        # BUG: Multiple issues in this method
-        successes = torch.sum(new_samples > 0.5)  # BUG 1
+        successes = torch.sum(new_samples > 0.5)  # Counts 1.0 values from Bernoulli samples
         self.total_successes += successes
         self.total_samples += len(new_samples)
         
         # BUG: Probability calculation issue
-        current_estimate = self.total_successes / self.total_samples  # BUG 2
+        current_estimate = self.total_successes / self.total_samples  # BUG 1
         self.estimates.append(current_estimate)
         self.sample_sizes.append(self.total_samples)
         
@@ -79,12 +78,12 @@ class BayesianEstimator(ProbabilityEstimator):
         
         # Update posterior parameters
         self.alpha_posterior += successes
-        self.beta_posterior = failures  # BUG 3: Should be +=
+        self.beta_posterior = failures  # BUG 2: Should be +=
         
         # BUG: Incorrect posterior mean calculation
-        current_estimate = self.alpha_posterior / self.beta_posterior  # BUG 4
+        current_estimate = self.alpha_posterior / self.beta_posterior  # BUG 3
         self.estimates.append(current_estimate.item())
-        self.sample_sizes.append(len(self.estimates) * 100)  # BUG 5
+        self.sample_sizes.append(len(self.estimates) * 100)  # BUG 4
         
         return current_estimate.item()
 
@@ -102,12 +101,12 @@ class MovingAverage(ProbabilityEstimator):
         
         # BUG: Window management issue
         if len(self.recent_samples) > self.window_size:
-            self.recent_samples = self.recent_samples[:self.window_size]  # BUG 6
+            self.recent_samples = self.recent_samples[:self.window_size]  # BUG 5
         
         # Calculate moving average
         current_estimate = sum(self.recent_samples) / len(self.recent_samples)
         self.estimates.append(current_estimate)
-        self.sample_sizes.append(len(self.estimates) * 100)  # BUG 7
+        self.sample_sizes.append(len(self.estimates) * 100)  # BUG 6
         
         return current_estimate
 
@@ -149,7 +148,7 @@ def plot_convergence_comparison(estimators: Dict[str, ProbabilityEstimator],
     
     for i, (name, estimator) in enumerate(estimators.items()):
         # BUG: Plotting issues
-        plt.plot(estimator.sample_sizes, estimator.estimates,  # BUG 8
+        plt.plot(estimator.sample_sizes, estimator.estimates,  # BUG 7
                 label=name, color=colors[i], alpha=0.8)
     
     # Plot true probability line
@@ -161,7 +160,7 @@ def plot_convergence_comparison(estimators: Dict[str, ProbabilityEstimator],
     plt.title('Convergence Comparison: Different Probability Estimators')
     plt.legend()
     plt.grid(True, alpha=0.3)
-    plt.ylim(0, 1)  # BUG 9: May cut off important information
+    plt.ylim(0, 1)  # ylim(0,1) is correct for probabilities
     plt.show()
 
 # Test the buggy code
@@ -216,12 +215,12 @@ class SimpleFrequentist(ProbabilityEstimator):
         self.total_samples = 0
     
     def update(self, new_samples: torch.Tensor) -> float:
-        # FIX BUG 1: new_samples are already 0/1 from Bernoulli, don't need > 0.5
+        # new_samples are 0.0/1.0 Bernoulli floats; > 0.5 and direct sum are equivalent here
         successes = torch.sum(new_samples).item()  # .item() to get Python scalar
         self.total_successes += successes
         self.total_samples += len(new_samples)
         
-        # FIX BUG 2: Handle division by zero and ensure float division
+        # FIX BUG 1: Handle division by zero and ensure float division
         if self.total_samples > 0:
             current_estimate = self.total_successes / self.total_samples
         else:
@@ -248,15 +247,15 @@ class BayesianEstimator(ProbabilityEstimator):
         failures = len(new_samples) - successes
         self.total_samples_seen += len(new_samples)
         
-        # FIX BUG 3: Should accumulate failures, not replace
+        # FIX BUG 2: Should accumulate failures, not replace
         self.alpha_posterior += successes
         self.beta_posterior += failures  # FIXED: += instead of =
         
-        # FIX BUG 4: Beta distribution mean is α/(α+β), not α/β
+        # FIX BUG 3: Beta distribution mean is α/(α+β), not α/β
         current_estimate = self.alpha_posterior / (self.alpha_posterior + self.beta_posterior)
         
         self.estimates.append(current_estimate.item())
-        # FIX BUG 5: Use actual total samples seen
+        # FIX BUG 4: Use actual total samples seen
         self.sample_sizes.append(self.total_samples_seen)
         
         return current_estimate.item()
@@ -275,7 +274,7 @@ class MovingAverage(ProbabilityEstimator):
         self.recent_samples.extend(new_samples.tolist())
         self.total_samples_seen += len(new_samples)
         
-        # FIX BUG 6: Keep most recent samples, not oldest
+        # FIX BUG 5: Keep most recent samples, not oldest
         if len(self.recent_samples) > self.window_size:
             # Keep the most recent window_size samples
             self.recent_samples = self.recent_samples[-self.window_size:]
@@ -287,7 +286,7 @@ class MovingAverage(ProbabilityEstimator):
             current_estimate = 0.0
             
         self.estimates.append(current_estimate)
-        # FIX BUG 7: Use actual total samples seen
+        # FIX BUG 6: Use actual total samples seen
         self.sample_sizes.append(self.total_samples_seen)
         
         return current_estimate
@@ -332,7 +331,7 @@ def plot_convergence_comparison(estimators: Dict[str, ProbabilityEstimator],
     # Main convergence plot
     plt.subplot(2, 1, 1)
     for i, (name, estimator) in enumerate(estimators.items()):
-        # FIX BUG 8: Ensure both arrays have same length and handle empty estimates
+        # FIX BUG 7: Ensure both arrays have same length and handle empty estimates
         if len(estimator.estimates) > 0 and len(estimator.sample_sizes) > 0:
             plt.plot(estimator.sample_sizes, estimator.estimates,
                     label=name, color=colors[i % len(colors)], alpha=0.8, linewidth=2)
@@ -346,12 +345,7 @@ def plot_convergence_comparison(estimators: Dict[str, ProbabilityEstimator],
     plt.title('Convergence Comparison: Different Probability Estimators')
     plt.legend()
     plt.grid(True, alpha=0.3)
-    # FIX BUG 9: Use dynamic ylim based on data range
-    all_estimates = [est for estimator in estimators.values() for est in estimator.estimates]
-    if all_estimates:
-        y_min, y_max = min(all_estimates), max(all_estimates)
-        y_range = y_max - y_min
-        plt.ylim(max(0, y_min - 0.1*y_range), min(1, y_max + 0.1*y_range))
+    plt.ylim(0, 1)  # ylim(0,1) is correct for probability estimates
     
     # Error plot (distance from true probability)
     plt.subplot(2, 1, 2)
@@ -386,16 +380,18 @@ estimators = run_convergence_study(true_prob=0.3, max_samples=10000, batch_size=
 plot_convergence_comparison(estimators, 0.3)
 ```
 
-**Bug Summary:**
-1. **BUG 1**: Used `> 0.5` threshold on Bernoulli samples that were already 0/1
-2. **BUG 2**: Integer division and no zero-division protection
-3. **BUG 3**: Replaced instead of accumulated failures in Bayesian update
-4. **BUG 4**: Incorrect Beta distribution mean formula
-5. **BUG 5**: Incorrect sample size tracking for Bayesian estimator
-6. **BUG 6**: Kept oldest samples instead of most recent for moving average
-7. **BUG 7**: Incorrect sample size tracking for moving average
-8. **BUG 8**: Potential array length mismatch in plotting
-9. **BUG 9**: Fixed y-axis limits that could cut off important information
+**Bug Summary (7 genuine bugs):**
+1. **BUG 1**: Integer division and no zero-division protection in `SimpleFrequentist`
+2. **BUG 2**: Replaced instead of accumulated failures in Bayesian update (`=` instead of `+=`)
+3. **BUG 3**: Incorrect Beta distribution mean formula (`α/β` instead of `α/(α+β)`)
+4. **BUG 4**: Incorrect sample size tracking for Bayesian estimator (`len(estimates)*100` instead of actual samples seen)
+5. **BUG 5**: Kept oldest samples instead of most recent for moving average (`[:window]` instead of `[-window:]`)
+6. **BUG 6**: Incorrect sample size tracking for moving average (`len(estimates)*100` instead of actual samples seen)
+7. **BUG 7**: Potential array length mismatch in plotting (no guard for empty estimate lists)
+
+**Note — not bugs:**
+- The `> 0.5` threshold in the original `SimpleFrequentist` is not a genuine bug: `run_convergence_study` passes `batch.float()` where each value is exactly `0.0` or `1.0`, so `> 0.5` correctly identifies successes (equivalent to `== 1.0`).
+- `plt.ylim(0, 1)` is the correct and standard choice for a probability plot; it does not cut off any valid estimate.
 
 ### Part B: Convergence Analysis
 

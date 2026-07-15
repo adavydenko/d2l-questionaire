@@ -188,7 +188,7 @@ test_custom_mlp()
 **Expected Output:**
 ```
 Model created successfully
-Total parameters: 669450
+Total parameters: 535818
 Input shape: torch.Size([32, 28, 28])
 Output shape: torch.Size([32, 10])
 Loss: 2.3026
@@ -197,7 +197,7 @@ Weight 0 gradient norm: 0.0234
 Weight 1 gradient norm: 0.0145
 Weight 2 gradient norm: 0.0089
 Evaluation mode output shape: torch.Size([32, 10])
-Parameter count verified: 669450
+Parameter count verified: 535818
 All tests passed!
 ```
 

@@ -12,7 +12,9 @@
 
 Consider a classification problem with four animal categories: {cat, dog, rabbit, bird}.
 
-Using one-hot encoding, complete the vector representations for each category:
+Assign positions **in the order the categories are listed above** (left to right): position 0 → cat, position 1 → dog, position 2 → rabbit, position 3 → bird.
+
+Using one-hot encoding with this fixed ordering, complete the vector representations for each category:
 
 - cat: **[___, ___, ___, ___]**
 - dog: **[___, ___, ___, ___]**
@@ -60,15 +62,15 @@ One-hot encoding represents categorical data as binary vectors where:
 3. **Sparsity**: Each vector is sparse (mostly zeros)
 4. **Uniqueness**: Each category has a unique representation
 
-### Alternative Valid Ordering
+### Note on Ordering Convention
 
-Note: The specific ordering of categories is arbitrary. An equally valid encoding could be:
+The specific ordering of categories is arbitrary in general, but **this question fixes the ordering to match the list sequence** (cat→0, dog→1, rabbit→2, bird→3). In practice, any consistent ordering is valid as long as it is applied uniformly throughout the model. For example, an alternative system might assign:
 - dog: [1, 0, 0, 0]
 - cat: [0, 1, 0, 0]
 - bird: [0, 0, 1, 0]
 - rabbit: [0, 0, 0, 1]
 
-What matters is **consistency** throughout the model.
+What matters is **consistency** throughout the model; the answer above is the unique correct answer for this question because the ordering is specified in the question stem.
 
 ### Comparison with Chapter Example
 

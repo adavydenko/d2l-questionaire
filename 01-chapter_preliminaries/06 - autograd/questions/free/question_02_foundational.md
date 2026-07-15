@@ -1,36 +1,32 @@
-# Question 2: Foundational - Historical Context
+# Question 2: Foundational - Automatic Differentiation Concepts
 
 **Difficulty Level:** Easy  
-**Learning Objective:** Test knowledge of automatic differentiation historical development  
+**Learning Objective:** Test conceptual understanding of automatic differentiation and the chain rule  
 **Question Type:** Fill-in-the-blank  
 **Estimated Time:** 2 minutes  
 
 ## Question:
-Complete the timeline of automatic differentiation development:
+Complete the following statements about automatic differentiation:
 
-1. _______ (year): Wengert developed early automatic derivative evaluation
-2. _______ (year): Speelpenning's thesis on modern backpropagation  
-3. Late _______: Griewank's further development of the field
+1. Automatic differentiation computes exact derivatives by repeatedly applying the _______ rule to elementary operations.
+2. In a computational graph, each intermediate variable stores both its _______ value and a gradient accumulated from downstream nodes.
+3. The two main modes of automatic differentiation are _______ mode (used by backpropagation in deep learning) and forward mode.
 
 ## Correct Answer:
-1. **1964** (year): Wengert developed early automatic derivative evaluation
-2. **1980** (year): Speelpenning's thesis on modern backpropagation  
-3. Late **1980s**: Griewank's further development of the field
+1. Automatic differentiation computes exact derivatives by repeatedly applying the **chain** rule to elementary operations.
+2. In a computational graph, each intermediate variable stores both its **forward (primal)** value and a gradient accumulated from downstream nodes.
+3. The two main modes of automatic differentiation are **reverse** mode (used by backpropagation in deep learning) and forward mode.
 
 ## Detailed Explanation:
-The historical development of automatic differentiation spans several decades:
-
-- **1964**: Robert Edwin Wengert published "A simple automatic derivative evaluation program" in Communications of the ACM, providing early foundations
-- **1980**: Bert Speelpenning's doctoral thesis "Compiling fast partial derivatives of functions given by algorithms" at University of Illinois laid groundwork for modern backpropagation
-- **Late 1980s**: Andreas Griewank further developed the field with "On automatic differentiation" in Mathematical Programming
-
-This progression shows how automatic differentiation evolved from early concepts to the sophisticated systems we use today in deep learning frameworks.
+- **Chain rule**: Automatic differentiation decomposes a composite function into a sequence of elementary operations (add, multiply, exp, etc.) and applies the chain rule at each step, accumulating exact gradients without symbolic manipulation or finite differences.
+- **Forward (primal) value**: When building a computational graph, each node stores its numeric output from the forward pass. During the backward pass the stored values are used to compute local Jacobians, and the incoming gradient is multiplied by the local Jacobian and passed upstream.
+- **Reverse mode**: Reverse-mode AD (backpropagation) propagates gradients from the output back toward the inputs. For a scalar loss and many inputs — the typical situation in deep learning — reverse mode computes all partial derivatives in a single backward pass, making it far more efficient than forward mode in that setting.
 
 ## Related Concepts/Topics:
-- History of computational mathematics
-- Evolution of optimization methods
-- Development of deep learning tools
-- Academic foundations of modern AI
+- Chain rule and composite function differentiation
+- Computational graphs and dynamic vs. static graph construction
+- Forward-mode vs. reverse-mode automatic differentiation
+- Gradient accumulation and `grad_fn` in PyTorch
 
 ## Reference:
-Based on the temporal information provided in the chapter covering key historical milestones in automatic differentiation development.
+d2l.ai, Chapter 2 (Preliminaries) — Automatic Differentiation.

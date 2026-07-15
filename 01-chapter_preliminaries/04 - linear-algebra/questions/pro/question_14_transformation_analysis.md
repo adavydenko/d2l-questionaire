@@ -5,8 +5,10 @@
 - **Difficulty Level**: Hard
 - **Question Type**: Essay Question with Mathematical Analysis
 - **Learning Objective**: Test deep understanding of how different linear transformations affect data geometry and their implications for deep learning
-- **Estimated Time**: 12 minutes
+- **Estimated Time**: 35 minutes
 - **Related Concepts**: Linear transformations, eigenvalues, matrix properties, geometric interpretation, deep learning implications
+
+**Scope note:** Advanced synthesis question drawing on material beyond a single chapter (geometric linear algebra, eigenvalue theory, gradient-flow analysis, and regularization theory). Intended as bonus/project work rather than a timed exam item.
 
 ## Question
 

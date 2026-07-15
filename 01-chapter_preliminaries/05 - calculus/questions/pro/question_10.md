@@ -15,14 +15,15 @@ A machine learning engineer is comparing two loss functions for a regression tas
 
 where $f_\theta(x) = \theta_1 x + \theta_2$ is a linear model.
 
-**Scenario:** At a particular point during training, for one data sample $(x, y) = (2, 5)$:
+**Scenario:** Consider a mini-batch consisting of exactly **one** sample, $(x, y) = (2, 5)$, so $n = 1$ throughout this problem. With $n=1$ the $\frac{1}{n}$ factor equals 1 and the average loss reduces to the per-sample loss.
+
 - Current prediction: $f_\theta(x) = 3$ 
 - Current parameters: $\theta_1 = 1$, $\theta_2 = 1$
 - Error: $e = f_\theta(x) - y = 3 - 5 = -2$
 
 **Questions:**
-a) Calculate $\frac{\partial L_A}{\partial \theta_1}$ for this sample
-b) Calculate $\frac{\partial L_B}{\partial \theta_1}$ for this sample  
+a) Calculate $\frac{\partial L_A}{\partial \theta_1}$ for this single-sample batch ($n=1$)
+b) Calculate $\frac{\partial L_B}{\partial \theta_1}$ for this single-sample batch ($n=1$)
 c) Explain which loss function would lead to larger parameter updates and why
 d) What happens to the gradients as the prediction gets closer to the true value?
 

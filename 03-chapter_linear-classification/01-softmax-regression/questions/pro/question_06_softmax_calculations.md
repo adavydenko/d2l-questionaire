@@ -14,11 +14,13 @@ A 3-class classification model produces the following **raw outputs (logits)** f
 
 **o = [2.0, 1.0, 0.0]**
 
+**Indexing convention**: Classes are numbered 1, 2, 3 from left to right, matching the positions in the logit vector (so o₁ = 2.0, o₂ = 1.0, o₃ = 0.0).
+
 **Part A**: Calculate the softmax probabilities for each class. Show your work and round to 3 decimal places.
 
 **Part B**: Which class would the model predict for this input? Explain your reasoning.
 
-**Part C**: If the true label for this input is class 2 (middle class), what is the cross-entropy loss for this prediction?
+**Part C**: If the true label for this input is **class 2** (i.e., the class corresponding to o₂ = 1.0, the second position in the logit vector), what is the cross-entropy loss for this prediction?
 
 ## Correct Answer
 

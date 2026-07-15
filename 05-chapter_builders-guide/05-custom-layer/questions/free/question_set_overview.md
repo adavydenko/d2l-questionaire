@@ -176,7 +176,6 @@
 
 ---
 
-**Created by:** MiniMax Agent  
 **Date:** 2025-09-19  
 **Total Questions:** 10  
 **Estimated Total Time:** 75-90 minutes

@@ -18,7 +18,7 @@ You are training a polynomial regression model to predict house prices. You expe
 | 8                 | 12,000         | 22,000           |
 | 15                | 3,000          | 35,000           |
 
-Based on this data, which statement is most accurate?
+Based on this data, which statement best characterizes the fitting behaviour **across all four models** (accounting for both underfitting and overfitting where present)?
 
 A) Degree 15 is the best model because it has the lowest training error
 B) Degree 3 appears to offer the best balance between bias and variance
@@ -56,7 +56,7 @@ D) All models above are overfitting because validation error is higher than trai
 **Analysis of Other Options:**
 
 - **A)** Lowest training error doesn't indicate best model - degree 15 has severe overfitting
-- **B)** While degree 3 is good, the question asks for the most accurate overall assessment
+- **B)** True, but it describes only degree 3 and says nothing about the fitting behaviour of the other three models; the question asks for a statement that accounts for all four models
 - **D)** Validation error being slightly higher than training error is normal and expected; it doesn't automatically indicate overfitting
 
 ---

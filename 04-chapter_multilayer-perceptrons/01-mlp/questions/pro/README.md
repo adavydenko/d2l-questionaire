@@ -205,7 +205,6 @@ questions/
 
 ---
 
-**Author:** MiniMax Agent  
 **Date Created:** 2025-09-19  
 **Total Questions:** 26  
 **Estimated Total Time:** 4-6 hours (for complete set)  

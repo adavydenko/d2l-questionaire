@@ -66,7 +66,7 @@ print("Layer 1 bias stats:", model.layer1.bias.mean(), model.layer1.bias.std())
    - Gradient flow (forward and backward pass)
    - Symmetry breaking
 
-4. **Analysis** (4 points): Run both initialization methods and compare the results, explaining the differences.
+4. **Analysis** (4 points): Without running the code, predict how the two initialization methods will differ. Describe the expected differences in (a) weight standard deviations per layer, (b) bias values, (c) gradient norms after the first backward pass, and (d) training convergence speed. Justify each prediction using the theory behind the initialization methods.
 
 ## Answer
 
@@ -211,27 +211,29 @@ print(f"Buggy init - Initial loss: {buggy_results['loss']:.4f}")
 print(f"Smart init - Initial loss: {smart_results['loss']:.4f}")
 ```
 
-### 4. Analysis:
+### 4. Analysis (predicted differences — no runtime required):
 
-**Expected Differences**:
+**(a) Weight standard deviations per layer**:
+- **Buggy init**: All three layers have identical weight std ≈ 0.01, regardless of layer size or subsequent activation.
+- **Smart init**: Each layer has a different std. layer1 (before ReLU) uses He init: std ≈ sqrt(2/fan_in) ≈ sqrt(2/784) ≈ 0.050. layer2 (before Tanh) uses Xavier: std ≈ sqrt(2/(256+128)) ≈ 0.072. layer3 (output, linear) uses Xavier: std ≈ sqrt(2/(128+10)) ≈ 0.116.
 
-**Gradient Flow**:
-- **Buggy init**: Likely to show very small gradient norms due to small initialization std (0.01)
-- **Smart init**: Should show healthier gradient norms, more balanced across layers
+**(b) Bias values**:
+- **Buggy init**: All biases = 1.0, introducing a constant positive offset at every neuron before any learning occurs.
+- **Smart init**: All biases = 0.0, the standard practice that avoids a built-in offset and keeps the network in a neutral initial state.
 
-**Weight Statistics**:
-- **Buggy init**: All layers have similar weight std (~0.01), biases all at 1.0
-- **Smart init**: Different std for different layers (He vs Xavier), biases at 0.0
+**(c) Gradient norms after the first backward pass**:
+- **Buggy init**: Gradient norms are likely very small throughout the network because the tiny std=0.01 weights cause signals to diminish quickly through each layer (effective Var(output) << Var(input)). The non-zero biases do not compensate for this.
+- **Smart init**: Gradient norms should be larger and more balanced across layers, because He and Xavier initialization are designed to preserve signal variance through the respective activation functions.
 
-**Training Dynamics**:
-- **Buggy init**: May suffer from slow convergence due to poor gradient flow and bias offset
-- **Smart init**: Should converge faster with more stable training
+**(d) Training convergence speed**:
+- **Buggy init**: Slower convergence — small gradients mean small weight updates; the bias=1.0 offset may also cause the model to produce poor initial predictions (shifted logits) that take extra steps to correct.
+- **Smart init**: Faster and more stable early convergence, since the network starts in a regime where gradients have appropriate magnitude and there is no initial bias distortion.
 
 **Key Learning Points**:
-1. Activation functions should guide initialization choice
-2. Biases should typically start at zero
-3. Proper initialization significantly impacts training dynamics
-4. Testing initialization is crucial for debugging training issues
+1. Activation functions should guide initialization choice.
+2. Biases should typically start at zero.
+3. Proper initialization significantly impacts training dynamics and gradient flow.
+4. You can reason about expected behavior analytically from initialization theory without needing to run the code.
 
 ## Reference
 PyTorch initialization documentation and D2L.ai custom initialization examples

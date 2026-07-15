@@ -64,7 +64,7 @@ Students should recognize that:
 - The `(1000,)` parameter specifies the shape of samples to generate
 - Jupyter shortcuts provide quick access to documentation and source code
 
-## **Reference:** Chapter 2.7 Documentation - Practical application of exploration tools
+## **Reference:** d2l.ai Chapter 2 Preliminaries - Section on Documentation and API Lookup
 
 ## **Estimated Time to Answer:** 10 minutes
 

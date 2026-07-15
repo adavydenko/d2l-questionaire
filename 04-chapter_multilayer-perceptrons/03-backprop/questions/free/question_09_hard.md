@@ -5,8 +5,10 @@
 - **Question Type**: Synthesis and Evaluation Essay
 - **Difficulty Level**: Hard
 - **Learning Objective**: Test ability to integrate concepts, evaluate approaches, and make informed decisions about gradient computation methods
-- **Estimated Time**: 25 minutes
+- **Estimated Time**: 60 minutes
 - **Related Concepts**: Automatic differentiation, numerical gradients, symbolic differentiation, computational efficiency, accuracy trade-offs
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (engineering trade-offs in production ML systems, future directions in automatic differentiation research, hardware-constrained deployment). Part C (future predictions) and Part D go significantly beyond standard course content. Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 The material mentions that "automatic calculation of gradients profoundly simplifies the implementation of deep learning algorithms" and that before automatic differentiation, "academic papers had to allocate numerous pages to deriving update rules."

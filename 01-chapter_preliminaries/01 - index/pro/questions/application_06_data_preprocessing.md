@@ -174,7 +174,5 @@ This question integrates multiple concepts from Section 2.2 (Data Preprocessing)
 ## Industry Relevance
 Data preprocessing typically consumes 60-80% of a data scientist's time in real projects. This scenario reflects common challenges in healthcare analytics, financial services, and other domains where data quality is critical for model reliability and regulatory compliance.
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Data Preprocessing*

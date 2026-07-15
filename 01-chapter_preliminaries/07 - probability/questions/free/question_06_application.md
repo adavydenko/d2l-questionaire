@@ -22,9 +22,9 @@ Calculate:
 
 ## Correct Answer
 
-1. **E[E] = 0.06**
-2. **Var[E] = 1.2964** 
-3. **σ_E ≈ 1.139**
+1. **E[E] = 0.02**
+2. **Var[E] = 1.2996**
+3. **σ_E ≈ 1.140**
 
 ## Solution
 
@@ -33,7 +33,7 @@ E[E] = Σ e × P(E = e)
 
 E[E] = (-2)(0.1) + (-1)(0.2) + (0)(0.4) + (1)(0.2) + (2)(0.08) + (3)(0.02)
 E[E] = -0.2 - 0.2 + 0 + 0.2 + 0.16 + 0.06
-E[E] = 0.06
+E[E] = 0.02
 
 ### Step 2: Calculate E[E²]
 E[E²] = Σ e² × P(E = e)
@@ -45,18 +45,18 @@ E[E²] = 1.3
 
 ### Step 3: Calculate Variance
 Var[E] = E[E²] - (E[E])²
-Var[E] = 1.3 - (0.06)²
-Var[E] = 1.3 - 0.0036
-Var[E] = 1.2964
+Var[E] = 1.3 - (0.02)²
+Var[E] = 1.3 - 0.0004
+Var[E] = 1.2996
 
 ### Step 4: Calculate Standard Deviation
-σ_E = √Var[E] = √1.2964 ≈ 1.139
+σ_E = √Var[E] = √1.2996 ≈ 1.140
 
 ## Interpretation
 
-- The model has a slight positive bias (E[E] = 0.06), meaning it tends to slightly underpredict on average
-- The relatively large variance (1.2964) indicates substantial variability in prediction errors
-- Most errors fall within ±2.278 of the mean (using ±2σ rule)
+- The model is nearly unbiased (E[E] = 0.02), meaning its average prediction error is very close to zero
+- The relatively large variance (1.2996) indicates substantial variability in prediction errors
+- Most errors fall within ±2.280 of the mean (using ±2σ rule)
 
 ## Related Concepts
 - Expected value calculation

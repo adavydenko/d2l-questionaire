@@ -10,8 +10,9 @@ Complete the following PyTorch code snippet to save a tensor `x` to a file named
 
 ```python
 x = torch.arange(10)
-_________.______(_____, _________)
+_______._____(__, _____________)
 ```
+*(Fill in the four blanks: module name, function name, object to save, filename string.)*
 
 ## Correct Answer:
 ```python

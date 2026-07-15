@@ -4,6 +4,8 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Test ability to critically evaluate and integrate multiple concepts, including trade-offs and design decisions
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (software architecture principles, deployment pipelines, team practices). Intended as bonus/project work rather than a timed exam item.
+
 ## Question Text
 
 A team is developing a neural architecture for processing sequential data that requires custom layers. They need to choose between the following design approaches for their custom layers:
@@ -230,7 +232,7 @@ class ProcessingBlock(nn.Module):
 5. **Establish conventions** for when to create new vs. extend existing
 
 ## Estimated Time to Answer
-20-25 minutes
+35-45 minutes (bonus/project context; not suitable as a timed exam item)
 
 ## Related Concepts/Topics
 - Software architecture principles (SOLID, DRY)

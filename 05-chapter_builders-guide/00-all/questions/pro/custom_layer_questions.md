@@ -1,10 +1,13 @@
 # Custom Layers Chapter - Comprehensive Assessment Questions
 
+> **IMPORTANT — Complete Exam Notice:** This document contains **10 questions in total**. Scroll through the entire document to see all questions before answering. Questions are numbered 1 through 10 and separated by horizontal rules (`---`). Do not stop after the first question.
+
 ## Question Distribution Overview
-- **Foundational (Easy)**: 3 questions
-- **Application (Medium)**: 4 questions  
-- **Synthesis/Analysis (Hard)**: 2 questions
-- **Coding Exercise**: 1 question
+- **Foundational (Easy)**: Questions 1–3 (10 pts each)
+- **Application (Medium)**: Questions 4–7 (15 pts each)
+- **Synthesis/Analysis (Hard)**: Questions 8–9 (20 pts each)
+- **Coding Exercise**: Question 10 (30 pts)
+- **Total: 160 points**
 
 ---
 
@@ -98,9 +101,12 @@ The forward() method should be deterministic, depend only on the input tensors a
 ### Question Text:
 You are implementing a custom attention layer that needs to learn three transformation matrices: Query (Q), Key (K), and Value (V), each with dimensions (input_dim, hidden_dim). Additionally, the layer applies a learned bias vector of size (hidden_dim,) to each transformation. Which of the following implementations correctly manages the parameters?
 
+> **Note:** This is a single-best-answer multiple-choice question. Four answer options (A through D) are provided below. Select exactly one.
+
 **Answer Options:**
 
-A) ```python
+**A)**
+```python
 def __init__(self, input_dim, hidden_dim):
     super().__init__()
     self.Q = torch.randn(input_dim, hidden_dim)
@@ -109,7 +115,8 @@ def __init__(self, input_dim, hidden_dim):
     self.bias = torch.randn(hidden_dim)
 ```
 
-B) ```python
+**B)**
+```python
 def __init__(self, input_dim, hidden_dim):
     super().__init__()
     self.Q = nn.Parameter(torch.randn(input_dim, hidden_dim))
@@ -118,7 +125,8 @@ def __init__(self, input_dim, hidden_dim):
     self.bias = nn.Parameter(torch.randn(hidden_dim))
 ```
 
-C) ```python
+**C)**
+```python
 def __init__(self, input_dim, hidden_dim):
     super().__init__()
     self.register_parameter('Q', torch.randn(input_dim, hidden_dim))
@@ -127,7 +135,8 @@ def __init__(self, input_dim, hidden_dim):
     self.register_parameter('bias', torch.randn(hidden_dim))
 ```
 
-D) ```python
+**D)**
+```python
 def __init__(self, input_dim, hidden_dim):
     super().__init__()
     self.linear_qkv = nn.Linear(input_dim, 3 * hidden_dim)
@@ -511,10 +520,12 @@ class PositionwiseFF_Functional(nn.Module):
 **Related Concepts:** Layer composition, parameter sharing, computational efficiency, gradient flow, architectural patterns
 
 ### Question Text:
-Design a custom "Multi-Scale Attention" layer that meets the following complex requirements:
+Design a custom "Multi-Scale Attention" layer that meets the following complex requirements.
+
+**Scale convention used in this question:** The three scales — 1, 3, and 5 — refer to the *local context window size* applied to the value representations in the *sequence (time/token) dimension*, not to spatial image dimensions. Concretely, a scale of 1 means each value token attends only to itself (no local smoothing); a scale of 3 means a local window of 3 consecutive tokens; a scale of 5 means a window of 5 consecutive tokens. The recommended mechanism for implementing this is a depthwise 1-D convolution (or a sliding-window average) over the value sequence after the linear value projection. All three scales produce the same output sequence length (use appropriate padding).
 
 **Functional Requirements:**
-1. Apply attention at three different scales (1x1, 3x3, 5x5) simultaneously
+1. Apply attention at three different scales (window sizes 1, 3, and 5 over the value sequence) simultaneously
 2. Share query and key transformations across all scales but use scale-specific value transformations  
 3. Include learnable temperature parameters for each scale
 4. Support both self-attention and cross-attention modes

@@ -56,7 +56,5 @@ In practical deep learning implementations:
 - **Misconception**: Any tensors can be broadcast together
 - **Reality**: Broadcasting requires compatible shapes following specific rules
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Linear Algebra*

@@ -39,7 +39,7 @@ Modern deep learning frameworks combine softmax and cross-entropy loss for sever
 
 ### Example Framework Functions:
 - PyTorch: `F.cross_entropy(Y_hat, Y)`
-- TensorFlow: `tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True)`
+- TensorFlow: `tf.keras.losses.CategoricalCrossentropy(from_logits=True)`
 
 These functions internally handle the numerical stability concerns while providing a clean, efficient API.
 

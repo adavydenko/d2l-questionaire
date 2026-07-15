@@ -4,6 +4,8 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Extend the basic linear regression implementation with advanced features
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (multi-task learning, Lasso regularization, learning rate scheduling, PyTorch Lightning lifecycle hooks, custom DataModule authoring). Requiring four non-trivial features plus a custom DataModule in a single timed question is excessive; the estimated time below reflects a project/take-home setting. In a timed exam, limit to one or two of the four features and drop the MultiTargetSyntheticData requirement, or treat the full problem as an optional bonus.
+
 ## Question Text
 
 **Scenario:** You need to enhance the basic LinearRegression class to support:
@@ -295,7 +297,7 @@ Bias relative error: 0.0189
 ```
 
 ## Estimated Time to Answer
-25-30 minutes
+60-90 minutes (project/take-home context)
 
 ## Related Concepts/Topics
 - Multi-task learning

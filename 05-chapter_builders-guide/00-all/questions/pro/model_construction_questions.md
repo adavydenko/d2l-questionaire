@@ -1,8 +1,9 @@
 # Model Construction Chapter - Deep Learning Course Questions
 
-## Author: MiniMax Agent
 ## Course Level: 3rd Year Computer Science
 ## Prerequisites: Basic Python and PyTorch knowledge
+
+> **Instructor reference only.** This file is a question bank containing all questions for the Model Construction chapter. When assigning individual questions to students, use the standalone files (`model_construction_question_01.md`, `model_construction_question_02.md`, etc.) rather than this compilation. Students given this file as an exam sheet should answer **only the question(s) explicitly numbered in their assignment instructions**.
 
 ---
 

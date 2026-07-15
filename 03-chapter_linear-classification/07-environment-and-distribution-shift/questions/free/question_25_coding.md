@@ -127,7 +127,7 @@ class LabelShiftCorrector:
             predictions = torch.argmax(outputs, dim=1).cpu().numpy()
             true_labels = val_y.numpy()
         
-        # Compute confusion matrix (rows=predictions, columns=true labels)
+        # Compute confusion matrix (rows=true labels, columns=predictions)
         cm = confusion_matrix(true_labels, predictions, labels=range(self.num_classes))
         
         # Normalize to get probabilities

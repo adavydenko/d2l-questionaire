@@ -3,7 +3,9 @@
 **Difficulty Level:** Hard  
 **Question Type:** Critical Analysis Essay  
 **Learning Objective:** Evaluate and critique the role of probability theory in contemporary deep learning  
-**Estimated Time:** 18 minutes  
+**Estimated Time:** 60 minutes
+
+**Scope note:** Advanced synthesis question drawing on material well beyond an introductory probability chapter (Bayesian deep learning, PAC-Bayes theory, information bottleneck, manifold theory, neural tangent kernels, cutting-edge research on scaling laws and foundation models). Intended as a graduate-seminar essay or capstone project assignment rather than a timed exam item.  
 
 ## Question
 

@@ -1,6 +1,5 @@
 # Read Write - Question 1
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -12,7 +11,7 @@
 **Estimated Time:** 3 minutes  
 
 **Question Text:**
-Which PyTorch function is used to save a tensor to disk?
+Which PyTorch function is used to save a tensor to disk? Select exactly one option from the list below.
 
 **Answer Options:**
 A) `torch.save()`

@@ -5,7 +5,9 @@
 - **Question Type:** Essay/Synthesis
 - **Difficulty Level:** Hard (Synthesis & Analysis)
 - **Learning Objective:** Integrate multiple theoretical concepts to analyze the fundamental principles underlying MLP design and training
-- **Estimated Time:** 15 minutes
+- **Estimated Time:** 30 minutes
+
+**Scope note:** Advanced synthesis question requiring integration of Universal Approximation Theory, activation function analysis, and gradient-based optimization. The 500-700 word essay format makes this unsuitable as a timed in-class exam item. Intended as a take-home assignment or bonus/project work rather than a timed exam question.
 
 ## Question Text
 Write a comprehensive essay (500-700 words) that synthesizes and analyzes the theoretical foundations of multilayer perceptrons by addressing the following interconnected concepts:

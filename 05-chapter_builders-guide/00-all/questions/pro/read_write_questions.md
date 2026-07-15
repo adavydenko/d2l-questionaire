@@ -1,5 +1,8 @@
 # Read/Write Chapter - Deep Learning Course Questions
 
+> **INSTRUCTOR INDEX — NOT A GRADEABLE QUESTION**
+> This file is a summary and index of all Read/Write chapter questions. It is not itself a question to be answered or graded. Individual gradeable questions are in the separate `read_write_question_NN.md` files.
+
 ## Overview
 This document contains 9 comprehensive questions for the "Read/Write" chapter of a Deep Learning course, targeting 3rd year CS students with basic Python/PyTorch knowledge.
 
@@ -20,7 +23,7 @@ This document contains 9 comprehensive questions for the "Read/Write" chapter of
 **Estimated Time:** 3 minutes  
 
 **Question Text:**
-Which PyTorch function is used to save a tensor to disk?
+Which PyTorch function is used to save a tensor to disk? Select exactly one option from the list below.
 
 **Answer Options:**
 A) `torch.save()`
@@ -210,7 +213,7 @@ This function implements several important practices:
 **Estimated Time:** 4 minutes  
 
 **Question Text:**
-When saving training checkpoints that need to resume training later, which information should be included? (Select all that apply)
+When saving training checkpoints that need to resume training later, which information should be included? Select **all** options that apply from the list below. Your answer must be a subset of {A, B, C, D, E, F}.
 
 **Answer Options:**
 A) Model state dictionary
@@ -218,7 +221,7 @@ B) Optimizer state dictionary
 C) Current epoch number
 D) Training loss history
 E) Learning rate scheduler state
-F) Random number generator states
+F) Random number generator states (e.g., `torch.get_rng_state()`)
 
 **Correct Answer:** A, B, C, E, F (all except D)
 
@@ -328,14 +331,16 @@ This function handles bidirectional conversion between PyTorch and NumPy:
 **Question Type:** Design Problem  
 **Difficulty Level:** Hard  
 **Learning Objective:** Design a comprehensive model versioning and compatibility system  
-**Estimated Time:** 12 minutes  
+**Estimated Time:** 25 minutes  
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (software versioning patterns, cross-framework interoperability, TensorFlow API). Sub-parts 1–3 are within reach of the d2l read/write chapter; sub-part 4 (PyTorch ↔ TensorFlow exchange) is **(optional bonus)** requiring knowledge of TensorFlow and framework-specific weight conventions not covered in this chapter. Intended as a project or take-home item rather than a timed exam question.
 
 **Question Text:**
 Design a model versioning system that can handle:
 1. Backward compatibility with older model versions
 2. Automatic architecture migration
 3. Parameter mapping between different model sizes
-4. Cross-framework model exchange (PyTorch ↔ TensorFlow)
+4. Cross-framework model exchange (PyTorch ↔ TensorFlow) *(optional bonus)*
 
 Provide the class structure and key methods with explanations.
 
@@ -464,7 +469,9 @@ class CrossFrameworkConverter:
 **Question Type:** Critical Analysis  
 **Difficulty Level:** Hard  
 **Learning Objective:** Analyze and optimize large-scale model I/O performance  
-**Estimated Time:** 15 minutes  
+**Estimated Time:** 35 minutes  
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (production MLOps, distributed systems, hardware-aware I/O tuning, LLM-scale engineering). It assumes familiarity with concurrent I/O, compression algorithms, network topology, and large-scale checkpoint management — topics not covered in the introductory d2l read/write chapter. Intended as bonus or project work rather than a timed exam item.
 
 **Question Text:**
 You're working with a large language model (10B parameters) that needs to be:

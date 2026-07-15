@@ -156,10 +156,11 @@ Explanation: ___________
 print("\n=== TASK 2A: EARLY STOPPING ===")
 
 def train_with_early_stopping(X_train, y_train, patience=50):
+    # X_train is the polynomial-featured matrix (shape [140, 15]).
     # Split train into train/validation
     X_tr, X_val, y_tr, y_val = train_test_split(X_train, y_train, test_size=0.2, random_state=42)
     
-    # TODO: Implement early stopping training
+    # TODO: Implement early stopping training (up to 2000 epochs; may terminate earlier).
     # Your code here
     
     return model, train_losses, val_losses
@@ -168,7 +169,8 @@ def train_with_early_stopping(X_train, y_train, patience=50):
 print("\n=== TASK 2B: L2 REGULARIZATION ===")
 
 def train_with_regularization(X_train, y_train, weight_decay=0.01):
-    # TODO: Implement L2 regularization
+    # X_train is the polynomial-featured matrix (shape [140, 15]).
+    # TODO: Implement L2 regularization (train for 2000 epochs).
     # Your code here
     
     return model, train_losses
@@ -177,7 +179,8 @@ def train_with_regularization(X_train, y_train, weight_decay=0.01):
 print("\n=== TASK 2C: REDUCED COMPLEXITY ===")
 
 def train_with_reduced_complexity(X_train, y_train, degree=5):
-    # TODO: Implement with lower polynomial degree
+    # X_train is the original 1D feature array (shape [140, 1]); this function applies PolynomialFeatures internally.
+    # TODO: Implement with lower polynomial degree (train for 2000 epochs).
     # Your code here
     
     return model, train_losses
@@ -287,6 +290,7 @@ def train_with_early_stopping(X_train, y_train, patience=50):
     return model, train_losses, val_losses
 
 # Solution B: L2 Regularization
+# X_train is the polynomial-featured matrix (shape [140, 15]).
 def train_with_regularization(X_train, y_train, weight_decay=0.01):
     X_train_tensor = torch.FloatTensor(X_train)
     y_train_tensor = torch.FloatTensor(y_train)
@@ -296,7 +300,7 @@ def train_with_regularization(X_train, y_train, weight_decay=0.01):
     optimizer = optim.Adam(model.parameters(), lr=0.01, weight_decay=weight_decay)
     
     train_losses = []
-    for epoch in range(500):  # Fewer epochs
+    for epoch in range(2000):
         optimizer.zero_grad()
         outputs = model(X_train_tensor)
         loss = criterion(outputs, y_train_tensor.unsqueeze(1))
@@ -307,6 +311,7 @@ def train_with_regularization(X_train, y_train, weight_decay=0.01):
     return model, train_losses
 
 # Solution C: Reduced Complexity
+# X_train is the original 1D feature array (shape [140, 1]); PolynomialFeatures is applied internally.
 def train_with_reduced_complexity(X_train, y_train, degree=5):
     poly_features = PolynomialFeatures(degree=degree, include_bias=False)
     X_train_poly = poly_features.fit_transform(X_train)
@@ -318,7 +323,7 @@ def train_with_reduced_complexity(X_train, y_train, degree=5):
     optimizer = optim.Adam(model.parameters(), lr=0.01)
     
     train_losses = []
-    for epoch in range(500):
+    for epoch in range(2000):
         optimizer.zero_grad()
         outputs = model(X_train_tensor)
         loss = criterion(outputs, y_train_tensor.unsqueeze(1))
@@ -327,6 +332,10 @@ def train_with_reduced_complexity(X_train, y_train, degree=5):
         train_losses.append(loss.item())
     
     return model, train_losses, poly_features
+
+# Note: All three solutions train for up to 2000 epochs. Early stopping (Solution A) may
+# terminate earlier when validation loss stops improving; L2 regularization (Solution B)
+# and reduced complexity (Solution C) always run to completion.
 ```
 
 ### Task 4: Expected Analysis

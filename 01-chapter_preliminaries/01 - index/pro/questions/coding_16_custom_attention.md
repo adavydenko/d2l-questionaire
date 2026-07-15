@@ -517,7 +517,5 @@ This coding question integrates:
 - **Multimodal AI**: Cross-attention between different data modalities
 - **Research and Development**: Novel attention mechanisms for specialized applications
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Advanced Implementation*

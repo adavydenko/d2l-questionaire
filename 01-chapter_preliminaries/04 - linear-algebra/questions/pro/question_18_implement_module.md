@@ -126,13 +126,14 @@ class StableLinearLayer(nn.Module):
         # Apply initialization
         self._initialize_weights()
         
-        # Apply spectral normalization if requested
-        if use_spectral_norm:
-            self.weight = spectral_norm(nn.Linear(input_dim, output_dim)).weight
-            # Note: spectral_norm modifies the module, so we need to handle this carefully
-            # In practice, you would apply spectral_norm to the entire module
-        
         self.use_spectral_norm = use_spectral_norm
+
+        # Apply spectral normalization if requested.
+        # spectral_norm() registers hooks on the module itself and replaces the
+        # 'weight' attribute with a computed property; it must be applied to self
+        # after self.weight has been defined as an nn.Parameter.
+        if use_spectral_norm:
+            spectral_norm(self, 'weight')
         
         # Statistics tracking
         self.register_buffer('forward_count', torch.tensor(0))
@@ -260,8 +261,8 @@ class StableLinearLayer(nn.Module):
                 # SVD failed (e.g., for very large matrices or numerical issues)
                 print(f"Warning: SVD failed with error {e}. Returning approximate condition number.")
                 
-                # Fallback: use Frobenius norm approximation
-                eigenvalues = torch.symeig(torch.mm(self.weight, self.weight.t()))[0]
+                # Fallback: compute eigenvalues of W W^T (symmetric PSD matrix)
+                eigenvalues = torch.linalg.eigvalsh(torch.mm(self.weight, self.weight.t()))
                 eigenvalues = eigenvalues[eigenvalues > self.eps]
                 
                 if len(eigenvalues) == 0:

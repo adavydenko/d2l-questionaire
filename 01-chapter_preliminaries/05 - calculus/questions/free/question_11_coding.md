@@ -167,10 +167,10 @@ def compare_methods():
 
 ## Expected Output:
 ```
-Numerical gradient: [-0.768  0.384  0.384]
-Analytical gradient: [-0.768  0.384  0.384]
-Difference (error): [1.38777878e-11 6.93889390e-12 0.00000000e+00]
-Max error: 1.3877787807814457e-11
+Numerical gradient: [1.2  -0.6   0.6 ]
+Analytical gradient: [1.2  -0.6   0.6 ]
+Difference (error): [1.19904087e-11 5.99520433e-12 0.00000000e+00]
+Max error: 1.1990408665951691e-11
 
 Timing Comparison (10000 runs):
 Numerical method: 0.2150 seconds

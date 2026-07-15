@@ -4,6 +4,8 @@
 **Difficulty Level**: Hard  
 **Learning Objective**: Synthesize knowledge to design novel regularization approaches
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (novel neural architectures, regularization theory for dynamic systems, Bayesian priors, NAS, continual learning, and computational complexity analysis). Intended as bonus/project work rather than a timed exam item.
+
 ## Question Text
 
 You're leading a research team investigating a new class of neural networks called "Dynamic Parameter Networks" (DPNs). These networks have the following unique characteristics:
@@ -19,14 +21,18 @@ You're leading a research team investigating a new class of neural networks call
 - Shared parameters need different treatment than unique parameters
 - Temporal parameters require consistency across time
 
-**Your Task**: Design a comprehensive regularization framework for DPNs that addresses these unique challenges. Your solution should include:
+**Your Task**: Write your own original response addressing all four parts below. Do **not** reproduce the reference answer — write your own reasoning from scratch.
 
 **Part A**: Mathematical formulation of novel regularization terms
 **Part B**: Algorithmic implementation strategy
 **Part C**: Theoretical justification and analysis
 **Part D**: Experimental validation plan
 
-## Sample Complete Answer
+---
+
+## Reference Answer (Instructor Use Only)
+
+*The section below is a complete reference answer provided for grading purposes. Students should write their own original response above before consulting this section.*
 
 **Part A**: Mathematical Formulation of Novel Regularization Terms
 
@@ -431,7 +437,7 @@ class EfficiencyBenchmark:
 - **Temporal tasks**: 10-20% better temporal consistency
 
 ## Estimated Time
-60-90 minutes
+3-6 hours (bonus/project work; not suitable for a timed exam)
 
 ## Related Concepts
 - Novel neural architectures

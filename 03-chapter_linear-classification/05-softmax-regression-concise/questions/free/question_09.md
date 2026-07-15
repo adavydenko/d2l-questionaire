@@ -46,7 +46,7 @@ for X, y in dataloader:
 2. **Numerical Instability in Softmax:**
    - Logits growing too large during training
    - Manual softmax implementation without LogSumExp trick
-   - Solution: Use built-in `F.cross_entropy` with `from_logits=True`
+   - Solution: Use built-in `F.cross_entropy`, which always expects raw logits and handles numerical stability internally via the LogSumExp trick
 
 3. **Gradient Explosion:**
    - Gradients becoming too large
@@ -73,7 +73,7 @@ for X, y in dataloader:
 
 3. **Validate Loss Function:**
    - Test with known inputs
-   - Ensure using `from_logits=True` in loss function
+   - Ensure using `F.cross_entropy` with raw logits (not softmax outputs), as it applies LogSumExp internally for stability
    - Check for NaN in logits before loss computation
 
 4. **Learning Rate Sensitivity Analysis:**

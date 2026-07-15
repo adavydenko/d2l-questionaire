@@ -58,7 +58,7 @@ For each strategy, analyze:
 
 *Strategy 2: Mixed Precision Training*
 - Memory reduction: 40-50% reduction in memory usage
-- Computational overhead: 10-20% speedup on modern GPUs with Tensor Cores
+- Computational overhead: Negligible overhead on modern GPUs with Tensor Cores (0-5% speedup typical); slight slowdown (~5-10%) possible on older architectures due to FP32/FP16 conversion costs
 - Convergence impact: Potential for loss scaling issues, may require careful hyperparameter tuning
 - Implementation: Low complexity with modern frameworks (automatic mixed precision)
 

@@ -80,7 +80,7 @@ device = torch.device('cuda')
 
 for epoch in range(100):
     for i, (data, targets) in enumerate(dataloader):
-        # More efficient device transfer
+        # Async transfer to GPU (non_blocking=True requires pin_memory=True in DataLoader to be effective)
         data = data.to(device, non_blocking=True)
         targets = targets.to(device, non_blocking=True)
         # ... rest of training loop

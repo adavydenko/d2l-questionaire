@@ -12,7 +12,7 @@ A healthcare AI company is building a patient diagnosis model. They have three d
 
 **Dataset A:** Medical test results where missing values indicate "test not performed" (meaningful missingness)
 **Dataset B:** Patient age data where values are missing due to data entry errors (random missingness)
-**Dataset C:** Hospital department codes where some entries are corrupted during data transfer (random missingness)
+**Dataset C:** Hospital department codes where some entries are corrupted during data transfer (random missingness — the corrupted entries carry **no recoverable information** about the true department; treat them the same as any other randomly missing categorical value)
 
 For each dataset, determine the most appropriate missing value handling strategy based on the tutorial's methods. Explain your reasoning and potential consequences of choosing the wrong approach.
 
@@ -32,10 +32,10 @@ For each dataset, determine the most appropriate missing value handling strategy
 - **Consequence of wrong approach:** Treating missing ages as a separate category would create a false "unknown age" group that has no medical meaning
 
 **Dataset C - Hospital Departments (Random Missingness):**
-- **Strategy:** Either deletion of rows with missing departments OR use `pd.get_dummies(dummy_na=False)` and remove the created NaN columns
-- **Reasoning:** Corrupted department codes provide no useful information, and creating a "missing department" category could mislead the model
+- **Strategy:** Either deletion of rows with missing departments OR use `pd.get_dummies(dummy_na=False)` (do **not** use `dummy_na=True`)
+- **Reasoning:** Corruption during data transfer is random and carries no domain meaning — unlike Dataset A where missingness signals "test not performed," a corrupted department code tells us nothing about the actual department. Creating an explicit "missing department" dummy column (`dummy_na=True`) would teach the model to act on what is essentially random electronic noise, which could reduce model accuracy. Deletion or `dummy_na=False` are the only appropriate choices here.
 - **Code:** `departments_clean = departments.dropna()` OR `departments_encoded = pd.get_dummies(departments, dummy_na=False)`
-- **Consequence of wrong approach:** Treating corrupted data as meaningful could introduce noise and reduce model accuracy
+- **Consequence of wrong approach:** Using `dummy_na=True` would create a spurious "corrupted" category that has no consistent domain meaning, potentially introducing noise that misleads the model
 
 **Key Principle:** The choice depends on whether missingness is **informative** (meaningful) or **random** (uninformative).
 

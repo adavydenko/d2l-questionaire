@@ -118,13 +118,54 @@ class LazyBatchNorm2d(nn.Module):
         self.track_running_stats = track_running_stats
         self.initialized = False
         
-        # Pre-declare attributes to avoid AttributeError\n        self.weight = None\n        self.bias = None\n        self.running_mean = None\n        self.running_var = None\n        self.num_batches_tracked = None
+        # Pre-declare attributes to avoid AttributeError
+        self.weight = None
+        self.bias = None
+        self.running_mean = None
+        self.running_var = None
+        self.num_batches_tracked = None
         
-    def _initialize(self, num_features, device, dtype):\n        \"\"\"Initialize parameters once input shape is known\"\"\"\n        if self.affine:\n            # FIX: Proper device and dtype handling\n            self.weight = nn.Parameter(torch.ones(num_features, device=device, dtype=dtype))\n            self.bias = nn.Parameter(torch.zeros(num_features, device=device, dtype=dtype))\n        \n        if self.track_running_stats:\n            # FIX: Register as buffers, not regular tensors, with proper device\n            self.register_buffer('running_mean', torch.zeros(num_features, device=device, dtype=dtype))\n            self.register_buffer('running_var', torch.ones(num_features, device=device, dtype=dtype))\n            self.register_buffer('num_batches_tracked', torch.tensor(0, dtype=torch.long, device=device))\n        else:\n            self.running_mean = None\n            self.running_var = None\n            self.num_batches_tracked = None\n            \n        self.initialized = True
+    def _initialize(self, num_features, device, dtype):
+        """Initialize parameters once input shape is known"""
+        if self.affine:
+            # FIX: Proper device and dtype handling
+            self.weight = nn.Parameter(torch.ones(num_features, device=device, dtype=dtype))
+            self.bias = nn.Parameter(torch.zeros(num_features, device=device, dtype=dtype))
+        
+        if self.track_running_stats:
+            # FIX: Register as buffers, not regular tensors, with proper device
+            self.register_buffer('running_mean', torch.zeros(num_features, device=device, dtype=dtype))
+            self.register_buffer('running_var', torch.ones(num_features, device=device, dtype=dtype))
+            self.register_buffer('num_batches_tracked', torch.tensor(0, dtype=torch.long, device=device))
+        else:
+            self.running_mean = None
+            self.running_var = None
+            self.num_batches_tracked = None
+            
+        self.initialized = True
     
-    def forward(self, x):\n        # FIX: Add proper input validation\n        if x.dim() != 4:\n            raise ValueError(f\"Expected 4D input (NCHW), got {x.dim()}D\")\n            \n        if not self.initialized:\n            num_features = x.shape[1]  # Channel dimension in NCHW\n            # FIX: Pass device and dtype information\n            self._initialize(num_features, x.device, x.dtype)\n            \n        return F.batch_norm(\n            x, self.running_mean, self.running_var,\n            self.weight, self.bias, self.training,\n            self.momentum, self.eps\n        )
+    def forward(self, x):
+        # FIX: Add proper input validation
+        if x.dim() != 4:
+            raise ValueError(f"Expected 4D input (NCHW), got {x.dim()}D")
+            
+        if not self.initialized:
+            num_features = x.shape[1]  # Channel dimension in NCHW
+            # FIX: Pass device and dtype information
+            self._initialize(num_features, x.device, x.dtype)
+            
+        return F.batch_norm(
+            x, self.running_mean, self.running_var,
+            self.weight, self.bias, self.training,
+            self.momentum, self.eps
+        )
     
-    def extra_repr(self):\n        if self.initialized:\n            num_features = self.weight.shape[0] if self.weight is not None else self.running_mean.shape[0]\n            return f'{num_features}, eps={self.eps}, momentum={self.momentum}, affine={self.affine}'\n        else:\n            return f'uninitialized, eps={self.eps}, momentum={self.momentum}, affine={self.affine}'
+    def extra_repr(self):
+        if self.initialized:
+            num_features = self.weight.shape[0] if self.weight is not None else self.running_mean.shape[0]
+            return f'{num_features}, eps={self.eps}, momentum={self.momentum}, affine={self.affine}'
+        else:
+            return f'uninitialized, eps={self.eps}, momentum={self.momentum}, affine={self.affine}'
 ```
 
 **Key Bug Fixes:**
@@ -138,12 +179,230 @@ class LazyBatchNorm2d(nn.Module):
 ```python
 class LazyBatchNorm2d(nn.Module):
     def __init__(self, eps=1e-5, momentum=0.1, affine=True, track_running_stats=True, 
-                 init_callback=None):\n        super().__init__()\n        self.eps = eps\n        self.momentum = momentum\n        self.affine = affine\n        self.track_running_stats = track_running_stats\n        self.initialized = False\n        self.init_callback = init_callback\n        \n        # Pre-declare attributes\n        self.weight = None\n        self.bias = None\n        self.running_mean = None\n        self.running_var = None\n        self.num_batches_tracked = None\n        self.num_features = None\n        \n    def _initialize(self, num_features, device, dtype):\n        \"\"\"Initialize parameters once input shape is known\"\"\"\n        self.num_features = num_features\n        \n        if self.affine:\n            self.weight = nn.Parameter(torch.ones(num_features, device=device, dtype=dtype))\n            self.bias = nn.Parameter(torch.zeros(num_features, device=device, dtype=dtype))\n        \n        if self.track_running_stats:\n            self.register_buffer('running_mean', torch.zeros(num_features, device=device, dtype=dtype))\n            self.register_buffer('running_var', torch.ones(num_features, device=device, dtype=dtype))\n            self.register_buffer('num_batches_tracked', torch.tensor(0, dtype=torch.long, device=device))\n        \n        self.initialized = True\n        \n        # Call custom initialization callback if provided\n        if self.init_callback is not None:\n            self.init_callback(self)\n            \n    def forward(self, x):\n        # Shape validation\n        if x.dim() != 4:\n            raise ValueError(f\"Expected 4D input (NCHW), got {x.dim()}D\")\n            \n        if not self.initialized:\n            num_features = x.shape[1]\n            self._initialize(num_features, x.device, x.dtype)\n            \n        return F.batch_norm(\n            x, self.running_mean, self.running_var,\n            self.weight, self.bias, self.training,\n            self.momentum, self.eps\n        )\n    \n    def can_share_parameters_with(self, other):\n        \"\"\"Check if this layer can share parameters with another LazyBatchNorm2d\"\"\"\n        if not isinstance(other, LazyBatchNorm2d):\n            return False\n            \n        # Both must be initialized\n        if not (self.initialized and other.initialized):\n            return False\n            \n        # Same configuration\n        config_match = (\n            self.num_features == other.num_features and\n            self.eps == other.eps and\n            self.momentum == other.momentum and\n            self.affine == other.affine and\n            self.track_running_stats == other.track_running_stats\n        )\n        \n        return config_match\n    \n    def to_regular_batchnorm(self):\n        \"\"\"Convert to standard BatchNorm2d after initialization\"\"\"\n        if not self.initialized:\n            raise RuntimeError(\"Cannot convert uninitialized LazyBatchNorm2d\")\n            \n        # Create regular BatchNorm2d with same configuration\n        bn = nn.BatchNorm2d(\n            num_features=self.num_features,\n            eps=self.eps,\n            momentum=self.momentum,\n            affine=self.affine,\n            track_running_stats=self.track_running_stats\n        )\n        \n        # Copy parameters and buffers\n        if self.affine:\n            bn.weight.data.copy_(self.weight.data)\n            bn.bias.data.copy_(self.bias.data)\n            \n        if self.track_running_stats:\n            bn.running_mean.copy_(self.running_mean)\n            bn.running_var.copy_(self.running_var)\n            bn.num_batches_tracked.copy_(self.num_batches_tracked)\n            \n        return bn\n    \n    def extra_repr(self):\n        if self.initialized:\n            return f'{self.num_features}, eps={self.eps}, momentum={self.momentum}, affine={self.affine}'\n        else:\n            return f'uninitialized, eps={self.eps}, momentum={self.momentum}, affine={self.affine}'\n\n# Example initialization callback\ndef custom_init_callback(layer):\n    \"\"\"Custom initialization that sets different initial values\"\"\"\n    if layer.affine:\n        nn.init.constant_(layer.weight, 2.0)  # Initialize weights to 2 instead of 1\n        nn.init.constant_(layer.bias, 0.1)    # Initialize bias to 0.1 instead of 0\n    print(f\"Initialized LazyBatchNorm2d with {layer.num_features} features\")\n\n# Usage example\nlazy_bn = LazyBatchNorm2d(init_callback=custom_init_callback)\n```
+                 init_callback=None):
+        super().__init__()
+        self.eps = eps
+        self.momentum = momentum
+        self.affine = affine
+        self.track_running_stats = track_running_stats
+        self.initialized = False
+        self.init_callback = init_callback
+        
+        # Pre-declare attributes
+        self.weight = None
+        self.bias = None
+        self.running_mean = None
+        self.running_var = None
+        self.num_batches_tracked = None
+        self.num_features = None
+        
+    def _initialize(self, num_features, device, dtype):
+        """Initialize parameters once input shape is known"""
+        self.num_features = num_features
+        
+        if self.affine:
+            self.weight = nn.Parameter(torch.ones(num_features, device=device, dtype=dtype))
+            self.bias = nn.Parameter(torch.zeros(num_features, device=device, dtype=dtype))
+        
+        if self.track_running_stats:
+            self.register_buffer('running_mean', torch.zeros(num_features, device=device, dtype=dtype))
+            self.register_buffer('running_var', torch.ones(num_features, device=device, dtype=dtype))
+            self.register_buffer('num_batches_tracked', torch.tensor(0, dtype=torch.long, device=device))
+        
+        self.initialized = True
+        
+        # Call custom initialization callback if provided
+        if self.init_callback is not None:
+            self.init_callback(self)
+            
+    def forward(self, x):
+        # Shape validation
+        if x.dim() != 4:
+            raise ValueError(f"Expected 4D input (NCHW), got {x.dim()}D")
+            
+        if not self.initialized:
+            num_features = x.shape[1]
+            self._initialize(num_features, x.device, x.dtype)
+            
+        return F.batch_norm(
+            x, self.running_mean, self.running_var,
+            self.weight, self.bias, self.training,
+            self.momentum, self.eps
+        )
+    
+    def can_share_parameters_with(self, other):
+        """Check if this layer can share parameters with another LazyBatchNorm2d"""
+        if not isinstance(other, LazyBatchNorm2d):
+            return False
+            
+        # Both must be initialized
+        if not (self.initialized and other.initialized):
+            return False
+            
+        # Same configuration
+        config_match = (
+            self.num_features == other.num_features and
+            self.eps == other.eps and
+            self.momentum == other.momentum and
+            self.affine == other.affine and
+            self.track_running_stats == other.track_running_stats
+        )
+        
+        return config_match
+    
+    def to_regular_batchnorm(self):
+        """Convert to standard BatchNorm2d after initialization"""
+        if not self.initialized:
+            raise RuntimeError("Cannot convert uninitialized LazyBatchNorm2d")
+            
+        # Create regular BatchNorm2d with same configuration
+        bn = nn.BatchNorm2d(
+            num_features=self.num_features,
+            eps=self.eps,
+            momentum=self.momentum,
+            affine=self.affine,
+            track_running_stats=self.track_running_stats
+        )
+        
+        # Copy parameters and buffers
+        if self.affine:
+            bn.weight.data.copy_(self.weight.data)
+            bn.bias.data.copy_(self.bias.data)
+            
+        if self.track_running_stats:
+            bn.running_mean.copy_(self.running_mean)
+            bn.running_var.copy_(self.running_var)
+            bn.num_batches_tracked.copy_(self.num_batches_tracked)
+            
+        return bn
+    
+    def extra_repr(self):
+        if self.initialized:
+            return f'{self.num_features}, eps={self.eps}, momentum={self.momentum}, affine={self.affine}'
+        else:
+            return f'uninitialized, eps={self.eps}, momentum={self.momentum}, affine={self.affine}'
+
+# Example initialization callback
+def custom_init_callback(layer):
+    """Custom initialization that sets different initial values"""
+    if layer.affine:
+        nn.init.constant_(layer.weight, 2.0)  # Initialize weights to 2 instead of 1
+        nn.init.constant_(layer.bias, 0.1)    # Initialize bias to 0.1 instead of 0
+    print(f"Initialized LazyBatchNorm2d with {layer.num_features} features")
+
+# Usage example
+lazy_bn = LazyBatchNorm2d(init_callback=custom_init_callback)
+```
 
 ### Part C: Model Conversion Utility
 
 ```python
-def convert_lazy_batchnorm_to_regular(model):\n    \"\"\"Convert all LazyBatchNorm2d layers to regular BatchNorm2d layers\"\"\"\n    \n    def convert_module(module):\n        # Dictionary to store converted modules\n        converted_modules = {}\n        \n        for name, child in module.named_children():\n            if isinstance(child, LazyBatchNorm2d):\n                if child.initialized:\n                    # Convert to regular BatchNorm2d\n                    converted_modules[name] = child.to_regular_batchnorm()\n                    print(f\"Converted {name}: LazyBatchNorm2d -> BatchNorm2d ({child.num_features} features)\")\n                else:\n                    print(f\"Warning: {name} is not initialized, skipping conversion\")\n                    converted_modules[name] = child\n            else:\n                # Recursively convert child modules\n                converted_child = convert_module(child)\n                converted_modules[name] = converted_child\n        \n        # Create new module with converted children\n        if converted_modules:\n            for name, converted_child in converted_modules.items():\n                setattr(module, name, converted_child)\n                \n        return module\n    \n    return convert_module(model)\n\n# Advanced version with parameter sharing optimization\ndef convert_with_parameter_sharing(model):\n    \"\"\"Convert LazyBatchNorm2d layers with parameter sharing optimization\"\"\"\n    \n    # First pass: collect all LazyBatchNorm2d layers\n    lazy_layers = []\n    \n    def collect_lazy_layers(module, prefix=''):\n        for name, child in module.named_children():\n            full_name = f\"{prefix}.{name}\" if prefix else name\n            if isinstance(child, LazyBatchNorm2d):\n                lazy_layers.append((full_name, child))\n            else:\n                collect_lazy_layers(child, full_name)\n    \n    collect_lazy_layers(model)\n    \n    # Group layers by parameter sharing potential\n    sharing_groups = {}\n    for name, layer in lazy_layers:\n        if not layer.initialized:\n            continue\n            \n        # Create signature for parameter sharing\n        signature = (\n            layer.num_features, layer.eps, layer.momentum, \n            layer.affine, layer.track_running_stats\n        )\n        \n        if signature not in sharing_groups:\n            sharing_groups[signature] = []\n        sharing_groups[signature].append((name, layer))\n    \n    # Report sharing opportunities\n    for signature, group in sharing_groups.items():\n        if len(group) > 1:\n            print(f\"Found {len(group)} layers that could share parameters:\")\n            for name, _ in group:\n                print(f\"  - {name}\")\n    \n    # Convert all layers\n    return convert_lazy_batchnorm_to_regular(model)\n\n# Example usage\nif __name__ == \"__main__\":\n    # Test the implementation\n    model = nn.Sequential(\n        nn.Conv2d(3, 64, 3, padding=1),\n        LazyBatchNorm2d(init_callback=custom_init_callback),\n        nn.ReLU(),\n        nn.Conv2d(64, 128, 3, padding=1),\n        LazyBatchNorm2d(),\n        nn.ReLU()\n    )\n    \n    # Initialize with dummy data\n    x = torch.randn(2, 3, 32, 32)\n    output = model(x)\n    \n    print(\"Before conversion:\")\n    for name, module in model.named_modules():\n        if isinstance(module, LazyBatchNorm2d):\n            print(f\"{name}: {module}\")\n    \n    # Convert to regular BatchNorm2d\n    converted_model = convert_with_parameter_sharing(model)\n    \n    print(\"\\nAfter conversion:\")\n    for name, module in converted_model.named_modules():\n        if isinstance(module, nn.BatchNorm2d):\n            print(f\"{name}: {module}\")\n    \n    # Verify functionality is preserved\n    output_converted = converted_model(x)\n    print(f\"\\nOutputs match: {torch.allclose(output, output_converted)}\")\n```
+def convert_lazy_batchnorm_to_regular(model):
+    """Convert all LazyBatchNorm2d layers to regular BatchNorm2d layers"""
+    
+    def convert_module(module):
+        # Dictionary to store converted modules
+        converted_modules = {}
+        
+        for name, child in module.named_children():
+            if isinstance(child, LazyBatchNorm2d):
+                if child.initialized:
+                    # Convert to regular BatchNorm2d
+                    converted_modules[name] = child.to_regular_batchnorm()
+                    print(f"Converted {name}: LazyBatchNorm2d -> BatchNorm2d ({child.num_features} features)")
+                else:
+                    print(f"Warning: {name} is not initialized, skipping conversion")
+                    converted_modules[name] = child
+            else:
+                # Recursively convert child modules
+                converted_child = convert_module(child)
+                converted_modules[name] = converted_child
+        
+        # Create new module with converted children
+        if converted_modules:
+            for name, converted_child in converted_modules.items():
+                setattr(module, name, converted_child)
+                
+        return module
+    
+    return convert_module(model)
+
+# Advanced version with parameter sharing optimization
+def convert_with_parameter_sharing(model):
+    """Convert LazyBatchNorm2d layers with parameter sharing optimization"""
+    
+    # First pass: collect all LazyBatchNorm2d layers
+    lazy_layers = []
+    
+    def collect_lazy_layers(module, prefix=''):
+        for name, child in module.named_children():
+            full_name = f"{prefix}.{name}" if prefix else name
+            if isinstance(child, LazyBatchNorm2d):
+                lazy_layers.append((full_name, child))
+            else:
+                collect_lazy_layers(child, full_name)
+    
+    collect_lazy_layers(model)
+    
+    # Group layers by parameter sharing potential
+    sharing_groups = {}
+    for name, layer in lazy_layers:
+        if not layer.initialized:
+            continue
+            
+        # Create signature for parameter sharing
+        signature = (
+            layer.num_features, layer.eps, layer.momentum, 
+            layer.affine, layer.track_running_stats
+        )
+        
+        if signature not in sharing_groups:
+            sharing_groups[signature] = []
+        sharing_groups[signature].append((name, layer))
+    
+    # Report sharing opportunities
+    for signature, group in sharing_groups.items():
+        if len(group) > 1:
+            print(f"Found {len(group)} layers that could share parameters:")
+            for name, _ in group:
+                print(f"  - {name}")
+    
+    # Convert all layers
+    return convert_lazy_batchnorm_to_regular(model)
+
+# Example usage
+if __name__ == "__main__":
+    # Test the implementation
+    model = nn.Sequential(
+        nn.Conv2d(3, 64, 3, padding=1),
+        LazyBatchNorm2d(init_callback=custom_init_callback),
+        nn.ReLU(),
+        nn.Conv2d(64, 128, 3, padding=1),
+        LazyBatchNorm2d(),
+        nn.ReLU()
+    )
+    
+    # Initialize with dummy data
+    x = torch.randn(2, 3, 32, 32)
+    output = model(x)
+    
+    print("Before conversion:")
+    for name, module in model.named_modules():
+        if isinstance(module, LazyBatchNorm2d):
+            print(f"{name}: {module}")
+    
+    # Convert to regular BatchNorm2d
+    converted_model = convert_with_parameter_sharing(model)
+    
+    print("\nAfter conversion:")
+    for name, module in converted_model.named_modules():
+        if isinstance(module, nn.BatchNorm2d):
+            print(f"{name}: {module}")
+    
+    # Verify functionality is preserved
+    output_converted = converted_model(x)
+    print(f"\nOutputs match: {torch.allclose(output, output_converted)}")
+```
 
 ## Scoring Rubric
 

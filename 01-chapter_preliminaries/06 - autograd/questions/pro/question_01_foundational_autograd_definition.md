@@ -40,6 +40,3 @@ D) A method for preprocessing data before training neural networks
 
 ## Reference Material
 Based on d2l.ai Chapter: Automatic Differentiation
-
----
-*MiniMax Agent - Educational Content Creator*

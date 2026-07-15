@@ -3,7 +3,9 @@
 **Question Type:** Critical Analysis Essay  
 **Difficulty Level:** Hard  
 **Learning Objective:** Evaluate and compare different approaches to function optimization using calculus principles  
-**Estimated Time:** 25 minutes
+**Estimated Time:** 45 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (computational complexity theory, numerical analysis, and production ML systems). Intended as bonus/project work rather than a timed exam item.
 
 ## Question:
 A machine learning practitioner is training a model with loss function $L(\theta)$ where $\theta \in \mathbb{R}^n$ represents model parameters.

@@ -3,7 +3,7 @@
 ## Question Details
 - **Question Number:** 10
 - **Type:** Coding Exercise (Python + PyTorch)
-- **Difficulty Level:** Medium (Basic to Hard progression)
+- **Difficulty Level:** Medium
 - **Learning Objective:** Implement and compare regularization techniques, particularly early stopping
 - **Estimated Time:** 20 minutes
 - **Related Concepts:** Early stopping, weight decay, dropout, PyTorch implementation, validation monitoring
@@ -99,7 +99,7 @@ Implement a comprehensive training function that supports different regularizati
 ```python
 def train_with_regularization(model, train_loader, val_loader, epochs=100, 
                             lr=0.001, weight_decay=0.0, use_early_stopping=True,
-                            patience=5, min_delta=0.001):
+                            patience=5, min_delta=0.001, dropout_rate=0.0):
     """
     Train a model with various regularization techniques.
     
@@ -113,6 +113,8 @@ def train_with_regularization(model, train_loader, val_loader, epochs=100,
         use_early_stopping: Whether to use early stopping
         patience: Early stopping patience
         min_delta: Minimum improvement for early stopping
+        dropout_rate: Dropout probability (model must already be built with matching
+                      dropout layers; this parameter is passed through for logging)
     
     Returns:
         dict: Training history with losses and accuracies
@@ -142,15 +144,29 @@ Run experiments and answer the following questions:
 
 ```python
 # Experiment setup
+# Each entry specifies the dropout_rate used when constructing the model and
+# the hyperparameters forwarded to train_with_regularization.
 experiments = {
-    'no_regularization': {'weight_decay': 0.0, 'dropout_rate': 0.0, 'use_early_stopping': False},
-    'weight_decay_only': {'weight_decay': 0.01, 'dropout_rate': 0.0, 'use_early_stopping': False},
-    'early_stopping_only': {'weight_decay': 0.0, 'dropout_rate': 0.0, 'use_early_stopping': True},
-    'dropout_only': {'weight_decay': 0.0, 'dropout_rate': 0.3, 'use_early_stopping': False},
-    'combined_regularization': {'weight_decay': 0.01, 'dropout_rate': 0.2, 'use_early_stopping': True}
+    'no_regularization':    {'dropout_rate': 0.0, 'weight_decay': 0.0,  'use_early_stopping': False},
+    'weight_decay_only':    {'dropout_rate': 0.0, 'weight_decay': 0.01, 'use_early_stopping': False},
+    'early_stopping_only':  {'dropout_rate': 0.0, 'weight_decay': 0.0,  'use_early_stopping': True},
+    'dropout_only':         {'dropout_rate': 0.3, 'weight_decay': 0.0,  'use_early_stopping': False},
+    'combined_regularization': {'dropout_rate': 0.2, 'weight_decay': 0.01, 'use_early_stopping': True},
 }
 
-# TODO: Run experiments and collect results
+# TODO: For each experiment, create a fresh DeepClassifier with the correct
+#       dropout_rate, then call train_with_regularization with the remaining
+#       hyperparameters. Example structure:
+#
+# results = {}
+# for name, cfg in experiments.items():
+#     model = DeepClassifier(dropout_rate=cfg['dropout_rate'])
+#     results[name] = train_with_regularization(
+#         model, train_loader, val_loader,
+#         weight_decay=cfg['weight_decay'],
+#         use_early_stopping=cfg['use_early_stopping'],
+#     )
+#
 # TODO: Plot training and validation curves
 # TODO: Compare final performance
 ```
@@ -194,7 +210,7 @@ class EarlyStopping:
 ```python
 def train_with_regularization(model, train_loader, val_loader, epochs=100, 
                             lr=0.001, weight_decay=0.0, use_early_stopping=True,
-                            patience=5, min_delta=0.001):
+                            patience=5, min_delta=0.001, dropout_rate=0.0):
     optimizer = optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
     criterion = nn.CrossEntropyLoss()
     

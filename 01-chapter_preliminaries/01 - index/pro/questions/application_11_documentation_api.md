@@ -29,7 +29,7 @@ You're a junior developer tasked with implementing a custom neural network layer
 
 ### Part A: Documentation Strategy (3 points)
 
-1. **Prioritize your approach**: List the **three most important** types of documentation/resources you would consult **in order of priority**, and explain why you chose this sequence.
+1. **Prioritize your approach**: You are **new to DeepFlow but are an experienced Python developer** who needs to implement a specific, well-defined layer quickly. List the **three most important** types of documentation/resources you would consult **in order of priority**, and explain why you chose this sequence for someone with this background. (Note: the graded criterion is the quality of the justification for the chosen order, not the specific order itself.)
 
 2. **Search strategy**: For each resource type, provide **specific search terms or questions** you would use to find relevant information.
 
@@ -91,20 +91,19 @@ Broadcasting failed: incompatible shapes
 
 **1. Priority Order with Rationale**:
 
-**Priority 1: Official Tutorials/Getting Started Guide**
-- **Why**: Provides structured learning path with working examples
-- **Benefits**: Shows framework conventions, common patterns, and complete workflows
-- **Efficiency**: Faster than reading entire API reference
+*Full marks are awarded for any internally consistent priority order that is well-justified for an experienced developer facing a concrete implementation task. Two common defensible orderings are shown below.*
 
-**Priority 2: API Reference Documentation**
-- **Why**: Authoritative source for specific method signatures and parameters
-- **Benefits**: Complete information about available functions and classes
-- **Timing**: After understanding basic patterns from tutorials
+**Option A — Tutorials first (suitable when framework conventions are unfamiliar):**
+- **Priority 1: Official Tutorials/Getting Started Guide** — Provides structured examples of framework conventions (layer subclassing pattern, parameter registration idiom) before diving into raw API signatures. For a developer who has never seen DeepFlow's conventions, tutorials surface the relevant patterns faster than scanning the API reference.
+- **Priority 2: API Reference Documentation** — Authoritative source for precise method signatures and parameter options once conventions are understood.
+- **Priority 3: Example Repositories/Code Samples** — Confirms real-world usage and reveals edge-case patterns not covered by tutorials.
 
-**Priority 3: Example Repositories/Code Samples**
-- **Why**: Real-world usage patterns and best practices
-- **Benefits**: Shows how experts structure their code
-- **Validation**: Demonstrates working implementations
+**Option B — API reference first (suitable when the task is narrow and well-specified):**
+- **Priority 1: API Reference Documentation** — Because the layer's contract is already fully defined (element-wise multiply + learnable bias), the developer needs precise signatures for `DeepFlow.Layer`, `build()`, and `Variable`. The API reference is the authoritative source and avoids reading tutorial content unrelated to the task.
+- **Priority 2: Official Tutorials/Getting Started Guide** — Used to fill gaps in framework conventions (e.g., how parameters are registered) if the API reference is incomplete.
+- **Priority 3: Example Repositories/Code Samples** — Validates the approach and uncovers common pitfalls.
+
+*Either ordering earns full credit provided the student explicitly ties the choice to the developer's experience level and the specificity of the task.*
 
 **2. Search Strategies**:
 
@@ -328,7 +327,5 @@ This integrates documentation skills from Section 2.7:
 - **Communication**: Effective technical questions and documentation
 - **Knowledge sharing**: Team collaboration and documentation
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Documentation*

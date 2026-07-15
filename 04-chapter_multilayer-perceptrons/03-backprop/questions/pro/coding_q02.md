@@ -9,6 +9,8 @@
 
 You are implementing a custom linear layer from scratch to understand backpropagation. The forward pass is already implemented. **Complete the backward pass implementation** by filling in the missing code sections.
 
+> **Convention:** The test harness uses `loss = y.sum()` (sum reduction, not mean), so `grad_output` arriving at `backward` already contains the full gradient without any `1/batch_size` scaling. Do **not** divide `dW` or `db` by `batch_size` in your implementation.
+
 ```python
 import torch
 import numpy as np
@@ -73,7 +75,8 @@ def test_custom_layer():
     # Forward pass
     y = layer.forward(x)
     
-    # Simulate loss (sum of all outputs)
+    # Simulate loss (sum of all outputs; reduction='sum' so dL/dy = 1 for each element,
+    # i.e., no division by batch_size in the gradient formulas)
     loss = y.sum()
     
     # Create gradient for backward pass

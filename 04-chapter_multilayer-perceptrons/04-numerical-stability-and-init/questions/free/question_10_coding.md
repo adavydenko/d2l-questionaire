@@ -222,8 +222,19 @@ def run_training_experiment(init_method, activation='relu', num_layers=5, epochs
     }
     
     for epoch in range(epochs):
-        # Analyze gradients
+        # Training step: zero gradients, forward pass, compute loss, backward pass
+        optimizer.zero_grad()
+        output, _ = model(input_data)
+        loss = nn.MSELoss()(output, target)
+        loss.backward()
+        
+        # Optional: Gradient clipping
+        # torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+        
+        # Analyze gradients computed by this backward pass (before optimizer updates weights)
         analysis = analyze_gradients(model, input_data, target)
+        
+        optimizer.step()
         
         # Store metrics
         history['losses'].append(analysis['loss'])
@@ -234,17 +245,6 @@ def run_training_experiment(init_method, activation='relu', num_layers=5, epochs
         stds = [stat['std'] for stat in analysis['activation_stats']]
         history['activation_means'].append(means)
         history['activation_stds'].append(stds)
-        
-        # Optimizer step
-        optimizer.zero_grad()
-        output, _ = model(input_data)
-        loss = nn.MSELoss()(output, target)
-        loss.backward()
-        
-        # Optional: Gradient clipping
-        # torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-        
-        optimizer.step()
     
     return history
 ```

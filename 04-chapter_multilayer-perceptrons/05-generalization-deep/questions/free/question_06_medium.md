@@ -16,7 +16,7 @@ A research team is experimenting with neural network architectures for image cla
 1. What phenomenon does this pattern describe? Name and explain it.
 2. Why does this pattern contradict classical machine learning intuition?
 3. Provide two practical implications of this phenomenon for deep learning practitioners.
-4. At what point in this progression would classical regularization theory be most applicable, and why?
+4. At what point in this progression would classical regularization theory (L1/L2, dropout, VC-dimension-based complexity control) be most applicable as a tool for *reducing* generalization error — i.e., where does overfitting in the classical sense actually occur — and why? (Identify the specific neuron range given above.)
 
 ## Correct Answer
 
@@ -47,10 +47,12 @@ Classical machine learning theory suggests that:
 
 ### 4. Classical Theory Applicability
 Classical regularization theory is most applicable in the **900-1500 neuron range** (the classical overfitting region) because:
-- Models have sufficient capacity to fit training data but aren't heavily over-parametrized
-- Traditional complexity-based bounds and VC dimension theory are most relevant
-- Standard regularization techniques (L1/L2, dropout) show clearest benefits
-- The bias-variance tradeoff follows classical expectations
+- This is the region where generalization error is *increasing* due to classical overfitting — exactly the failure mode that L1/L2, dropout, and VC-dimension-based complexity control are designed to address
+- Models here have sufficient capacity to memorize training data but are not yet in the over-parametrized regime where the second descent occurs
+- Standard regularization techniques show their clearest benefits precisely when the model is in this classical overfitting band
+- The bias-variance tradeoff follows classical expectations, and reducing model complexity or adding penalties directly lowers generalization error
+
+Note: The earlier region (50-800 neurons) is also governed by classical learning dynamics, but those networks are underfitting or in the first descent rather than actively overfitting — regularization there addresses the wrong problem (it would increase bias without fixing variance).
 
 ## Estimated Time to Answer
 10-12 minutes

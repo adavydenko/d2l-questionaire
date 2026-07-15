@@ -1,6 +1,5 @@
 # Use Gpu - Question 3
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -13,7 +12,7 @@
 **Estimated Time:** 3 minutes  
 
 **Question Text:**
-What is the primary limitation when working with GPU memory compared to system RAM?
+What is the primary limitation when working with GPU memory compared to system RAM? Select exactly one answer from the options below.
 
 **Answer Options:**
 A) GPU memory is slower than system RAM

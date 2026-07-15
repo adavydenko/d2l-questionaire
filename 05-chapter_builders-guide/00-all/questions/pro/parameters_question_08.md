@@ -1,6 +1,5 @@
 # Parameters - Question 8
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -14,7 +13,20 @@
 **Estimated Time**: 25 minutes  
 
 **Question Text**:
-Consider a multi-task learning scenario where you have a shared backbone network and multiple task-specific heads. You want to implement adaptive parameter sharing where some layers can be frozen, some are fully shared, and others have task-specific components. Design a parameter management strategy that allows dynamic control over sharing patterns during training. Analyze the computational and memory implications of your approach.
+Consider a multi-task learning scenario with a shared backbone network and multiple task-specific heads. You want to implement **parameter sharing with runtime-configurable freezing**, defined as follows:
+
+- **Frozen parameters**: `requires_grad = False`; not updated by the optimizer.
+- **Fully-shared parameters**: `requires_grad = True`; updated at a single base learning rate shared across all tasks.
+- **Task-specific parameters**: `requires_grad = True`; each task group may use a different learning rate.
+- **Dynamic reconfiguration**: during training, a parameter's category can be changed (e.g. a frozen layer can be unfrozen) by calling an update method — this is what is meant by "dynamic control over sharing patterns."
+
+Design an `AdaptiveMultiTaskModel` class that accepts a `backbone`, a dict of `task_heads`, and a `sharing_config` dict mapping `parameter_name -> category_string`. The class must provide:
+
+1. A `_setup_parameter_groups()` method that reads `sharing_config` and sets `requires_grad` accordingly.
+2. A `get_optimizer_groups(base_lr, task_lrs)` method that returns a list of optimizer parameter-group dicts.
+3. An `update_sharing_pattern(new_config)` method that accepts a partial config dict and re-applies step 1 for the changed parameters only.
+
+Analyze the computational cost of `update_sharing_pattern` and the memory cost of the overall strategy (parameter storage and gradient storage).
 
 **Correct Answer**:
 

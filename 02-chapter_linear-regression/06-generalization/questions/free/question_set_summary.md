@@ -124,6 +124,5 @@ question_15_foundational.md  # Validation Set Purpose
 
 ---
 
-**Created by:** MiniMax Agent  
 **Date:** 2025-09-17  
 **Based on:** D2L.ai Chapter 3.6 - Generalization

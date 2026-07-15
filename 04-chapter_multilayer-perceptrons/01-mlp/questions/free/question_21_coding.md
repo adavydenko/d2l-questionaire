@@ -119,8 +119,15 @@ def test_slow_model():
     return model, stats
 ```
 
+**Benchmark environment (use these settings for all timing comparisons):**
+- Hardware: CPU-only (no GPU required); run on any single-core or multi-core CPU
+- Input: `X = torch.randn(1000, 128)` (1000 samples, 128 features)
+- Architecture: `SlowMLP(128, [256, 128, 64], 10)`
+- Timing: `time.perf_counter()` over 20 runs after 5 warmup runs, report median
+- Batch size for `predict_batch`: 512
+
 **Your task is to create an optimized version that:**
-- Reduces inference time by at least 50%
+- Reduces median inference time by at least 50% relative to `SlowMLP` under the benchmark environment above (the three main bottlenecks - per-sample inner loop, activation history storage, and one-at-a-time prediction - each contribute significantly and together exceed 50% overhead on any modern CPU)
 - Reduces memory usage significantly
 - Maintains similar accuracy
 - Includes comprehensive benchmarking
@@ -166,10 +173,8 @@ class OptimizedMLP(nn.Module):
             self._setup_pruning()
     
     def _setup_quantization(self):
-        """Setup for quantized inference."""
-        # Prepare model for quantization
-        self.qconfig = torch.quantization.get_default_qconfig('fbgemm')
-        torch.quantization.prepare(self, inplace=True)
+        """Setup for pruned inference (quantization handled by QuantizedMLP)."""
+        pass  # quantization requires a dedicated calibration/convert workflow; see QuantizedMLP
     
     def _setup_pruning(self):
         """Setup for pruned inference."""
@@ -239,32 +244,58 @@ class OptimizedMLP(nn.Module):
         return torch.cat(predictions, dim=0)
 
 class QuantizedMLP(nn.Module):
-    """Quantized version for ultra-fast inference."""
+    """
+    Post-training static quantization (INT8) for fast CPU inference.
+
+    Usage:
+        model = QuantizedMLP(128, [256, 128, 64], 10)
+        model.quantize(calibration_data)   # calibrate then convert
+        output = model(x)                  # runs in INT8
+    """
     def __init__(self, input_size: int, hidden_sizes: List[int], output_size: int):
         super(QuantizedMLP, self).__init__()
-        
-        # Create layers
+
         layers = []
         prev_size = input_size
-        
         for hidden_size in hidden_sizes:
             layers.append(nn.Linear(prev_size, hidden_size))
             layers.append(nn.ReLU())
             prev_size = hidden_size
-        
         layers.append(nn.Linear(prev_size, output_size))
-        
+
         self.model = nn.Sequential(*layers)
-        
-        # Quantization setup
         self.quant = torch.quantization.QuantStub()
         self.dequant = torch.quantization.DeQuantStub()
-    
+
     def forward(self, x):
         x = self.quant(x)
         x = self.model(x)
         x = self.dequant(x)
         return x
+
+    def quantize(self, calibration_data: torch.Tensor):
+        """
+        Perform post-training static quantization.
+
+        Steps:
+          1. Attach qconfig and insert observers (prepare).
+          2. Run calibration data through the model so observers collect
+             activation statistics.
+          3. Fuse observers into quantized operators (convert).
+
+        After this call the model weights and activations are in INT8
+        and the model runs faster on CPU with slight accuracy loss.
+        """
+        self.eval()
+        self.qconfig = torch.quantization.get_default_qconfig('fbgemm')
+        torch.quantization.prepare(self, inplace=True)
+
+        # Calibration: feed representative data so observers record ranges
+        with torch.no_grad():
+            self(calibration_data)
+
+        # Convert: replace float ops with their quantized INT8 equivalents
+        torch.quantization.convert(self, inplace=True)
 
 @contextmanager
 def memory_monitor():
@@ -387,25 +418,32 @@ class PerformanceBenchmark:
             print(f"Speed: {speed_improvement:.1f}% faster")
             print(f"Memory: {memory_improvement:.1f}% reduction")
 
-def create_optimized_models(input_size, hidden_sizes, output_size):
+def create_optimized_models(input_size, hidden_sizes, output_size,
+                            calibration_data: Optional[torch.Tensor] = None):
     """Create different optimized model variants."""
     models = {}
-    
+
     # Standard optimized
     models['Optimized_Standard'] = OptimizedMLP(
         input_size, hidden_sizes, output_size, 'standard'
     )
-    
+
     # Memory efficient
     models['Optimized_Memory'] = OptimizedMLP(
         input_size, hidden_sizes, output_size, 'memory_efficient'
     )
-    
+
     # Pruned model
     models['Optimized_Pruned'] = OptimizedMLP(
         input_size, hidden_sizes, output_size, 'pruned'
     )
-    
+
+    # Quantized model (INT8 post-training static quantization)
+    if calibration_data is not None:
+        q_model = QuantizedMLP(input_size, hidden_sizes, output_size)
+        q_model.quantize(calibration_data)  # calibrate + convert to INT8
+        models['Optimized_Quantized'] = q_model
+
     return models
 
 def comprehensive_performance_test():
@@ -424,7 +462,10 @@ def comprehensive_performance_test():
     # Create models
     print("\nCreating models...")
     slow_model = SlowMLP(input_size, hidden_sizes, output_size)
-    optimized_models = create_optimized_models(input_size, hidden_sizes, output_size)
+    # Use a subset of X as calibration data for static quantization
+    calibration_data = X[:200]
+    optimized_models = create_optimized_models(input_size, hidden_sizes, output_size,
+                                               calibration_data=calibration_data)
     
     # Benchmark all models
     benchmark = PerformanceBenchmark()
@@ -545,7 +586,7 @@ if __name__ == "__main__":
    - Vectorized operations instead of loops
    - Efficient batching strategies
    - Fused operations
-   - Quantization support
+   - Post-training static quantization (INT8) via `QuantizedMLP` with calibration and conversion
 
 3. **Algorithmic Optimizations:**
    - Weight pruning
@@ -559,17 +600,17 @@ if __name__ == "__main__":
    - Model size analysis
    - Throughput measurement
 
-**Expected Performance Improvements:**
-- **Speed:** 60-80% faster inference
-- **Memory:** 40-60% reduction in memory usage
+**Expected Performance Improvements** (measured under the benchmark environment specified in the question):
+- **Speed:** 60-80% faster median inference time relative to `SlowMLP`
+- **Memory:** 40-60% reduction in peak memory usage (primarily by removing activation history storage)
 - **Throughput:** 2-3x higher samples/second
-- **Model Size:** 20-30% reduction with pruning
+- **Model Size:** 20-30% reduction with magnitude-based pruning
 
 **Trade-off Analysis:**
-- **Quantization:** Fastest but slight accuracy loss
-- **Pruning:** Good speed-up, minimal accuracy impact
-- **Memory-efficient:** Slower training, much lower memory
-- **Standard optimized:** Best balance of speed and accuracy
+- **Quantization (INT8, via `QuantizedMLP.quantize()`):** Fastest CPU inference (typically 2-4x speedup, ~4x smaller weights) but slight accuracy loss due to reduced numerical precision; requires a representative calibration dataset and the full prepare → calibrate → convert workflow before use.
+- **Pruning:** Good speed-up, minimal accuracy impact with magnitude-based pruning at ~30%; no special runtime support needed.
+- **Memory-efficient:** Slower training due to gradient-checkpointing overhead, much lower peak memory; inference speed unchanged from standard.
+- **Standard optimized:** Best balance of speed and accuracy with no accuracy loss; recommended default.
 
 ## Related Concepts/Topics
 - Performance optimization

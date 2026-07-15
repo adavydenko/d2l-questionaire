@@ -5,8 +5,10 @@
 - **Question Type**: Essay with Analysis
 - **Difficulty Level**: Hard
 - **Learning Objective**: Analyze and compare aleatoric vs epistemic uncertainty in deep learning systems
-- **Estimated Time**: 12 minutes
+- **Estimated Time**: 25 minutes
 - **Bloom's Taxonomy Level**: Analyze/Evaluate
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (uncertainty quantification in deep learning, MC Dropout, Bayesian neural networks, multi-sensor fusion, and AI safety engineering). Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 

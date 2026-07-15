@@ -83,7 +83,5 @@ Professional ML practitioners use probability for:
 - **A/B Testing**: Statistical analysis of experimental results
 - **Anomaly Detection**: Identifying unlikely events using probability distributions
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Probability and Statistics*

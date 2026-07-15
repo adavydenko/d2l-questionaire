@@ -20,12 +20,12 @@ import matplotlib.pyplot as plt
 from torch.utils.data import DataLoader, TensorDataset
 
 class UncertaintyNet(nn.Module):
-    \"\"\"
+    """
     Neural network that can estimate both aleatoric and epistemic uncertainty.
     
     Aleatoric uncertainty: Inherent noise in the data (heteroscedastic)
     Epistemic uncertainty: Model uncertainty (via MC Dropout)
-    \"\"\"
+    """
     
     def __init__(self, input_dim, hidden_dims, dropout_rate=0.1):
         super(UncertaintyNet, self).__init__()
@@ -40,7 +40,7 @@ class UncertaintyNet(nn.Module):
         pass
     
     def forward(self, x, training=True):
-        \"\"\"
+        """
         Forward pass with dropout for uncertainty estimation.
         
         Args:
@@ -50,7 +50,7 @@ class UncertaintyNet(nn.Module):
         Returns:
             mean: Predicted mean
             log_var: Predicted log-variance (for aleatoric uncertainty)
-        \"\"\"
+        """
         # TODO: Implement forward pass
         # - Apply dropout even during evaluation when training=True (for MC Dropout)
         # - Return both mean and log-variance predictions
@@ -58,7 +58,7 @@ class UncertaintyNet(nn.Module):
         pass
     
     def predict_with_uncertainty(self, x, n_samples=100):
-        \"\"\"
+        """
         Generate predictions with uncertainty quantification.
         
         Args:
@@ -70,7 +70,7 @@ class UncertaintyNet(nn.Module):
             aleatoric_uncertainty: Data-dependent uncertainty
             epistemic_uncertainty: Model uncertainty
             total_uncertainty: Combined uncertainty
-        \"\"\"
+        """
         # TODO: Implement MC Dropout sampling
         # - Sample n_samples predictions with dropout active
         # - Separate aleatoric and epistemic uncertainty
@@ -79,7 +79,7 @@ class UncertaintyNet(nn.Module):
         pass
 
 def generate_noisy_data(n_samples=1000, noise_type='heteroscedastic'):
-    \"\"\"
+    """
     Generate synthetic regression data with different noise patterns.
     
     Args:
@@ -89,7 +89,7 @@ def generate_noisy_data(n_samples=1000, noise_type='heteroscedastic'):
     Returns:
         X, y: Input features and noisy targets
         true_function: Clean function values (without noise)
-    \"\"\"
+    """
     # TODO: Generate synthetic data
     # - Create a non-linear function (e.g., sine wave with polynomial)
     # - Add noise that depends on input (heteroscedastic) or constant (homoscedastic)
@@ -102,11 +102,11 @@ def generate_noisy_data(n_samples=1000, noise_type='heteroscedastic'):
 
 ```python
 def train_uncertainty_net(model, train_loader, n_epochs=200, lr=0.001):
-    \"\"\"
+    """
     Train the uncertainty-aware neural network.
     
     Uses a custom loss function that accounts for predicted uncertainty.
-    \"\"\"
+    """
     # TODO: Implement training loop
     # - Use a loss function that incorporates predicted variance
     # - Loss = 0.5 * (log(var) + (y-mean)^2/var) + constant
@@ -115,12 +115,12 @@ def train_uncertainty_net(model, train_loader, n_epochs=200, lr=0.001):
     pass
 
 def evaluate_uncertainty_quality(model, test_loader, n_samples=100):
-    \"\"\"
+    """
     Evaluate the quality of uncertainty estimates.
     
     Returns:
         Dictionary with various uncertainty quality metrics
-    \"\"\"
+    """
     # TODO: Implement uncertainty evaluation
     # - Calculate calibration: do 68% of true values fall within 1-sigma predictions?
     # - Compute prediction intervals and their coverage
@@ -128,10 +128,10 @@ def evaluate_uncertainty_quality(model, test_loader, n_samples=100):
     
     pass
 
-def plot_predictions_with_uncertainty(model, X_test, y_test, title=\"Predictions with Uncertainty\"):
-    \"\"\"
+def plot_predictions_with_uncertainty(model, X_test, y_test, title="Predictions with Uncertainty"):
+    """
     Visualize predictions along with uncertainty estimates.
-    \"\"\"
+    """
     # TODO: Create uncertainty visualization
     # - Plot true function, predictions, and uncertainty bands
     # - Show both aleatoric and epistemic uncertainty
@@ -334,12 +334,12 @@ def evaluate_uncertainty_quality(model, X_test, y_test, n_samples=100):
     
     return metrics
 
-def plot_predictions_with_uncertainty(model, X_test, y_test, true_function, title=\"Predictions with Uncertainty\"):
+def plot_predictions_with_uncertainty(model, X_test, y_test, true_test, title="Predictions with Uncertainty"):
     # Sort data for plotting
     sort_idx = torch.argsort(X_test.squeeze())
     X_sorted = X_test[sort_idx]
     y_sorted = y_test[sort_idx]
-    true_sorted = true_function[sort_idx]
+    true_sorted = true_test[sort_idx]
     
     # Get predictions with uncertainty
     mean_pred, aleatoric_unc, epistemic_unc, total_unc = model.predict_with_uncertainty(X_sorted)
@@ -434,7 +434,34 @@ def plot_predictions_with_uncertainty(model, X_test, y_test, true_function, titl
 
 ```python
 # Example usage
-if __name__ == \"__main__\":\n    # Generate data\n    print(\"Generating synthetic data...\")\n    X_train, y_train, true_train = generate_noisy_data(800, noise_type='heteroscedastic')  X_test, y_test, true_test = generate_noisy_data(200, noise_type='heteroscedastic', seed=123)    # Create data loaders\n    train_dataset = TensorDataset(X_train, y_train)\n    train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)    # Initialize model\n    model = UncertaintyNet(input_dim=1, hidden_dims=[128, 64, 32], dropout_rate=0.1)\n    print(f\"Model architecture: {model}\")\n    \n    # Train model\n    print(\"\\nTraining model...\")    training_losses = train_uncertainty_net(model, train_loader, n_epochs=300, lr=0.001)\n    \n    # Evaluate\n    print(\"\\nEvaluating model...\")    metrics = evaluate_uncertainty_quality(model, X_test, y_test, n_samples=100)\n    \n    print(\"\\nUncertainty Quality Metrics:\")\n    for key, value in metrics.items():\n        print(f\"{key}: {value:.4f}\")\n    \n    # Plot results\n    plot_predictions_with_uncertainty(model, X_test, y_test, true_test)
+if __name__ == "__main__":
+    # Generate data
+    print("Generating synthetic data...")
+    X_train, y_train, true_train = generate_noisy_data(800, noise_type='heteroscedastic')
+    X_test, y_test, true_test = generate_noisy_data(200, noise_type='heteroscedastic', seed=123)
+
+    # Create data loaders
+    train_dataset = TensorDataset(X_train, y_train)
+    train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)
+
+    # Initialize model
+    model = UncertaintyNet(input_dim=1, hidden_dims=[128, 64, 32], dropout_rate=0.1)
+    print(f"Model architecture: {model}")
+
+    # Train model
+    print("\nTraining model...")
+    training_losses = train_uncertainty_net(model, train_loader, n_epochs=300, lr=0.001)
+
+    # Evaluate
+    print("\nEvaluating model...")
+    metrics = evaluate_uncertainty_quality(model, X_test, y_test, n_samples=100)
+
+    print("\nUncertainty Quality Metrics:")
+    for key, value in metrics.items():
+        print(f"{key}: {value:.4f}")
+
+    # Plot results
+    plot_predictions_with_uncertainty(model, X_test, y_test, true_test)
 ```
 
 ### Part C: Analysis Answers

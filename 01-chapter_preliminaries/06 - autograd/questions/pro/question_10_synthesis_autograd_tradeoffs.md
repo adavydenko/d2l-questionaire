@@ -4,7 +4,9 @@
 - **Question Type**: Essay / Analysis
 - **Difficulty Level**: Hard (Synthesis & Analysis)
 - **Learning Objective**: Students will synthesize knowledge of autograd internals to analyze computational and memory trade-offs, demonstrating deep understanding of system design choices
-- **Estimated Time**: 20 minutes
+- **Estimated Time**: 35 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (forward-mode AD, gradient checkpointing internals, compiler-based graph optimization). Intended as bonus/project work rather than a timed exam item.
 
 ## Question
 
@@ -98,6 +100,3 @@ This design acknowledges that research and production have fundamentally differe
 
 ## Reference Material
 Based on d2l.ai Chapter: Automatic Differentiation + Advanced System Design Concepts
-
----
-*MiniMax Agent - Educational Content Creator*

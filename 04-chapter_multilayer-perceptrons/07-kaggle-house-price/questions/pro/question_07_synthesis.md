@@ -5,7 +5,9 @@
 - **Question Type**: Design Problem
 - **Difficulty Level**: Hard
 - **Learning Objective**: Integrate multiple concepts to design a real-world solution
-- **Estimated Time**: 20 minutes
+- **Estimated Time**: 40 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (MLOps, real-time serving infrastructure, drift detection, SHAP-based explainability, and production reliability engineering). Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 You're hired as a data scientist for a real estate company that wants to build an automated property valuation system for their website. Unlike the Kaggle competition, this system needs to:

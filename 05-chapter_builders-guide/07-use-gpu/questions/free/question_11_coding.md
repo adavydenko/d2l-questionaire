@@ -69,13 +69,15 @@ if __name__ == "__main__":
 **Tasks:**
 
 ### Task 1: Bug Fixing (Basic)
-Identify and fix all bugs in the code. Explain what each bug was and why your fix works.
+Identify and fix **correctness bugs** — issues that will cause the code to crash, produce wrong results, or fail silently on a machine without a GPU. Specifically look for: incorrect assumptions about hardware availability, device mismatches between tensors, and operations that prevent training from completing at all. Explain what each bug was and why your fix works.
+
+*(Do not address performance inefficiencies in this task; those are covered in Task 2.)*
 
 ### Task 2: Performance Optimization (Medium)
-Optimize the code for better GPU performance. Focus on:
-- Memory efficiency
-- Reduced CPU-GPU transfers
-- Better utilization of GPU resources
+Starting from your corrected Task 1 code, optimize for better GPU performance. Focus on:
+- Reducing unnecessary CPU-GPU synchronization points (e.g., calls that force the GPU to stall and return a value to the CPU inside a tight loop)
+- Memory efficiency (pre-allocating data on the device, using `pin_memory`, `DataLoader`)
+- Better utilization of GPU resources (mixed precision, non-blocking transfers)
 
 ### Task 3: Error Handling (Hard)
 Add comprehensive error handling for:
@@ -95,12 +97,13 @@ Implement a monitoring system that tracks:
 
 ## Task 1: Bug Fixing (Basic)
 
-**Identified Bugs:**
+**Identified Bugs (correctness issues only):**
 
-1. **No GPU availability check** - Code assumes CUDA is available
-2. **Inconsistent device usage** - Model moved to GPU but data created on CPU in loop
-3. **Frequent printing** - `loss.item()` called every batch (performance issue)
-4. **No error handling** - Code will crash if GPU not available or out of memory
+1. **No GPU availability check** - `model.cuda()` and `criterion.cuda()` assume CUDA is available; the code crashes on a CPU-only machine with no fallback.
+2. **Inconsistent device placement** - The model is moved to GPU but `data` and `targets` are created on CPU and only moved batch-by-batch inside the loop with `.cuda()` (correctness issue: if the device is CPU, the explicit `.cuda()` calls in the loop will crash rather than silently running on CPU).
+3. **No error handling** - No `try/except` around device operations; an OOM error or a missing CUDA driver produces an unhandled exception with no recovery path.
+
+*Note: calling `loss.item()` every batch and printing inside the training loop are performance inefficiencies, not correctness bugs — they are addressed in Task 2.*
 
 **Fixed Code:**
 ```python
@@ -703,16 +706,16 @@ if __name__ == "__main__":
 
 ### Key Improvements Made:
 
-1. **Bug Fixes**:
-   - Added device availability checking
-   - Consistent device usage throughout
-   - Reduced printing frequency
-   - Proper error handling
+1. **Bug Fixes** (correctness):
+   - Added device availability checking with CPU fallback (`try_gpu()`)
+   - Consistent device usage throughout (model, data, and targets all on the same device)
+   - Proper error handling for CUDA unavailability and OOM conditions
 
-2. **Performance Optimizations**:
-   - DataLoader with pin_memory
-   - Mixed precision training
-   - Non-blocking data transfers
+2. **Performance Optimizations** (Task 2):
+   - Eliminated per-batch `loss.item()` / `print` calls inside the loop to avoid GPU-CPU synchronization stalls; accumulate loss and print once per epoch
+   - DataLoader with `pin_memory` for faster CPU-to-GPU transfers
+   - Mixed precision training (AMP)
+   - Non-blocking data transfers (`non_blocking=True`)
    - Sequential model architecture
 
 3. **Error Handling**:

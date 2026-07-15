@@ -1,6 +1,5 @@
 # Read Write - Question 6
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -12,7 +11,7 @@
 **Estimated Time:** 4 minutes  
 
 **Question Text:**
-When saving training checkpoints that need to resume training later, which information should be included? (Select all that apply)
+When saving training checkpoints that need to resume training later, which information should be included? Select **all** options that apply from the list below. Your answer must be a subset of {A, B, C, D, E, F}.
 
 **Answer Options:**
 A) Model state dictionary
@@ -20,7 +19,7 @@ B) Optimizer state dictionary
 C) Current epoch number
 D) Training loss history
 E) Learning rate scheduler state
-F) Random number generator states
+F) Random number generator states (e.g., `torch.get_rng_state()`)
 
 **Correct Answer:** A, B, C, E, F (all except D)
 

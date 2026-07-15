@@ -1,7 +1,7 @@
 # Question 4: Foundational - Linear Regression Assumptions
 
 **Difficulty Level:** Easy  
-**Question Type:** Multiple Choice  
+**Question Type:** Multiple Choice (Select All That Apply)  
 **Learning Objective:** Test understanding of core assumptions in linear regression  
 **Estimated Time:** 3 minutes
 

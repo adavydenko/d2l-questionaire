@@ -5,8 +5,10 @@
 - **Type**: Real-world Application Analysis
 - **Difficulty Level**: Hard
 - **Learning Objective**: Connect theoretical knowledge to industry applications and evaluate extensions beyond basic softmax regression
-- **Estimated Time**: 10 minutes
+- **Estimated Time**: 30 minutes
 - **Related Concepts**: Industry applications, scalability, real-world constraints, system integration
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (industry ML systems, two-tower architectures, sampled softmax, and production deployment). Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 Analyze how the softmax regression concepts from the material would need to be adapted for three real-world industry scenarios:

@@ -14,6 +14,7 @@ You are given the following PyTorch code that has several deliberate bugs and mi
 4. **Implement the advanced feature** described at the bottom
 
 ```python
+import time
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -35,7 +36,10 @@ class SimpleNN(nn.Module):
 model = SimpleNN(10, 20)  # Missing output_size parameter
 optimizer = optim.SGD(model.parameters(), lr=0.01)
 
-# Bug 2: Incorrect saving approach
+# Bug 2: Saving approach violates best practice
+# (This line runs without error, but storing the whole model object
+#  rather than only its state_dict is fragile across code changes
+#  and Python versions — fix it to use the recommended pattern.)
 torch.save(model, 'complete_model.pth')
 
 # Bug 3: Incorrect loading approach  
@@ -68,7 +72,7 @@ if __name__ == "__main__":
     # Bug 4: This will fail - predict why
     try:
         output1 = model(test_input)
-        save_model_safely(model, 'safe_model.pth')
+        save_model_safely(model, 'safe_model.pth', 10, 20, 5)
         
         new_model = SimpleNN(10, 20, 5)
         new_model = load_model_safely(SimpleNN, 'safe_model.pth', 10, 20, 5)
@@ -95,6 +99,7 @@ Create a `ModelManager` class that can:
 model = SimpleNN(10, 20, 5)  # Added missing output_size=5
 
 # Fix Bug 2: Save only state_dict (best practice)
+# torch.save(model, ...) works but is fragile; state_dict is the recommended approach.
 torch.save(model.state_dict(), 'model_params.pth')
 
 # Fix Bug 3: Proper loading procedure
@@ -107,15 +112,15 @@ print("Model loaded successfully")
 ### 2. Missing Implementations:
 
 ```python
-def save_model_safely(model, filepath):
+def save_model_safely(model, filepath, *model_args):
     """Save model with verification and error handling"""
     try:
-        # Save state dict
-        torch.save(model.state_dict(), filepath)
+        # Save state dict together with architecture args so verification is generic
+        torch.save({'state_dict': model.state_dict(), 'model_args': model_args}, filepath)
         
         # Verify by loading and comparing
-        temp_model = type(model)(10, 20, 5)  # Recreate same architecture
-        temp_model.load_state_dict(torch.load(filepath))
+        temp_model = type(model)(*model_args)
+        temp_model.load_state_dict(torch.load(filepath)['state_dict'])
         print(f"Model saved and verified successfully at {filepath}")
         
     except Exception as e:
@@ -133,8 +138,9 @@ def load_model_safely(model_class, filepath, *args):
         # Create model instance
         model = model_class(*args)
         
-        # Load state dict
-        state_dict = torch.load(filepath, map_location='cpu')  # CPU fallback
+        # Load state dict (supports both plain state_dict and wrapped format)
+        checkpoint = torch.load(filepath, map_location='cpu')  # CPU fallback
+        state_dict = checkpoint['state_dict'] if isinstance(checkpoint, dict) and 'state_dict' in checkpoint else checkpoint
         model.load_state_dict(state_dict)
         model.eval()
         
@@ -211,14 +217,14 @@ class ModelManager:
                 'output_size': model.fc2.out_features
             },
             'metrics': metrics or {},
-            'timestamp': torch.tensor(torch.randint(0, 1000000, (1,)).item())  # Simplified timestamp
+            'timestamp': time.time()
         }, filepath)
         
         # Update registry
         self.model_registry[version_name] = {
             'filepath': filepath,
             'metrics': metrics or {},
-            'timestamp': torch.randint(0, 1000000, (1,)).item()
+            'timestamp': time.time()
         }
         
         # Cleanup old models

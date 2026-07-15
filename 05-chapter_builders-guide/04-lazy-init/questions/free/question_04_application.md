@@ -12,9 +12,9 @@
 
 A researcher wants to implement the same neural network architecture in both PyTorch and JAX/Flax frameworks. The network has two hidden layers with 128 and 64 units respectively, followed by an output layer with 10 units. The input dimension is unknown at definition time.
 
-**Part A (3 points):** Write the network definition code for both frameworks, highlighting how each handles lazy initialization.
+**Part A (3 points):** Write working Python code (or clearly annotated pseudocode that uses the correct class/function names from each framework) for the network definition in both PyTorch and JAX/Flax, highlighting how each framework handles lazy initialization. You do not need to include import statements or a training loop, but the network definition and the call that triggers initialization must be present.
 
-**Part B (2 points):** Explain the key philosophical difference between how PyTorch and JAX/Flax handle parameter initialization and state management.
+**Part B (2 points):** Explain the key philosophical difference between how PyTorch and JAX/Flax handle parameter initialization and state management. Two to four sentences are sufficient; no code is required for this part.
 
 ## Expected Answer
 
@@ -46,17 +46,11 @@ from flax import linen as nn
 from jax import numpy as jnp
 
 class MLP(nn.Module):
-    def setup(self):
-        self.layers = [
-            nn.Dense(128),
-            nn.Dense(64),
-            nn.Dense(10)
-        ]
-    
+    @nn.compact
     def __call__(self, x):
-        for i, layer in enumerate(self.layers[:-1]):
-            x = nn.relu(layer(x))
-        return self.layers[-1](x)
+        x = nn.relu(nn.Dense(128)(x))
+        x = nn.relu(nn.Dense(64)(x))
+        return nn.Dense(10)(x)
 
 # Manual initialization required
 model = MLP()

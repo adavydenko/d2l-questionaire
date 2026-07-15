@@ -1,6 +1,5 @@
 # Use Gpu - Question 2
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -13,7 +12,7 @@
 **Estimated Time:** 4 minutes  
 
 **Question Text:**
-In PyTorch, what happens when you create a tensor without specifying a device?
+In PyTorch, what happens when you create a tensor without specifying a device? Select exactly one answer from the options below.
 
 **Answer Options:**
 A) The tensor is automatically allocated to the GPU if available

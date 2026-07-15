@@ -4,7 +4,9 @@
 - **Question Number:** 14
 - **Type:** Critical Evaluation Essay
 - **Difficulty Level:** Hard
-- **Estimated Time:** 20 minutes
+- **Estimated Time:** 45 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (domain adaptation, federated learning, meta-learning, causal inference, online learning, and production ML deployment). Intended as bonus/project work rather than a timed exam item.
 
 ## Learning Objective
 Test ability to critically evaluate theoretical concepts against real-world applications, identify limitations of standard approaches, and propose solutions for complex generalization challenges.

@@ -3,7 +3,9 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Students will be able to design and implement memory optimization strategies for training large neural networks by analyzing memory bottlenecks and evaluating trade-offs between memory usage and computational efficiency  
 **Format:** Solve Design Problem  
-**Estimated Time:** 15-20 minutes
+**Estimated Time:** 35-45 minutes
+
+**Scope note:** Advanced open-ended design question drawing on material beyond the core backpropagation chapter, including PyTorch-specific APIs (`torch.utils.checkpoint`, `torch.amp.autocast`, CUDA memory profiling) and production systems engineering. Intended as a bonus/project problem rather than a timed exam item. Students without prior PyTorch GPU experience may address the conceptual design in pseudocode for partial credit.
 
 ## Question
 
@@ -99,19 +101,20 @@ import gc
 import time
 
 class MemoryEfficientModel(nn.Module):
-    def __init__(self, num_layers=10, hidden_size=1024):
+    def __init__(self, num_layers=10, hidden_size=1024, use_checkpointing=False):
         super().__init__()
         self.layers = nn.ModuleList([
             nn.Linear(hidden_size, hidden_size) for _ in range(num_layers)
         ])
         self.output = nn.Linear(hidden_size, 1000)
-        self.checkpoint_layers = num_layers // 2  # Checkpoint every 2 layers
+        self.use_checkpointing = use_checkpointing
+        self.checkpoint_interval = max(1, num_layers // 2)  # Checkpoint every 2 layers
         
     def forward(self, x):
-        """Memory-efficient forward pass with gradient checkpointing"""
+        """Memory-efficient forward pass with optional gradient checkpointing"""
         for i, layer in enumerate(self.layers):
-            if i % self.checkpoint_layers == 0 and i > 0:
-                # Use gradient checkpointing for memory efficiency
+            if self.use_checkpointing and i % self.checkpoint_interval == 0 and i > 0:
+                # Use gradient checkpointing to trade compute for memory
                 x = checkpoint(self._checkpoint_forward, x, layer)
             else:
                 x = F.relu(layer(x))
@@ -189,7 +192,8 @@ class MemoryOptimizedTrainer:
             mini_labels = batch_labels[start_idx:end_idx]
             
             # Forward pass with automatic mixed precision for memory efficiency
-            with torch.cuda.amp.autocast() if torch.cuda.is_available() else torch.no_grad():
+            # autocast() is a no-op on CPU, so it is safe to use unconditionally
+            with torch.amp.autocast(device_type='cuda' if torch.cuda.is_available() else 'cpu'):
                 outputs = self.model(mini_data)
                 loss = criterion(outputs, mini_labels)
             
@@ -234,8 +238,11 @@ def analyze_memory_performance():
     for config in configs:
         print(f"\nTesting {config['name']}...")
         
-        # Create model
-        model = MemoryEfficientModel(num_layers=8, hidden_size=512).to(device)
+        # Create model with the configuration's checkpointing setting
+        model = MemoryEfficientModel(
+            num_layers=8, hidden_size=512,
+            use_checkpointing=config['use_checkpointing']
+        ).to(device)
         trainer = MemoryOptimizedTrainer(model, initial_batch_size=config['batch_size'])
         optimizer = torch.optim.Adam(model.parameters())
         criterion = nn.CrossEntropyLoss()
@@ -289,10 +296,10 @@ if __name__ == "__main__":
 ## Explanation
 
 **1. Gradient Checkpointing Implementation:**
-- **Concept:** Trade memory for computation by recomputing activations during backward pass
-- **Implementation:** Use `torch.utils.checkpoint` to selectively checkpoint expensive layers
-- **Memory Savings:** Reduces activation memory from O(L×B×H) to O(√L×B×H) where L=layers, B=batch, H=hidden size
-- **Trade-off:** 20-30% computational overhead for 50-70% memory reduction
+- **Concept:** Trade memory for computation by recomputing activations during the backward pass instead of storing them during the forward pass
+- **Implementation:** Use `torch.utils.checkpoint` to selectively checkpoint expensive layers; the `use_checkpointing` flag controls whether checkpointing is active so that baseline and optimized configurations differ concretely
+- **Memory Savings:** Reduces activation memory from O(L×B×H) to O(√L×B×H) where L=layers, B=batch, H=hidden size when checkpointing every √L layers
+- **Trade-off:** Extra recomputation increases wall-clock time per step; exact overhead depends on model size, hardware, and checkpoint frequency and should be measured empirically
 
 **2. Adaptive Batch Size System:**
 - **Dynamic Monitoring:** Continuously track GPU memory usage during training
@@ -307,7 +314,7 @@ if __name__ == "__main__":
 - **Memory Normalization:** Properly scale gradients for accumulation steps
 
 **4. Performance Trade-off Analysis:**
-- **Memory vs Speed:** Checkpointing reduces memory by 50-70% with 20-30% speed penalty
+- **Memory vs Speed:** Checkpointing lowers peak activation memory at the cost of recomputing those activations during the backward pass; the `analyze_memory_performance` function measures and prints empirical savings and overhead for each configuration
 - **Batch Size Impact:** Smaller batches reduce memory but may hurt convergence
 - **Adaptive Benefits:** Maintains stable memory usage while maximizing batch size
 - **Production Considerations:** Essential for deploying large models with limited resources

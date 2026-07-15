@@ -25,8 +25,7 @@ Describe the complete preprocessing pipeline you would apply to this dataset, fo
 - **Reason**: Prevents models from failing due to NaN values while preserving data distribution
 
 ### 2. Feature Standardization (Numerical)
-- Apply z-score standardization: `(x - μ) / σ`
-- Set any remaining NaN values to 0
+- Apply z-score standardization to the already-cleaned numerical features: `(x - μ) / σ`
 - **Reason**: Ensures all numerical features have similar scales (mean=0, std=1), preventing features with larger ranges from dominating the model
 
 ### 3. Categorical Encoding

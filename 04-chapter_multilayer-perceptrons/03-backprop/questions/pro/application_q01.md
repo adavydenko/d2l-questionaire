@@ -46,7 +46,7 @@ def forward_propagation(x, W1, b1, W2, b2, W3, b3):
 ## Explanation
 
 The forward propagation process involves sequential application of linear transformations followed by activation functions. Key points:
-1. **Linear Transformation:** Each layer computes z = W^T * a_prev + b
+1. **Linear Transformation:** Each layer computes z = a_prev @ W + b, where W is shaped (input_size × output_size)
 2. **Activation Functions:** Applied element-wise to introduce non-linearity
 3. **Intermediate Storage:** Values (z1, a1, z2, a2, z3) must be cached for backpropagation
 4. **Numerical Stability:** Softmax uses the max subtraction trick to prevent overflow

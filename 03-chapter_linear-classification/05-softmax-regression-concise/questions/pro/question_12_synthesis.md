@@ -5,8 +5,10 @@
 - **Type**: Critical Analysis Essay
 - **Difficulty Level**: Hard
 - **Learning Objective**: Synthesize understanding of numerical precision, performance, and practical deployment considerations
-- **Estimated Time**: 15 minutes
+- **Estimated Time**: 25 minutes
 - **Related Concepts**: Numerical precision, deployment optimization, trade-off analysis, system design
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (hardware architecture, production deployment systems, and future hardware trends). Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 Write a comprehensive analysis (300-400 words) evaluating the trade-offs between numerical precision and computational efficiency in softmax regression deployment. Your analysis should:

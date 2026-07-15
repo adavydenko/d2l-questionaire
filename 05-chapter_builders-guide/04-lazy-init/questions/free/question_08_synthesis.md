@@ -5,8 +5,10 @@
 - **Question Type:** Essay/Analysis
 - **Difficulty Level:** Hard
 - **Learning Objective:** Synthesize knowledge of lazy initialization across frameworks to evaluate design trade-offs and philosophical approaches
-- **Estimated Time:** 12-15 minutes
+- **Estimated Time:** 25-35 minutes
 - **Related Concepts:** Framework architecture, design patterns, trade-offs, computational graphs
+
+**Scope note:** Advanced synthesis question drawing on material beyond the lazy-initialization chapter (framework design philosophy, software engineering paradigms, and framework evolution across Theano, TensorFlow, Keras, PyTorch, and JAX/Flax). Intended as a take-home essay or bonus/project item rather than a timed exam question. Budget at least 25-35 minutes; a high-quality response requires concrete cross-framework examples and structured argumentation.
 
 ## Question
 

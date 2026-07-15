@@ -5,8 +5,10 @@
 - **Type:** Complex Design Problem
 - **Difficulty Level:** Hard
 - **Learning Objective:** Integrate multiple generalization concepts to design solutions for real-world applications
-- **Estimated Time:** 12 minutes
+- **Estimated Time:** 25-30 minutes
 - **Related Concepts:** Generalization strategies, model selection, regularization, industry constraints, real-world deployment
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (continual/incremental learning, active learning, fairness and distribution-shift evaluation, staged deployment, regulatory explainability). Intended as bonus/project work rather than a timed exam item. Sub-parts 3 (continuous learning) and 5 (risk mitigation / staged deployment) are marked **(optional bonus)** and will not be assessed in standard grading.
 
 ## Question Text
 **Design Challenge:**
@@ -32,11 +34,11 @@ You are the ML lead at a healthcare startup developing an AI system for medical 
 
 2. **Regularization Strategy:** Design a multi-layered regularization approach that addresses the specific challenges
 
-3. **Training Strategy:** How will you handle limited initial data and continuous learning?
+3. **Training Strategy** *(optional bonus):* How will you handle limited initial data and continuous learning?
 
 4. **Evaluation Framework:** How will you assess generalization across different populations and time?
 
-5. **Risk Mitigation:** What safeguards will prevent catastrophic failures in deployment?
+5. **Risk Mitigation** *(optional bonus):* What safeguards will prevent catastrophic failures in deployment?
 
 ## Expected Answer Framework
 

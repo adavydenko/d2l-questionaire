@@ -3,7 +3,9 @@
 **Difficulty Level:** Hard  
 **Question Type:** Complex Scenario Analysis  
 **Learning Objective:** Synthesize multiple concepts to solve complex real-world problems  
-**Estimated Time:** 10 minutes
+**Estimated Time:** 20 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (automated code analysis, software migration strategies, cross-framework tooling engineering). Parts 1-2 are grounded in the chapter's `dir()`/`help()` techniques and are appropriate for timed exam use; Part 3 (hybrid human-automation architecture design) is intended as a bonus/project exercise rather than a timed exam item.
 
 ## Question
 
@@ -33,11 +35,12 @@ frameworks = {
 # Step 1: Module discovery
 for framework_name, framework in frameworks.items():
     modules = dir(framework)
-    # Filter relevant modules (nn, random, linalg, etc.)
+    # Filter deep-learning-relevant submodules (e.g. nn, linalg in PyTorch/JAX; keras, linalg in TensorFlow)
     
 # Step 2: Function signature analysis
+import inspect
 for each_function in relevant_functions:
-    signature = help(function)  # Parse programmatically
+    signature = inspect.signature(each_function)  # Returns an inspect.Signature object
     # Extract: parameters, types, defaults, documentation
     
 # Step 3: Semantic matching

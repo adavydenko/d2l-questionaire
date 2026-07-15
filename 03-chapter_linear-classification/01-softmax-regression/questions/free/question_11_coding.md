@@ -17,7 +17,7 @@ Implement a numerically stable softmax function from scratch using Python and Nu
 import numpy as np
 
 def softmax(logits, axis=-1):
-    \"\"\"
+    """
     Compute the softmax of input logits with numerical stability.
     
     Args:
@@ -26,7 +26,7 @@ def softmax(logits, axis=-1):
     
     Returns:
         Array of same shape as logits containing probabilities
-    \"\"\"
+    """
     # TODO: Implement numerically stable softmax
     pass
 
@@ -40,8 +40,8 @@ test_cases = [
 
 for i, test_input in enumerate(test_cases):
     result = softmax(np.array(test_input))
-    print(f\"Test {i+1}: {result}\")
-    print(f\"Sum: {np.sum(result, axis=-1)}\")
+    print(f"Test {i+1}: {result}")
+    print(f"Sum: {np.sum(result, axis=-1)}")
 ```
 
 ## Correct Answer:
@@ -50,7 +50,7 @@ for i, test_input in enumerate(test_cases):
 import numpy as np
 
 def softmax(logits, axis=-1):
-    \"\"\"
+    """
     Compute the softmax of input logits with numerical stability.
     
     The softmax function converts a vector of real numbers into a probability
@@ -71,14 +71,14 @@ def softmax(logits, axis=-1):
     Raises:
         TypeError: If logits is not a numpy array or array-like
         ValueError: If axis is out of bounds
-    \"\"\"
+    """
     # Input validation
     logits = np.asarray(logits)
     if logits.size == 0:
-        raise ValueError(\"Input array cannot be empty\")
+        raise ValueError("Input array cannot be empty")
     
     if abs(axis) > len(logits.shape):
-        raise ValueError(f\"Axis {axis} is out of bounds for array of dimension {len(logits.shape)}\")
+        raise ValueError(f"Axis {axis} is out of bounds for array of dimension {len(logits.shape)}")
     
     # Numerical stability: subtract max to prevent overflow
     # keepdims=True ensures broadcasting works correctly
@@ -104,21 +104,21 @@ test_cases = [
     [-1000, -999, -998]                 # Large negative values
 ]
 
-print(\"Testing numerically stable softmax implementation:\\n\")
+print("Testing numerically stable softmax implementation:\n")
 
 for i, test_input in enumerate(test_cases):
     result = softmax(np.array(test_input))
-    print(f\"Test {i+1}: Input = {test_input}\")
-    print(f\"         Output = {result}\")
-    print(f\"         Sum = {np.sum(result, axis=-1)}\")
-    print(f\"         All probabilities in [0,1]: {np.all((result >= 0) & (result <= 1))}\")
+    print(f"Test {i+1}: Input = {test_input}")
+    print(f"         Output = {result}")
+    print(f"         Sum = {np.sum(result, axis=-1)}")
+    print(f"         All probabilities in [0,1]: {np.all((result >= 0) & (result <= 1))}")
     print()
 
 # Additional test for batch processing
 batch_input = np.random.randn(3, 4)  # 3 samples, 4 classes each
 batch_result = softmax(batch_input)
-print(f\"Batch test shape: {batch_result.shape}\")
-print(f\"Each row sums to 1: {np.allclose(np.sum(batch_result, axis=1), 1.0)}\")
+print(f"Batch test shape: {batch_result.shape}")
+print(f"Each row sums to 1: {np.allclose(np.sum(batch_result, axis=1), 1.0)}")
 ```
 
 ## Detailed Explanation:

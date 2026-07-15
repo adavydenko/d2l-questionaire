@@ -5,7 +5,9 @@
 - **Question Type:** Implementation Task
 - **Difficulty Level:** Hard
 - **Learning Objective:** Test ability to implement custom weight decay solutions and understand optimization dynamics
-- **Estimated Time:** 15 minutes
+- **Estimated Time:** 60 minutes
+
+**Scope note:** Advanced implementation question requiring an adaptive optimizer wrapper, a training-statistics monitor, and a complete training loop — homework or project scale, not a timed exam item. Focus your exam preparation on understanding how the `AdaptiveWeightDecay` and `TrainingMonitor` classes work; the full training-loop scaffolding is provided for reference only.
 
 ## Question
 
@@ -32,6 +34,8 @@ Implement a training function that:
 - Monitors training progress
 - Implements early stopping based on validation performance
 - Saves model checkpoints
+
+> **Note:** For the training loop scaffolding (early stopping, learning rate scheduling, checkpointing), you may use standard PyTorch patterns directly — these are not specific to weight decay and do not need to be implemented from scratch. Focus your implementation effort on the `AdaptiveWeightDecay` class and `TrainingMonitor` class, which are the core of this exercise.
 
 ## Starter Code Structure
 
@@ -184,9 +188,11 @@ class AdaptiveWeightDecay:
             self.val_loss_history.append(val_loss)
             
             if len(self.val_loss_history) > self.plateau_patience:
-                # Check if loss has plateaued
+                # Check if loss has plateaued using a relative threshold so that
+                # detection works regardless of whether loss values are ~0.1 or ~10.
                 recent_losses = list(self.val_loss_history)[-self.plateau_patience:]
-                if all(abs(recent_losses[i] - recent_losses[0]) < 0.001 
+                threshold = 0.001 * abs(recent_losses[0]) if recent_losses[0] != 0 else 1e-6
+                if all(abs(recent_losses[i] - recent_losses[0]) < threshold
                       for i in range(1, len(recent_losses))):
                     self.plateau_counter += 1
                     if self.plateau_counter >= self.plateau_patience:
@@ -214,8 +220,10 @@ class AdaptiveWeightDecay:
                 
                 # Adjust weight decay based on gradient magnitude
                 if avg_grad_norm < self.gradient_threshold:
-                    # Small gradients: reduce weight decay to avoid hindering learning
-                    gradient_factor = max(0.5, avg_grad_norm / self.gradient_threshold)
+                    # Small gradients: reduce weight decay to avoid hindering learning.
+                    # Linear scale from 0 (no gradients) to 1 (at threshold), so very
+                    # small gradients approach 0 rather than being clamped at 0.5.
+                    gradient_factor = min(1.0, avg_grad_norm / self.gradient_threshold)
                 else:
                     # Normal/large gradients: use normal weight decay
                     gradient_factor = 1.0

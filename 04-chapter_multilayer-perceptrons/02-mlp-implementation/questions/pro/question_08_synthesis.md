@@ -5,8 +5,10 @@
 - **Type:** Essay Question
 - **Difficulty Level:** Hard
 - **Learning Objective:** Synthesize understanding of MLP architecture, evaluate design trade-offs, and propose informed solutions
-- **Estimated Time:** 20 minutes
+- **Estimated Time:** 35 minutes
 - **Related Concepts:** Network architecture, computational complexity, representational capacity, optimization challenges, scalability
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (CNNs and feature extractors, model quantization/pruning for mobile deployment, knowledge distillation, multi-task learning, and production ML systems). Intended as bonus or project work rather than a timed exam item.
 
 ## Question Text
 

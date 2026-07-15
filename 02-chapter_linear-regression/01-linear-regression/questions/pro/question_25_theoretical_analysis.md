@@ -3,8 +3,10 @@
 **Question Type**: Critical Analysis Essay  
 **Difficulty Level**: Hard  
 **Learning Objective**: Critically analyze the theoretical foundations and limitations of linear regression  
-**Estimated Time**: 12 minutes  
+**Estimated Time**: 20-30 minutes (bonus/project scope; formal statistical tests are beyond chapter coverage)  
 **Related Concepts**: Statistical Assumptions, Model Limitations, Bias-Variance Tradeoff, Robustness Analysis
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (formal statistical tests such as the Durbin-Watson test, the Breusch-Pagan test, and the Gauss-Markov BLUE/MLE optimality theorem). These are topics from dedicated statistics courses and are not covered in the d2l linear regression chapter. Detection methods based on residual plots and VIF are within scope; formal hypothesis tests are not. Intended as bonus/project work rather than a timed exam item. Update Estimated Time: 20-30 minutes.
 
 ## Question:
 

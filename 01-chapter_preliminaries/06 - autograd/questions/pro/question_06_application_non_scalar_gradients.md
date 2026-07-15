@@ -12,6 +12,8 @@ You are working with a vector-valued function that produces output $\mathbf{y} =
 
 **Scenario**: $\mathbf{y} = [2x_1^2, x_1x_2, 3x_2^2]$ and you want $\frac{\partial}{\partial \mathbf{x}}\sum_{i=1}^{3} y_i$
 
+Answer **all** parts below for this vector-valued function:
+
 1. How would you handle this computation in **PyTorch**?
 2. How would this differ in **JAX**?
 3. What is the theoretical Jacobian $\frac{\partial \mathbf{y}}{\partial \mathbf{x}}$ for this function?
@@ -70,6 +72,3 @@ x_2 & x_1 \\
 
 ## Reference Material
 Based on d2l.ai Chapter: Automatic Differentiation
-
----
-*MiniMax Agent - Educational Content Creator*

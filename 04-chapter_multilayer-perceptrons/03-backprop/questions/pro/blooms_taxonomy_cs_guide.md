@@ -1,6 +1,5 @@
 # Bloom's Taxonomy for Computer Science Education: A Comprehensive Guide for Deep Learning and Neural Network Courses
 
-**Author:** MiniMax Agent  
 **Date:** 2025-09-19  
 **Version:** 1.0
 

@@ -5,8 +5,10 @@
 - **Difficulty Level**: Hard
 - **Question Type**: Design Problem
 - **Learning Objective**: Synthesize knowledge to design novel initialization strategies for specific architectural requirements
-- **Estimated Time**: 12 minutes
+- **Estimated Time**: 30 minutes
 - **Related Concepts**: Custom initialization design, architectural considerations, theoretical analysis
+
+**Scope note:** Advanced synthesis question drawing on material beyond the init-param chapter (LSTM/RNN architecture, multi-head attention, CNN design, and their interaction with initialization). This question is intended as bonus/project work rather than a timed exam item. Students who have not yet studied recurrent networks or attention mechanisms should attempt only the CNN and Dense components (Part 1, first and last bullet) and Part 4.
 
 ## Question
 You are designing a novel neural network architecture for processing sequential data with the following characteristics:
@@ -34,7 +36,7 @@ You are designing a novel neural network architecture for processing sequential 
 **Convolutional Layers**:
 - **Strategy**: Modified He initialization with fan-out consideration
 - **Justification**: CNNs typically use ReLU, but for sequential data, we need to preserve spatial-temporal correlations
-- **Formula**: `σ = sqrt(2 / (fan_in * kernel_size))` to account for receptive field
+- **Formula**: `σ = sqrt(2 / fan_in)` where `fan_in = in_channels * kernel_size` (He initialization applied after folding the kernel size into fan_in)
 - **Bias**: Initialize first layer biases to small positive values (0.01) to ensure initial activation
 
 **LSTM Layers**:

@@ -68,8 +68,7 @@ You are tasked with designing a deep neural network for image classification tha
 - Zero initialization is simple and effective
 - Random bias initialization can interfere with weight initialization benefits
 - For ReLU networks, zero bias allows natural activation patterns to emerge
-
-**Exception:** For the final layer, small positive bias (0.01) can help with initial softmax stability
+- For the output layer, zero bias is also standard: softmax is scale-invariant and the initial logit magnitude is already controlled by the Xavier weight initialization
 
 ### 3. Activation Function Considerations
 

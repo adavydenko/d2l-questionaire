@@ -2,577 +2,276 @@
 
 ## Question Type: Programming Challenge
 **Difficulty Level:** Basic to Medium  
-**Learning Objective:** Apply cross-framework GPU concepts and solve practical device management problems
+**Learning Objective:** Apply PyTorch GPU device management concepts and solve practical GPU memory management problems
 
 ## Question Text:
-**Cross-Framework GPU Utility Development**
+**PyTorch GPU Memory Manager**
 
-As a deep learning engineer, you need to create a utility library that works across different frameworks (PyTorch, TensorFlow) to handle GPU operations consistently. Your task is to implement a unified GPU management system.
+As a deep learning engineer, you need to create a utility library in PyTorch to handle GPU operations and memory management consistently. Your task is to implement a `PyTorchGPUManager` class.
 
 **Requirements:**
 
-### Part A: Framework Detection and Device Management (Basic)
-Implement a `UniversalGPUManager` class that:
-1. Automatically detects available frameworks
-2. Provides unified device selection across frameworks
-3. Handles framework-specific device operations
+### Part A: Device Detection and Management (Basic)
+Implement a `PyTorchGPUManager` class that:
+1. Detects available CUDA devices (with graceful fallback to CPU)
+2. Provides a method to select the best available device
+3. Handles the case where no GPU is available
 
 ### Part B: Memory Management Utilities (Medium)
 Extend your class to include:
-1. Memory monitoring across frameworks
-2. Automatic memory cleanup
-3. Memory usage reporting
+1. Memory monitoring (allocated vs. total GPU memory)
+2. Automatic memory cleanup (`empty_cache`)
+3. Memory usage reporting as a formatted string
 
 ### Part C: Practical Application (Medium)
 Create a practical example that:
-1. Loads a simple model in both PyTorch and TensorFlow
-2. Runs inference on the same data
-3. Compares performance between frameworks
-4. Handles potential device/memory issues
+1. Loads a simple `nn.Sequential` model onto the selected device
+2. Runs inference on a batch of random data on that device
+3. Reports memory usage before and after cleanup
+4. Handles potential device/memory issues gracefully
 
 **Starter Code Structure:**
 ```python
-class UniversalGPUManager:
-    def __init__(self):
-        # Your implementation here
-        pass
-    
-    def detect_frameworks(self):
-        # Detect which frameworks are available
-        pass
-    
-    def get_device(self, framework, device_id=0):
-        # Get device object for specific framework
-        pass
-    
-    def create_tensor(self, data, framework, device=None):
-        # Create tensor on specified device
-        pass
-    
-    def get_memory_info(self, framework):
-        # Get memory usage information
-        pass
-```
-
-**What should your code handle:**
-- Missing frameworks (graceful degradation)
-- GPU unavailability
-- Memory constraints
-- Framework-specific syntax differences
-- Performance comparison
-
-## Correct Answer:
-
-```python
-import importlib
-import sys
-import time
+import torch
+import torch.nn as nn
 import gc
-from typing import Dict, Any, Optional, Tuple, List
 from dataclasses import dataclass
-import logging
-
-# Setup logging
-logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
-logger = logging.getLogger(__name__)
-
-@dataclass
-class FrameworkInfo:
-    name: str
-    available: bool
-    version: str
-    module: Optional[Any] = None
+from typing import Optional
 
 @dataclass
 class MemoryInfo:
-    framework: str
     device: str
     allocated_mb: float
     total_mb: float
     utilization_percent: float
 
-@dataclass
-class PerformanceResult:
-    framework: str
-    device: str
-    inference_time_ms: float
-    memory_used_mb: float
-    throughput_samples_per_sec: float
-
-class UniversalGPUManager:
+class PyTorchGPUManager:
     def __init__(self):
-        self.frameworks = self._detect_frameworks()
-        self.devices = self._initialize_devices()
-        logger.info(f"Initialized with frameworks: {[f.name for f in self.frameworks.values() if f.available]}")
-    
-    def _detect_frameworks(self) -> Dict[str, FrameworkInfo]:
-        """Detect available deep learning frameworks."""
-        frameworks = {}
-        
-        # PyTorch detection
-        try:
-            import torch
-            frameworks['pytorch'] = FrameworkInfo(
-                name='pytorch',
-                available=True,
-                version=torch.__version__,
-                module=torch
-            )
-            logger.info(f"PyTorch {torch.__version__} detected")
-        except ImportError:
-            frameworks['pytorch'] = FrameworkInfo(
-                name='pytorch',
-                available=False,
-                version='Not installed'
-            )
-            logger.warning("PyTorch not available")
-        
-        # TensorFlow detection
-        try:
-            import tensorflow as tf
-            # Suppress TensorFlow warnings
-            tf.get_logger().setLevel('ERROR')
-            frameworks['tensorflow'] = FrameworkInfo(
-                name='tensorflow',
-                available=True,
-                version=tf.__version__,
-                module=tf
-            )
-            logger.info(f"TensorFlow {tf.__version__} detected")
-        except ImportError:
-            frameworks['tensorflow'] = FrameworkInfo(
-                name='tensorflow',
-                available=False,
-                version='Not installed'
-            )
-            logger.warning("TensorFlow not available")
-        
-        return frameworks
-    
-    def _initialize_devices(self) -> Dict[str, Dict[str, Any]]:
-        """Initialize device information for each framework."""
-        devices = {}
-        
-        # PyTorch devices
-        if self.frameworks['pytorch'].available:
-            torch = self.frameworks['pytorch'].module
-            devices['pytorch'] = {
-                'cpu': torch.device('cpu'),
-                'cuda_available': torch.cuda.is_available(),
-                'gpu_count': torch.cuda.device_count() if torch.cuda.is_available() else 0
-            }
-            
-            if torch.cuda.is_available():
-                for i in range(torch.cuda.device_count()):
-                    devices['pytorch'][f'gpu_{i}'] = torch.device(f'cuda:{i}')
-        
-        # TensorFlow devices
-        if self.frameworks['tensorflow'].available:
-            tf = self.frameworks['tensorflow'].module
-            
-            # Get available devices
-            physical_devices = tf.config.list_physical_devices()
-            gpu_devices = tf.config.list_physical_devices('GPU')
-            
-            devices['tensorflow'] = {
-                'cpu': '/CPU:0',
-                'cuda_available': len(gpu_devices) > 0,
-                'gpu_count': len(gpu_devices)
-            }
-            
-            for i, gpu in enumerate(gpu_devices):
-                devices['tensorflow'][f'gpu_{i}'] = f'/GPU:{i}'
-        
-        return devices
-    
-    def get_device(self, framework: str, device_id: int = 0, prefer_gpu: bool = True) -> Any:
-        """Get device object for specific framework."""
-        if framework not in self.frameworks or not self.frameworks[framework].available:
-            raise ValueError(f"Framework '{framework}' not available")
-        
-        device_info = self.devices[framework]
-        
-        # Determine target device
-        if prefer_gpu and device_info['cuda_available'] and device_id < device_info['gpu_count']:
-            if framework == 'pytorch':
-                return device_info[f'gpu_{device_id}']
-            elif framework == 'tensorflow':
-                return device_info[f'gpu_{device_id}']
-        else:
-            return device_info['cpu']
-    
-    def create_tensor(self, data: List[List[float]], framework: str, device: Any = None) -> Any:
-        """Create tensor on specified device for given framework."""
-        if framework not in self.frameworks or not self.frameworks[framework].available:
-            raise ValueError(f"Framework '{framework}' not available")
-        
-        if device is None:
-            device = self.get_device(framework)
-        
-        if framework == 'pytorch':
-            torch = self.frameworks['pytorch'].module
-            tensor = torch.tensor(data, dtype=torch.float32)
-            return tensor.to(device)
-        
-        elif framework == 'tensorflow':
-            tf = self.frameworks['tensorflow'].module
-            with tf.device(device):
-                return tf.constant(data, dtype=tf.float32)
-        
-        else:
-            raise ValueError(f"Unsupported framework: {framework}")
-    
-    def get_memory_info(self, framework: str, device_id: int = 0) -> MemoryInfo:
-        """Get memory usage information for specific framework and device."""
-        if framework not in self.frameworks or not self.frameworks[framework].available:
-            raise ValueError(f"Framework '{framework}' not available")
-        
-        device_info = self.devices[framework]
-        
-        if not device_info['cuda_available']:
-            return MemoryInfo(
-                framework=framework,
-                device='cpu',
-                allocated_mb=0.0,
-                total_mb=0.0,
-                utilization_percent=0.0
-            )
-        
-        if framework == 'pytorch':
-            torch = self.frameworks['pytorch'].module
-            allocated = torch.cuda.memory_allocated(device_id) / 1e6
-            total = torch.cuda.get_device_properties(device_id).total_memory / 1e6
-            return MemoryInfo(
-                framework=framework,
-                device=f'gpu_{device_id}',
-                allocated_mb=allocated,
-                total_mb=total,
-                utilization_percent=(allocated / total) * 100
-            )
-        
-        elif framework == 'tensorflow':
-            tf = self.frameworks['tensorflow'].module
-            # TensorFlow memory info is more complex to get
-            # For simplicity, return estimated values
-            return MemoryInfo(
-                framework=framework,
-                device=f'gpu_{device_id}',
-                allocated_mb=0.0,  # TensorFlow doesn't expose this easily
-                total_mb=0.0,
-                utilization_percent=0.0
-            )
-    
-    def cleanup_memory(self, framework: str):
-        """Clean up memory for specific framework."""
-        if framework == 'pytorch' and self.frameworks['pytorch'].available:
-            torch = self.frameworks['pytorch'].module
-            if torch.cuda.is_available():
-                torch.cuda.empty_cache()
-                logger.info("PyTorch GPU cache cleared")
-        
-        elif framework == 'tensorflow' and self.frameworks['tensorflow'].available:
-            tf = self.frameworks['tensorflow'].module
-            # TensorFlow automatic memory management
-            logger.info("TensorFlow memory cleanup requested")
-        
-        # General Python garbage collection
-        gc.collect()
-    
-    def create_simple_model(self, framework: str, input_size: int, output_size: int, device: Any = None):
-        """Create a simple neural network model for testing."""
-        if device is None:
-            device = self.get_device(framework)
-        
-        if framework == 'pytorch':
-            torch = self.frameworks['pytorch'].module
-            import torch.nn as nn
-            
-            model = nn.Sequential(
-                nn.Linear(input_size, 64),
-                nn.ReLU(),
-                nn.Linear(64, output_size)
-            )
-            return model.to(device)
-        
-        elif framework == 'tensorflow':
-            tf = self.frameworks['tensorflow'].module
-            
-            with tf.device(device):
-                model = tf.keras.Sequential([
-                    tf.keras.layers.Dense(64, activation='relu', input_shape=(input_size,)),
-                    tf.keras.layers.Dense(output_size)
-                ])
-            return model
-        
-        else:
-            raise ValueError(f"Unsupported framework: {framework}")
-    
-    def benchmark_inference(self, framework: str, model: Any, input_data: Any, 
-                          device: Any, num_iterations: int = 100) -> PerformanceResult:
-        """Benchmark inference performance."""
-        times = []
-        
-        # Warm-up runs
-        for _ in range(10):
-            if framework == 'pytorch':
-                with self.frameworks['pytorch'].module.no_grad():
-                    _ = model(input_data)
-            elif framework == 'tensorflow':
-                _ = model(input_data)
-        
-        # Synchronize if using GPU
-        if framework == 'pytorch' and str(device).startswith('cuda'):
-            self.frameworks['pytorch'].module.cuda.synchronize()
-        
-        # Actual benchmark
-        start_time = time.time()
-        for _ in range(num_iterations):
-            iter_start = time.time()
-            
-            if framework == 'pytorch':
-                with self.frameworks['pytorch'].module.no_grad():
-                    _ = model(input_data)
-            elif framework == 'tensorflow':
-                _ = model(input_data)
-            
-            times.append(time.time() - iter_start)
-        
-        # Synchronize again
-        if framework == 'pytorch' and str(device).startswith('cuda'):
-            self.frameworks['pytorch'].module.cuda.synchronize()
-        
-        total_time = time.time() - start_time
-        avg_time_ms = (sum(times) / len(times)) * 1000
-        
-        # Get memory info
-        if framework == 'pytorch' and str(device).startswith('cuda'):
-            memory_mb = self.frameworks['pytorch'].module.cuda.memory_allocated() / 1e6
-        else:
-            memory_mb = 0.0
-        
-        # Calculate throughput (assuming batch processing)
-        batch_size = input_data.shape[0] if hasattr(input_data, 'shape') else 1
-        throughput = (batch_size * num_iterations) / total_time
-        
-        return PerformanceResult(
-            framework=framework,
-            device=str(device),
-            inference_time_ms=avg_time_ms,
-            memory_used_mb=memory_mb,
-            throughput_samples_per_sec=throughput
+        # Your implementation here
+        pass
+
+    def get_device(self, device_id: int = 0) -> torch.device:
+        # Return best available device (cuda:device_id or cpu)
+        pass
+
+    def get_memory_info(self, device_id: int = 0) -> MemoryInfo:
+        # Return memory usage for the specified GPU (or zeros for CPU)
+        pass
+
+    def cleanup_memory(self):
+        # Release cached GPU memory and run gc.collect()
+        pass
+
+    def create_model(self, input_size: int, output_size: int,
+                     device: torch.device) -> nn.Module:
+        # Build and return a simple two-layer MLP on the given device
+        pass
+```
+
+**What should your code handle:**
+- GPU unavailability (fall back to CPU silently)
+- Memory monitoring before and after cleanup
+- Correct device placement for both model and input tensors
+- Graceful error handling around inference
+
+## Correct Answer:
+
+```python
+import torch
+import torch.nn as nn
+import gc
+import time
+import logging
+from dataclasses import dataclass
+from typing import Optional
+
+logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
+logger = logging.getLogger(__name__)
+
+@dataclass
+class MemoryInfo:
+    device: str
+    allocated_mb: float
+    total_mb: float
+    utilization_percent: float
+
+class PyTorchGPUManager:
+    def __init__(self):
+        self.cuda_available = torch.cuda.is_available()
+        self.gpu_count = torch.cuda.device_count() if self.cuda_available else 0
+        logger.info(f"PyTorch {torch.__version__} | CUDA available: {self.cuda_available} | GPUs: {self.gpu_count}")
+
+    def get_device(self, device_id: int = 0) -> torch.device:
+        """Return best available device (cuda:device_id, or cpu if no GPU)."""
+        if self.cuda_available and device_id < self.gpu_count:
+            return torch.device(f'cuda:{device_id}')
+        return torch.device('cpu')
+
+    def get_memory_info(self, device_id: int = 0) -> MemoryInfo:
+        """Return GPU memory usage; returns zeros when running on CPU."""
+        if not self.cuda_available:
+            return MemoryInfo(device='cpu', allocated_mb=0.0,
+                              total_mb=0.0, utilization_percent=0.0)
+        allocated = torch.cuda.memory_allocated(device_id) / 1e6
+        total = torch.cuda.get_device_properties(device_id).total_memory / 1e6
+        return MemoryInfo(
+            device=f'cuda:{device_id}',
+            allocated_mb=allocated,
+            total_mb=total,
+            utilization_percent=(allocated / total) * 100,
         )
 
-def practical_cross_framework_example():
-    """Practical example demonstrating cross-framework GPU usage."""
-    manager = UniversalGPUManager()
-    
-    # Check what frameworks are available
-    available_frameworks = [name for name, info in manager.frameworks.items() if info.available]
-    
-    if not available_frameworks:
-        logger.error("No deep learning frameworks available!")
+    def cleanup_memory(self):
+        """Release cached GPU memory and run Python garbage collection."""
+        if self.cuda_available:
+            torch.cuda.empty_cache()
+            logger.info("GPU cache cleared")
+        gc.collect()
+
+    def create_model(self, input_size: int, output_size: int,
+                     device: torch.device) -> nn.Module:
+        """Build a simple two-layer MLP and place it on device."""
+        model = nn.Sequential(
+            nn.Linear(input_size, 64),
+            nn.ReLU(),
+            nn.Linear(64, output_size),
+        )
+        return model.to(device)
+
+
+def practical_example():
+    """Demonstrate PyTorchGPUManager with inference and memory reporting."""
+    manager = PyTorchGPUManager()
+    device = manager.get_device()
+    logger.info(f"Using device: {device}")
+
+    input_size, output_size, batch_size = 100, 10, 32
+    model = manager.create_model(input_size, output_size, device)
+    logger.info("Model created successfully")
+
+    # Create input tensor directly on the target device
+    x = torch.randn(batch_size, input_size, device=device)
+
+    # Report memory before inference
+    mem_before = manager.get_memory_info()
+    logger.info(f"Memory before inference: {mem_before.allocated_mb:.1f} MB "
+                f"/ {mem_before.total_mb:.1f} MB ({mem_before.utilization_percent:.1f}%)")
+
+    try:
+        with torch.no_grad():
+            out = model(x)
+        logger.info(f"Output shape: {out.shape}")  # (32, 10)
+    except Exception as e:
+        logger.error(f"Inference failed: {e}")
         return
-    
-    logger.info(f"Running comparison with frameworks: {available_frameworks}")
-    
-    # Common test data
-    input_size = 100
-    output_size = 10
-    batch_size = 32
-    test_data = [[float(j) for j in range(input_size)] for _ in range(batch_size)]
-    
-    results = []
-    
-    for framework in available_frameworks:
-        try:
-            logger.info(f"\n=== Testing {framework.upper()} ===")
-            
-            # Get optimal device
-            device = manager.get_device(framework, prefer_gpu=True)
-            logger.info(f"Using device: {device}")
-            
-            # Create model
-            model = manager.create_simple_model(framework, input_size, output_size, device)
-            logger.info("Model created successfully")
-            
-            # Create input tensor
-            input_tensor = manager.create_tensor(test_data, framework, device)
-            logger.info(f"Input tensor shape: {input_tensor.shape if hasattr(input_tensor, 'shape') else 'N/A'}")
-            
-            # Run inference benchmark
-            performance = manager.benchmark_inference(framework, model, input_tensor, device)
-            results.append(performance)
-            
-            # Print results
-            logger.info(f"Average inference time: {performance.inference_time_ms:.2f}ms")
-            logger.info(f"Throughput: {performance.throughput_samples_per_sec:.1f} samples/sec")
-            logger.info(f"Memory used: {performance.memory_used_mb:.1f}MB")
-            
-            # Memory info
-            memory_info = manager.get_memory_info(framework)
-            if memory_info.total_mb > 0:
-                logger.info(f"GPU Memory: {memory_info.allocated_mb:.1f}MB / {memory_info.total_mb:.1f}MB ({memory_info.utilization_percent:.1f}%)")
-            
-            # Cleanup
-            manager.cleanup_memory(framework)
-            
-        except Exception as e:
-            logger.error(f"Error testing {framework}: {e}")
-            continue
-    
-    # Comparison summary
-    if len(results) > 1:
-        logger.info("\n=== PERFORMANCE COMPARISON ===")
-        for result in results:
-            logger.info(f"{result.framework.upper()}: {result.inference_time_ms:.2f}ms avg, {result.throughput_samples_per_sec:.1f} samples/sec")
-        
-        # Find fastest
-        fastest = min(results, key=lambda x: x.inference_time_ms)
-        logger.info(f"\nFastest framework: {fastest.framework.upper()} ({fastest.inference_time_ms:.2f}ms)")
-    
-    return results
+
+    # Report memory after inference, then clean up
+    mem_after = manager.get_memory_info()
+    logger.info(f"Memory after inference:  {mem_after.allocated_mb:.1f} MB "
+                f"/ {mem_after.total_mb:.1f} MB ({mem_after.utilization_percent:.1f}%)")
+
+    manager.cleanup_memory()
+    mem_clean = manager.get_memory_info()
+    logger.info(f"Memory after cleanup:    {mem_clean.allocated_mb:.1f} MB "
+                f"/ {mem_clean.total_mb:.1f} MB ({mem_clean.utilization_percent:.1f}%)")
+
 
 def memory_stress_test():
-    """Test memory management under stress conditions."""
-    manager = UniversalGPUManager()
-    
-    for framework_name, framework_info in manager.frameworks.items():
-        if not framework_info.available:
-            continue
-        
-        logger.info(f"\n=== Memory Stress Test: {framework_name.upper()} ===")
-        
+    """Allocate progressively larger tensors and verify cleanup."""
+    manager = PyTorchGPUManager()
+    device = manager.get_device()
+    logger.info(f"\n=== Memory Stress Test (device: {device}) ===")
+
+    for size in [100, 1000, 5000]:
         try:
-            device = manager.get_device(framework_name, prefer_gpu=True)
-            
-            # Create increasingly large tensors
-            sizes = [100, 1000, 5000]  # Progressively larger
-            
-            for size in sizes:
-                try:
-                    logger.info(f"Creating tensor of size {size}x{size}...")
-                    
-                    # Create large tensor
-                    large_data = [[1.0] * size for _ in range(size)]
-                    tensor = manager.create_tensor(large_data, framework_name, device)
-                    
-                    # Check memory
-                    memory_info = manager.get_memory_info(framework_name)
-                    logger.info(f"Memory after creation: {memory_info.allocated_mb:.1f}MB")
-                    
-                    # Cleanup
-                    del tensor
-                    manager.cleanup_memory(framework_name)
-                    
-                except Exception as e:
-                    logger.warning(f"Failed to create {size}x{size} tensor: {e}")
-                    manager.cleanup_memory(framework_name)
-                    break
-        
-        except Exception as e:
-            logger.error(f"Memory stress test failed for {framework_name}: {e}")
+            logger.info(f"Allocating {size}x{size} tensor...")
+            t = torch.ones(size, size, device=device)
+            mem = manager.get_memory_info()
+            logger.info(f"  Allocated: {mem.allocated_mb:.1f} MB")
+            del t
+            manager.cleanup_memory()
+        except RuntimeError as e:
+            logger.warning(f"  Failed for size {size}: {e}")
+            manager.cleanup_memory()
+            break
+
 
 if __name__ == "__main__":
-    print("=== Universal GPU Manager Demo ===")
-    
-    # Run practical example
-    results = practical_cross_framework_example()
-    
-    # Run memory stress test
+    print("=== PyTorch GPU Manager Demo ===")
+    practical_example()
     memory_stress_test()
-    
     print("\n=== Demo Complete ===")
 ```
 
 ## Key Features Implemented:
 
-### Part A: Framework Detection and Device Management
-- **Automatic framework detection** with graceful handling of missing frameworks
-- **Unified device selection** that works across PyTorch and TensorFlow
-- **Framework-specific device handling** with proper syntax for each framework
+### Part A: Device Detection and Management
+- **CUDA detection** via `torch.cuda.is_available()` and `torch.cuda.device_count()`
+- **Automatic CPU fallback** when no GPU is present
+- **`torch.device` objects** used consistently for placement
 
 ### Part B: Memory Management
-- **Cross-framework memory monitoring** with framework-specific implementations
-- **Automatic memory cleanup** using framework-appropriate methods
-- **Memory usage reporting** with standardized metrics
+- **GPU memory monitoring** via `torch.cuda.memory_allocated()` and `get_device_properties().total_memory`
+- **Cache release** via `torch.cuda.empty_cache()` plus `gc.collect()`
+- **Structured `MemoryInfo` dataclass** for standardised reporting
 
 ### Part C: Practical Application
-- **Model creation** in both frameworks with unified interface
-- **Performance benchmarking** with proper warm-up and synchronization
-- **Error handling** for device/memory issues
-- **Comprehensive comparison** of framework performance
+- **Model and tensor placed on the same device** — a common pitfall avoided
+- **`torch.no_grad()` context manager** used during inference to suppress gradient tracking
+- **Memory snapshots** taken before and after inference, and after cleanup
+- **Graceful error handling** around inference
 
-## Advanced Features:
-
-1. **Robust Error Handling**:
-   - Graceful degradation when frameworks are missing
-   - Memory error recovery
-   - Device availability checking
-
-2. **Performance Optimization**:
-   - Proper GPU synchronization for accurate benchmarks
-   - Warm-up runs to avoid initial overhead
-   - Memory cleanup between tests
-
-3. **Cross-Framework Compatibility**:
-   - Unified API despite different framework syntaxes
-   - Automatic device selection based on availability
-   - Framework-specific optimizations
-
-## Example Output:
+## Example Output (Illustrative):
+*Actual values will vary based on hardware and PyTorch version.*
 ```
-=== Universal GPU Manager Demo ===
-INFO: PyTorch 2.0.0 detected
-INFO: TensorFlow 2.12.0 detected
-INFO: Initialized with frameworks: ['pytorch', 'tensorflow']
-INFO: Running comparison with frameworks: ['pytorch', 'tensorflow']
-
-=== Testing PYTORCH ===
+=== PyTorch GPU Manager Demo ===
+INFO: PyTorch 2.3.0 | CUDA available: True | GPUs: 1
 INFO: Using device: cuda:0
 INFO: Model created successfully
-INFO: Average inference time: 0.45ms
-INFO: Throughput: 71111.1 samples/sec
-INFO: Memory used: 12.5MB
+INFO: Memory before inference: 0.5 MB / 8192.0 MB (0.0%)
+INFO: Output shape: torch.Size([32, 10])
+INFO: Memory after inference:  0.6 MB / 8192.0 MB (0.0%)
+INFO: GPU cache cleared
+INFO: Memory after cleanup:    0.5 MB / 8192.0 MB (0.0%)
 
-=== Testing TENSORFLOW ===
-INFO: Using device: /GPU:0
-INFO: Model created successfully
-INFO: Average inference time: 0.52ms
-INFO: Throughput: 61538.5 samples/sec
-INFO: Memory used: 0.0MB
+=== Memory Stress Test (device: cuda:0) ===
+INFO: Allocating 100x100 tensor...
+INFO:   Allocated: 0.5 MB
+INFO: GPU cache cleared
+INFO: Allocating 1000x1000 tensor...
+INFO:   Allocated: 4.5 MB
+INFO: GPU cache cleared
+INFO: Allocating 5000x5000 tensor...
+INFO:   Allocated: 100.5 MB
+INFO: GPU cache cleared
 
-=== PERFORMANCE COMPARISON ===
-PYTORCH: 0.45ms avg, 71111.1 samples/sec
-TENSORFLOW: 0.52ms avg, 61538.5 samples/sec
-
-Fastest framework: PYTORCH (0.45ms)
+=== Demo Complete ===
 ```
 
 ## Learning Outcomes Demonstrated:
 
-1. **Cross-framework understanding** - Working with different GPU APIs
-2. **Device management** - Unified approach to GPU/CPU selection
-3. **Memory management** - Monitoring and cleanup across frameworks
-4. **Performance analysis** - Proper benchmarking techniques
-5. **Error handling** - Robust code for production environments
-6. **Code organization** - Clean, maintainable class structure
+1. **Device management** - Selecting GPU vs. CPU with `torch.cuda.is_available()`
+2. **Memory monitoring** - Reading allocated and total GPU memory in PyTorch
+3. **Memory cleanup** - Using `torch.cuda.empty_cache()` and `gc.collect()`
+4. **Correct device placement** - Moving both model and input tensors to the same device
+5. **Error handling** - Catching `RuntimeError` for out-of-memory conditions
+6. **Code organisation** - Clean class structure with dataclass-based reporting
 
 ## Detailed Explanation:
-This solution demonstrates advanced GPU programming concepts:
-- **Abstraction layer** - Hiding framework differences behind unified interface
-- **Resource management** - Proper cleanup and monitoring
-- **Performance analysis** - Scientific benchmarking with proper controls
-- **Production readiness** - Error handling and logging
+This solution demonstrates core PyTorch GPU programming concepts from the chapter:
+- **`torch.device`** as the single source of truth for placement decisions
+- **`tensor.to(device)` / `model.to(device)`** for consistent placement
+- **`torch.cuda.memory_allocated()` / `get_device_properties()`** for runtime monitoring
+- **`torch.cuda.empty_cache()`** to release the PyTorch caching allocator's reserved blocks
+- **`torch.no_grad()`** to avoid building a computation graph during inference
 
-The code shows deep understanding of GPU concepts by implementing them consistently across different frameworks while handling their unique characteristics.
+The code reinforces the chapter's emphasis on explicit device management and resource-aware programming.
 
 ## Estimated Time to Answer: 35-45 minutes
 
 ## Related Concepts/Topics:
-- Cross-framework compatibility
-- GPU device management
-- Memory monitoring and optimization
-- Performance benchmarking
-- Software abstraction layers
-- Error handling in GPU code
-- Production code practices
+- PyTorch device management (`torch.device`, `.to(device)`)
+- CUDA availability detection (`torch.cuda.is_available()`)
+- GPU memory monitoring and cleanup
+- `torch.no_grad()` for inference
+- Error handling in GPU code (out-of-memory, device mismatch)

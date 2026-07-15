@@ -49,7 +49,19 @@ print(f"y tensor: {y}")
 
 **Error Identification and Corrections:**
 
-**Error 1: Order of Operations**
+Errors are labelled in the order they appear in the code (top to bottom).
+
+**Error 1: Target Column Index** (line `inputs, targets = data.iloc[:, 0:2], data.iloc[:, 3]`)
+```python
+# WRONG:
+targets = data.iloc[:, 3]  # Index 3 doesn't exist (only 3 columns: 0,1,2)
+
+# CORRECT:
+targets = data.iloc[:, 2]  # Grade column is at index 2
+```
+**Explanation:** The DataFrame has 3 columns with indices 0, 1, 2. Index 3 would cause an IndexError.
+
+**Error 2: Order of Operations** (lines `inputs.fillna(...)` then `pd.get_dummies(...)`)
 ```python
 # WRONG:
 inputs = inputs.fillna(inputs.mean())  # Applied before get_dummies
@@ -63,17 +75,7 @@ inputs = inputs.fillna(inputs.mean())  # Then handle numerical
 - `fillna(inputs.mean())` fails on categorical columns (can't calculate mean of strings)
 - `get_dummies()` converts categorical to numerical, then `fillna()` can work on all numerical columns
 
-**Error 2: Target Column Index**
-```python
-# WRONG:
-targets = data.iloc[:, 3]  # Index 3 doesn't exist (only 3 columns: 0,1,2)
-
-# CORRECT:
-targets = data.iloc[:, 2]  # Grade column is at index 2
-```
-**Explanation:** The DataFrame has 3 columns with indices 0, 1, 2. Index 3 would cause an IndexError.
-
-**Error 3: Tensor Data Type Consistency**
+**Error 3: Tensor Data Type Consistency** (line `y = torch.tensor(targets.to_numpy(dtype=int))`)
 ```python
 # WRONG:
 y = torch.tensor(targets.to_numpy(dtype=int))  # Mixed int/float types
@@ -132,9 +134,11 @@ y tensor: tensor([85., 90., 78., 92.])
   - Column 3: Subject_nan (0, 0, 1, 0) - for missing 'Science' value
 - **y shape [4]**: 4 target values (grades)
 
+**Note:** This solution assumes the targets column (`Grade`) contains no missing values. If targets can contain NaN values, filter incomplete rows before converting to a tensor — e.g., apply a boolean mask `mask = targets.notna()` and use `inputs[mask]` and `targets[mask]` before the `torch.tensor()` calls. Mixing NaN-imputation strategies between features and labels can cause misaligned shapes at training time.
+
 **Key Learning Points:**
-1. **Order matters**: Categorical encoding before numerical imputation
-2. **Index awareness**: Understanding DataFrame column positions
+1. **Index awareness**: Understanding DataFrame column positions
+2. **Order matters**: Categorical encoding before numerical imputation
 3. **Type consistency**: Matching data types between tensors
 4. **Error patterns**: Common mistakes in preprocessing pipelines
 

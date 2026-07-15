@@ -5,12 +5,14 @@
 - **Question Type**: Complex Analysis and Design
 - **Difficulty Level**: Hard
 - **Learning Objective**: Connect probability theory to advanced applications and evaluate trade-offs
-- **Estimated Time**: 15 minutes
+- **Estimated Time**: 30 minutes
 - **Bloom's Taxonomy Level**: Analyze/Evaluate/Create
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (Markowitz portfolio theory, quadratic programming, CVaR/VaR tail-risk measures, and production ML system design). Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 
-The D2L.ai chapter mentions that expectation and variance calculations connect to Markowitz portfolio theory, which earned Harry Markowitz the Nobel Prize in Economics. You are tasked with designing an "AI Model Portfolio" system that applies similar principles to managing multiple machine learning models.
+Expectation and variance — core concepts in probability theory — form the mathematical foundation of Markowitz portfolio theory, which earned Harry Markowitz the Nobel Prize in Economics. You are tasked with designing an "AI Model Portfolio" system that applies similar principles to managing multiple machine learning models.
 
 **Context:**
 A tech company has three different recommendation models for their e-commerce platform:

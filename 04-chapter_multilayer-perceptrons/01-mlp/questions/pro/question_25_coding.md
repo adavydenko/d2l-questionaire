@@ -3,9 +3,9 @@
 ## Question Details
 - **Question Number:** 25
 - **Question Type:** Coding Exercise
-- **Difficulty Level:** Basic to Medium (Coding)
+- **Difficulty Level:** Medium to Hard (Coding)
 - **Learning Objective:** Implement and analyze activation functions using PyTorch to understand their mathematical properties
-- **Estimated Time:** 20 minutes
+- **Estimated Time:** 25-30 minutes
 
 ## Question Text
 Implement a comprehensive activation function analysis tool using PyTorch. Your code should:
@@ -236,7 +236,7 @@ def compare_gradient_flows(activations: List[CustomActivation],
     print("\nGradient Flow Analysis:")
     print("=" * 50)
     for name, result in results.items():
-        status = "✓ Good" if result['total_gradient_flow'] > 0.1 else "⚠ Poor" if result['total_gradient_flow'] > 0.01 else "✗ Very Poor"
+        status = "[GOOD]" if result['total_gradient_flow'] > 0.1 else "[CAUTION]" if result['total_gradient_flow'] > 0.01 else "[POOR]"
         print(f"{name:15}: Flow ratio = {result['total_gradient_flow']:.6f} {status}")
         if result['vanishing_threshold']:
             print(f"               Warning: Vanishing gradients detected!")

@@ -32,7 +32,7 @@ class CustomClassifier(nn.Module):
     def forward(self, X):
         X = F.relu(self.hidden1(X))
         X = self.dropout(X)
-        X = F.relu(self.hidden2(X))
+        X = self.hidden2(X)
         return self.output(X)
 ```
 
@@ -70,29 +70,28 @@ class CustomClassifier(nn.Module):
 ```
 
 ## Answer
-**Correct Answer**: Both A and B are correct implementations (A and B)
+**Correct Answer**: B
 
 ## Detailed Explanation
 
-**Option A - Correct**:
-- ✅ Properly inherits from `nn.Module`
-- ✅ Calls `super().__init__()` for proper initialization
+**Option A - Incorrect**:
+- ✅ Properly inherits from `nn.Module` and calls `super().__init__()`
 - ✅ Defines all layers as instance attributes (registered as parameters)
-- ✅ Implements correct forward pass with proper activation and dropout placement
-- ✅ Uses `LazyLinear` for automatic input size inference
-- ✅ Follows the manual layer composition approach
+- ✅ Applies ReLU and dropout after the first hidden layer
+- ❌ **Missing ReLU after the second hidden layer**: requirement 2 states ReLU must follow *each* hidden layer, but the forward pass applies `self.hidden2(X)` without wrapping it in `F.relu(...)`, violating the specification
 
-**Option B - Also Correct**:
-- ✅ Uses `nn.Sequential` for clean, readable implementation
-- ✅ Maintains the same computational flow as Option A
-- ✅ All requirements are satisfied in the correct order
-- ✅ More concise and arguably more readable
+**Option B - Correct**:
+- ✅ Uses `nn.Sequential` for a clean, readable implementation
+- ✅ ReLU is applied after each hidden layer (both 512-unit and 256-unit layers)
+- ✅ Dropout with probability 0.3 is placed correctly after the first hidden layer's activation
+- ✅ Output layer produces 10 units with no extra activation
+- ✅ All five requirements are satisfied in the correct order
 
 **Option C - Incorrect**:
-- ❌ **Critical Error**: Uses Python list `self.layers = [...]` instead of proper module registration
-- ❌ Layers stored in a regular list are not registered as module parameters
-- ❌ Framework won't track these layers for gradient computation or device movement
-- ❌ Parameters won't be included in `model.parameters()` calls
+- ❌ **Critical Error**: Uses a Python list `self.layers = [...]` instead of `nn.ModuleList` or individual attribute assignment
+- ❌ Layers stored in a plain list are not registered as module parameters
+- ❌ The framework will not track these layers for gradient computation or device movement
+- ❌ Parameters will not appear in `model.parameters()` calls, breaking training
 
 **Key Learning Points**:
 1. **Parameter Registration**: Layers must be assigned as instance attributes or added through framework methods

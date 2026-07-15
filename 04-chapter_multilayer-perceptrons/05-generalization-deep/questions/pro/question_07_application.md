@@ -11,11 +11,11 @@
 ## Question Text
 You are working on three different deep learning projects with distinct characteristics. For each scenario, recommend the most appropriate regularization approach and justify your choice:
 
-**Scenario A:** Medical image classification with a small, carefully curated dataset (5,000 images) with minimal label noise. The model tends to overfit quickly.
+**Scenario A:** Medical image classification with a small, carefully curated dataset (5,000 images) with minimal label noise. The model tends to overfit quickly. Every feature learned from the scarce labeled images carries diagnostic value, so the regularization technique must shrink weight magnitudes without randomly discarding neuron activations during forward passes.
 
 **Scenario B:** Social media text classification with a large, noisy dataset (1M posts) containing mislabeled examples and spam. Training is computationally expensive.
 
-**Scenario C:** Computer vision task where you need the model to be robust and you suspect some input features may be irrelevant or redundant.
+**Scenario C:** Computer vision task where you need the model to be robust and you suspect some input features may be irrelevant or redundant. You want the model to learn distributed, overlapping representations so that no single feature becomes a single point of failure — rather than eliminating features entirely, you want the network to be forced to rely on multiple redundant pathways simultaneously during training.
 
 **For each scenario, recommend ONE primary regularization technique and explain:**
 1. Why this technique is most suitable for the specific scenario
@@ -39,9 +39,9 @@ You are working on three different deep learning projects with distinct characte
 - Monitor both training and validation metrics
 
 **Why other techniques are less suitable:**
-- **Early stopping:** Less effective with clean, realizable datasets
-- **Dropout:** Might be too aggressive for small datasets
-- **L1 regularization:** Could eliminate important features prematurely
+- **Early stopping:** Less effective with clean, realizable datasets where the network does not go through a distinct "fit clean data then overfit noise" phase
+- **Dropout:** Randomly zeroes activations during training, which effectively discards diagnostic signal learned from the scarce labeled images; particularly harmful when every example matters
+- **L1 regularization:** Could eliminate important diagnostic features entirely by driving their weights to exactly zero
 
 ### Scenario B: Social Media Text Classification (Large, Noisy Dataset)
 **Recommended Technique:** **Early Stopping**
@@ -79,9 +79,9 @@ You are working on three different deep learning projects with distinct characte
 - Consider spatial dropout for convolutional layers
 
 **Why other techniques are less suitable:**
-- **L2 regularization:** Doesn't address feature redundancy effectively
-- **Early stopping:** Doesn't improve feature robustness
-- **L1 regularization:** Might be too aggressive in eliminating features
+- **L2 regularization:** Shrinks all weights smoothly but does not force the network to learn redundant distributed pathways; neurons can still specialize on individual features
+- **Early stopping:** Controls when training ends but does not change how the network uses features during forward passes
+- **L1 regularization:** Pushes weights toward exactly zero, which *eliminates* features rather than encouraging distributed multi-pathway representations; the opposite of the stated goal
 
 ## Detailed Explanation
 

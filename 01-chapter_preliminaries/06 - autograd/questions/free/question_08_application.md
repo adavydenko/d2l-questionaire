@@ -24,7 +24,7 @@ def f(a):
 
 **Part B:** If you call this function with `a = torch.tensor(1.0, requires_grad=True)`, predict the approximate number of `while` loop iterations and explain your reasoning.
 
-**Part C:** Write PyTorch code to compute the gradient of `f(a)` with respect to `a`, and explain what the mathematical relationship between the gradient and the function output should be.
+**Part C:** Write PyTorch code to compute the gradient of `f(a)` with respect to `a`. Then, *without running the code*, derive algebraically what the numerical value of `a.grad` must equal in terms of `f(a)` and `a` (i.e., express `dc/da` as a closed-form ratio). Show both the code and the symbolic derivation.
 
 **Part D:** Explain why this type of dynamic behavior would be "vital for statistical modeling" as mentioned in the text.
 
@@ -47,7 +47,9 @@ Starting with a = 1.0:
 - Sequence: 2 → 4 → 8 → 16 → 32 → 64 → 128 → 256 → 512 → 1024
 - **Expected iterations: 9** (since 2^10 = 1024 > 1000)
 
-**Part C - PyTorch Implementation:**
+**Part C - PyTorch Code and Symbolic Derivation:**
+
+**Code:**
 ```python
 import torch
 
@@ -61,7 +63,7 @@ print(f"Ratio d/a: {d/a}")
 print(f"Are they equal? {torch.isclose(a.grad, d/a)}")
 ```
 
-**Mathematical relationship:** The gradient should equal d/a, meaning `a.grad == d/a` should be `True`.
+**Symbolic derivation:** The while loop performs k doublings, so `b = 2^(k+1) * a` after the loop (the initial `b = a * 2` counts as one doubling). Since `b.sum() > 0` for `a = 1.0`, the if-branch is taken and `c = b = 2^(k+1) * a`. Therefore `dc/da = 2^(k+1) = c/a`. The gradient `a.grad` equals `c/a` (i.e., `d/a` in the code above), which can be verified with `torch.isclose(a.grad, d/a)`.
 
 **Part D - Statistical Modeling Importance:**
 Dynamic control flow is vital for statistical modeling because:

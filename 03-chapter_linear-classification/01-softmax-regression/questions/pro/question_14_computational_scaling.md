@@ -5,8 +5,10 @@
 - **Question Type**: Design Problem (Complex Analysis)
 - **Difficulty Level**: Hard
 - **Learning Objective**: Students can analyze computational trade-offs, design efficient architectures, and understand scaling challenges in large-scale classification systems.
-- **Estimated Time**: 18 minutes
+- **Estimated Time**: 60 minutes
 - **Related Concepts**: Computational complexity, architectural design, scaling laws, efficiency optimization, systems design
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (production systems engineering, distributed training, cost modeling, and inference serving at 1M QPS). Part A (complexity analysis) maps to chapter content on computational cost; Parts B–D require senior ML systems engineering knowledge not covered in the softmax regression chapter. Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 

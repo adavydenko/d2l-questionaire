@@ -62,7 +62,7 @@ for epoch in range(num_epochs):
     # TODO: Add validation step
     # TODO: Add early stopping mechanism
     
-print(\"Training completed\")
+print("Training completed")
 
 # TODO: Implement proper evaluation function
 def evaluate_model(model, X_test, y_test):
@@ -93,7 +93,7 @@ class SoftmaxRegression(nn.Module):
         return logits  # FIXED BUG 2: Return raw logits for training
     
     def predict_proba(self, x):
-        \"\"\"Return probabilities for inference\"\"\"
+        """Return probabilities for inference"""
         with torch.no_grad():
             logits = self.forward(x)
             return torch.softmax(logits, dim=1)
@@ -121,7 +121,7 @@ train_accuracies = []
 val_accuracies = []
 
 def evaluate_model(model, X, y):
-    \"\"\"Evaluate model performance\"\"\"
+    """Evaluate model performance"""
     model.eval()  # Set to evaluation mode
     with torch.no_grad():
         outputs = model(X)
@@ -131,7 +131,7 @@ def evaluate_model(model, X, y):
     return loss.item(), accuracy.item()
 
 def early_stopping_check(val_losses, patience=10, min_delta=1e-4):
-    \"\"\"Check if training should stop early\"\"\"
+    """Check if training should stop early"""
     if len(val_losses) < patience:
         return False
     
@@ -144,9 +144,9 @@ num_epochs = 200
 patience = 15
 best_val_loss = float('inf')
 
-print(\"Starting training...\")
-print(f\"{'Epoch':<6} {'Train Loss':<12} {'Train Acc':<12} {'Val Loss':<12} {'Val Acc':<12}\")
-print(\"-\" * 60)
+print("Starting training...")
+print(f"{'Epoch':<6} {'Train Loss':<12} {'Train Acc':<12} {'Val Loss':<12} {'Val Acc':<12}")
+print("-" * 60)
 
 for epoch in range(num_epochs):
     # Training phase
@@ -173,7 +173,7 @@ for epoch in range(num_epochs):
     
     # Print progress every 20 epochs
     if (epoch + 1) % 20 == 0:
-        print(f\"{epoch+1:<6} {train_loss:<12.4f} {train_acc:<12.4f} {val_loss:<12.4f} {val_acc:<12.4f}\")\
+        print(f"{epoch+1:<6} {train_loss:<12.4f} {train_acc:<12.4f} {val_loss:<12.4f} {val_acc:<12.4f}")
     
     # Early stopping
     if val_loss < best_val_loss:
@@ -181,8 +181,49 @@ for epoch in range(num_epochs):
         best_model_state = model.state_dict().copy()
     
     if early_stopping_check(val_losses, patience):
-        print(f\"\\nEarly stopping at epoch {epoch + 1}\")\
+        print(f"\nEarly stopping at epoch {epoch + 1}")
         model.load_state_dict(best_model_state)  # Restore best model
         break
 
-print(\"\\nTraining completed\")\n\n# Final evaluation\nfinal_train_loss, final_train_acc = evaluate_model(model, X_train, y_train)\nfinal_val_loss, final_val_acc = evaluate_model(model, X_test, y_test)\n\nprint(f\"\\nFinal Results:\")\nprint(f\"Training - Loss: {final_train_loss:.4f}, Accuracy: {final_train_acc:.4f}\")\nprint(f\"Validation - Loss: {final_val_loss:.4f}, Accuracy: {final_val_acc:.4f}\")\n\n# Plot training curves\nplt.figure(figsize=(12, 4))\n\nplt.subplot(1, 2, 1)\nplt.plot(train_losses, label='Training Loss')\nplt.plot(val_losses, label='Validation Loss')\nplt.xlabel('Epoch')\nplt.ylabel('Loss')\nplt.title('Training and Validation Loss')\nplt.legend()\n\nplt.subplot(1, 2, 2)\nplt.plot(train_accuracies, label='Training Accuracy')\nplt.plot(val_accuracies, label='Validation Accuracy')\nplt.xlabel('Epoch')\nplt.ylabel('Accuracy')\nplt.title('Training and Validation Accuracy')\nplt.legend()\n\nplt.tight_layout()\nplt.show()\n\n# Demonstrate prediction with probabilities\nprint(\"\\nSample Predictions:\")\nwith torch.no_grad():\n    sample_probs = model.predict_proba(X_test[:5])\n    sample_preds = torch.argmax(sample_probs, dim=1)\n    \n    for i in range(5):\n        print(f\"Sample {i+1}: Predicted class = {sample_preds[i].item()}, True class = {y_test[i].item()}\")\n        print(f\"           Probabilities = {sample_probs[i].numpy()}\")\n```\n\n## Bug Analysis and Explanations:\n\n### **Bug 1: Incorrect Softmax Usage**\n```python\n# WRONG\nself.softmax = nn.Softmax()  # Missing dim parameter\n\n# FIXED\n# Removed softmax from model entirely\n```\n**Explanation:** When using `CrossEntropyLoss`, the model should output raw logits, not probabilities. `CrossEntropyLoss` internally applies softmax and computes the negative log-likelihood. Adding softmax in the model would apply it twice, leading to incorrect training.\n\n### **Bug 2: Returning Probabilities Instead of Logits**\n```python\n# WRONG\nreturn self.softmax(logits)\n\n# FIXED  \nreturn logits\n```\n**Explanation:** For training with `CrossEntropyLoss`, the model must return raw logits. The loss function expects logits and applies softmax internally for numerical stability.\n\n### **Bug 3: Learning Rate Too High**\n```python\n# WRONG\noptimizer = optim.SGD(model.parameters(), lr=0.1)\n\n# FIXED\noptimizer = optim.SGD(model.parameters(), lr=0.01)\n```\n**Explanation:** A learning rate of 0.1 is typically too high for most problems and can cause the optimizer to overshoot the minimum or diverge. Starting with 0.01 is more conservative and stable.\n\n### **Bug 4: Missing Gradient Clearing**\n```python\n# WRONG\nloss.backward()\noptimizer.step()\n\n# FIXED\noptimizer.zero_grad()\nloss.backward() \noptimizer.step()\n```\n**Explanation:** PyTorch accumulates gradients by default. Without `zero_grad()`, gradients from previous iterations accumulate, leading to incorrect parameter updates and poor convergence.\n\n## Added Components:\n\n1. **Proper Evaluation Function:** Calculates both loss and accuracy\n2. **Training/Validation Tracking:** Monitors performance on both sets\n3. **Early Stopping:** Prevents overfitting\n4. **Visualization:** Plots training curves\n5. **Model State Management:** Saves and restores best model\n6. **Prediction Interface:** Separate method for getting probabilities\n\n## Related Concepts:\n- PyTorch training best practices\n- Gradient accumulation vs clearing\n- Early stopping techniques\n- Model evaluation and monitoring\n- Loss function compatibility\n\n**Estimated Time:** 20 minutes\n\n**Reference:** PyTorch implementation best practices and common debugging techniques
+print("\nTraining completed")
+
+# Final evaluation
+final_train_loss, final_train_acc = evaluate_model(model, X_train, y_train)
+final_val_loss, final_val_acc = evaluate_model(model, X_test, y_test)
+
+print(f"\nFinal Results:")
+print(f"Training - Loss: {final_train_loss:.4f}, Accuracy: {final_train_acc:.4f}")
+print(f"Validation - Loss: {final_val_loss:.4f}, Accuracy: {final_val_acc:.4f}")
+
+# Plot training curves
+plt.figure(figsize=(12, 4))
+
+plt.subplot(1, 2, 1)
+plt.plot(train_losses, label='Training Loss')
+plt.plot(val_losses, label='Validation Loss')
+plt.xlabel('Epoch')
+plt.ylabel('Loss')
+plt.title('Training and Validation Loss')
+plt.legend()
+
+plt.subplot(1, 2, 2)
+plt.plot(train_accuracies, label='Training Accuracy')
+plt.plot(val_accuracies, label='Validation Accuracy')
+plt.xlabel('Epoch')
+plt.ylabel('Accuracy')
+plt.title('Training and Validation Accuracy')
+plt.legend()
+
+plt.tight_layout()
+plt.show()
+
+# Demonstrate prediction with probabilities
+print("\nSample Predictions:")
+with torch.no_grad():
+    sample_probs = model.predict_proba(X_test[:5])
+    sample_preds = torch.argmax(sample_probs, dim=1)
+    
+    for i in range(5):
+        print(f"Sample {i+1}: Predicted class = {sample_preds[i].item()}, True class = {y_test[i].item()}")
+        print(f"           Probabilities = {sample_probs[i].numpy()}")
+```\n\n## Bug Analysis and Explanations:\n\n### **Bug 1: Incorrect Softmax Usage**\n```python\n# WRONG\nself.softmax = nn.Softmax()  # Missing dim parameter\n\n# FIXED\n# Removed softmax from model entirely\n```\n**Explanation:** When using `CrossEntropyLoss`, the model should output raw logits, not probabilities. `CrossEntropyLoss` internally applies softmax and computes the negative log-likelihood. Adding softmax in the model would apply it twice, leading to incorrect training.\n\n### **Bug 2: Returning Probabilities Instead of Logits**\n```python\n# WRONG\nreturn self.softmax(logits)\n\n# FIXED  \nreturn logits\n```\n**Explanation:** For training with `CrossEntropyLoss`, the model must return raw logits. The loss function expects logits and applies softmax internally for numerical stability.\n\n### **Bug 3: Learning Rate Too High**\n```python\n# WRONG\noptimizer = optim.SGD(model.parameters(), lr=0.1)\n\n# FIXED\noptimizer = optim.SGD(model.parameters(), lr=0.01)\n```\n**Explanation:** A learning rate of 0.1 is typically too high for most problems and can cause the optimizer to overshoot the minimum or diverge. Starting with 0.01 is more conservative and stable.\n\n### **Bug 4: Missing Gradient Clearing**\n```python\n# WRONG\nloss.backward()\noptimizer.step()\n\n# FIXED\noptimizer.zero_grad()\nloss.backward() \noptimizer.step()\n```\n**Explanation:** PyTorch accumulates gradients by default. Without `zero_grad()`, gradients from previous iterations accumulate, leading to incorrect parameter updates and poor convergence.\n\n## Added Components:\n\n1. **Proper Evaluation Function:** Calculates both loss and accuracy\n2. **Training/Validation Tracking:** Monitors performance on both sets\n3. **Early Stopping:** Prevents overfitting\n4. **Visualization:** Plots training curves\n5. **Model State Management:** Saves and restores best model\n6. **Prediction Interface:** Separate method for getting probabilities\n\n## Related Concepts:\n- PyTorch training best practices\n- Gradient accumulation vs clearing\n- Early stopping techniques\n- Model evaluation and monitoring\n- Loss function compatibility\n\n**Estimated Time:** 20 minutes\n\n**Reference:** PyTorch implementation best practices and common debugging techniques

@@ -188,7 +188,7 @@ def plot_convergence(cum_prob_heads, true_prob=0.5):
     
     plt.xlabel('Number of Tosses')
     plt.ylabel('Estimated Probability of Heads')
-    plt.title('Convergence of Empirical Probability to True Value\\n(Law of Large Numbers)')
+    plt.title('Convergence of Empirical Probability to True Value\n(Law of Large Numbers)')
     plt.legend()
     plt.grid(True, alpha=0.3)
     plt.xlim(1, len(cum_prob_heads))
@@ -250,9 +250,9 @@ def sensitivity_analysis():
     
     results = {}
     
-    print(\"Bayes' Theorem in Medical Diagnosis\")
-    print(f\"Test Parameters: Sensitivity = {sensitivity}, Specificity = {specificity}\")
-    print(\"=\" * 70)
+    print("Bayes' Theorem in Medical Diagnosis")
+    print(f"Test Parameters: Sensitivity = {sensitivity}, Specificity = {specificity}")
+    print("=" * 70)
     
     for scenario_name, scenario_data in scenarios.items():
         prior = scenario_data['prior']
@@ -273,19 +273,36 @@ def sensitivity_analysis():
             'description': description
         }
         
-        print(f\"\\n{description}:\")
-        print(f\"  Prior probability of disease: {prior:.4f} ({prior*100:.2f}%)\")
-        print(f\"  Posterior if test POSITIVE: {post_disease_pos:.4f} ({post_disease_pos*100:.1f}%)\")
-        print(f\"  Posterior if test NEGATIVE: {post_disease_neg:.6f} ({post_disease_neg*100:.4f}%)\")
+        print(f"\n{description}:")
+        print(f"  Prior probability of disease: {prior:.4f} ({prior*100:.2f}%)")
+        print(f"  Posterior if test POSITIVE: {post_disease_pos:.4f} ({post_disease_pos*100:.1f}%)")
+        print(f"  Posterior if test NEGATIVE: {post_disease_neg:.6f} ({post_disease_neg*100:.4f}%)")
         
         # Base rate fallacy demonstration
         if post_disease_pos < 0.5:
-            print(f\"  ⚠️  Base rate fallacy: Even with positive test, disease probability < 50%!\")\
+            print(f"  ⚠️  Base rate fallacy: Even with positive test, disease probability < 50%!")
     
     return results
 
 # Example usage and testing
-if __name__ == \"__main__\":\n    # Test coin toss simulation\n    print(\"Testing Coin Toss Simulation:\")    tosses, cum_probs = simulate_coin_tosses(1000)\n    print(f\"Final probability estimate: {cum_probs[-1]:.4f}\")\n    \n    # Analyze convergence\n    stats = analyze_convergence(10000)\n    print(\"\\nConvergence Analysis:\")\n    for key, value in stats.items():\n        print(f\"{key}: {value:.6f}\")\n    \n    # Plot convergence (uncomment to display)\n    # plot_convergence(cum_probs)\n    \n    # Test Bayes' theorem\n    print(\"\\nBayes' Theorem Analysis:\")\n    sensitivity_analysis()
+if __name__ == "__main__":
+    # Test coin toss simulation
+    print("Testing Coin Toss Simulation:")
+    tosses, cum_probs = simulate_coin_tosses(1000)
+    print(f"Final probability estimate: {cum_probs[-1]:.4f}")
+    
+    # Analyze convergence
+    stats = analyze_convergence(10000)
+    print("\nConvergence Analysis:")
+    for key, value in stats.items():
+        print(f"{key}: {value:.6f}")
+    
+    # Plot convergence (uncomment to display)
+    # plot_convergence(cum_probs)
+    
+    # Test Bayes' theorem
+    print("\nBayes' Theorem Analysis:")
+    sensitivity_analysis()
 ```
 
 ## Expected Output

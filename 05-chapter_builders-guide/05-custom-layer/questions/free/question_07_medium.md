@@ -6,7 +6,7 @@
 
 ## Question Text
 
-Compare the implementation of a custom linear layer with parameters across different deep learning frameworks. Given the following partial implementations, answer the questions below:
+Compare the implementation of a custom linear layer with parameters across different deep learning frameworks. The d2l course covers PyTorch custom layers in depth; the TensorFlow snippet below is provided here for comparison and is self-contained -- no prior TensorFlow experience is required to answer the questions. Given the following partial implementations, answer the questions below:
 
 **PyTorch:**
 ```python

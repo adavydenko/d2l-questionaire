@@ -5,8 +5,10 @@
 - **Question Type**: Essay Question (Theoretical Analysis)
 - **Difficulty Level**: Hard
 - **Learning Objective**: Students can connect information theory concepts to machine learning theory and understand the deeper theoretical foundations of classification learning.
-- **Estimated Time**: 15 minutes
+- **Estimated Time**: 25 minutes
 - **Related Concepts**: Information theory, learning theory, entropy, mutual information, PAC learning, generalization bounds
+
+**Scope note:** This question draws on material that extends well beyond the softmax regression chapter. Parts A and B (entropy, conditional entropy, mutual information) build directly on concepts introduced in the chapter. Parts C and D require additional background in PAC learning, Kolmogorov complexity, minimum description length, and information bottleneck theory — topics not covered in the chapter. Parts C and D are intended as **(optional bonus)** work for students who have already encountered these topics or who wish to pursue independent study. In a timed exam, full credit can be earned from Parts A and B alone.
 
 ## Question Text
 
@@ -24,12 +26,12 @@ The chapter introduces basic information theory concepts (entropy, surprisal, cr
 
 2. **Discuss how mutual information provides insights into feature selection and representation learning**. Why do deep learning models implicitly maximize mutual information?
 
-### Part C: Information-Theoretic Generalization
+### Part C: Information-Theoretic Generalization *(optional bonus)*
 1. **Explain the connection between model complexity, information theory, and generalization**. How do concepts like Kolmogorov complexity and minimum description length relate to overfitting?
 
 2. **Analyze how the information bottleneck principle explains why neural networks generalize**. What is the trade-off between compression and prediction?
 
-### Part D: Practical Implications for Deep Learning
+### Part D: Practical Implications for Deep Learning *(optional bonus)*
 1. **How do information-theoretic insights guide architectural choices in modern deep learning**? Discuss attention mechanisms, residual connections, and normalization layers from an information perspective.
 
 2. **Explain how these theoretical foundations justify common practices** like data augmentation, dropout, and early stopping.

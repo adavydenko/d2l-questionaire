@@ -5,8 +5,10 @@
 - **Type:** Complex Scenario with Multi-part Analysis
 - **Difficulty Level:** Hard
 - **Learning Objective:** Integrate multiple concepts to solve complex optimization problems and evaluate system performance
-- **Estimated Time:** 25 minutes
+- **Estimated Time:** 40 minutes
 - **Related Concepts:** Hyperparameter optimization, computational complexity, training dynamics, performance evaluation, system design
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (GPU hardware specifics such as NVIDIA RTX 3080 VRAM budgets, model quantization, TorchScript/TensorRT compilation, mixed-precision training, and production load testing). Intended as bonus or project work rather than a timed exam item.
 
 ## Question Text
 

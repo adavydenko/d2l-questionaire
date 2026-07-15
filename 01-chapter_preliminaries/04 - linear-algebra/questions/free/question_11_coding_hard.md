@@ -73,18 +73,27 @@ def create_causal_mask(seq_len, device=None, dtype=None):
 def multi_head_attention(query, key, value, num_heads, mask=None, dropout=None):
     """
     Multi-head attention implementation.
+
+    NOTE: To keep this exercise focused on tensor reshaping and the core
+    attention computation, the learnable projection matrices W_Q, W_K, W_V,
+    and W_O are deliberately omitted from this signature. Assume the inputs
+    are already in the projected space (i.e., treat query/key/value as already
+    projected) and that the final linear projection W_O is skipped. Your
+    implementation should split d_model into num_heads sub-spaces, apply
+    scaled_dot_product_attention to each head, and concatenate the results.
     
     Args:
         query: Query tensor of shape (batch_size, seq_len_q, d_model)
         key: Key tensor of shape (batch_size, seq_len_k, d_model)
         value: Value tensor of shape (batch_size, seq_len_k, d_model)
-        num_heads: Number of attention heads
+        num_heads: Number of attention heads (must divide d_model evenly)
         mask: Optional attention mask
         dropout: Optional dropout layer
         
     Returns:
-        output: Multi-head attention output
-        attention_weights: Attention weights from all heads
+        output: Multi-head attention output of shape (batch_size, seq_len_q, d_model)
+        attention_weights: Attention weights from all heads,
+                           shape (batch_size, num_heads, seq_len_q, seq_len_k)
     """
     # TODO: Implement this function
     pass
@@ -367,9 +376,15 @@ def multi_head_attention(query, key, value, num_heads, mask=None, dropout=None):
         batch_size, seq_len_q, d_model
     )
     
-    # In a full implementation, there would be a final linear projection here
-    # output = self.output_projection(concat_output)
-    
+    # NOTE: As stated in the question, the learnable projection matrices
+    # W_Q, W_K, W_V, and W_O are intentionally omitted from this exercise.
+    # In a production transformer (e.g., nn.MultiheadAttention) the inputs
+    # would first be passed through linear layers
+    #   Q_proj = query @ W_Q.T,  K_proj = key @ W_K.T,  V_proj = value @ W_V.T
+    # and the concatenated output would be projected back via
+    #   output = concat_output @ W_O.T
+    # but these are out of scope for this exercise.
+
     return concat_output, attention_weights
 
 # Comprehensive test suite

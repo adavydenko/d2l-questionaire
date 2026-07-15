@@ -1,6 +1,5 @@
 # Lazy Init - Question 4
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -8,7 +7,7 @@
 
 ## Question 4: Application (Medium)
 
-**Question Type**: Short Answer  
+**Question Type**: Essay  
 **Difficulty Level**: Medium  
 **Learning Objective**: Students will compare lazy initialization implementations across different frameworks.  
 **Estimated Time**: 6 minutes  

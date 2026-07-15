@@ -3,8 +3,10 @@
 **Question Type**: System Design Essay  
 **Difficulty Level**: Hard  
 **Learning Objective**: Integrate linear regression concepts into a complete production machine learning system  
-**Estimated Time**: 15 minutes  
+**Estimated Time**: 60+ minutes (bonus/project scope; in-exam focus on Parts A-B only: ~15 minutes)  
 **Related Concepts**: System Architecture, MLOps, Production Deployment, End-to-End Pipeline
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (Apache Kafka, Kubernetes, Redis feature stores, MLflow model registries, blue-green deployment, SQL partitioning, Kubernetes HPA). These are production MLOps and distributed systems topics not covered in the d2l linear regression chapter. Intended as bonus/project work rather than a timed exam item. Students should focus conceptually on how linear regression properties (fast inference, interpretability, online learning) motivate its use, rather than on production infrastructure specifics.
 
 ## Question:
 

@@ -4,6 +4,8 @@
 **Difficulty Level:** Hard  
 **Learning Objective:** Synthesize understanding of framework design principles and evaluate trade-offs
 
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (MXNet internals, JAX functional programming model, TensorFlow 1.x graph execution). MXNet is largely deprecated and may not be covered in all course offerings. Intended as bonus/project work rather than a timed exam item. Students unfamiliar with all four frameworks may focus on PyTorch and one additional framework of their choice.
+
 ## Question Text
 
 Analyze the design philosophy differences between the four frameworks (PyTorch, TensorFlow, MXNet, JAX) shown in the linear regression implementation. 
@@ -112,7 +114,7 @@ Each framework reflects different priorities:
 - **Abstraction vs Control:** High-level APIs hide details that sometimes matter
 
 ## Estimated Time to Answer
-15-20 minutes
+30-40 minutes (bonus/project context)
 
 ## Related Concepts/Topics
 - Software architecture patterns

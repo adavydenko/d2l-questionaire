@@ -1,6 +1,5 @@
 # Model Construction - Question 1
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 
@@ -15,15 +14,16 @@
 **Question Text:**  
 Which of the following represents the correct hierarchical relationship of PyTorch abstractions from smallest to largest component?
 
-**Answer Options:**  
-A) Model → Module → Layer → Neuron  
-B) Neuron → Layer → Module → Model  
-C) Layer → Neuron → Module → Model  
-D) Module → Layer → Neuron → Model  
+**Answer Options** (select one):
 
-**Correct Answer:** B) Neuron → Layer → Module → Model
+- A) Model → Module → Layer → Tensor
+- B) Tensor → Layer → Module → Model
+- C) Layer → Tensor → Module → Model
+- D) Module → Layer → Tensor → Model  
+
+**Correct Answer:** B) Tensor → Layer → Module → Model
 
 **Detailed Explanation:**  
-In PyTorch's abstraction hierarchy, the neuron is the fundamental computational unit that performs weighted sums and applies activation functions. Multiple neurons are organized into layers, which perform coordinated transformations on input data. Layers are then composed into modules (using nn.Module), which can be simple layers or complex sub-networks. Finally, modules are assembled into complete models. This hierarchical design allows for modular, reusable, and maintainable deep learning architectures. Understanding this hierarchy is crucial for effective model design and debugging.
+In PyTorch's abstraction hierarchy, the tensor is the fundamental data structure — a multidimensional array that carries numeric values and tracks gradients. Tensors flow through layers (e.g., `nn.Linear`, `nn.Conv2d`), which encapsulate a parameterized transformation. Layers are themselves instances of `nn.Module`, and multiple modules can be composed into larger modules or a complete model (also an `nn.Module` subclass). This hierarchical design allows for modular, reusable, and maintainable deep learning architectures. PyTorch does not formally define "Neuron" as an abstraction in this hierarchy; the neuron concept is a mathematical convenience, not a PyTorch API construct.
 
 ---

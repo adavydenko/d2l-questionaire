@@ -52,15 +52,15 @@ Explanation:
 - Better **memory locality** and **parallelization** on modern hardware (GPUs)
 
 **Matrix Multiplication vs Individual Operations:**
-- Single matrix operation: $O(32 \times 784 \times 256)$ with high parallelism
+- Single matrix operation: $O(32 \times 784 \times 256) = 6{,}422{,}528$ multiplications, with high parallelism
 - 32 separate operations: $32 \times O(784 \times 256)$ with sequential overhead
 - **BLAS libraries** are highly optimized for large matrix operations
 
 ### 4. Total Multiplications
-**Answer: 6,291,456 multiplications**
+**Answer: 6,422,528 multiplications**
 
 **Calculation:**
-- Matrix multiplication: $32 \times 784 \times 256 = 6,291,456$ multiplications
+- Matrix multiplication: $32 \times 784 \times 256 = 6{,}422{,}528$ multiplications
 - Bias addition: No multiplications (just additions)
 - **Note:** This assumes standard matrix multiplication algorithm (not optimized algorithms like Strassen's)
 

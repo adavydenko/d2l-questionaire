@@ -137,15 +137,21 @@ Likelihood Ratio for Links: P(Links | Spam) / P(Links | Not Spam) = 0.75 / 0.02 
 
 **1. Expected Accuracy Estimate**:
 For emails containing only "Free":
-- P(Spam | "Free") = 77.4% → Classify as SPAM (77.4% > 50%)
-- P(Not Spam | "Free") = 22.6% → Would incorrectly classify as SPAM
+- P(Spam | "Free") = 77.4% > 50% threshold → classify ALL such emails as SPAM
+- P(Not Spam | "Free") = 22.6% → these legitimate emails are also classified as spam
 
-Among emails with "Free":
-- True spam rate: 77.4% → Correctly classified as spam
-- True legitimate rate: 22.6% → Incorrectly classified as spam
+Because every "Free" email is labeled spam, there are no true negatives (TN = 0) and no false negatives (FN = 0) in this subset. Accuracy is therefore:
 
-**Accuracy for "Free" emails ≈ 77.4%** (correct spam classifications)
-**Error rate ≈ 22.6%** (false positives on legitimate emails)
+```
+Accuracy = (TP + TN) / (TP + TN + FP + FN)
+         = (77.4% + 0%) / 100%
+         = 77.4%
+```
+
+**Accuracy for "Free" emails ≈ 77.4%** (the 77.4% of emails that are genuinely spam and are correctly flagged)
+**False positive rate ≈ 22.6%** (legitimate emails incorrectly classified as spam)
+
+Note: 77.4% here is simultaneously the overall accuracy on this subset AND the true positive rate — they coincide because the classifier sends every email in this subset to the spam class.
 
 **2. Uncertainty Quantification Benefits**:
 - **Confidence Levels**: Provides probability scores, not just binary decisions
@@ -209,7 +215,5 @@ This integrates multiple probability concepts:
 - **Recommendation Systems**: User preference uncertainty
 - **Autonomous Driving**: Sensor fusion under uncertainty
 
----
-*Author: MiniMax Agent*  
 *Course: Introduction to Deep Learning*  
 *Chapter: 2. Preliminaries - Probability and Statistics*

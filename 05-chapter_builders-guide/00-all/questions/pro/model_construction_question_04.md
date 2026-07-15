@@ -1,6 +1,5 @@
 # Model Construction - Question 4
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 

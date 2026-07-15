@@ -4,8 +4,10 @@
 - **Question Type:** Coding Exercise
 - **Difficulty Level:** Medium to Hard (Practical Implementation)
 - **Learning Objective:** Test practical implementation skills and understanding of initialization effects
-- **Estimated Time:** 30-40 minutes
+- **Estimated Time:** 60-90 minutes
 - **Related Concepts:** PyTorch implementation, initialization methods, gradient monitoring, practical debugging
+
+**Scope note:** Advanced synthesis question spanning three coding sub-parts (fix, monitor, compare) that draw on practical PyTorch skills and debugging knowledge beyond the scope of a single chapter. Intended as bonus/project work or a lab assignment rather than a timed exam item. Part C *(Experimental Comparison)* is marked **(optional bonus)** and may be omitted in time-limited settings; Parts A and B alone still require 40–60 minutes.
 
 ## Question Text
 
@@ -80,7 +82,7 @@ Implement a monitoring system that tracks:
 - Activation statistics (mean, std, percentage of dead neurons for ReLU)
 - Loss progression
 
-### Part C: Experimental Comparison
+### Part C: Experimental Comparison (optional bonus)
 
 Write code to compare the training behavior of:
 1. Original broken implementation

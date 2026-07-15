@@ -33,7 +33,7 @@ from sklearn.model_selection import train_test_split, KFold
 
 # Generate synthetic dataset
 def generate_data(n_samples=100, noise_std=0.3):
-    \"\"\"Generate data from a true polynomial with noise\"\"\"
+    """Generate data from a true polynomial with noise"""
     np.random.seed(42)
     x = np.random.uniform(-1, 1, n_samples)
     # True function: y = 1.5x^3 - 2x^2 + 0.5x + 0.1
@@ -54,19 +54,19 @@ class PolynomialRegression(nn.Module):
 
 # TODO: Implement training function
 def train_polynomial_model(X_train, y_train, degree, num_epochs=1000, lr=0.01):
-    \"\"\"Train polynomial regression model and return training history\"\"\"
+    """Train polynomial regression model and return training history"""
     # YOUR CODE HERE
     pass
 
 # TODO: Implement evaluation function
 def evaluate_model(model, X, y):
-    \"\"\"Evaluate model and return MSE\"\"\"
+    """Evaluate model and return MSE"""
     # YOUR CODE HERE
     pass
 
 # TODO: Implement k-fold cross-validation
 def k_fold_cv(X, y, degree, k=5):
-    \"\"\"Perform k-fold cross-validation\"\"\"
+    """Perform k-fold cross-validation"""
     # YOUR CODE HERE
     pass
 

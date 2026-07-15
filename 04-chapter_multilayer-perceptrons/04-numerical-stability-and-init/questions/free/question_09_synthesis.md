@@ -3,7 +3,9 @@
 **Difficulty Level:** Hard
 **Question Type:** Research and Analysis
 **Learning Objective:** Critically evaluate and synthesize initialization research
-**Estimated Time:** 20 minutes
+**Estimated Time:** 40 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (peer review methodology, transformer and RNN gradient dynamics, Graph Neural Networks, and graduate-level experimental design). Intended as bonus/project work rather than a timed exam item. Part 4 ("include mathematical justification for why these experiments would fail") requires deriving exponential depth-scaling arguments that go beyond chapter scope; for a standard exam, that sub-requirement may be treated as (optional bonus).
 
 ## Question
 

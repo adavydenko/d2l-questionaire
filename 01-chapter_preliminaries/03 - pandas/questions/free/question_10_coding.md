@@ -9,7 +9,7 @@
 You are given the following code that attempts to preprocess a dataset for machine learning. However, it contains **3 deliberate mistakes**. 
 
 **Part A:** Identify and fix the 3 mistakes in the code.
-**Part B:** Predict what the final tensor shapes will be after correction.
+**Part B:** Assuming all three fixes from Part A are applied, predict what the final tensor shapes will be (i.e., the shapes of `X` and `y` after the corrected code runs).
 **Part C:** Add code to handle the case where the target variable also has missing values.
 
 ```python

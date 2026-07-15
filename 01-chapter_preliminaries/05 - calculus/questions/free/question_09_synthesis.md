@@ -3,7 +3,9 @@
 **Question Type:** Essay/Analysis Question  
 **Difficulty Level:** Hard  
 **Learning Objective:** Synthesize calculus concepts to analyze optimization in deep learning  
-**Estimated Time:** 20 minutes
+**Estimated Time:** 35 minutes
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (backpropagation algorithm, computational graphs, and neural network architecture concepts). Intended as bonus/project work rather than a timed exam item.
 
 ## Question:
 Consider a simplified neural network with one hidden layer:

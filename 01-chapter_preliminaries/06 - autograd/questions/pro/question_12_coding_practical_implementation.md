@@ -4,7 +4,9 @@
 - **Question Type**: Coding Exercise with Analysis
 - **Difficulty Level**: Medium-Hard (Coding)
 - **Learning Objective**: Students will implement autograd functionality, debug gradient computation issues, and verify their implementation through testing
-- **Estimated Time**: 30 minutes
+- **Estimated Time**: 30 minutes (Parts A and B); allow additional time if attempting Part C
+
+**Scope note:** Part C draws on material beyond this chapter (gradient checkpointing via `torch.utils.checkpoint` and mixed-precision training via `torch.autocast`). Parts A and B are within chapter scope; Part C is intended as optional bonus work.
 
 ## Question
 
@@ -71,7 +73,7 @@ loss.backward()
 print(x.grad)  # tensor([0., 0.]) - Wrong!
 ```
 
-**Part C: Advanced Analysis (5 minutes)**
+**Part C: Advanced Analysis (optional bonus)**
 
 Extend your implementation to handle:
 1. Batch processing (multiple samples)
@@ -295,6 +297,3 @@ print("Advanced implementations completed successfully!")
 
 ## Reference Material
 Based on d2l.ai Chapter: Automatic Differentiation + Advanced PyTorch Techniques
-
----
-*MiniMax Agent - Educational Content Creator*

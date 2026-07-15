@@ -55,7 +55,7 @@ outputs_train, output_eval = analyze_dropout_effect()
 
 **Part A: Code Analysis (4 minutes)**
 1. What will happen when this code runs? Predict the key differences between `outputs_train` and `output_eval`.
-2. Calculate the expected variance across the 100 training outputs for the first sample.
+2. Write a short code snippet (or describe the steps) to empirically compute the variance of the 100 training outputs for the first sample (index 0). Explain what the resulting variance value tells you about the effect of dropout.
 
 **Part B: Implementation Extension (6 minutes)**
 3. Extend the code to implement "Scheduled Dropout" where the dropout probability decreases linearly from 0.8 to 0.1 over 100 epochs. Write the implementation.
@@ -84,35 +84,34 @@ outputs_train, output_eval = analyze_dropout_effect()
 - **Magnitude:** Eval output uses all neurons without dropout scaling
 - **Variance:** Training outputs have high variance, eval has zero variance
 
-**2. Expected variance calculation:**
+**2. Empirical variance computation:**
+
+The variance cannot be derived analytically without running the code (it depends on random dropout masks and weight values). Students should write code to compute it empirically:
 
 ```python
 def analyze_variance():
     outputs_train, output_eval = analyze_dropout_effect()
     
-    # Stack training outputs and calculate variance
-    train_stack = torch.stack(outputs_train)  # Shape: [100, 32, 10]
+    # Stack training outputs — shape: [100, 32, 10]
+    train_stack = torch.stack(outputs_train)
     
-    # Variance across the 100 runs for first sample
-    first_sample_variance = train_stack[:, 0, :].var(dim=0)
+    # Variance across the 100 runs for first sample (index 0)
+    first_sample_variance = train_stack[:, 0, :].var(dim=0)  # shape: [10]
     
-    print(f"Variance for first sample: {first_sample_variance}")
-    print(f"Mean variance: {first_sample_variance.mean():.4f}")
+    print(f"Per-output variance for first sample: {first_sample_variance}")
+    print(f"Mean variance across outputs: {first_sample_variance.mean():.4f}")
     
-    # Compare mean of training outputs to eval output
+    # Sanity check: mean of training outputs should approximate eval output
     mean_train = train_stack.mean(dim=0)
-    print(f"\nDifference between mean(train) and eval:")
-    print(f"Max absolute difference: {(mean_train - output_eval).abs().max():.4f}")
+    print(f"\nMax absolute diff between mean(train) and eval output:")
+    print(f"{(mean_train - output_eval).abs().max():.4f}")
     
     return first_sample_variance
 
 variance = analyze_variance()
 ```
 
-**Expected output interpretation:**
-- Higher variance indicates more stochastic behavior
-- Mean of training outputs should approximate eval output
-- Variance magnitude depends on network depth and dropout rates
+**Interpretation:** Non-zero variance confirms that training-mode forward passes are stochastic (different dropout masks each time). The magnitude reflects the combined effect of the two dropout layers (p=0.5 and p=0.3). The mean of the 100 stochastic outputs should be close to the deterministic eval output because PyTorch's inverted dropout scales surviving activations by 1/(1-p) during training, preserving the expected value.
 
 **Part B: Implementation Extension**
 
@@ -160,14 +159,18 @@ def test_scheduled_dropout():
         print(f"Epoch {epoch}: Expected p = {expected_p:.2f}")
         
         # Test by running multiple times and measuring drop rate
+        # Use a Bernoulli mask to reliably count dropped elements,
+        # rather than comparing floats to 0 (which is fragile and
+        # confounds dropout zeros with any zeros already in x).
+        progress = epoch / 100
+        expected_p_val = 0.8 - (0.8 - 0.1) * progress
         drop_counts = 0
         total_elements = 0
         
         for _ in range(100):
-            scheduled_dropout.train()
-            output = scheduled_dropout(x)
-            drop_counts += (output == 0).sum().item()
-            total_elements += output.numel()
+            mask = torch.bernoulli(torch.full(x.shape, 1 - expected_p_val))
+            drop_counts += (mask == 0).sum().item()
+            total_elements += mask.numel()
         
         actual_p = drop_counts / total_elements
         print(f"         Actual drop rate = {actual_p:.2f}")

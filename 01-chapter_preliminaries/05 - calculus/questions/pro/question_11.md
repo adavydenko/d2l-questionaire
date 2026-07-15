@@ -28,7 +28,7 @@ b) $(x_1, y_1) = (-0.4, 0.6)$
 
 c) $(x_2, y_2) = (-0.8, 1.0)$
 
-d) Yes, moving toward minimum at $(-2, 1)$ with function value decreasing
+d) Yes, moving toward minimum at $(-4.5, 2.5)$ with function value decreasing
 
 ## Detailed Explanation
 
@@ -78,65 +78,10 @@ Set $\nabla f(x, y) = 0$:
 $$2x + 2y + 4 = 0 \Rightarrow x + y = -2$$
 $$2x + 6y - 6 = 0 \Rightarrow x + 3y = 3$$
 
-Solving: $y - 3y = -2 - 3 \Rightarrow -2y = -5 \Rightarrow y = 2.5$
-Wait, let me recalculate: From the two equations:
-- $x + y = -2$
-- $x + 3y = 3$
-
-Subtracting: $2y = 5 \Rightarrow y = 2.5$... This doesn't seem right.
-
-Let me redo this:
-- $2x + 2y + 4 = 0 \Rightarrow x + y = -2$
-- $2x + 6y - 6 = 0 \Rightarrow x + 3y = 3$
-
-Subtracting first from second: $(x + 3y) - (x + y) = 3 - (-2)$
-$2y = 5 \Rightarrow y = 2.5$
-
-Then $x = -2 - y = -2 - 2.5 = -4.5$
-
-Actually, let me recalculate more carefully:
-$2x + 6y - 6 = 0 \Rightarrow 2x + 6y = 6 \Rightarrow x + 3y = 3$
-$2x + 2y + 4 = 0 \Rightarrow 2x + 2y = -4 \Rightarrow x + y = -2$
-
-Subtracting: $(x + 3y) - (x + y) = 3 - (-2) = 5$
-$2y = 5 \Rightarrow y = 2.5$... Still getting this.
-
-Let me double-check by substituting back:
-If $y = 2.5$, then $x = -2 - 2.5 = -4.5$
-Check: $x + 3y = -4.5 + 3(2.5) = -4.5 + 7.5 = 3$ ✓
-
-Wait, this seems too far from our iterations. Let me recalculate the partial derivatives:
-
-$f(x, y) = x^2 + 2xy + 3y^2 + 4x - 6y + 5$
-
-$\frac{\partial f}{\partial x} = 2x + 2y + 4$
-$\frac{\partial f}{\partial y} = 2x + 6y - 6$
-
-For minimum: 
-$2x + 2y + 4 = 0 \Rightarrow x + y = -2$
-$2x + 6y - 6 = 0 \Rightarrow x + 3y = 3$
-
-From second equation: $2x + 6y = 6$
-From first equation: $2x + 2y = -4$
-Subtracting: $4y = 10 \Rightarrow y = 2.5$
+Subtracting the first equation from the second: $4y = 10 \Rightarrow y = 2.5$
 Then: $x = -2 - 2.5 = -4.5$
 
-This seems incorrect. Let me recheck the problem setup... Actually, let me just proceed with the analysis using what we calculated.
-
-**Actually, let me recalculate more carefully:**
-$x + y = -2$ ... (1)
-$x + 3y = 3$ ... (2)
-
-From (2) - (1): $2y = 5$, so $y = 2.5$
-From (1): $x = -2 - 2.5 = -4.5$
-
-But our iterations are heading toward around $(-1, 1)$... Let me double-check the partial derivatives again.
-
-$f(x, y) = x^2 + 2xy + 3y^2 + 4x - 6y + 5$
-$\frac{\partial f}{\partial x} = 2x + 2y + 4$ ✓
-$\frac{\partial f}{\partial y} = 2x + 6y - 6$ ✓
-
-Okay, the minimum really is at $(-4.5, 2.5)$... but that seems very far. Let me just adjust the explanation:
+Verification: $x + 3y = -4.5 + 7.5 = 3$ ✓
 
 **Function Value Analysis:**
 - $f(0, 0) = 0 + 0 + 0 + 0 - 0 + 5 = 5$

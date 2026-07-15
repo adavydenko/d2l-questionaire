@@ -20,6 +20,7 @@ Your team is deciding which deep learning framework to use for a large-scale lin
 class LinearRegression(nn.Module):
     def __init__(self, lr):
         super().__init__()
+        self.lr = lr
         self.net = nn.LazyLinear(1)
         
     def configure_optimizers(self):
@@ -31,6 +32,7 @@ class LinearRegression(nn.Module):
 class LinearRegression(tf.keras.Model):
     def __init__(self, lr):
         super().__init__()
+        self.lr = lr
         initializer = tf.initializers.RandomNormal(stddev=0.01)
         self.net = tf.keras.layers.Dense(1, kernel_initializer=initializer)
         
@@ -40,7 +42,7 @@ class LinearRegression(tf.keras.Model):
 
 **JAX Implementation:**
 ```python
-class LinearRegression:
+class LinearRegression(nn.Module):
     lr: float
     def setup(self):
         self.net = nn.Dense(1, kernel_init=nn.initializers.normal(0.01))
@@ -51,7 +53,7 @@ class LinearRegression:
 
 **Part A (5 points):** Compare the initialization approaches across the three frameworks. What are the key differences and why might they matter for reproducibility?
 
-**Part B (4 points):** For a project requiring deployment on both CPUs and GPUs with potential for distributed training, rank these frameworks and justify your reasoning.
+**Part B (4 points):** For a project requiring deployment on both CPUs and GPUs with potential for distributed training, rank these three frameworks **solely on the following two criteria** (weight them equally): (1) maturity and breadth of built-in distributed training support (e.g., data-parallel and model-parallel APIs), and (2) availability of production deployment tooling (e.g., model serving, edge export). Justify each ranking position with one concrete feature or tool from the framework that supports your score on these two criteria.
 
 **Part C (3 points):** If you needed to modify the loss function to use a custom weighted MSE (where different samples have different importance weights), which framework would be easiest to work with and why?
 
@@ -87,31 +89,21 @@ class LinearRegression:
 
 ### Part B (4 points)
 
-**Ranking for CPU/GPU/Distributed Deployment:**
+**Ranking on the two specified criteria (distributed-training maturity and production deployment tooling):**
 
 **1st Place: PyTorch**
-- **Mature ecosystem:** Excellent distributed training support (DDP, FSDP)
-- **Flexible deployment:** Strong CPU performance, optimized GPU kernels
-- **Industry adoption:** Widely used in production environments
-- **Debugging:** Imperative execution makes debugging easier
-- **Ecosystem:** Rich ecosystem with libraries like Horovod, FairScale
+- **Distributed training:** `torch.nn.parallel.DistributedDataParallel` (DDP) and `FullyShardedDataParallel` (FSDP) are well-documented, widely adopted, and battle-tested in large-scale production; the ecosystem includes Horovod and DeepSpeed integration.
+- **Deployment tooling:** TorchServe, TorchScript, and ONNX export provide a direct path from training to CPU/GPU serving.
 
 **2nd Place: TensorFlow**
-- **Production focus:** TensorFlow Serving, TensorFlow Lite for deployment
-- **Distributed training:** Good support with tf.distribute strategies
-- **Cross-platform:** Strong mobile/edge deployment capabilities
-- **Learning curve:** More complex for distributed setups
-- **Performance:** Excellent optimization but less flexible than PyTorch
+- **Distributed training:** `tf.distribute.MirroredStrategy`, `MultiWorkerMirroredStrategy`, and `ParameterServerStrategy` cover the main distributed patterns and are stable.
+- **Deployment tooling:** TensorFlow Serving and TensorFlow Lite offer mature server-side and edge deployment, respectively.
 
 **3rd Place: JAX**
-- **High performance:** Excellent for research and high-performance computing
-- **Functional paradigm:** Can be complex for traditional ML engineers
-- **Distributed support:** Growing but less mature than PyTorch/TensorFlow
-- **Deployment challenges:** Fewer production deployment tools
-- **Specialization:** Better for research than production deployment
+- **Distributed training:** `jax.pmap` and `jax.experimental.mesh_utils` exist but are lower-level and require more manual orchestration; the ecosystem of high-level distributed wrappers (e.g., Orbax, T5X) is less mature than PyTorch/TF equivalents.
+- **Deployment tooling:** No canonical serving framework equivalent to TorchServe or TF Serving; deployment typically requires exporting via XLA compilation or wrapping in a custom server.
 
-**Justification:**
-PyTorch wins due to superior distributed training tools, easier debugging, and broader production adoption. TensorFlow excels in serving infrastructure but has steeper learning curves. JAX is powerful but less production-ready.
+**Scoring note:** Answers that provide a different ranking must cite concrete features from the two stated criteria to receive full credit; general impressions or overall ecosystem reputation are not sufficient.
 
 ### Part C (3 points)
 

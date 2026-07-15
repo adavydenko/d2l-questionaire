@@ -3,7 +3,9 @@
 **Question Type:** Complex Analysis and Optimization  
 **Difficulty Level:** Hard  
 **Learning Objective:** Students can analyze complex broadcasting scenarios and optimize for performance  
-**Estimated Time:** 18 minutes  
+**Estimated Time:** 35 minutes  
+
+**Scope note:** Advanced synthesis question drawing on material beyond this chapter (transformer architecture internals, CUDA/Triton kernel development, hardware-aware GPU optimization). Intended as bonus/project work rather than a timed exam item.
 
 ## Question Text
 

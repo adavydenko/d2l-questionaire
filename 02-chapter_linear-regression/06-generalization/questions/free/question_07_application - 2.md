@@ -13,7 +13,7 @@ A startup is developing an image classification model for a specialized medical 
 **Scenario C:** 50,000 medical images, considering the same deep neural network
 **Scenario D:** 50,000 medical images, considering the simple linear classifier
 
-Rank these scenarios from most likely to least likely to suffer from overfitting. Justify your ranking using principles from the chapter.
+Rank these scenarios from **most likely to least likely to suffer from overfitting**. For this question, "overfitting risk" means the risk that training error is significantly lower than test error (i.e., poor generalization due to excess model capacity relative to data). A scenario where the model is too simple to fit the data (underfitting) has *low* overfitting risk and should be ranked toward the bottom, regardless of whether it would generalize well in practice. Justify your ranking using principles from the chapter.
 
 ## Correct Answer:
 

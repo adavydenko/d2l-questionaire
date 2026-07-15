@@ -11,9 +11,9 @@ You need to create a tensor of shape (5, 3) filled with zeros on the first avail
 
 **Code Options:**
 A) `torch.zeros(5, 3, device=try_gpu())`
-B) `np.zeros((5, 3), ctx=try_gpu())`
+B) `mx.nd.zeros((5, 3), ctx=try_gpu())`
 C) `jax.device_put(jnp.zeros((5, 3)), try_gpu())`
-D) `with try_gpu(): X = tf.zeros((5, 3))`
+D) `with tf.device(try_gpu()): X = tf.zeros((5, 3))`
 
 Select the correct framework-code pairs:
 
@@ -29,20 +29,20 @@ Select the correct framework-code pairs:
 
 **Correct Matching:**
 - **PyTorch (A)**: `torch.zeros(5, 3, device=try_gpu())` - Uses the `device` parameter during tensor creation
-- **MXNet (B)**: `np.zeros((5, 3), ctx=try_gpu())` - Uses the `ctx` (context) parameter to specify device
+- **MXNet (B)**: `mx.nd.zeros((5, 3), ctx=try_gpu())` - Uses MXNet's NDArray API with the `ctx` (context) parameter to specify device
 - **JAX (C)**: `jax.device_put(jnp.zeros((5, 3)), try_gpu())` - Creates tensor then explicitly places it on device
-- **TensorFlow (D)**: `with try_gpu(): X = tf.zeros((5, 3))` - Uses device context manager for tensor creation
+- **TensorFlow (D)**: `with tf.device(try_gpu()): X = tf.zeros((5, 3))` - Uses `tf.device()` context manager with the device string returned by `try_gpu()` for tensor creation
 
 **Why other options are incorrect:**
 - Each framework has its own specific syntax for device management
-- PyTorch uses `device=`, MXNet uses `ctx=`, JAX uses `device_put()`, TensorFlow uses context managers
+- PyTorch uses `device=`, MXNet's NDArray API uses `ctx=`, JAX uses `device_put()`, TensorFlow uses context managers
 - Mixing these approaches will result in syntax errors or unexpected behavior
 
 **Key Framework Differences:**
 - **PyTorch**: Direct device specification during creation
-- **MXNet**: Context-based device management
+- **MXNet**: Context-based device management via `mx.nd` NDArray API
 - **JAX**: Functional approach with explicit device placement
-- **TensorFlow**: Context manager approach for device scoping
+- **TensorFlow**: `tf.device()` context manager approach for device scoping, where `try_gpu()` returns a device string
 
 ## Estimated Time to Answer: 6-8 minutes
 

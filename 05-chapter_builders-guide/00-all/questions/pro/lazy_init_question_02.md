@@ -1,6 +1,5 @@
 # Lazy Init - Question 2
 
-**Author:** MiniMax Agent
 **Course:** Introduction to Deep Learning
 **Level:** 3rd Year Computer Science
 

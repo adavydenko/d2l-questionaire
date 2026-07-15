@@ -16,10 +16,27 @@ You have a 3-class classification problem with confusion matrix C = [[0.8, 0.1, 
 N/A
 
 ## Correct Answer
-p(y) = [0.25, 0.39, 0.36]. Calculated by solving Cp(y) = μ(ŷ), so p(y) = C^(-1)μ(ŷ). The inverse of C is approximately [[1.47, 0.21, 0.21], [0.16, 1.23, 0.07], [0.47, 0.32, 1.64]], giving p(y) = [0.25, 0.39, 0.36].
+p(y) ≈ [0.375, 0.25, 0.375]. Calculated by solving C^T p(y) = μ(ŷ), so p(y) = (C^T)^(-1) μ(ŷ).
+
+Step 1 — confirm C is row-stochastic: each row of C sums to 1 (0.8+0.1+0.1=1, 0.1+0.9+0.0=1, 0.2+0.1+0.7=1), confirming C[i,j] = P(ŷ=j | y=i).
+
+Step 2 — set up the system: the marginal prediction frequency on the target domain is
+  μ(ŷ=k) = Σ_j P(ŷ=k | y=j) · p(y=j) = Σ_j C[j,k] · p(y=j) = (C^T p(y))_k
+so the system is C^T p(y) = μ(ŷ).
+
+Step 3 — solve: (C^T)^(-1) ≈ [[1.3125, -0.1458, -0.3542], [-0.125, 1.125, -0.125], [-0.1875, 0.0208, 1.4792]].
+Multiplying by μ = [0.4, 0.3, 0.3] gives p(y) ≈ [0.375, 0.25, 0.375], which sums to 1. ✓
+
+Verification: C^T · [0.375, 0.25, 0.375] = [0.4, 0.3, 0.3] = μ(ŷ). ✓
 
 ## Detailed Explanation
-Label shift correction requires solving the linear system Cp(y) = μ(ŷ) where C is the confusion matrix, p(y) is the unknown true label distribution, and μ(ŷ) is the observed prediction distribution. We need to compute p(y) = C^(-1)μ(ŷ). After matrix inversion and multiplication, we get the corrected label distribution [0.25, 0.39, 0.36], which differs significantly from the observed predictions, indicating substantial label shift. This correction allows us to reweight training examples according to the true target class frequencies.
+Under label shift, the confusion matrix C is estimated on the source domain where ground-truth labels are available, with C[i,j] = P(ŷ=j | y=i). Because C is row-stochastic (each row sums to 1), the correct linear system linking the unknown target label distribution p(y) to the observable target prediction frequencies μ(ŷ) is:
+
+  C^T p(y) = μ(ŷ)
+
+(Not C p(y) = μ(ŷ).) The transpose arises because μ(ŷ=k) marginalizes over true classes j: it is Σ_j C[j,k]·p(y=j), i.e., the k-th column of C dotted with p(y), which equals the k-th entry of C^T p(y).
+
+Solving p(y) = (C^T)^(-1) μ(ŷ) gives [0.375, 0.25, 0.375]. This differs from the observed prediction frequencies [0.4, 0.3, 0.3], indicating a moderate label shift: class 1 is under-represented in the target domain relative to classes 0 and 2. These estimated proportions can be used to reweight training examples (w(x,y) = p_target(y) / p_source(y)) for importance-weighted empirical risk minimization.
 
 ## Estimated Time
 12 minutes
@@ -29,5 +46,4 @@ Linear Systems, Matrix Inversion, Class Rebalancing
 
 ---
 *Generated for Deep Learning Course - Environment and Distribution Shift*  
-*Author: MiniMax Agent*  
 *Date: 2025-09-19*

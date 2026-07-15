@@ -18,7 +18,7 @@ You're implementing a attention mechanism where you need to apply operations bet
 1. `queries + bias` - Add positional bias to queries
 2. `attention_scores + mask` where `attention_scores` has shape (8, 64, 64)
 3. `queries * scale` - Scale the queries
-4. Identify which operations will work with broadcasting and explain the mechanism
+4. For each of the three operations above, trace the step-by-step broadcasting procedure (right-align the shapes, identify which dimensions are expanded, and state the resulting output shape).
 
 ## Correct Answers
 
@@ -72,46 +72,63 @@ mask expands to:  (8, 64, 64)  # Same mask applied to all 8 heads
 
 **✅ This will work!** Scalars can be broadcast to any shape - each element gets multiplied by the scale factor.
 
-**4. Complete Broadcasting Analysis:**
+**4. Step-by-step broadcasting trace for all three operations:**
+
+**Operation 1 — `queries + bias`:**
+```
+queries: (8, 64, 512)
+bias:       (64,   1)   ← right-align
+
+Right-aligned:
+queries: (8, 64, 512)
+bias:    (1, 64,   1)   ← missing leading dim treated as 1
+
+Expand size-1 dims:
+bias → (8, 64, 512)     ← dim 0: 1→8, dim 2: 1→512
+
+Output shape: (8, 64, 512)  ✅
+```
+
+**Operation 2 — `attention_scores + mask`:**
+```
+attention_scores: (8, 64, 64)
+mask:             (1, 64, 64)   ← already 3-D, right-aligned
+
+Expand size-1 dims:
+mask → (8, 64, 64)              ← dim 0: 1→8
+
+Output shape: (8, 64, 64)  ✅
+```
+
+**Operation 3 — `queries * scale`:**
+```
+queries: (8, 64, 512)
+scale:   ()              ← scalar, treated as (1, 1, 1)
+
+Expand:
+scale → (8, 64, 512)     ← all dims: 1→8/64/512
+
+Output shape: (8, 64, 512)  ✅
+```
 
 ```python
 import torch
 
-# Create example tensors
+# Verification
 queries = torch.randn(8, 64, 512)
 bias = torch.randn(64, 1)
 mask = torch.randn(1, 64, 64)
 attention_scores = torch.randn(8, 64, 64)
 scale = 0.125
 
-# Operation 1: Add positional bias
-biased_queries = queries + bias  # ✅ Works
-print(f"Biased queries shape: {biased_queries.shape}")  # (8, 64, 512)
+biased_queries = queries + bias
+print(f"Op 1 output shape: {biased_queries.shape}")   # (8, 64, 512)
 
-# Operation 2: Apply attention mask  
-masked_scores = attention_scores + mask  # ✅ Works
-print(f"Masked scores shape: {masked_scores.shape}")  # (8, 64, 64)
+masked_scores = attention_scores + mask
+print(f"Op 2 output shape: {masked_scores.shape}")    # (8, 64, 64)
 
-# Operation 3: Scale queries
-scaled_queries = queries * scale  # ✅ Works
-print(f"Scaled queries shape: {scaled_queries.shape}")  # (8, 64, 512)
-
-# Practical attention computation:
-def simplified_attention(queries, bias, mask, scale):
-    # Step 1: Scale queries
-    scaled_q = queries * scale
-    
-    # Step 2: Add positional bias
-    biased_q = scaled_q + bias
-    
-    # Step 3: Compute attention scores (simplified)
-    # In practice: scores = torch.matmul(queries, keys.transpose(-2, -1))
-    scores = torch.randn(8, 64, 64)  # Placeholder
-    
-    # Step 4: Apply mask
-    masked_scores = scores + mask
-    
-    return biased_q, masked_scores
+scaled_queries = queries * scale
+print(f"Op 3 output shape: {scaled_queries.shape}")   # (8, 64, 512)
 ```
 
 ## Detailed Explanation

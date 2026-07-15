@@ -29,7 +29,7 @@
    - Development workflow integration
    - Maintenance and scalability concerns
 
-2. **Synthesize insights** from PyTorch, TensorFlow, and JAX documentation strategies mentioned in the chapter
+2. **Synthesize insights** by applying the `dir()`/`help()` exploration workflow (as taught in the chapter) to reason about what works well in practice. You may draw on your general knowledge of PyTorch, TensorFlow, and JAX to give concrete examples — you are not restricted to observations explicitly stated in the chapter text.
 
 3. **Design an improved approach** that combines the best elements while addressing identified weaknesses
 

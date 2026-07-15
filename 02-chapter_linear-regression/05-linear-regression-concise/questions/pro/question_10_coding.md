@@ -116,23 +116,12 @@ class HousePriceRegression(nn.Module):
         super().__init__()
         self.lr = learning_rate
         
-        # Network layer - LazyLinear automatically infers input dimension
-        self.net = nn.LazyLinear(1)
+        # Network layer
+        self.net = nn.Linear(input_features, 1)
         
         # Proper weight initialization
-        self.init_weights()
-        
-    def init_weights(self):
-        """Initialize weights with small random values"""
-        # Note: For LazyLinear, we'll initialize after first forward pass
-        # or we can do it in a hook, but simpler approach:
-        def init_lazy_weights(m):
-            if isinstance(m, nn.LazyLinear):
-                nn.init.normal_(m.weight, mean=0.0, std=0.01)
-                nn.init.zeros_(m.bias)
-        
-        # This will be called after first forward pass for LazyLinear
-        self.apply(init_lazy_weights)
+        nn.init.normal_(self.net.weight, mean=0.0, std=0.01)
+        nn.init.zeros_(self.net.bias)
         
     def forward(self, X):
         """Forward pass through the network"""
@@ -363,7 +352,7 @@ gradient_w2 ∝ X_bedrooms_scaled * error (X_bedrooms_scaled ~ 0)
 ## Grading Rubric
 
 **Part A (8 points):**
-- 2 points: Correct network layer implementation with LazyLinear
+- 2 points: Correct network layer implementation with `nn.Linear(input_features, 1)`
 - 1 point: Proper weight initialization
 - 1 point: Correct forward pass
 - 2 points: Proper loss computation using MSELoss
