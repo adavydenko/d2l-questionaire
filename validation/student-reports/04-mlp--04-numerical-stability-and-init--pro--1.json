@@ -1,0 +1,116 @@
+{
+  "unit": "04-mlp--04-numerical-stability-and-init--pro--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_vanishing_gradients_basic.md",
+      "studentAnswer": "B. Gradients become excessively small, making parameter updates negligible and learning extremely slow. The vanishing gradient problem is specifically about gradients shrinking toward zero as they propagate backward through many layers (due to repeated multiplication by small values), not about them hitting exactly zero.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B – Gradients become excessively small, making parameter updates negligible and learning extremely slow.",
+      "note": "Student correctly selected B and correctly distinguished vanishing from exploding gradients and from gradients hitting exactly zero."
+    },
+    {
+      "file": "question_02_sigmoid_activation.md",
+      "studentAnswer": "B. Its gradient approaches zero when the input x is very large (positive or negative), creating a 'saturation' effect. The derivative of sigmoid is σ(x)(1 - σ(x)), which has a maximum of 0.25 at x=0 and falls toward 0 as |x| grows large. In deep networks these small gradient values get multiplied across layers, compounding the vanishing effect.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B – Its gradient approaches zero when x is very large (positive or negative), creating a saturation effect.",
+      "note": "Perfect answer including the correct formula, maximum value, and mechanism for deep-network vanishing."
+    },
+    {
+      "file": "question_03_symmetry_breaking.md",
+      "studentAnswer": "False. If all weights in a hidden layer are initialized to the same constant, every neuron in that layer will receive identical gradients and update identically during backpropagation - they remain perfectly symmetric throughout training. This means all neurons in a layer compute the same function no matter how long you train, making the hidden layer effectively equivalent to a single neuron. The learning algorithm cannot break this symmetry because the gradient updates are themselves symmetric. Random initialization is required so that each neuron starts differently and can specialize.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False – identical weights produce identical gradients and updates, so symmetry is never broken; the layer is effectively a single neuron.",
+      "note": "Complete and accurate explanation of the symmetry problem."
+    },
+    {
+      "file": "question_04_xavier_initialization.md",
+      "studentAnswer": "1. σ = sqrt(2 / (n_in + n_out)) = sqrt(2 / (128 + 64)) = sqrt(2/192) ≈ 0.1021. 2. For a uniform distribution U(-a, a), the variance is a²/3, so we set a²/3 = σ² which gives a = σ * sqrt(3) ≈ 0.1021 * 1.732 ≈ 0.1768. 3. Xavier initialization aims to keep the variance of activations and gradients roughly constant across layers. By scaling weights according to fan-in and fan-out, the signal neither explodes nor vanishes as it propagates forward or backward through the layer, which helps gradients reach the early layers during training.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "σ ≈ 0.102; a ≈ 0.177 for U(-a,a); initialization preserves activation and gradient variance across layers.",
+      "note": "Numerically correct (matches key: σ≈0.102, a≈0.177). Conceptual explanation is solid."
+    },
+    {
+      "file": "question_05_exploding_gradients.md",
+      "studentAnswer": "Part A: This is an exploding gradient problem. The gradient norms are growing roughly by a factor of ~4x each iteration (0.5 → 2.1 → 8.7 → 35.2 → 142.8), indicating the largest singular value of the product of Jacobians is greater than 1. Likely causes include large initial weight magnitudes, deep architecture (10 layers), or a poor weight initialization that results in weight matrices with eigenvalues greater than 1. Part B: Three strategies - (1) Gradient clipping: cap the gradient norm at a threshold (e.g., 1.0) before the optimizer step; this directly prevents runaway updates while still providing gradient direction. (2) Better weight initialization (e.g., Xavier/He): start with weights scaled so the initial Jacobian products neither shrink nor amplify signals. (3) Use of normalization layers (e.g., batch normalization): these re-center and rescale activations between layers, which constrains how large gradients can become. Part C: I would choose gradient clipping as the primary fix because it is simple to add (one line in PyTorch), works immediately regardless of architecture, and is a well-established baseline fix while we diagnose and fix the root cause (e.g., improving initialization).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Exploding gradients (~4x growth per iteration). Fix with: gradient clipping, better initialization (Xavier/He), lower learning rate or batch normalization. Key recommends init + clipping combination.",
+      "note": "Student replaced 'lower learning rate' with 'batch normalization' as the third strategy — both are valid remedies listed in the key. The primary-fix choice of gradient clipping is well-justified, even if the key prefers init+clipping combo; the student's reasoning is sound."
+    },
+    {
+      "file": "question_06_activation_comparison.md",
+      "studentAnswer": "Sigmoid: derivative is σ(x)(1-σ(x)), range (0, 0.25]. Saturates at large |x|, so gradients vanish in deep nets; appropriate mainly for output layer binary classification. Tanh: derivative is 1 - tanh²(x), range (0, 1]. Better than sigmoid (zero-centered, higher max gradient ~1.0), but still saturates at large |x| and still causes some vanishing; can be useful in RNNs where zero-centering matters. ReLU: derivative is 0 for x<0 and 1 for x>0. No saturation on the positive side, so gradients flow freely for active neurons; however, it can cause 'dead neurons' where units get stuck at 0 and never recover. ReLU is the default choice for hidden layers in most modern deep feedforward networks because it avoids vanishing gradients and is computationally cheap, while sigmoid and tanh are mainly used in specific contexts (output layers, gates in LSTMs/GRUs).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Sigmoid gradient range [0,0.25]; tanh gradient range [0,1]; ReLU gradient {0,1}. Sigmoid/tanh saturate; ReLU preferred for hidden layers; sigmoid for output classification; tanh for RNNs.",
+      "note": "All gradient ranges, saturation behavior, and use-case recommendations match the key."
+    },
+    {
+      "file": "question_07_matrix_gradient_propagation.md",
+      "studentAnswer": "1. P = A × B × C = [[0.497, 0.336], [0.401, 0.408]]. 2. Frobenius norm ||P||_F = sqrt(0.497² + 0.336² + 0.401² + 0.408²) ≈ 0.829. 3. The product matrix P has all entries well below 1 and its Frobenius norm is about 0.83. Repeated multiplication by matrices like this over many layers would shrink gradient magnitudes — a 10-layer network would see gradients scaled by roughly 0.83^10 ≈ 0.17, indicating mild vanishing. For much deeper networks or matrices with smaller norms this compounds severely. 4. If weights are initialized with larger values, the Jacobians would have larger norms and gradients could grow (exploding). Xavier initialization targets a spectral norm near 1 so that the product stays stable across many layers, neither shrinking nor growing the gradient excessively.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question says 'Jacobians of each layer' but uses fixed small matrices rather than ones derived from a specific activation function - it's slightly ambiguous whether these already include the activation derivative or just the weight matrices.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "P = [[0.497,0.336],[0.401,0.408]], ||P||_F = 0.829. Norm < 1 implies vanishing gradients; Xavier initialization keeps eigenvalues near 1 to prevent this.",
+      "note": "Numerical computation exactly matches the key. Conceptual analysis is accurate. Student's clarity complaint is mildly justified (the matrices are pre-defined rather than computed from activations), but the question is functional as a numerical exercise."
+    },
+    {
+      "file": "question_08_comprehensive_strategy.md",
+      "studentAnswer": "1. Weight initialization: Use He (Kaiming) initialization for all ReLU hidden layers (σ = sqrt(2/n_in)), since ReLU kills half the neurons and He accounts for that. For the output linear layer use Xavier (σ = sqrt(2/(n_in+n_out))) since it feeds into softmax. 2. Bias initialization: Initialize all biases to 0; there is no symmetry issue with biases and zero is a neutral starting point. 3. Activation functions: Keep ReLU for hidden layers (avoids vanishing gradients) but consider Leaky ReLU or ELU for deeper layers to reduce dead neuron risk. The output layer uses softmax built into CrossEntropyLoss in PyTorch. 4. Gradient monitoring: Log gradient norms per layer each epoch; add hooks or check .grad after backward() to catch vanishing or exploding gradients early. Use gradient clipping (e.g., clip_grad_norm_ with threshold 1.0) as a safety measure. 5. Training strategies: Use Adam optimizer (adaptive learning rate, ~1e-3 initial LR) or SGD with momentum; add batch normalization after each linear layer before activation to stabilize scale of activations; use learning rate scheduling (e.g., cosine annealing or ReduceLROnPlateau). 6. Justification: He init preserves variance through ReLU layers; batch norm makes training less sensitive to init and reduces internal covariate shift; gradient clipping acts as an insurance policy against spikes. Using Adam reduces sensitivity to LR choice in early training.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "He init for ReLU hidden layers, Xavier for output; zero biases; ReLU with Leaky ReLU/ELU fallback; gradient monitoring and clipping; Adam + batch norm + LR scheduling.",
+      "note": "Student's answer aligns precisely with the key across all six required areas. Theory justifications are solid."
+    },
+    {
+      "file": "question_09_critical_analysis.md",
+      "studentAnswer": "1. Core assumptions of Xavier init: (a) linear activations (or at least activations with derivative ~1 near zero); (b) weights are i.i.d. and independent of inputs; (c) inputs to each layer have zero mean and unit variance; (d) the network is fully connected and layers are uniform. 2. Limitations in practice: ReLU is not linear (derivative is 0 for half inputs), which is why He init was proposed as a correction. Modern architectures (CNNs, Transformers) have skip connections, attention, and non-uniform layer sizes that violate the uniform propagation assumption. Very deep networks (>100 layers) still struggle even with Xavier. Input statistics are not actually unit variance after the first layer unless batch norm is used. 3. Modern techniques that change the picture: Batch normalization largely makes the choice of weight scale less critical since it re-normalizes activations after each layer; residual connections (ResNets) provide gradient highways that bypass depth issues entirely; layer norm and RMSNorm in transformers similarly stabilize scales. These innovations have reduced (but not eliminated) the importance of careful initialization. 4. Continuing relevance: Xavier/He init still provides a good starting point that makes training stable in the first few iterations, especially before normalization layers have 'warmed up'. It remains standard practice and is implemented as the default in PyTorch. 5. Future directions: Architecture-specific initialization (e.g., for transformers, scaled init like the 1/sqrt(n_layers) scaling used in GPT models); data-dependent initialization (e.g., 'data-driven' init that looks at actual activation statistics on a batch); and principled init for quantized or sparse networks are active areas.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This is a broad essay question that could easily take more than 30 minutes to answer well at exam depth. The instruction to cover 5 sub-points in detail is ambitious for timed conditions.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Assumptions: linearity, independence, zero-mean, identical distributions, layer-wise independence. Limitations: ReLU breaks linearity; modern archs violate uniformity. Modern techniques (BN, skip connections, attention) reduce dependence. Still relevant for early training and no-norm settings. Future: arch-aware, dynamic, automated init.",
+      "note": "Student covers all five points substantively and accurately. The too-demanding complaint is justified given the scope of 5 deep sub-questions within a 25–30 min window."
+    },
+    {
+      "file": "question_10_coding_exercise.md",
+      "studentAnswer": "Part A - Fixed implementation approach: Replace nn.init.constant_(linear.weight, 1.0) with nn.init.xavier_uniform_(linear.weight) (or kaiming_uniform_ if switching to ReLU). Change nn.Sigmoid() to nn.ReLU() for all hidden layers to avoid vanishing gradients. Lower the SGD learning rate from 1.0 to ~1e-3, or switch to Adam(lr=1e-3). Add torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0) inside train_step after loss.backward() and before optimizer.step(). Part B - Monitoring system: Register forward hooks on each layer to collect activation means, stds, and fraction of zeros (for ReLU dead neuron %). After loss.backward(), iterate model.named_parameters() and collect p.grad.norm().item() for gradient norms and p.data.norm().item() for weight magnitudes. Store these per iteration in lists and plot with matplotlib. Part C - Comparison: Instantiate both BrokenDeepNet and FixedDeepNet, run the same training loop with identical random seeds, and plot loss curves and gradient norm curves side by side. Also compare a fixed-without-clipping version to show gradient spike behavior. The main expected results: broken net shows flat/exploding loss, fixed net converges smoothly, and clipping prevents occasional gradient spikes that destabilize training.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "Parts B and C are quite extensive (monitoring system + experimental comparison) for a 30-40 minute window; writing complete, runnable, well-structured code for all three parts in that time would be very tight. The question is clear but somewhat unreasonably long for the time estimate.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Fix: He/Xavier init, ReLU, Adam lr=0.001, gradient clipping. Monitor: per-layer grad norms, weight norms, activation stats via hooks. Compare broken vs fixed with plots.",
+      "note": "Student's pseudocode approach covers all required fixes and monitoring components correctly. The too-demanding complaint about scope vs time limit is justified."
+    }
+  ]
+}

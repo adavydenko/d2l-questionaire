@@ -1,0 +1,116 @@
+{
+  "unit": "04-mlp--05-generalization-deep--pro--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) To discover general patterns that allow accurate predictions on new, unseen examples from the same underlying population. The whole point of ML is to learn from training data and apply that knowledge to future examples we haven't seen yet — getting zero training error but failing on test data is the classic overfitting failure mode.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) To discover general patterns that allow accurate predictions on new, unseen examples from the same underlying population.",
+      "note": "Exact match with correct answer; explanation is accurate and well-reasoned."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "True. The generalization gap is test error minus training error. A large generalization gap indicates overfitting.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True. Generalization gap is the difference between training and test performance; large gap indicates overfitting.",
+      "note": "Correct on both T/F and follow-up; student also correctly adds nuance about complexity vs. data size."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "According to the No Free Lunch theorem, any learning algorithm generalizes WELL (or better than random) on data with certain distributions and POORLY (or worse than others). This theorem highlights the importance of INDUCTIVE BIASES.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Blanks: 'better', 'worse', 'inductive biases'.",
+      "note": "Student wrote 'WELL/POORLY' instead of key's 'better/worse' but meaning is substantively identical. Third blank (inductive biases) is exactly correct."
+    },
+    {
+      "file": "question_04_application.md",
+      "studentAnswer": "1. Zero training error is expected in DNNs (benign overfitting/interpolation). 2. Adding layers/training longer can improve generalization via double descent and implicit regularization. 3. Double descent phenomenon and NTK view explain this behavior.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The double descent / implicit regularization explanation might be imprecise on details.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Zero training error is common and expected in DNNs; doesn't automatically indicate harmful overfitting. 2. More layers enable better representations; over-parameterization can improve optimization and generalization. 3. Double descent: non-monotonic complexity-generalization relationship; over-parameterized models interpolate yet generalize.",
+      "note": "Student covers all three required points with correct concepts. NTK reference is a valid bonus beyond what the key requires. Minor imprecision in details does not undermine correctness of the core answer."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "1. Patience=20, min_delta=0.1%. 2. Stop at epoch 80, restore weights from epoch 60. 3. Compute savings, implicit regularization. 4. Noisy data, small datasets, plateau-breaking scenarios.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "Patience 3-5 epochs; stop at epoch 80-90; best model from epoch 60; benefits include time savings; less effective on clean/realizable datasets.",
+      "note": "Student's patience=20 is much higher than the key's recommended 3-5. Given the data increments are every 10 epochs (not every epoch), patience=20 epochs is defensible. The stopping epoch and best-model epoch are consistent with the key. Less-effective scenarios differ but are reasonable. Graded partial due to over-high patience value, though the reasoning is defensible given 10-epoch reporting granularity."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "B) Infinitely wide MLPs with randomly initialized weights become equivalent to kernel methods for a specific kernel function in the limit. NTK explains implicit regularization and minimum-norm solutions in over-parameterized networks.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Only surface-level NTK understanding; follow-up explanation might be imprecise.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Infinitely wide MLPs become equivalent to kernel methods via the Neural Tangent Kernel; this provides a theoretical framework for understanding generalization in over-parameterized deep networks.",
+      "note": "Correct MC selection and follow-up captures the key's main points (theoretical framework, nonparametric perspective, generalization bounds). Minimum-norm solution remark is consistent with kernel methods framework."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Scenario A: Dropout. Scenario B: Early stopping. Scenario C: L1 regularization.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Scenario C: chose L1 instead of dropout; not fully certain of expected answer.",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "Scenario A: Weight decay (L2). Scenario B: Early stopping. Scenario C: Dropout.",
+      "note": "Scenario B is correct. Scenario A: student chose dropout; key specifies weight decay, noting early stopping is less effective with clean datasets and dropout might be 'too aggressive'. Student's justification for dropout is plausible but diverges from key. Scenario C: student chose L1; key specifies dropout for feature redundancy/robustness — L1 for feature selection is a reasonable alternative but not the expected answer."
+    },
+    {
+      "file": "question_08_synthesis.md",
+      "studentAnswer": "Essay covering traditional VC/Rademacher theory, DNN paradoxes (Zhang et al. memorization, double descent, benign overfitting), NTK and implicit regularization as modern explanations, strengths/limitations of both, and practical guidance (validation-based selection, empirical regularization).",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Essay is condensed; not 100% confident in all attributions (Belkin et al. double descent framing).",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Essay: traditional VC/Rademacher complexity assumes simpler=better; DNNs violate this via perfect interpolation, memorization of random labels, double descent; modern explanations: NTK, implicit regularization, nonparametric perspective; synthesis of strengths/limitations; practical: use validation, combine regularization, embrace over-parameterization.",
+      "note": "Student addresses all five required sections. Coverage is accurate and well-organized. Attribution details (Zhang 2017 vs 2021, Belkin vs Belkin et al.) are minor issues that don't affect overall correctness at this level."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "1. Smaller Vision Transformer or CNN with attention for explainability. 2. Dropout + weight decay + early stopping + label smoothing. 3. Transfer learning, continual learning with replay buffers, active learning. 4. Stratified validation, subgroup performance, calibration metrics. 5. Confidence thresholding, anomaly detection, ensemble uncertainty, staged rollout.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Question is very broad and goes beyond chapter content (continual learning, active learning, deployment concerns).",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Architecture: ensemble of moderately-sized networks with attention. Regularization: multi-layer (data augmentation, early stopping, dropout, L2). Training: transfer learning, incremental/active learning. Evaluation: cross-hospital, demographic fairness, distribution drift. Risk: confidence thresholds, anomaly detection, ensemble disagreement, staged deployment.",
+      "note": "Student covers all five design areas with content that aligns well with the expected framework. Student complaint about question breadth is somewhat justified as it extends well beyond the chapter's direct content."
+    },
+    {
+      "file": "question_10_coding.md",
+      "studentAnswer": "Part A: EarlyStopping logic checking if val_loss improved by min_delta, updating best_loss/counter/best_weights, returning True when counter >= patience, restore_weights via load_state_dict. Part B: Adam optimizer with weight_decay, CrossEntropyLoss, training loop with validation, early stopping check. Part C: combined regularization wins; early stopping reduces epochs; no-reg shows training/val gap; combined beats individual.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "Expected solution is shown at the bottom of the question file, making it clear what was expected.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: check val_loss < best_loss - min_delta, update best_loss and best_weights, increment counter, return counter >= patience; restore via load_state_dict. Part B: Adam with weight_decay, CrossEntropyLoss, training + validation loop, early stopping integration. Part C: combined regularization best, early stopping saves ~50-70% training time, no-reg shows diverging train/val loss, combined > individual.",
+      "note": "Student's described implementation matches the official solution precisely. All Part C analysis questions are answered correctly."
+    }
+  ]
+}

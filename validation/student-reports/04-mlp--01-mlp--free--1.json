@@ -1,0 +1,204 @@
+{
+  "unit": "04-mlp--01-mlp--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) Multilayer Perceptron: A neural network with one or more hidden layers between input and output layers. MLP stands for Multilayer Perceptron, and it is defined by stacking layers of neurons where intermediate (hidden) layers sit between the raw inputs and the final output.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Multilayer Perceptron: A neural network with one or more hidden layers between input and output layers.",
+      "note": "Perfect match to the key answer with accurate elaboration."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "\"Without activation functions, adding hidden layers to a neural network would be USELESS because the composition of AFFINE (or LINEAR) transformations is still a LINEAR (or AFFINE) transformation.\" The key insight is that no matter how many weight matrices you multiply together, the result collapses to a single equivalent linear transformation, so extra layers add no expressive power.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The word bank includes both 'linear' and 'affine', which creates slight ambiguity - d2l.ai typically says 'affine' for XW+b, but 'linear' also works colloquially. Both second and third blanks could arguably be swapped.",
+      "result": "partial",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "useless / affine / affine — composition of affine transformations is still an affine transformation.",
+      "note": "Student gave 'useless' (correct) but hedged 'affine or linear' for both blanks. Key requires 'affine' twice; word bank includes 'linear', making the distinction genuinely ambiguous."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "FALSE. ReLU is NOT differentiable everywhere - it has no derivative at exactly x=0 (there is a kink there). However, the statement that its derivative is always either 0 or 1 is TRUE for all points where it is defined: the derivative is 0 for x<0 and 1 for x>0. In practice we usually just assign a subgradient of 0 or 1 at x=0 so training still works.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — ReLU is not differentiable at x=0; derivative is 0 (x<0) or 1 (x>0) where defined.",
+      "note": "Student correctly identified both parts: not differentiable at 0, and derivative is 0 or 1 elsewhere."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "B) Sigmoid outputs values in range [0, 1], while tanh outputs values in range [-1, 1]. Sigmoid uses the formula 1/(1+e^{-x}) which asymptotes to 0 and 1, while tanh(x) = (e^x - e^{-x})/(e^x + e^{-x}) which is symmetric around zero and asymptotes to -1 and 1.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Sigmoid outputs values in range (0,1), tanh outputs values in range (-1,1).",
+      "note": "Correct choice and accurate explanation. Student wrote [0,1] and [-1,1] (closed brackets) vs key's open intervals (0,1)/(-1,1) — a minor notational inaccuracy, not substantive."
+    },
+    {
+      "file": "question_05_foundational.md",
+      "studentAnswer": "B) A single-hidden-layer MLP can approximate any continuous function with enough hidden units, but actually learning the function can be very difficult. The universal approximation theorem guarantees existence of such a network, but it says nothing about whether gradient descent will find those weights in practice - the required number of neurons may be astronomically large and optimization can be intractable.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) A single-hidden-layer MLP can approximate any continuous function with enough hidden units, but actually learning the function can be very difficult.",
+      "note": "Exact match with enriched and accurate justification."
+    },
+    {
+      "file": "question_06_foundational.md",
+      "studentAnswer": "Forward pass equations: H = sigma(X W^(1) + b^(1)) and O = H W^(2) + b^(2). Here X is multiplied by the first weight matrix, the bias is added, and the activation function sigma is applied element-wise to get H. The output O is a plain affine transformation of H (no activation in the output layer for a generic formulation).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "H = σ(X W^(1) + b^(1)), O = H W^(2) + b^(2).",
+      "note": "Exact match to the key equations with correct explanation."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Task A (Binary classification - spam): Use Sigmoid at the output layer, since it squashes to (0,1) giving an interpretable probability for one of two classes. Task B (Multi-class - digits 0-9): Use Softmax at the output layer, which normalises scores across all 10 classes into a proper probability distribution. Task C (Regression - house prices): Use no activation (linear/identity) at the output layer, since prices are unbounded real values and squashing them would be wrong. For hidden layers in all three cases, ReLU is recommended because it is computationally cheap, avoids the vanishing gradient problem that sigmoid/tanh suffer from, and works well empirically across a wide variety of tasks.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Output: Sigmoid (A), Softmax (B), None/linear (C); hidden layers: ReLU for all tasks.",
+      "note": "All four sub-answers correct with accurate justifications matching the key."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "Part A: Without activation functions every layer performs only an affine transformation (XW+b). Composing affine maps gives another affine map, so the entire 5-layer network is equivalent to a single linear layer. It cannot learn non-linear decision boundaries, which is why it performs poorly on image classification. Part B: Mathematically, if each layer computes H_k = H_{k-1} W_k + b_k, substituting recursively gives O = X (W1 W2 W3 W4 W5) + b_combined = X W* + b* which is just one linear transformation. The five weight matrices collapse into one. Part C: Add a nonlinear activation (ReLU is a good default) after every hidden layer. Concretely: after Hidden Layer 1 through 4 insert ReLU. The output layer for a 10-class problem should use Softmax (or raw logits fed into a cross-entropy loss in PyTorch, which applies softmax internally).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: Without activations, all layers collapse to one linear transformation. B: O = X·W1W2W3W4W5 + b = X·W*+b*. C: Add ReLU after each hidden layer, Softmax at output.",
+      "note": "All three parts match the key exactly, with correct mathematical derivation."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "Part A - gradient behaviour over 8 layers: ReLU passes gradient through unchanged (1) for active neurons and zeros it for inactive ones, so gradients can flow reasonably well but neurons that are off block gradient completely. Sigmoid compresses gradients by at most 0.25 per layer, leading to exponential shrinkage (vanishing gradients). Tanh is slightly better (max derivative 1) but still saturates at extremes and can cause vanishing gradients. Part B - gradients for inputs [-5, -1, 0, 1, 5]: ReLU derivative: [0, 0, 0 (by convention), 1, 1]. Sigmoid derivative (sigma*(1-sigma)): [~0.007, ~0.197, 0.25, ~0.197, ~0.007]. Tanh derivative (1-tanh^2): [~0.0001, ~0.42, 1.0, ~0.42, ~0.0001]. Part C: ReLU's derivative is exactly 1 for positive inputs, so gradients are not shrunk as they pass through active neurons. This makes training deeper networks feasible compared to sigmoid/tanh. Part D: The dying ReLU problem - neurons can permanently output 0 if the pre-activation is always negative (e.g. due to large negative bias or very large learning rate). Detection: monitor the fraction of neurons outputting zero during training; if it keeps growing and approaches 100% in some layers, neurons are dying.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: ReLU gradient 0 or 1, Sigmoid max 0.25 (vanishes), Tanh max 1 (still vanishes). B: See table. C: ReLU gradient=1 for positive inputs. D: Dead ReLU; detect by monitoring % zero activations.",
+      "note": "All numerical values match the key table; conceptual explanations are thorough and accurate."
+    },
+    {
+      "file": "question_10_application.md",
+      "studentAnswer": "1. Parameter efficiency: Architecture B has ~502K parameters vs Architecture A's ~2M, making B about 4x more parameter-efficient for similar or better representational ability. 2. Computational complexity: Architecture A has one large matrix multiply (1000x2000), which is expensive per forward pass. Architecture B has smaller sequential multiplies but more of them - overall B is lighter in FLOPs too. 3. Representation capability: Deeper networks (B) can learn hierarchical features and often generalise better on complex patterns. Wide shallow networks (A) can in theory approximate the same functions but may need far more parameters to do so. 4. Training considerations: A's single fat layer may be easier to optimise (fewer gradient flow issues through fewer layers), but wastes capacity. B is more prone to vanishing gradients but with ReLU this is manageable. 5. Recommendation: Architecture B for mobile deployment. Its much smaller parameter count means lower memory footprint and faster inference on limited hardware. With modern initialisation (Xavier/He) and ReLU activations, training should be stable. A can always be tried as a baseline but B is the better fit for the given constraints.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Architecture B recommended: 4x fewer parameters, lower compute, better hierarchical representation, manageable training with ReLU/He init.",
+      "note": "Matches all five analysis dimensions and the recommendation in the key."
+    },
+    {
+      "file": "question_11_application.md",
+      "studentAnswer": "Part A - monotonicity: Scenario 1 (income vs loan repayment) - generally monotonic: higher income tends to mean higher repayment probability, though it's not strictly linear. Scenario 2 (body temperature vs health risk) - NOT monotonic: both very low (hypothermia) and very high (fever) temperatures represent high risk, so the relationship is U-shaped or V-shaped around a normal range. Scenario 3 (pixel intensities vs cat/dog) - not meaningfully monotonic at all; the relationship between raw pixels and class label is highly complex and non-monotonic. Part B - problems for linear models: Scenario 2 is the clearest problem for a linear model since no single weight for temperature can capture a U-shaped risk curve. Scenario 3 is also problematic because the mapping from pixels to class is extremely non-linear. Scenario 1 might be handled roughly by a linear model but would miss non-linear interactions with other features. Part C - feature engineering for Scenario 2: Compute a quadratic feature (temperature - 37)^2 (or equivalently |temperature - 37|). A linear model on this derived feature can now represent the U-shaped risk. Part D - MLP approach: An MLP with nonlinear activations can automatically learn the U-shaped response from the raw temperature input during training, without the analyst needing to hand-craft the quadratic feature. The hidden neurons can combine to form a peaked (or valley) response around normal temperature.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: Scenario 1 monotonic, Scenario 2 non-monotonic (U-shaped), Scenario 3 non-monotonic. B: 2 most problematic, then 3, then 1. C: |temp-37| or (temp-37)^2 feature. D: MLP learns U-shape automatically via hidden neurons.",
+      "note": "All parts match the key. Student correctly identified the feature engineering approach and MLP solution."
+    },
+    {
+      "file": "question_12_application.md",
+      "studentAnswer": "Part A - gradient magnitudes at input (L=10 layers): (1) ReLU at 50% activity: gradient per layer = 1 for active neurons on the path. If half are active, effective multiplier per layer is ~0.5 (roughly), giving 0.5^10 ≈ 0.001. (Actually if we assume the gradient for active neurons is 1 and we just account for the probability that a path of 10 neurons is all active, it's 0.5^10 ≈ 0.001). (2) Sigmoid at 0.25 per layer: 0.25^10 ≈ 9.5 x 10^{-7} - effectively zero. (3) Tanh at 0.5 per layer: 0.5^10 ≈ 0.001. Part B: For sigmoid the gradient in early layers is essentially 0, so those layers learn almost nothing (vanishing gradient problem - early layers are stuck). For tanh it's also small (0.001) meaning very slow learning in early layers. For ReLU with 50% activity the gradient is also 0.001, though in practice the non-dying neurons can still receive meaningful updates since the factor of 1 (not <1) per active neuron doesn't multiply-shrink the gradient. Part C: Two mitigation techniques: (1) Residual connections (skip connections as in ResNet) that add identity shortcuts allowing gradients to bypass layers. (2) Batch normalisation, which re-centres and re-scales activations at each layer, preventing saturation and keeping gradients in a healthier range.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The ReLU '50% active' calculation is a bit ambiguous - the question says 'assume 50% neurons are active' but doesn't specify whether the chain-rule product should be 1^10 (for the active path) or 0.5^10 accounting for probability of a full active path. I interpreted it as effective multiplier 0.5 per layer, but another reading gives gradient = 1.0 for the active paths. This could produce different numbers.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "ReLU ≈0.001, Sigmoid ≈9.5×10^-7, Tanh ≈0.001; mitigation: residual connections, batch normalisation.",
+      "note": "Numbers match the key exactly. The student's ambiguity concern about ReLU interpretation is valid but their chosen interpretation matches the key."
+    },
+    {
+      "file": "question_13_application.md",
+      "studentAnswer": "Part A - training complexity: Kernel methods (e.g. SVMs with RBF kernel) require computing an n x n kernel matrix, which is O(n^2) in memory and O(n^2 d) to compute, so with 10K samples this is 10^8 entries - feasible but slow; prediction is also O(n_sv * d). Decision trees scale roughly O(n d log n) for training and are fast. MLPs scale O(n * B * L) per epoch (where B is batch size and L is layers) and require many epochs, but scale better with larger data. Part B - advantages/disadvantages: Kernel methods: pro - can achieve very high accuracy on small-medium data, have strong theoretical guarantees; con - don't scale to large data, kernel choice matters. Decision trees: pro - interpretable, fast to train, handle mixed types; con - prone to overfitting (individual trees), can't easily capture smooth functions. MLPs: pro - scalable to large data, can learn rich representations, general-purpose; con - many hyperparameters, less interpretable, need more data to generalise. Part C recommendations: Scenario 1 (500 samples, 1000 features, need exact solution): Kernel method (SVM with RBF kernel) - the small dataset fits in memory for kernel computations and kernels work well in high-dimensional spaces with few samples. Scenario 2 (1M samples, 100 features, need fast inference): MLP - scales well with data, can be compiled to fast inference. Scenario 3 (50K samples, complex patterns, need interpretability): Decision tree ensemble (Random Forest) - offers feature importance and interpretability while handling complex patterns well.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question mentions 'kernel methods, decision trees, and MLPs' as being in the d2l.ai material - I vaguely recall some mention of alternatives but the specific details about kernel methods (Aronszajn 1950s) were not a major focus of the MLP chapter. I answered based on general ML knowledge.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Kernel O(n^2-n^3), trees O(n d log n), MLPs O(n * params * epochs). Scenario 1: SVM, Scenario 2: MLP, Scenario 3: Decision trees/Random Forest.",
+      "note": "All three scenario recommendations match the key. Complexity analysis is accurate."
+    },
+    {
+      "file": "question_14_application.md",
+      "studentAnswer": "Part A - weight initialisation: Use He initialisation (also called Kaiming initialisation) for layers with ReLU: weights drawn from N(0, 2/fan_in). The factor of 2 compensates for ReLU zeroing out half the inputs on average. The rationale is to keep the variance of activations roughly constant across layers so training is stable. For sigmoid/tanh, Xavier initialisation N(0, 1/fan_in) or N(0, 2/(fan_in+fan_out)) is more appropriate. Part B - diagnosing issues: Issue 1 (loss decreases very slowly): likely the learning rate is too small, or gradients are vanishing. Solutions: increase learning rate, use a learning rate scheduler, check for vanishing gradients, switch to Adam optimizer. Issue 2 (40% of neurons output exactly 0 throughout training): This is the dying ReLU problem. Those neurons have pre-activations permanently negative and their gradients are zero, so they never update. Solutions: use Leaky ReLU or ELU instead, lower the learning rate to avoid large negative updates, use better initialisation, or add batch normalisation. Issue 3 (gradients 1000x smaller in first vs last layer): Classic vanishing gradient. Solutions: use residual connections, batch normalisation between layers, switch to ReLU from sigmoid/tanh if not already done, or use gradient clipping. Part C - monitoring: Track the mean and std of gradients per layer during training (gradient histograms in TensorBoard). Monitor the fraction of zero activations per layer each epoch. Log training loss vs validation loss per epoch to catch slow learning early. Watch weight update magnitude relative to weight magnitude.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "He init for ReLU (std=sqrt(2/n_in)); Issue 1: LR too small/vanishing grad; Issue 2: dying ReLU; Issue 3: vanishing gradient. Monitor gradients, activations, loss curves.",
+      "note": "All three issue diagnoses and solutions match the key accurately. Monitoring plan aligns well."
+    },
+    {
+      "file": "question_15_synthesis.md",
+      "studentAnswer": "The statement is partially correct in theory but misleading in practice, and the conclusion that deep networks are 'unnecessary' is incorrect. The universal approximation theorem (Hornik et al., 1989; Cybenko, 1989) guarantees that a single-hidden-layer MLP with a sufficient number of hidden units and a non-polynomial activation function can approximate any continuous function on a compact domain to arbitrary precision. So theoretically, you do not NEED depth to achieve any particular function. However, the theorem has several important gaps when applied to real practice. First, it says nothing about HOW MANY hidden units are required. For some functions the required width grows exponentially with the problem dimensionality, making the network impractically large. Second, it says nothing about learnability - whether gradient descent will actually find the right weights given finite data and time. A massively wide single-layer network may technically exist that solves the problem, but optimisation may fail to find it. Third, generalisation is not addressed: approximating on training data does not imply good performance on unseen data. Depth vs. width trade-offs are important. There is theoretical and empirical evidence that deeper networks can represent certain functions exponentially more compactly than shallow ones. Depth enables hierarchical feature learning - lower layers learn edges, higher layers learn shapes, and so on - which matches the structure of many real-world problems like image and speech recognition. Shallow but wide networks treat all features at the same level and cannot naturally capture this hierarchy. Empirically, the resurgence of deep learning after 2012 (AlexNet and successors) demonstrated that deep networks consistently outperform shallow wide networks on complex tasks like image classification, NLP, and speech, using far fewer total parameters than a comparable shallow network would require. In conclusion, the statement is incorrect as a practical claim. While theoretically a single hidden layer suffices, in practice depth provides substantial advantages in representational efficiency, optimisation landscape, and the ability to learn hierarchical features. Saying deep networks are 'theoretically unnecessary' is technically defensible but practically irrelevant, like saying a hand calculator is 'theoretically sufficient' for all arithmetic.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Statement is fundamentally incorrect: UAT is existence proof only, width requirements may be exponential, depth enables hierarchical learning with fewer parameters; empirically deep networks dominate.",
+      "note": "Comprehensive essay addressing all five required points; matches the key's rubric for an excellent response."
+    },
+    {
+      "file": "question_16_synthesis.md",
+      "studentAnswer": "1. Mathematical definition: f(x) = x * sigmoid(x) = x / (1 + e^{-x}). This is actually a known function called Swish (proposed by Google Brain in 2017), which I am using as inspiration. Alternatively I could define f(x) = x * tanh(softplus(x)) where softplus(x) = ln(1 + e^x). For originality let me define: f(x) = x * (1 - e^{-x^2}) which is zero at 0, approaches x for large positive x, and approaches 0 for large negative x.\n\n2. Theoretical analysis: For my proposed f(x) = x * (1 - e^{-x^2}): Range is approximately (-inf, +inf) since for large x it behaves like x. The function is smooth everywhere (infinitely differentiable). f'(x) = (1 - e^{-x^2}) + x * (2x * e^{-x^2}) = (1 - e^{-x^2}) + 2x^2 e^{-x^2}. At x=0: f'(0) = 0 + 0 = 0 (this is a problem actually - zero gradient at origin). The function is zero-centred in output.\n\n3. Advantages: No dead neuron problem since f(x) is non-zero for positive x and also has a small non-zero path for negative x near zero (unlike ReLU). Smooth everywhere unlike ReLU. Does not saturate for large positive x.\n\n4. Implementation: Requires computing e^{-x^2} which involves an exponential, making it somewhat more expensive than ReLU. Numerically stable for moderate x but e^{-x^2} underflows to 0 for |x| > ~26, which is fine in practice.\n\n5. Experimental validation: Compare on MNIST and CIFAR-10 against ReLU, Sigmoid, Tanh, Leaky ReLU. Measure final test accuracy, convergence speed (epochs to reach 90% accuracy), fraction of dead neurons, and gradient magnitude histograms across layers.\n\n6. Potential drawbacks: The zero derivative at x=0 could slow learning for neurons initialised near zero. The function is more computationally expensive than ReLU. May not provide consistent gains over Swish or GELU which have been more thoroughly validated.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This is a creative design question with no single right answer. My proposed function has a flaw I spotted (zero derivative at origin) which I noted. A better design session would iterate, but the question asks to design and analyse, so I'm being honest about the trade-offs.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Design a novel activation function addressing ReLU/sigmoid/tanh limitations; provide mathematical definition, theoretical properties, advantages, implementation details, experimental plan, and drawbacks.",
+      "note": "Open-ended question; student provided a valid design (x*(1-e^{-x^2})), correct derivative, honest flaw identification, experimental plan, and drawbacks. Meets all six required elements well."
+    },
+    {
+      "file": "question_17_synthesis.md",
+      "studentAnswer": "The history of machine learning approaches to nonlinearity reveals a persistent core challenge: real-world data has complex, non-linear structure that simple parametric models cannot capture, yet computational and statistical constraints limit how complex our models can be. From Fisher's linear discriminant analysis in 1925 through McCulloch-Pitts binary threshold units in 1943, researchers were trying to find tractable mathematical models of classification and decision-making. These early models were linear or piecewise constant, able to separate data only in the simplest cases. Kernel methods (1950s-2000s, culminating in SVMs) were a clever solution: map data to a high-dimensional feature space via a kernel function where linear separation becomes possible without explicitly computing the high-dimensional coordinates. This worked well on small-medium datasets and gave strong theoretical guarantees (margin maximisation, convex optimisation). However, at test time prediction costs O(n_sv * d) and storing the support vectors becomes prohibitive at scale. Decision trees and spline models in the 1990s offered interpretability and non-linear boundaries through a different mechanism - axis-aligned partitioning of input space. They scale well and handle mixed data types, but individual trees overfit and ensembles (Random Forests, Gradient Boosting), while effective, are hard to push into very deep feature hierarchies. The deep learning resurgence in the 2010s was driven by three converging factors: large datasets (ImageNet), GPU compute, and the rediscovery that ReLU activations enable training deep networks without vanishing gradients. MLPs and their convolutional/attention variants can learn hierarchical representations end-to-end, adapting to the data's structure rather than relying on hand-engineered features or kernels. The pattern across this history is that each method solves the nonlinearity problem differently - feature engineering, kernel tricks, partitioning, or learned representations - and each has a regime where it excels. The field tends to shift when datasets grow and previous methods stop scaling. Looking forward, the current deep learning paradigm may be limited by its data hunger, opaqueness, and sensitivity to distribution shift. Future researchers may identify that we are missing principled uncertainty quantification, true compositional reasoning, and sample efficiency. Methods that combine the formal guarantees of classical statistics with the representational power of deep learning (e.g. neural ODEs, Bayesian deep learning, neuro-symbolic approaches) may represent the next inflection point.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question says the material traces history from Fisher 1925 to modern deep learning. I don't recall the d2l.ai MLP chapter going into this much historical depth - it may have been a brief mention. I answered using general ML history knowledge. The question also asks for 500-700 words which is quite long for an exam.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Identify persistent challenge (nonlinearity), trace evolution from threshold units through kernels/trees to deep learning, analyse driving forces, assess MLPs' advantages, and predict future directions.",
+      "note": "Addresses all five required points; depth of analysis matches the key's excellent-response rubric. The student's concern about question length being excessive for an exam is noted."
+    },
+    {
+      "file": "question_18_synthesis.md",
+      "studentAnswer": "1. Multi-criteria evaluation: Architecture A (Deep Narrow, 8 layers, 256 units, 45ms): Highest accuracy on test sets, but 45ms is cutting it close to the 50ms limit with no safety margin for peak load. 8 layers makes it less interpretable. Architecture B (Wide Shallow, 2 layers, 1024 units, 25ms): Most comfortable on latency (25ms), stable, but 'moderate accuracy' is a concern for a safety-critical system where false negatives are catastrophic. Architecture C (Ensemble of 5 small networks, 40ms): The only one providing confidence estimates natively, which directly satisfies the regulatory interpretability requirement. 40ms leaves some margin. Accuracy is 'good' though not 'highest'.\n\n2. Risk assessment: A's 45ms nominal time could breach 50ms under thermal throttling or heavy sensor load - catastrophic for safety. B's moderate accuracy means more missed obstacles (false negatives) - unacceptable for a safety-critical system. C has redundancy (5 networks disagreeing signals uncertainty), but parallel processing depends on multi-core availability on automotive hardware.\n\n3. Technical trade-offs: Depth (A) learns better hierarchical features from camera/lidar data but is fragile to gradient issues and less interpretable. Width (B) is stable and fast but may plateau in accuracy. Ensembles (C) trade single-model accuracy for robustness and uncertainty quantification - generally well-suited to safety-critical systems.\n\n4. Implementation challenges: A - fitting 8 deep layers within 50ms on automotive GPU under all weather conditions is risky. B - matching accuracy requirements without depth is uncertain. C - orchestrating 5 networks reliably on constrained hardware and ensuring all 5 always complete within 40ms.\n\n5. Recommendation: Architecture C with modifications. For a safety-critical system, uncertainty quantification is not optional - it is essential for fallback logic (hand over to driver when confidence is low). Propose: use 5 small networks but train them with diverse data augmentation and slightly different architectures to increase diversity. Add a lightweight gating network to weight ensemble members. Compress models further to reduce inference time margin.\n\n6. Alternative approaches: Sparse/pruned version of Architecture A could achieve similar accuracy with lower latency. Knowledge distillation from a larger offline-trained model into Architecture C's small networks could boost accuracy without adding parameters. Quantisation (INT8) on any of the architectures could cut inference time roughly in half on modern automotive chips.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question is very open-ended and doesn't specify what sensors provide (raw pixels? feature vectors?), which matters for architecture choice. Also the claim that MLPs are sufficient for autonomous driving perception is debatable - in practice CNNs dominate for camera, PointNets for lidar - but I answered within the MLP framing the question requests.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Evaluate all three architectures on all five criteria; recommend Architecture C (ensemble) for uncertainty quantification and safety; propose modifications; discuss alternative approaches.",
+      "note": "Student recommendation (C with modifications) matches the key. All six analysis points addressed comprehensively."
+    }
+  ]
+}

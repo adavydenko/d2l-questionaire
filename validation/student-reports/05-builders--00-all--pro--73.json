@@ -1,0 +1,61 @@
+{
+  "unit": "05-builders--00-all--pro--73",
+  "overallComment": "Student demonstrates strong understanding of GPU performance analysis, memory management, and multi-GPU strategies. The code exercise answer is functionally correct but omits model.eval() and the CPU fallback pattern. The compilation file (use_gpu_questions.md) was rightly flagged as a meta-document rather than a standalone exam item.",
+  "questions": [
+    {
+      "file": "use_gpu_question_08.md",
+      "studentAnswer": "Three causes: (1) CPU/data-loading bottleneck — DataLoader too slow; (2) small batch size — underutilized GPU parallel cores; (3) frequent host-device synchronizations — .item() calls, .cpu() transfers stall pipeline. Diagnostic: PyTorch Profiler with CUDA activity tracing.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Data loading bottleneck, CPU-GPU transfer overhead, small batch sizes; use profiling tools (PyTorch Profiler, nvidia-smi, nvprof).",
+      "note": "Student's third cause (host-device synchronizations) is a valid sub-case of CPU-GPU transfer overhead. All key points covered; diagnostic method matches exactly."
+    },
+    {
+      "file": "use_gpu_question_09.md",
+      "studentAnswer": "Memory breakdown: 4GB weights + ~8GB optimizer states + gradients + activations ~= 18-20GB OOM. Techniques: mixed precision, gradient checkpointing, 8-bit Adam/Adafactor, gradient accumulation. Trade-offs: instability with fp16, ~30% slowdown from checkpointing, accumulation latency.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question says '1B parameters require 4GB' which implies fp32 (4 bytes * 1e9 = 4GB), but then the scenario says OOM at batch_size=8 — the analysis depends on knowing optimizer state memory too, which the question doesn't mention explicitly. Still solvable but slightly under-specified.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Memory: weights 4GB + gradients 4GB + Adam states 8GB + activations 2-4GB = 18-20GB. Techniques: gradient checkpointing, mixed precision, gradient accumulation, optimizer sharding. Trade-offs: compute overhead, numerical instability, iteration time.",
+      "note": "Student correctly identified the memory breakdown (though presented slightly differently) and all four optimization techniques. Student's clarity complaint is partially justified — the question doesn't state Adam is used — but the scenario is still solvable."
+    },
+    {
+      "file": "use_gpu_question_10.md",
+      "studentAnswer": "Data parallel infeasible (40GB+ needed). Model parallel feasible (~5GB/GPU) but has pipeline bubbles. Hybrid recommended: tensor parallelism within node (splitting attention heads) + data parallelism across nodes, using DeepSpeed or Megatron-LM.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question is appropriate but broad for 15 minutes — a thorough analysis of three strategies for a production-scale model is quite demanding. Also the question doesn't specify the interconnect (NVLink vs PCIe), which matters significantly for communication overhead analysis.",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "Data parallel: infeasible (memory). Model parallel: feasible but sequential bottleneck. Hybrid (pipeline + data parallel): recommended — 2 pipeline stages × 4 GPUs with micro-batching, using DeepSpeed/FairScale.",
+      "note": "Student recommends tensor parallelism hybrid vs key's pipeline parallelism hybrid. Both are valid production strategies; student's Megatron-LM tensor approach is defensible and used in practice."
+    },
+    {
+      "file": "use_gpu_question_11.md",
+      "studentAnswer": "Implemented gpu_inference() with device auto-select, model.to(device), input.to(device), torch.no_grad(), output.cpu(), empty_cache() in finally block, and RuntimeError handling. Test code provided with nn.Linear.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Function with device auto-select, model.eval(), model+input to device, no_grad inference, output.cpu(), empty_cache, RuntimeError with CPU fallback recursion, finally block to restore original device.",
+      "note": "Student omits model.eval() (important for dropout/BN correctness) and the CPU fallback-on-failure pattern. Core structure is correct but two significant elements missing."
+    },
+    {
+      "file": "use_gpu_questions.md",
+      "studentAnswer": "This file is a compilation/table-of-contents document, not a standalone exam item. Contains a distribution table and the start of Question 1. For the visible Q1 (CPU vs GPU architecture), answer is B: GPUs have thousands of smaller cores optimized for parallel floating-point operations.",
+      "confidence": "low",
+      "clarity": 2,
+      "studentIssues": "This file does not appear to contain standalone unique questions for the exam range — it is a compilation/overview document. It is unclear whether a student is expected to answer the compilation file as a separate exam item. The question range assignment seems to inadvertently include this meta-document.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "Compilation file containing all 11 questions with answer keys; Q1 correct answer is B (GPUs have more cores optimized for parallel processing of simple operations).",
+      "note": "Student correctly identified the file as a meta-document and answered Q1 correctly. Complaint about ambiguous assignment is justified — this file is a duplicate wrapper, not a unique exam item."
+    }
+  ]
+}

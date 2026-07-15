@@ -1,0 +1,1622 @@
+{
+ "units": 64,
+ "itemsFixed": 246,
+ "noChange": 1,
+ "secondPasses": 4,
+ "details": [
+  {
+   "unit": "01-preliminaries--02-ndarray--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+     "kind": "unclear_wording",
+     "action": "Rewrote item 4 blank to read '_________(shape) \u2014 write the function name only (e.g., foo not foo(2, 3))' so it is unambiguous that only the function name is required, matching the structure of items 1-3; updated the answ"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_14_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block labelling this as bonus/project work requiring MLOps and edge-deployment-pipeline knowledge beyond the ndarray chapter; updated Estimated Time from 12 minutes to 25"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_15_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block labelling this as bonus/project work requiring transformer internals and CUDA/Triton kernel knowledge beyond the ndarray chapter; updated Estimated Time from 18 min"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--02-ndarray--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_06_application.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote question stem part 2 to explicitly ask why a direct subtraction raises a RuntimeError and what reshape is required; corrected the answer key part 2 to show that PyTorch right-aligns (3,) as (1,1,3), making it inc"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_08_application.md",
+     "kind": "missing_context",
+     "action": "Added a scope note immediately after the metadata block stating that parts 3 and 4 (JAX and TensorFlow) go beyond the ndarray chapter scope and are intended as optional bonus items; marked parts 3 and 4 in the question s"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_09_application.md",
+     "kind": "ambiguous_question",
+     "action": "Replaced the misleading part 4 wording ('Identify which operations will work') with a prompt that asks students to trace the step-by-step broadcasting procedure for all three operations and state the resulting output sha"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--03-pandas--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/free/question_08_hard.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block labeling this as bonus/project work drawing on material beyond this chapter (data engineering, distributed computing, MLOps, system architecture), and updated Estim"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/free/question_10_coding.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote Part B's prompt to explicitly state 'Assuming all three fixes from Part A are applied' so the shape prediction (5x5 from dummy_na=True) is unambiguously tied to the fully corrected code, eliminating the dependenc"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--03-pandas--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/pro/question_08_medium_application.md",
+     "kind": "debatable_key",
+     "action": "Tightened the Dataset C stem by explicitly stating that corrupted entries carry 'no recoverable information about the true department' and should be treated as randomly missing (not as meaningful missingness). Expanded t"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/pro/question_11_hard_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope areas (real-time sensor fusion, Kalman filtering, autonomous-vehicle safety engineering, multimodal deep-learning architectures, edge comput"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/pro/question_12_hard_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope areas (MLOps tooling such as Feast, dbt, model registries, and distributed computing frameworks) and marking the question as bonus/project w"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/pro/question_13_coding_medium.md",
+     "kind": "unclear_wording",
+     "action": "Reordered the error labels in the answer key to match top-to-bottom code order: Error 1 is now the wrong target index (iloc[:, 3], line 31), Error 2 is the fillna/get_dummies order-of-operations issue (lines 34-35), and "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/pro/question_14_coding_hard.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope areas (production class design, multi-framework dispatch, type hints, logging, preprocessing statistics, and reverse one-hot encoding), mark"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--04-linear-algebra--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/free/question_04_application_medium.md",
+     "kind": "debatable_key",
+     "action": "Recomputed 32 \u00d7 784 \u00d7 256 = 6,422,528 from scratch (confirmed: 32 \u00d7 784 = 25,088; 25,088 \u00d7 256 = 6,422,528); corrected the answer key from the erroneous 6,291,456 to 6,422,528 in both the answer header and the inline O(\u00b7"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/free/question_05_application_medium.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote sub-task 1 to explicitly request the overall mean temperature per city by collapsing both the days axis and the hours axis (yielding shape (5,)); updated the answer section header and interpretation sentence to m"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/free/question_11_coding_hard.md",
+     "kind": "missing_context",
+     "action": "Added an explicit NOTE block to the multi_head_attention docstring in the question stem stating that W_Q/W_K/W_V/W_O projection matrices are deliberately omitted and explaining what students should assume; added a matchi"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--04-linear-algebra--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/pro/question_13_architecture_design.md",
+     "kind": "ambiguous_question",
+     "action": "Clarified 'Exactly 3 hidden layers' in the Requirements block by adding an explicit parenthetical stating that W1-W3 connect to hidden layers and W4 is the output-layer weight matrix, not a hidden layer; also added the s"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/pro/question_14_transformation_analysis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block marking this as advanced bonus/project work spanning geometric linear algebra, eigenvalue theory, gradient-flow analysis, and regularization theory beyond the chapt"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/pro/question_15_numerical_stability.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block marking this as advanced bonus/project work covering SVD-level conditioning and matrix factorization design beyond the chapter, explicitly calling out sub-parts (d)"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--05-calculus--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_07_application.md",
+     "kind": "debatable_key",
+     "action": "Recomputed Part B from scratch using sigma(1.4) = 1/(1+e^{-1.4}) \u2248 0.80219, giving (a-y) = 0.00219, sigma*(1-sigma) \u2248 0.15870, and a final gradient of 0.000695; corrected the key answer from 0.000636 to 0.000695 and upda"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_08_application.md",
+     "kind": "unclear_wording",
+     "action": "Rewrote Part A's stem to explicitly define s = sum of entries of Ax and ask for the gradient of that scalar, naming the d2l.ai scalar-sum convention; updated the answer key and explanation accordingly so the result A^T 1"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_09_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block flagging this as advanced bonus/project work drawing on backpropagation and computational graph concepts beyond the chapter, and updated the Estimated Time from 20 "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_10_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block flagging this as advanced bonus/project work drawing on computational complexity theory, numerical analysis, and production ML systems beyond the chapter, and updat"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--05-calculus--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_10.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote the scenario opening to explicitly state that the mini-batch contains exactly one sample (n=1), so the 1/n factor equals 1 and the average loss reduces to the per-sample loss; also updated the wording of sub-part"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_14.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope concepts (focal loss, adaptive clipping schedules, cosine annealing with warm restarts) and clarifying that Parts A, C, and E are in-chapter"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--06-autograd--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_03_foundational.md",
+     "kind": "ambiguous_question",
+     "action": "Replaced the single compound true/false sentence with two independently evaluated statements (Statement 1 and Statement 2), each requiring its own True/False answer plus a one-sentence justification; updated the answer k"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_08_application.md",
+     "kind": "unclear_wording",
+     "action": "Rewrote Part C to explicitly require both PyTorch code and a symbolic (algebraic) derivation of dc/da as a closed-form ratio; updated the answer key to show the symbolic derivation (c = 2^(k+1)*a, so dc/da = c/a) alongsi"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_09_application.md",
+     "kind": "unclear_wording",
+     "action": "Amended the JAX stub comments in Part A to state explicitly that JAX's grad requires a scalar-valued function, instructing students to reduce x*x to a scalar before applying grad; this removes the ambiguity between reque"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_11_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope areas (compiler optimization, systems memory management, API design) and marking the question as bonus/project work; updated Estimated Time "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_12_synthesis.md",
+     "kind": "ambiguous_question",
+     "action": "Marked Part D as '(optional bonus)' in the question stem, added a note clarifying that it is a research-opinion prompt reaching beyond the chapter's technical content and will not appear on timed exams, while keeping the"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_13_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope areas (framework design history, forward-mode vs. reverse-mode theory, checkpointing, mini autograd engine) and marking the question as bonu"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_15_coding_advanced.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the four advanced areas covered (gradient checkpointing, quantization-aware training, Gumbel-Softmax, second-order HVP) and marking the question as bonus/pro"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--06-autograd--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_10_synthesis_autograd_tradeoffs.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying forward-mode AD, gradient checkpointing internals, and compiler-based graph optimization as beyond-chapter topics, and updated Estimated Time from 20 to"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_11_synthesis_framework_integration.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying JAX/TensorFlow autograd internals and DLPack cross-framework protocols as beyond-chapter topics, and updated Estimated Time from 25 to 45 minutes to ref"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_12_coding_practical_implementation.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note after the metadata block marking Part C (gradient checkpointing and mixed precision) as beyond-chapter optional bonus work, updated the Estimated Time line to clarify 30 minutes applies to Parts A and "
+    }
+   ],
+   "secondPass": 1
+  },
+  {
+   "unit": "01-preliminaries--07-probability--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_06_application.md",
+     "kind": "debatable_key",
+     "action": "Recomputed E[E] from scratch: (-0.2) + (-0.2) + 0 + 0.2 + 0.16 + 0.06 = 0.02, confirming the student was correct and the official key's 0.06 was an arithmetic error. Corrected the key (E[E]=0.02, Var[E]=1.2996, sigma_E=1"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_09_application.md",
+     "kind": "debatable_key",
+     "action": "Recomputed Part 3: the algebra yields n >= 0.1275/0.0001 = 1,275 exactly, making the key's 2,500 an unexplained and unjustified conservative doubling. Changed the answer header from 'approximately 2,500' to 'at least 1,2"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_09_application.md",
+     "kind": "unclear_wording",
+     "action": "Rewrote the question stem so that 0.85 is described as a 'planning estimate from a preliminary study' rather than the 'known true accuracy', removing the contradiction of estimating something you already know; Parts 1-3 "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_12_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block warning that this four-part essay draws on Bayesian inference, frequentist statistics, machine learning methodology, and clinical AI beyond a single probability cha"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_14_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the graduate-seminar topics required (Bayesian deep learning, PAC-Bayes, information bottleneck, neural tangent kernels, scaling laws, foundation models"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--07-probability--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/pro/question_11_application.md",
+     "kind": "debatable_key",
+     "action": "Replaced the joint probability table (which summed to 1.31) with a corrected table that sums exactly to 1.00 (verified: row totals 0.23+0.11+0.04+0.19+0.13+0.06+0.13+0.08+0.03=1.00), then recomputed all answer key values"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/pro/question_12_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block flagging that this question requires MC Dropout, Bayesian neural networks, multi-sensor fusion, and AI safety engineering \u2014 areas beyond the d2l probability chapter"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/pro/question_13_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block flagging that this question requires Markowitz portfolio theory, quadratic programming, and CVaR/VaR tail-risk measures \u2014 areas beyond the d2l probability chapter \u2014"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/pro/question_14_synthesis.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote Part C stem to explicitly acknowledge that the pairwise correlation alone is insufficient for an exact recalculation, then supplied the specific approximate values to use (joint sensitivity 0.80, joint FP rate 0."
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/pro/question_16_coding.md",
+     "kind": "debatable_key",
+     "action": "Removed BUG1 (> 0.5 on 0/1 floats is not a bug \u2014 equivalent to == 1.0 for Bernoulli outputs) and BUG9 (ylim(0,1) is correct for probability plots), renumbered the remaining 7 genuine bugs consistently in both the questio"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--08-lookup-api--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_08_application.md",
+     "kind": "missing_context",
+     "action": "Replaced the bare list of `dir()` calls in the question stem with a self-contained reference block of representative excerpts (selected real names per framework) so students can answer without a live Python environment; "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_09_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block calling out that parts 3-4 (industry perspective and curriculum integration) go beyond this chapter's objectives and are intended as bonus/project work rather than "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_10_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block indicating that part 3 (hybrid automation-plus-human architecture) exceeds the chapter's API-lookup scope and is intended as a bonus/project exercise, while parts 1"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--08-lookup-api--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_03_foundational.md",
+     "kind": "unclear_wording",
+     "action": "Replaced the underscore-based blank placeholders (which are valid Python chars) with `[?]` notation and added an explicit instruction stating each `[?]` represents exactly one question-mark character, eliminating the amb"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_08_application.md",
+     "kind": "ambiguous_question",
+     "action": "Added an explicit sentence to the task instruction clarifying that all six options (including external resources) are available for every goal, so students are not expected to restrict themselves to built-in Python tools"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_10_application.md",
+     "kind": "missing_context",
+     "action": "Added a note to the question stem specifying that students should assume JAX 64-bit mode is disabled (`jax.config.x64` is `False`), so JAX defaults to float32; updated the sample answer table and key-differences section "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_12_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Inserted a scope note immediately after the metadata block labeling this as bonus/project work drawing on team management and multi-framework production topics beyond the chapter, and updated Estimated Time from 25-30 mi"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_13_synthesis.md",
+     "kind": "ambiguous_question",
+     "action": "Clarified sub-task 2 to explicitly allow students to draw on general knowledge of PyTorch, TensorFlow, and JAX beyond the chapter text, while anchoring the analysis in the dir()/help() workflow the chapter does cover \u2014 r"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_14_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Inserted a scope note immediately after the metadata block labeling this as bonus/project work drawing on quantum computing and interdisciplinary team design topics far beyond the chapter, and updated Estimated Time from"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "02-linreg--01-linear-regression--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+     "kind": "debatable_key",
+     "action": "Tightened the question stem to specify a concrete GPU training scenario (modern GPU, full dataset does not fit in GPU memory, wall-clock time per epoch is the primary concern) so only the key ordering C>B>A>D is defensib"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_11_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-chapter areas (multi-task learning, backpropagation, binary classification, Transformers/CNNs/ResNets) and marking the question as bonus/proj"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "02-linreg--01-linear-regression--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_04_squared_error_loss.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote the question stem to anchor it explicitly to the d2l.ai definition and mention the conventional scaling factor, so option B (the unscaled squared difference) is clearly not what the book uses and only C is the co"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_02_linear_model_equation.md",
+     "kind": "unclear_wording",
+     "action": "Added 'using transposed-weight vector notation (as used in d2l.ai)' to the question stem, clarified the shape of each blank (row vector / scalar), and removed the alternative-notation list from the key so exactly one ans"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_17_business_application.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-chapter areas (feature engineering, time-series validation, business metrics, ML deployment) and marking the question as bonus/project work; "
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "02-linreg--01-linear-regression--pro--19",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_19_coefficient_interpretation.md",
+     "kind": "unclear_wording",
+     "action": "Rewrote question items 1, 3, and 4 to explicitly require students to show each conversion step (raw value \u2192 standardized value \u2192 revenue impact), eliminating ambiguity about whether back-conversion from standardized unit"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_21_evaluation_metrics.md",
+     "kind": "unclear_wording",
+     "action": "Expanded the 'Weighted Mean Squared Error (custom weights)' metric bullet to specify that students must provide an explicit weight function w(y) that is a function of the true target value and must justify it from the sc"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_22_neural_network_foundation.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note after the metadata block identifying dropout and batch normalization (Part C item 3) as beyond-chapter material, and marked that sub-part '(Optional bonus)' in the question stem; Estimated Time unchang"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_23_optimization_tradeoffs.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note after the metadata block identifying formal O-notation convergence rate analysis, Robbins-Monro conditions, and condition-number-dependent rates (Part A items 2-3) as beyond-chapter material, and updat"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_24_ml_system_design.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note after the metadata block identifying Kafka, Kubernetes, Redis feature stores, MLflow, blue-green deployment, and SQL partitioning as production MLOps topics beyond the chapter, and updated Estimated Ti"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_25_theoretical_analysis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note after the metadata block identifying formal statistical tests (Durbin-Watson, Breusch-Pagan) and Gauss-Markov BLUE/MLE optimality as beyond-chapter material while noting residual plots and VIF remain i"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_26_mathematical_foundations.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note after the metadata block identifying Bayesian prior derivations (Part B items 3-4), sampling distributions and confidence intervals (all of Part D), and condition number error-amplification analysis (P"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_28_debugging_code.md",
+     "kind": "ambiguous_question",
+     "action": "Removed all '# Bug N:' and equivalent inline labels from the buggy code block so students must independently locate the nine bugs, restoring the debugging exercise's intent; the correct answer and explanations are unchan"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_29_advanced_optimization.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note after the metadata block identifying full production ML framework implementation (gradient clipping, LR schedulers, k-fold CV with per-fold reinitialization, grid-search tuning, comprehensive monitorin"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "02-linreg--05-linear-regression-concise--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_02_foundational.md",
+     "kind": "unclear_wording",
+     "action": "Replaced the awkward three-slot fill-in-the-blank with three numbered sub-questions that each ask for a specific, unambiguous answer (full name, PyTorch class, TensorFlow class); updated the Correct Answer section to mat"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_05_application.md",
+     "kind": "ambiguous_question",
+     "action": "Updated the question stem to explicitly name the d2l concise implementation and `nn.LazyLinear`, and rephrased sub-part 3 to ask specifically about PyTorch lazy initialization vs standard `nn.Linear`, eliminating the amb"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_09_application.md",
+     "kind": "ambiguous_question",
+     "action": "Added an explicit constraint to sub-part 1 requiring the student to follow the d2l concise implementation style using `nn.LazyLinear` rather than `nn.Linear` with explicit input dimensions, making the expected answer una"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_11_synthesis_analysis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (MXNet internals, JAX functional model, TF1 graph execution, MXNet deprecation) and noting that students may focus on two framewo"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_12_synthesis_analysis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying Part 2 (Hessian spectral analysis and eigenvalue-based convergence derivation) as drawing on material beyond this chapter and marking it as an optional "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_13_synthesis_analysis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block calling out the broad essay scope, MXNet deprecation, and suitability as take-home work rather than a timed exam; updated Estimated Time from 20-25 minutes to 45-60"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_15_coding.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (multi-task learning, Lasso, LR scheduling, Lightning hooks, custom DataModule) and advising that a timed exam should limit to on"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "02-linreg--05-linear-regression-concise--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/pro/question_06_application.md",
+     "kind": "unclear_wording",
+     "action": "Rewrote Part B question stem to remove subjective open-ended ranking: it now specifies exactly two concrete, objective criteria (built-in distributed training API maturity and production deployment tooling availability) "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/pro/question_08_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the Estimated Time block identifying the out-of-scope areas (production system design, robust preprocessing pipelines, edge-deployment engineering, software architecture patterns) and"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/pro/question_09_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the Estimated Time block identifying the out-of-scope areas (conference-paper review methodology, automatic differentiation theory, numerical stability analysis, software engineering "
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "02-linreg--06-generalization--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_07_application - 2.md",
+     "kind": "unclear_wording",
+     "action": "Expanded the question stem to define 'overfitting risk' explicitly: excess model capacity relative to data causing training error to be lower than test error. Added a clarifying sentence stating that underfitting scenari"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_08_synthesis.md",
+     "kind": "debatable_key",
+     "action": "Rewrote the Final Recommendation section to accept both Approach 1 and Approach 3 as valid primary choices, explaining that the correct answer depends on which constraint the student weights most (interpretability/risk m"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_09_synthesis.md",
+     "kind": "unclear_wording",
+     "action": "Replaced the vague 'general principle that sample complexity scales with model complexity' in Part 3 with the explicit O(p/n) variance approximation and required students to show the calculation; updated the answer key t"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "02-linreg--06-generalization--free--19",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_12_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (domain adaptation, transfer learning, safety-critical deployment, project management) and designating the question as bonus/proj"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "02-linreg--06-generalization--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_05_application.md",
+     "kind": "debatable_key",
+     "action": "Tightened the question stem from 'which statement is most accurate?' to 'which statement best characterizes the fitting behaviour across all four models (accounting for both underfitting and overfitting where present)?' "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_08_application_kfold_cv.md",
+     "kind": "missing_context",
+     "action": "Added a horizontal rule separator before the sub-questions and expanded each sub-question prompt to explicitly name what information is required (fold sizes, what is computed per step, and what to do with the reserved te"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_08_application.md",
+     "kind": "debatable_key",
+     "action": "Added an explicit scenario constraint ('training budget is fixed; you can train for as many epochs as needed') and a disambiguation note in the stem explaining that early stopping only halts training while weight decay a"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_09_application_dataset_size_impact.md",
+     "kind": "missing_context",
+     "action": "Added a horizontal rule separator before the sub-questions, a heading 'Answer all three parts below (both scenarios must be addressed in parts 1 and 2)', and expanded each sub-question to explicitly name the analytical d"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "02-linreg--06-generalization--pro--19",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_12_synthesis_complexity_tradeoffs.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope areas (transfer learning, knowledge distillation, real-time inference constraints, regulatory ML requirements) and marking the question as b"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_13_synthesis_regularization_evaluation.md",
+     "kind": "debatable_key",
+     "action": "Tightened Part 2 of the question stem to explicitly require ranking by theoretical effectiveness at resolving the root cause of overfitting (not implementation speed or short-term practicality), and added a grader note i"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_14_synthesis_theory_vs_practice.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope areas (domain adaptation, federated learning, meta-learning, causal inference, online learning, and production ML deployment) and marking th"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "02-linreg--07-weight-decay--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_02_foundational.md",
+     "kind": "unclear_wording",
+     "action": "Renamed the title and learning objective to 'Squared L2 Norm Understanding', changed the stem to explicitly say 'The squared L2 norm' with a parenthetical note clarifying that \u2016w\u2016\u00b2 is the square of the L2 norm (not the n"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_08_application.md",
+     "kind": "missing_context",
+     "action": "Replaced the soft 'Answer the following questions:' lead-in with a bold 'Answer all three parts below:' header and appended a parenthetical reminder that all three parts (A, B, C) are required, making the multi-part stru"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_09_application.md",
+     "kind": "missing_context",
+     "action": "Replaced the soft 'Answer the following questions:' lead-in with a bold 'Answer all three parts below:' header and appended a parenthetical reminder that all three parts (A, B, C) are required, making the multi-part stru"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_10_application.md",
+     "kind": "missing_context",
+     "action": "Replaced the soft 'Answer the following:' lead-in with a bold 'Answer all three parts below:' header and appended a parenthetical reminder that all three parts (A, B, C) are required, making the multi-part structure impo"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_17_synthesis.md",
+     "kind": "ambiguous_question",
+     "action": "Renamed '## Sample Complete Answer' to '## Reference Answer (Instructor Use Only)' with an italicized preamble stating it is for grading only, and changed the task instruction to explicitly tell students to write their o"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_17_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block listing the out-of-scope areas (novel neural architectures, regularization theory for dynamic systems, Bayesian priors, NAS, continual learning, computational compl"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "02-linreg--07-weight-decay--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/pro/question_10_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope areas (domain adaptation, multi-regularization curricula, Bayesian deep learning, medical AI design) and marking the question as take-home/p"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/pro/question_11_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope areas (NTK theory, lottery ticket hypothesis, PAC-Bayes analysis, information-theoretic regularization) and marking the question as take-hom"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/pro/question_12_synthesis.md",
+     "kind": "ambiguous_question",
+     "action": "Added an 'Important framing' bullet to Company A's scenario explicitly stating that the loss function, decision threshold, and class sampling are already correct, and that the false positive rate should be analysed as a "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/pro/question_14_coding.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the question as homework/project scale (adaptive optimizer wrapper + monitor + full training loop), directing exam use toward understanding the two core"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "03-linclass--01-softmax-regression--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_03_foundational.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote the question stem so the three blanks test distinct concepts: blank 1 remains 'difference/dissimilarity', blank 2 remains '\u0177\u1d62 (predicted probability)', and blank 3 was changed from the redundant 'predicted probab"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_09_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block stating this question requires formal convex-optimization theory and Hessian analysis beyond d2l Chapter 4.1 coverage and is intended as bonus/project work rather t"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "03-linclass--01-softmax-regression--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/pro/question_02_one_hot_encoding.md",
+     "kind": "ambiguous_question",
+     "action": "Added an explicit ordering constraint to the question stem ('Assign positions in the order the categories are listed above: position 0 \u2192 cat, position 1 \u2192 dog, position 2 \u2192 rabbit, position 3 \u2192 bird') and updated the exp"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/pro/question_06_softmax_calculations.md",
+     "kind": "ambiguous_question",
+     "action": "Added an explicit indexing convention sentence ('Classes are numbered 1, 2, 3 from left to right, matching positions in the logit vector') and rewrote Part C to replace the ambiguous phrase 'class 2 (middle class)' with "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/pro/question_13_information_theory_integration.md",
+     "kind": "missing_context",
+     "action": "Added a scope note immediately after the metadata block stating that Parts C and D require PAC learning, Kolmogorov complexity, minimum description length, and information bottleneck theory not covered in the chapter, ma"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/pro/question_14_computational_scaling.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (production systems engineering, distributed training, cost modeling, 1M QPS serving) and marking the question as intended for bo"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "03-linclass--05-softmax-regression-concise--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/free/question_03.md",
+     "kind": "missing_context",
+     "action": "Prepended the verbatim textbook quote that establishes the [-90, 90] bound, explained why it is a round-number approximation (exact float32 overflow threshold is ~87.3), and added a parenthetical note directing students "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/free/question_12.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote Part D to require exactly two distinct benefits beyond numerical stability, each with a one-to-two sentence explanation tied to the autonomous-vehicle context, removing the open-ended scope that allowed any numbe"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/free/question_13.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-chapter areas (multilingual NLP, enterprise system design, transfer learning, regulatory compliance) and marking the question as bonus/projec"
+    }
+   ],
+   "secondPass": 1
+  },
+  {
+   "unit": "03-linclass--05-softmax-regression-concise--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/pro/question_03_foundational.md",
+     "kind": "ambiguous_question",
+     "action": "Removed the standalone 'Correct Answers' section that appeared between the question blanks and the explanation, eliminating the self-spoiling effect. The answers are now placed at the top of the 'Detailed Explanation' se"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/pro/question_06_application.md",
+     "kind": "debatable_key",
+     "action": "Added an explicit constraint to the question stem ('The deployment pipeline does not include a quantization step, so INT8 is not an option') ruling out the most common real-world alternative, removed choice E (INT8) and "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/pro/question_12_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (hardware architecture, production deployment systems, future hardware trends) and labelling the item as bonus/project work; upda"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/pro/question_13_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (software engineering, API design principles, framework internals) and labelling the item as bonus/project work; updated Estimate"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/pro/question_14_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (industry ML systems, two-tower architectures, sampled softmax, production deployment) and labelling the item as bonus/project wo"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/pro/question_16_coding.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block flagging Part C (hierarchical/sampled softmax for 50k classes) as beyond the chapter; marked Part C as '(optional bonus)' in the question stem itself; updated Estim"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "03-linclass--06-generalization-classification--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_08_application.md",
+     "kind": "ambiguous_question",
+     "action": "Replaced 'any feature' in the stem with an explicit 2D constraint specifying that the stump thresholds either x\u2081 or x\u2082 producing two axis-aligned half-planes; rewrote the answer-key explanation for VC=2 to explicitly han"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_14_coding.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block flagging that full PyTorch CNN implementation goes beyond this chapter's material and designating the question as bonus/project work; updated Estimated Time from 25"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_11_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (MLOps system design, sequential hypothesis testing, production deployment pipelines, concept-drift monitoring) and designating t"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "03-linclass--06-generalization-classification--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/pro/question_09_application.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote Part C to explicitly state that 4 *different* models are each evaluated on their own separate 2,500-example test set and that the averaged result is claimed to improve precision for any one of those models, elimi"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "03-linclass--07-environment-and-distribution-shift--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_12_medium.md",
+     "kind": "ambiguous_question",
+     "action": "Added an explicit blockquote convention note (C[i,j] = P(\u0177=i|y=j), rows=predicted, cols=true, columns sum to 1, identity C\u00b7p(y)=\u03bc(\u0177)) directly in the question stem, annotated the code block to confirm columns sum to 1, a"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_18_medium.md",
+     "kind": "ambiguous_question",
+     "action": "Added parenthetical domain-context anchors to scenarios 2 and 4: scenario 2 specifies the biological mechanism (pathogen/deficiency produces visual symptoms, so Y\u2192X), and scenario 4 specifies the psychological mechanism "
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "03-linclass--07-environment-and-distribution-shift--free--19",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_21_hard.md",
+     "kind": "missing_context",
+     "action": "Added a scope note after the metadata block (MAML, few-shot learning, Bayesian deep learning, continual learning are beyond chapter 3.7; intended as bonus/project work) and inserted a Background paragraph in the question"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_22_hard.md",
+     "kind": "missing_context",
+     "action": "Added a scope note after the metadata block (causal graphical models, do-calculus, instrumental variables, structural causal models, Pearl's causal hierarchy are beyond chapter 3.7; intended as bonus/project work) and in"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_23_hard.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope methods (CUSUM, HMM change-point detection, PELT from ruptures, Chow test, hierarchical temporal neural architectures) and marking the quest"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "03-linclass--07-environment-and-distribution-shift--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_05.md",
+     "kind": "ambiguous_question",
+     "action": "Expanded the question stem to explicitly define both concept shift (P(y|x) changes) and covariate shift (P(x) changes, P(y|x) stable), and clarified the instruction to 'select the single best answer from the options belo"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_10.md",
+     "kind": "debatable_key",
+     "action": "Corrected the key answer from [0.25, 0.39, 0.36] to [0.375, 0.25, 0.375] and fixed the governing equation from C p(y)=mu to C^T p(y)=mu; because C[i,j]=P(y_hat=j|y=i) is row-stochastic, the marginal prediction frequency "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_20.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block ('Advanced synthesis question drawing on material beyond this chapter... Intended as bonus/project work rather than a timed exam item') and updated Estimated Time f"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--01-mlp--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_02_foundational.md",
+     "kind": "ambiguous_question",
+     "action": "Removed 'linear' from the word bank (options now: {useless, affine, nonlinear, beneficial, exponential}) and added an inline note in the question stem explaining that an affine transformation is a linear map plus a bias "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_12_application.md",
+     "kind": "ambiguous_question",
+     "action": "Expanded the ReLU assumption from 'assume 50% neurons are active' to explicitly state that active neurons pass a gradient of exactly 1 and inactive neurons pass 0, so the expected per-layer scaling factor is 0.5, locking"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_17_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block labelling this as advanced synthesis work drawing on material beyond the chapter (history of ML, kernel methods, decision trees) and marking it as bonus/project wor"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--01-mlp--free--19",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_19_coding.md",
+     "kind": "unclear_wording",
+     "action": "Rewrote Task 3 from 'Fix any bugs in the test code' (misleading, since the test code has no bugs) to 'Review and improve the test code \u2014 the test code is syntactically correct, but it lacks assertions and error-handling "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_21_coding.md",
+     "kind": "missing_context",
+     "action": "Added a 'Benchmark environment' block before the task requirements specifying CPU-only hardware, the exact input tensor (1000x128), the exact architecture under test, the timing protocol (time.perf_counter, 20 runs + 5 w"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--01-mlp--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_03_foundational.md",
+     "kind": "ambiguous_question",
+     "action": "Tightened the question stem to specify 'holding all other features fixed' and 'never reverse direction', making the per-feature scope of the monotonicity claim explicit; updated the explanation's opening sentence to matc"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_14_application.md",
+     "kind": "ambiguous_question",
+     "action": "Reframed the budget as a ceiling that both options must stay at or below (rather than a target both must approximate), added an explicit note in the stem that the two options use the budget very differently, updated sub-"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--01-mlp--pro--19",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_21_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block labeling this an unsuitable timed-exam item (500-700 word essay) and recommending it as take-home or bonus/project work; updated Estimated Time from 15 to 30 minute"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_23_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block explaining that the open-ended research design format and required mathematical depth-scaling formulas draw on material beyond chapter 4.1 (statistical learning the"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_24_synthesis.md",
+     "kind": "missing_context",
+     "action": "Added a scope note after the metadata block identifying the out-of-chapter sub-questions; inserted a 'Background information' block in the question stem providing concise descriptions of Transformers, MLP-Mixer, ResMLP, "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_26_coding.md",
+     "kind": "ambiguous_question",
+     "action": "Replaced the vague 'Show statistical significance in comparisons' requirement with a concrete specification: run at least 5 independent random seeds per activation config and report mean \u00b1 std of final validation accurac"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--02-mlp-implementation--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/free/question_02_foundational.md",
+     "kind": "debatable_key",
+     "action": "Changed the correct answer from `max` to `maximum` (the dedicated PyTorch element-wise max API), updated the explanation to use `torch.maximum(X, a)` throughout, and added a note clarifying that `torch.max(tensor, tensor"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/free/question_04_application.md",
+     "kind": "ambiguous_question",
+     "action": "Replaced the self-contradictory Part B stem ('suggest an alternative more efficient than 512', when 512 is already 2^9) with a concrete hypothetical: the student is told the original design used 400 hidden units and must"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/free/question_08_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block stating this question draws on convolutional networks, mobile/edge deployment, residual networks, and attention mechanisms not yet introduced in this chapter, and m"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/free/question_09_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying that Part C (NP-hardness, NAS, combinatorial complexity theory) draws on material beyond this chapter, marking Part C as bonus/project work while noting"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--02-mlp-implementation--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/pro/question_07_application.md",
+     "kind": "missing_context",
+     "action": "Replaced the four-framework question (PyTorch, TensorFlow, JAX/Flax, MXNet) with a two-framework question limited to PyTorch and TensorFlow/Keras, which are the only frameworks demonstrated in the MLP implementation chap"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/pro/question_08_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (CNNs and feature extractors, quantization/pruning for mobile, knowledge distillation, multi-task learning, and production ML sys"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/pro/question_09_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (GPU hardware specifics such as RTX 3080 VRAM budgets, model quantization, TorchScript/TensorRT compilation, mixed-precision trai"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/pro/question_10_coding.md",
+     "kind": "ambiguous_question",
+     "action": "Removed the inline '# Bug 1:', '# Bug 2:', '# Bug 3:' comment labels from the buggy code so students must independently locate all four bugs without hints; rewrote the Bug 4 answer-key entry to clearly enumerate both sub"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--03-backprop--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/free/question_08_hard.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-chapter areas (residual architectures, gradient checkpointing, shared-weight models) and marking the question as bonus/project work; updated "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/free/question_09_hard.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block calling out the out-of-chapter areas (production ML engineering trade-offs, future AD research, hardware-constrained deployment) and explicitly flagging Part C and "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/free/question_10_coding.md",
+     "kind": "missing_context",
+     "action": "Removed the complete 'Expected Solution' section (Parts A-D with full working code) and the 'Detailed Explanation' hints block from the student-facing file; replaced them with a short instructor note pointing to a newly "
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--03-backprop--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/application_q02.md",
+     "kind": "missing_context",
+     "action": "Added W_output = [0.7, 0.3] (2\u00d71) and b_output = 0.0 to the Given Information block, then replaced the symbolic Step 3 and Step 4 answer with fully numeric computations: \u03b4_hidden = [-0.0336, -0.0144] and the 2\u00d73 W_hidden"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/application_q04.md",
+     "kind": "unclear_wording",
+     "action": "Added 'single image (batch size = 1)' to the Task sentence so the calculation constraint matches the key's implicit assumption, removing any ambiguity about per-batch scaling."
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/application_q07.md",
+     "kind": "too_demanding",
+     "action": "Added a Scope note immediately after the metadata block warning that \u03b2\u2082^100 \u2248 0.905 (not near 0) so the v\u0302 bias correction is substantial and easily missed, and updated Estimated Time from 4 minutes to 8 minutes; the not"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/coding_q02.md",
+     "kind": "ambiguous_question",
+     "action": "Added a Convention callout box in the question stem and an inline comment in the test harness code specifying that the loss uses sum reduction (not mean), so dW and db must not be divided by batch_size, making exactly on"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/coding_q03.md",
+     "kind": "too_demanding",
+     "action": "Added a Scope note immediately after the metadata block flagging the question as requiring PyTorch-specific GPU APIs and production systems knowledge beyond the backpropagation chapter, updated Estimated Time from 15-20 "
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--03-backprop--pro--19",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/synthesis_q03.md",
+     "kind": "missing_context",
+     "action": "Added a blockquote scope note immediately after the metadata block stating that the question goes beyond the backprop chapter (optimization theory, signal processing, resource-constrained ML), that it is intended as bonu"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/synthesis_q04.md",
+     "kind": "missing_context",
+     "action": "Added a blockquote scope note immediately after the metadata block that (a) names the out-of-scope concepts (AllReduce, parameter servers, gradient compression), (b) narrows the expected focus to the gradient-communicati"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/synthesis_q05.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope areas (multi-modal learning, EWC / continual learning, multi-objective optimization, embedded deployment, medical AI regulation), designatin"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--04-numerical-stability-and-init--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_06_application.md",
+     "kind": "too_demanding",
+     "action": "Updated Estimated Time from 7 to 12 minutes and added a scope note immediately after the metadata block clarifying that all sub-parts are grounded in chapter material (Xavier/Glorot and He initialization) and suggesting "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_07_application.md",
+     "kind": "missing_context",
+     "action": "Added a 'Context for students' block immediately after the metadata that (1) explains BN mechanics at the level needed to answer the question, (2) instructs students to treat each layer as an ordinary weight layer so no "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_08_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Updated Estimated Time from 15 to 30 minutes and added a scope note immediately after the metadata block flagging this as bonus/project work covering out-of-chapter material (adaptive input layers, Layer Norm, Swish/GELU"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_09_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Updated Estimated Time from 20 to 40 minutes and added a scope note immediately after the metadata block flagging this as bonus/project work covering graduate-level topics beyond the chapter (peer review methodology, tra"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--04-numerical-stability-and-init--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/pro/question_07_matrix_gradient_propagation.md",
+     "kind": "unclear_wording",
+     "action": "Replaced the vague 'Jacobians of each layer' phrasing with an explicit clarification that each matrix is the pre-computed effective Jacobian combining the weight matrix and the diagonal activation-derivative matrix at a "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/pro/question_09_critical_analysis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the question as bonus/project or take-home work that draws on material beyond this chapter (normalization techniques, residual architectures, attention,"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/pro/question_10_coding_exercise.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block marking the question as bonus/lab work spanning PyTorch skills beyond a single chapter, explicitly labelled Part C as '(optional bonus)', and updated Estimated Time"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--05-generalization-deep--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/free/question_06_medium.md",
+     "kind": "debatable_key",
+     "action": "Tightened sub-question 4 to explicitly ask where classical overfitting *occurs* and where regularization reduces error, naming L1/L2/dropout/VC-dimension tools and directing students to identify the specific range given "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/free/question_10_hard.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block flagging that the question draws on material beyond this chapter (safety-critical engineering, regulatory frameworks, formal verification, uncertainty quantificatio"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--05-generalization-deep--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/pro/question_05_application.md",
+     "kind": "debatable_key",
+     "action": "Clarified in the question stem that validation is recorded after every single epoch (the table is a readability subset, not the actual monitoring frequency), and added a key note explaining that patience=3-5 is measured "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/pro/question_07_application.md",
+     "kind": "debatable_key",
+     "action": "Tightened Scenario A's description to require a technique that shrinks weights without discarding activations (ruling out dropout), and tightened Scenario C's description to explicitly require learning distributed multi-"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/pro/question_09_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (continual learning, active learning, fairness evaluation, staged deployment, regulatory explainability) and designating the ques"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--06-dropout--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/free/question_09_synthesis.md",
+     "kind": "debatable_key",
+     "action": "Replaced 'Design your own novel dropout variant' with 'Propose your own dropout variant' and added explicit text clarifying that the design need not be unprecedented but must be reasoned through independently; added a gr"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/free/question_10_synthesis.md",
+     "kind": "missing_context",
+     "action": "No change needed - the file already contains all 4 numbered sub-questions in the question text (lines 21-24); the flag appears to have been based on an earlier incomplete version of the file that has since been corrected"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/free/question_12_coding.md",
+     "kind": "unclear_wording",
+     "action": "Rewrote Part A Task 2 from 'Calculate the expected variance' (implying an analytic computation) to 'Write a short code snippet (or describe the steps) to empirically compute the variance', and updated the answer key to e"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--06-dropout--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/pro/question_06_application_architecture_config.md",
+     "kind": "debatable_key",
+     "action": "Tightened the question stem to explicitly state two constraints that must both be satisfied \u2014 regularization at every trainable layer (embedding, LSTM, FC1, FC2) and progressively increasing rates toward the output \u2014 so "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/pro/question_11_synthesis_theoretical_analysis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (Tikhonov/Bishop regularization theory, ensemble learning theory, deep network optimization dynamics) and marking the question as"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/pro/question_12_synthesis_design_decision.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-scope areas (ViT architecture internals, cross-attention mechanisms, learnable/adaptive dropout) and marking the question as bonus/project wo"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/pro/question_14_coding_practical_analysis.md",
+     "kind": "unclear_wording",
+     "action": "Rewrote Part A requirements to specify the exact tensor shape (1000x100), seed, probability values [0.0, 0.1, 0.3, 0.5, 0.7], required statistics (mean, variance, zero fraction), exact plot count (five histograms), and t"
+    }
+   ],
+   "secondPass": 1
+  },
+  {
+   "unit": "04-mlp--07-kaggle-house-price--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/free/question_13_coding.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the difficulty level line flagging this as a take-home/bonus project drawing on material beyond the chapter (stratified/temporal CV, ensemble uncertainty, scipy.stats, matplotlib), up"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "04-mlp--07-kaggle-house-price--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_07_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying the out-of-chapter areas (MLOps, real-time serving, drift detection, SHAP, production reliability) and marking the question as bonus/project work; updat"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_10_coding_medium.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote the question stem to explicitly state there are exactly four bugs and that at least one is a structural/design-level error (wrong sequence of operations), so students are directed to look beyond API-call mistakes"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_12_coding_hard.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote the AsymmetricLoss docstring and TODO hint in the question stub to explicitly state the loss uses squared residuals (L = mean(alpha*r^2 if r>=0 else (1-alpha)*r^2)) and that the complementary weight (1-alpha) app"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_13_coding_hard.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block explaining that completing all six methods requires a runnable environment and is intended as bonus/project work; updated Estimated Time from 25 to 60 minutes."
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_15_application.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note identifying the out-of-chapter areas (domain adaptation, transfer learning, MLOps) and clarifying that sub-questions 3 and 4 are optional bonus; marked those two sub-questions as '(optional bonus)' in "
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "05-builders--00-all--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_04.md",
+     "kind": "missing_context",
+     "action": "Added a blockquote notice before the answer options explicitly stating this is a single-best-answer multiple-choice question with four options A through D, and reformatted each option label (A, B, C, D) as a bold standal"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_09.md",
+     "kind": "ambiguous_question",
+     "action": "Added a 'Scale convention used in this question' paragraph immediately after the question stem that defines scales 1, 3, and 5 as local context window sizes over the value sequence in the token/time dimension (not image "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/custom_layer_questions.md",
+     "kind": "missing_context",
+     "action": "Added a prominent blockquote banner at the very top of the combined sheet warning students that the document contains 10 questions in total and instructing them to scroll through the full document; updated the Question D"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "05-builders--00-all--pro--19",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/init_param_question_10.md",
+     "kind": "ambiguous_question",
+     "action": "Replaced the fully-worked 'Expected Code Solution' block in the question stem with a task description and starter code (stub functions with docstrings and TODO comments), then added a properly separated 'Correct Answer' "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/init_param_questions.md",
+     "kind": "missing_context",
+     "action": "Added a prominent instructor/grader note block at the top of the file stating that this is a complete question bank with embedded answer keys and must not be distributed to students as-is, and that individual question fi"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_05.md",
+     "kind": "debatable_key",
+     "action": "Rewrote Part C in both the question stem and the answer key: the stem now asks students to compare trade-offs and identify when each solution is preferable (with at least two criteria) rather than nominating a single cor"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/lazy_init_questions.md",
+     "kind": "missing_context",
+     "action": "Added a prominent instructor/grader note block at the top of the file stating that this is a complete question bank with embedded answer keys and must not be distributed to students as-is; also applied the same Part C qu"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_question_01.md",
+     "kind": "missing_context",
+     "action": "Reformatted the answer options from bare 'A) ... B) ...' lines to a bulleted list under a clearly labelled 'Answer Options (select one):' header so the choices render unambiguously in all Markdown environments and are ne"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "05-builders--00-all--pro--37",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_question_09.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope areas (peak-memory profiling, gradient checkpointing internals, multi-GPU DDP) and marking constraints 2 and 4 as optional bonus; updated Es"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_question_10.md",
+     "kind": "missing_context",
+     "action": "Inserted a horizontal rule and a bold 'Instructor answer key \u2014 do not distribute to students.' warning block immediately before the Complete Solution section so the starter-code exercise and the reference answer are clea"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_questions.md",
+     "kind": "unclear_wording",
+     "action": "Added an 'Instructor reference only' blockquote at the top of the file explaining that this is a question bank, that standalone per-question files should be used for student delivery, and that if this file is handed out "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_00.md",
+     "kind": "unclear_wording",
+     "action": "Appended 'Select the single best answer from options A-D below.' to the question stem so the multiple-choice format and the presence of labeled options are explicitly required by the question text itself."
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_01.md",
+     "kind": "unclear_wording",
+     "action": "Appended 'Select the single best answer from options A-D below.' to the question stem so the multiple-choice format and the requirement to choose a labeled option are unambiguous."
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_02.md",
+     "kind": "unclear_wording",
+     "action": "Replaced the invalid Python expression `model.parameters()[0].grad` in the question stem with the correct idiom `next(iter(model.parameters())).grad`, added an inline note explaining that `model.parameters()` returns a g"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_08.md",
+     "kind": "ambiguous_question",
+     "action": "Replaced the vague question stem with a concrete specification: defined 'frozen', 'fully-shared', and 'task-specific' parameter categories precisely (in terms of requires_grad and learning rate), defined 'dynamic control"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_09.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block naming the out-of-scope areas (ZeRO/FSDP, ONNX export, TorchScript, dynamic quantization) and marking the billion-parameter strategy section as optional bonus; upda"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_questions.md",
+     "kind": "unclear_wording",
+     "action": "Added an 'Instructor reference only' blockquote at the top of the file explaining that this is a question bank, that standalone per-question files should be used for student delivery, and that if this file is handed out "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/read_write_question_01.md",
+     "kind": "unclear_wording",
+     "action": "Appended 'Select exactly one option from the list below.' to the question stem so the multiple-choice format and the requirement to choose a labeled option are unambiguous (the answer options A-D were already present in "
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "05-builders--00-all--pro--55",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/read_write_question_01.md",
+     "kind": "unclear_wording",
+     "action": "Added 'Select exactly one option from the list below.' to the question stem so students cannot treat it as a free-response item."
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/read_write_question_06.md",
+     "kind": "unclear_wording",
+     "action": "Rewrote the question stem to explicitly state 'Select all options that apply from the list below. Your answer must be a subset of {A, B, C, D, E, F}' and added the concrete API name to option F ('e.g., torch.get_rng_stat"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/read_write_question_08.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying sub-part 4 (PyTorch-to-TensorFlow exchange) as optional bonus material beyond the chapter, and increased Estimated Time from 12 to 25 minutes to reflect"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/read_write_question_09.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block stating this is advanced MLOps/distributed-systems material beyond the introductory d2l read/write chapter and marking it as bonus/project work, and increased Estim"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/read_write_questions.md",
+     "kind": "ambiguous_question",
+     "action": "Added a bold blockquote banner at the top of the file reading 'INSTRUCTOR INDEX \u2014 NOT A GRADEABLE QUESTION' with a sentence explaining that individual gradeable questions live in separate read_write_question_NN.md files;"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_07.md",
+     "kind": "debatable_key",
+     "action": "Added the constraint 'keeping the effective batch size constant' to the question stem, which makes gradient accumulation strictly superior to simply reducing batch size (accumulation preserves effective batch while reduc"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_01.md",
+     "kind": "unclear_wording",
+     "action": "Added 'Select exactly one answer from the options below.' to the question stem to prevent free-response interpretation."
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_02.md",
+     "kind": "unclear_wording",
+     "action": "Added 'Select exactly one answer from the options below.' to the question stem to prevent free-response interpretation."
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_03.md",
+     "kind": "unclear_wording",
+     "action": "Added 'Select exactly one answer from the options below.' to the question stem to prevent free-response interpretation."
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_04.md",
+     "kind": "unclear_wording",
+     "action": "Added 'Select exactly one answer from the options below.' to the question stem to prevent free-response interpretation."
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_06.md",
+     "kind": "unclear_wording",
+     "action": "Added 'assuming the model is too large to fit on a single GPU' to rule out option D as a viable choice, added 'Select exactly one answer from the options below.', and rewrote options B and C to make the synchronous-vs-as"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "05-builders--00-all--pro--73",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_09.md",
+     "kind": "missing_context",
+     "action": "Added 'The model uses the Adam optimizer.' to the question stem so the 8 GB optimizer-state figure in the answer key (2x weights for momentum and variance) is unambiguously justified."
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_10.md",
+     "kind": "debatable_key",
+     "action": "Replaced the single-strategy recommendation with two equally-valid variants (Variant A: Pipeline + Data Parallel via DeepSpeed/FairScale; Variant B: Tensor + Data Parallel via Megatron-LM) and updated the explanation to "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_10.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block flagging this as an advanced bonus/project question beyond a single chapter (distributed systems, interconnect topology, production ML infrastructure), specified in"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_questions.md",
+     "kind": "missing_context",
+     "action": "Added a prominent blockquote banner at the top of the file stating it is a compilation/authoring file and not a standalone exam item, and directing instructors to use the individual per-question files for exam delivery."
+    }
+   ],
+   "secondPass": 1
+  },
+  {
+   "unit": "05-builders--01-model-construction--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/01-model-construction/questions/free/question_06_application.md",
+     "kind": "ambiguous_question",
+     "action": "Added a 'Constraints' block directly above the code template that pins every blank to a single required value (LazyLinear(64), LazyLinear(10), torch.randn(64,64) buffer, mean-abs > 1.0 condition, division-by-mean normali"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/01-model-construction/questions/free/question_07_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block flagging this as a bonus/project item requiring cross-framework knowledge (JAX/Flax, TensorFlow/Keras, MXNet) and unified-abstraction design that exceeds chapter 05"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/01-model-construction/questions/free/question_10_coding_implementation.md",
+     "kind": "ambiguous_question",
+     "action": "Replaced the vague 'Support for different input sizes using LazyLinear' requirement with concrete, accurate specifications: conv layers throughout the residual blocks, a standard nn.Linear(256, num_classes) classifier he"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "05-builders--02-parameters--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/02-parameters/questions/free/question_09_application.md",
+     "kind": "unclear_wording",
+     "action": "Replaced the four vague open-ended task bullets with four precisely scoped sub-tasks, each specifying the exact PyTorch API to use, the expected output format (single expression, pseudocode snippet, or ranked list), and "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/02-parameters/questions/free/question_11_synthesis_analysis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block flagging that the question requires cross-framework knowledge (PyTorch, MXNet, JAX, TensorFlow) beyond this chapter's single-framework focus, and marking it as a ta"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/02-parameters/questions/free/question_12_coding_exercise.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note after the metadata block explaining that hook internals, dynamic parameter registration, and lifecycle management go beyond chapter material, and that Parts A and B are exam-suitable while Part C is bo"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "05-builders--03-init-param--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/03-init-param/questions/free/question_02_foundational.md",
+     "kind": "unclear_wording",
+     "action": "Added an explicit instruction to the question stem telling students they do not need to recall exact distribution parameters \u2014 only whether the strategies differ and why that matters. Rewrote the explanation to describe "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/03-init-param/questions/free/question_03_foundational.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote blank 2 so it now asks students to name the term for the type of initialization (answer: 'constant') rather than fill in 'the same ______ value' (which could be 'constant', '1', or any scalar). Updated the key an"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/03-init-param/questions/free/question_08_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block flagging that Part 4 (batch normalization, residual connections, attention mechanisms) draws on material beyond the init-param chapter and is intended as bonus/proj"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/03-init-param/questions/free/question_09_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying that LSTM, multi-head attention, and CNN design all exceed the init-param chapter scope, marking the whole question as bonus/project work and guiding st"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/03-init-param/questions/free/question_10_coding.md",
+     "kind": "too_demanding",
+     "action": "Reframed Task 4 from 'run both methods and compare results' (requires a live runtime) to 'without running the code, predict the differences' across four specific dimensions (weight std per layer, bias values, gradient no"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "05-builders--04-lazy-init--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/free/question_03_foundational.md",
+     "kind": "unclear_wording",
+     "action": "Restructured the file so that answers no longer appear immediately after the question blanks: the Correct Answers block was removed from between the question and the explanation, the explanation headings were changed fro"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/free/question_04_application.md",
+     "kind": "unclear_wording",
+     "action": "Clarified Part A to specify that either working Python code or clearly annotated pseudocode using correct framework class/function names is acceptable, that import statements and training loops are not required, but the "
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/free/question_06_application.md",
+     "kind": "ambiguous_question",
+     "action": "Replaced the misleading phrase 'without redefining the network architecture' with an explicit statement that the goal is to reuse the same Python class definition across resolutions, and added a clarifying note that each"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/free/question_07_application.md",
+     "kind": "unclear_wording",
+     "action": "Corrected the scenario framing: the question stem now explicitly states that lazy initialization applies only to the FC layers (whose input dimension depends on the tunable LSTM hidden size), not to the embedding or LSTM"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/free/question_08_synthesis.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block identifying this as an advanced synthesis question drawing on material beyond the lazy-init chapter (framework design philosophy, software engineering paradigms, an"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/free/question_09_synthesis.md",
+     "kind": "missing_context",
+     "action": "Added a scope note immediately after the metadata block stating that the question requires distributed-systems knowledge (FSDP, DeepSpeed, model parallelism, fault tolerance) not covered by the d2l.ai lazy-init chapter, "
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "05-builders--05-custom-layer--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_07_medium.md",
+     "kind": "missing_context",
+     "action": "Added a sentence to the question stem clarifying that the TensorFlow snippet is provided inline for comparison and that no prior TensorFlow experience is required, so students are not penalized for missing framework cove"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_08_hard.md",
+     "kind": "ambiguous_question",
+     "action": "Tightened the two ambiguous constraints in the requirements: (1) replaced the vague 'variable number' input requirement with an explicit 'fix max_inputs at construction time; forward accepts a list of 2..max_inputs tenso"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_09_hard.md",
+     "kind": "too_demanding",
+     "action": "Added a scope note immediately after the metadata block marking the question as advanced synthesis drawing on material beyond this chapter (software architecture, deployment, team practices) and labeling it as bonus/proj"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "05-builders--06-read-write--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/06-read-write/questions/free/question_02_foundational_easy.md",
+     "kind": "ambiguous_question",
+     "action": "Tightened the question stem to specify the recommended `state_dict`-based saving approach (e.g., `torch.save(model.state_dict(), ...)`) so that `torch.save(model, ...)` \u2014 which does save the architecture \u2014 is no longer a"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/06-read-write/questions/free/question_03_foundational_easy.md",
+     "kind": "unclear_wording",
+     "action": "Replaced the 5-slot blank template `_________.______(_____, _________)` with a 4-slot template `_______._____(__, _____________)` matching the four actual tokens in the answer (`torch`, `save`, `x`, `'tensor_data'`), and"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/06-read-write/questions/free/question_09_synthesis_hard.md",
+     "kind": "missing_context",
+     "action": "Narrowed the question stem to require analysis grounded in the two PyTorch saving patterns covered in the chapter (`state_dict` vs. whole-model pickle), demoted JAX/MXNet comparisons to optional enrichment, updated the g"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/06-read-write/questions/free/question_10_coding_exercise.md",
+     "kind": "ambiguous_question",
+     "action": "Reframed Bug 2 in the question code with an inline comment clarifying that `torch.save(model, ...)` runs without error but violates best practice (fragile across code/Python-version changes), and added a matching clarify"
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "05-builders--07-use-gpu--free--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/07-use-gpu/questions/free/question_02_foundational.md",
+     "kind": "ambiguous_question",
+     "action": "Rewrote the question stem to restrict the claim to tensor *creation* (where tensor data is initially stored in memory) and added a parenthetical note clarifying that the question does not concern where operations are dis"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/07-use-gpu/questions/free/question_09_synthesis.md",
+     "kind": "unclear_wording",
+     "action": "Replaced the vague 'Architecture diagram (describe in text)' deliverable with a concrete instruction: list each server (1-4), its two GPUs, and which model replica or role is assigned to each GPU, explicitly stating that"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/07-use-gpu/questions/free/question_10_synthesis.md",
+     "kind": "unclear_wording",
+     "action": "Replaced the undefined 'Global Interpreter Lock and data transfer' phrasing in analysis requirement 2 with a precise description of CPU-GPU synchronization overhead (using `.item()` as the concrete example) and updated a"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/07-use-gpu/questions/free/question_11_coding.md",
+     "kind": "unclear_wording",
+     "action": "Sharpened Task 1 to target correctness bugs only (no GPU check, device mismatch, no error handling) and Task 2 to target performance inefficiencies (per-batch `.item()`/`print` sync stalls, pin_memory, AMP, non-blocking "
+    }
+   ],
+   "secondPass": 0
+  },
+  {
+   "unit": "01-preliminaries--01-index--pro--1",
+   "fixes": [
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/01 - index/pro/questions/foundational_03_calculus_concepts.md",
+     "kind": "missing_context",
+     "action": "Added a horizontal rule and two explicit instructor-only gate notices (one before the 'Correct Answers' heading, one immediately after it as a parenthetical) instructing that this section must be removed before distribut"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/01 - index/pro/questions/foundational_05_automatic_differentiation.md",
+     "kind": "unclear_wording",
+     "action": "Replaced the question stem (which hinged on recognising a rhetorical phrase) with a factual statement about what autograd actually does \u2014 computing exact derivatives of arbitrary computational graphs without manual deriv"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/01 - index/pro/questions/application_11_documentation_api.md",
+     "kind": "debatable_key",
+     "action": "Added an experience-level constraint to Part A question 1 (experienced Python developer, narrow well-defined task) and rewrote the expected answer to present two fully credited orderings \u2014 tutorials-first and API-referen"
+    },
+    {
+     "path": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/01 - index/pro/questions/synthesis_13_framework_analysis.md",
+     "kind": "ambiguous_question",
+     "action": "Replaced the abstract 'Framework X / Framework Y' labels throughout both the question stem and the full expected-answer section with concrete names \u2014 Framework X = PyTorch (Meta AI) and Framework Y = TensorFlow 2 / Keras"
+    }
+   ],
+   "secondPass": 0
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+  "unit": "02-linreg--05-linear-regression-concise--pro--1",
+  "overallComment": "Strong performance across foundational and application questions. The student demonstrates clear understanding of PyTorch high-level APIs, lazy initialization, NaN debugging, and framework comparison. Minor confusion in Q5 Part B (reversed gradient-dominance logic) and somewhat thin coverage on Q8 Part A for the 8-point synthesis design question. Open-ended synthesis questions (Q8, Q9) are very time-demanding relative to what the d2l concise chapter covers.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "D) Manual gradient calculation provides better learning experience.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "D — manual gradient calculation is NOT an advantage of high-level APIs; all other options (auto-diff, built-in optimizers, perf optimizations, modular components) are genuine benefits.",
+      "note": "Student correctly identifies D and clearly explains why each other option IS a genuine advantage."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "False. nn.LazyLinear(1) only requires the output dimension; input dimension is inferred on first forward pass.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — nn.LazyLinear(1) only needs the output dimension; input dimension is inferred automatically when data first flows through the layer.",
+      "note": "Answer matches key precisely, including contrast with nn.Linear which requires both dimensions."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "Blank 1: nn.LazyLinear; Blank 2: nn.MSELoss; Blank 3: torch.optim.SGD.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Blank 1: nn.LazyLinear; Blank 2: nn.MSELoss; Blank 3: torch.optim.SGD.",
+      "note": "All three blanks correct with sound explanations."
+    },
+    {
+      "file": "question_04_application.md",
+      "studentAnswer": "Part A: increase lr to 0.01-0.1. Part B: reduce batch size + add L2 regularization. Part C: Huber for outliers, trade-off is delta hyperparameter and convergence.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: increase lr (e.g. 0.01-0.03); Part B: overfitting risk (add regularization) + learning rate stability (smaller lr for noisy gradients); Part C: Huber for outliers, trade-offs include delta hyperparameter and possible underfitting.",
+      "note": "Part A matches well. Part B: student mentions batch size reduction (not in key) and misses the lr stability point for small datasets, but L2 regularization is the main consideration and is covered. Part C matches key. Close enough for full credit."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "Part A: change LazyLinear(1) to LazyLinear(2). Part B: gradient dominated by larger-magnitude target (humidity) giving humidity less effective signal. Part C: data augmentation + L2 regularization.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Part A: LazyLinear(2); Part B: humidity's larger absolute error range numerically dominates MSE loss, giving humidity STRONGER gradient signal but still harder to predict accurately — the fix is to normalize both targets; Part C: data augmentation and regularization.",
+      "note": "Part A correct. Part B reasoning is inverted: student says humidity gets LESS training signal, but the key explains humidity gets STRONGER gradient signal yet remains harder to predict. Fix (normalize targets) is correct but reasoning is partially wrong. Part C matches key."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Part A: PyTorch lazy vs TF/JAX explicit RandomNormal(0.01); reproducibility differences. Part B: PyTorch > TF > JAX for distributed/deployment. Part C: PyTorch easiest for custom weighted MSE via plain function.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part B is somewhat broad — ranking frameworks for distributed training is subjective based on team expertise.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: PyTorch uses lazy/default (Xavier/Kaiming) init vs TF explicit RandomNormal stddev=0.01 vs JAX normal(0.01); key differences for reproducibility are seeding mechanisms and init timing. Part B: PyTorch > TF > JAX. Part C: PyTorch easiest via direct tensor operations in custom loss function.",
+      "note": "All three parts match the key. Student's complaint about Part B subjectivity is partly justified but the question does have a defensible intended ranking. Clarity complaint marginally justified."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Part A: exploding gradients from X*100 inputs + lr=1.0. Part B: normalize inputs + reduce lr to 0.0001. Part C: mini-batch DataLoader + GPU training.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Verified zero_grad order is correct in the student code.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: large input scale (~100) combined with lr=1.0 causes exploding gradients → NaN. Part B: normalize inputs (StandardScaler) + reduce lr to 0.01. Part C: mini-batch DataLoader + Adam optimizer / lr scheduling.",
+      "note": "Part A and B correct. Part C: student suggests GPU training (in key's bonus section) instead of Adam/lr scheduling — still a valid optimization. Overall substantively correct."
+    },
+    {
+      "file": "question_08_synthesis.md",
+      "studentAnswer": "Part A: per-region StandardScaler + mean imputation with mask feature + single Linear <1MB + transfer learning / weight decay for small regions. Part B: high-level API preferred for reliability. Part C: modularity supports future model swap.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question is quite broad and open-ended for 20-25 minutes and goes significantly beyond the d2l concise linear regression chapter.",
+      "result": "partial",
+      "diagnosis": "too_demanding",
+      "keyAnswer": "Part A (8 pts): RobustScaler per region; hierarchical imputation with forward-fill and predictive imputation; single nn.Linear with Xavier init and dropout; tiered training strategy (L2 strength and validation protocol by dataset size). Part B: high-level API preferred. Part C: modular factory/unified pipeline enables model swap.",
+      "note": "Student covers all four Part A components but at lower depth than expected for 8 points (e.g., uses StandardScaler instead of RobustScaler, simpler missing-data approach). Parts B and C match well. The student's complaint about question scope is justified — it demands system design far beyond the chapter."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "Part A: balanced critique of all 5 claims with valid/fails scenarios. Part B: controlled experiment with variables (impl type, data size, hardware), metrics, confounders, expected outcomes. Part C: decision framework for practitioners and curriculum recommendations.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Very long essay-heavy question (25+ min) beyond d2l concise chapter scope; straw-man claims make critique too easy.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A (6 pts): for each claim identify valid scenarios and counter-examples with technical evidence. Part B (4 pts): experimental design with implementation type, data size, hardware as variables; wall-clock time, memory, convergence as metrics; confounders addressed; expected outcomes by scale. Part C (5 pts): from-scratch when educational/novel/extreme constraints; high-level API for production; balance both in curricula.",
+      "note": "Student's analysis aligns well with the key on all three parts. Student's complaint about the question being too demanding and using straw-man claims is justified — the paper-review framing inflates scope beyond the chapter."
+    },
+    {
+      "file": "question_10_coding.md",
+      "studentAnswer": "Part A: nn.Linear(input_features,1) with normal_(std=0.01) and zeros_ init, MSELoss, SGD, complete training loop. Part B: access weight.data and bias.data, compute pct error, print table. Part C: different feature scales identified, standardize inputs.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "Starter code uses input_features arg so nn.Linear is fine; nn.LazyLinear would also work but isn't strictly needed here.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: nn.Linear(input_features,1), nn.init.normal_(weight, std=0.01), zeros_ bias, forward returns self.net(X), MSELoss, SGD, training loop with zero_grad/backward/step. Part B: extract weight.data/bias.data, compute abs % error, print formatted table. Part C: feature scales differ vastly (sqft~2000 vs bedrooms~3), fix with StandardScaler.",
+      "note": "All parts match the key. Student correctly notes nn.LazyLinear vs nn.Linear distinction is minor here given the starter code signature."
+    }
+  ]
+}

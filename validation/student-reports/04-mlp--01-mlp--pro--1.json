@@ -1,0 +1,204 @@
+{
+  "unit": "04-mlp--01-mlp--pro--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "C) 3 layers (input, hidden, and output). An MLP is defined by having at least one hidden layer between the input and output. With just input and output (2 layers), you effectively have a single linear model (like logistic or linear regression), which is not considered a multilayer perceptron. The hidden layer is what makes it 'multi-layer' and enables nonlinear function approximation.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) 3 layers (input, hidden, and output)",
+      "note": "Perfect match. Student correctly identifies and explains the answer."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "ReLU(x) = max(0, x). In other words, if x > 0 the function returns x unchanged; if x <= 0 it returns 0. This can also be written as ReLU(x) = x if x > 0, else 0.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "max(x, 0) or max(0, x)",
+      "note": "Correct. Student gives both the formula and piecewise description, matching the key exactly."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "True, but with an important nuance. Linear models assume a fixed linear (and therefore monotonic in each feature's direction) relationship between inputs and outputs - they cannot represent any relationship where the output goes up and then back down as a single feature increases, unless additional feature engineering is done.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Slightly tricky because a linear model with multiple features can produce outputs that are non-monotonic with respect to the raw input variables if those variables are correlated, but in isolation each feature's contribution is linear and thus monotonic. The question's phrasing is a little imprecise but the intended answer is clearly True.",
+      "result": "correct",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "True. Linear models assume monotonic relationships per feature; cannot model U-shaped or context-dependent relationships.",
+      "note": "Student's concern is legitimate. The question is imprecise: a multivariate linear model is not globally monotonic, only per-feature. The intended answer is clear but wording is ambiguous."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "C) (0, 1). The sigmoid function sigma(x) = 1 / (1 + exp(-x)) is always strictly between 0 and 1 (exclusive) for any finite input x.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) (0, 1)",
+      "note": "Correct with full explanation matching the key."
+    },
+    {
+      "file": "question_05_foundational.md",
+      "studentAnswer": "B) It can approximate any continuous function to arbitrary accuracy with sufficient neurons.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) It can approximate any continuous function to arbitrary accuracy with sufficient neurons",
+      "note": "Correct. Student correctly explains why other options are wrong."
+    },
+    {
+      "file": "question_06_foundational.md",
+      "studentAnswer": "C) The entire network collapses to an equivalent single linear layer.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) The entire network collapses to an equivalent single linear layer",
+      "note": "Correct with clear mathematical reasoning."
+    },
+    {
+      "file": "question_07_foundational.md",
+      "studentAnswer": "1. Mathematical definition: tanh(x) = (e^x - e^(-x)) / (e^x + e^(-x)), or equivalently 2*sigmoid(2x) - 1. 2. Output range: (-1, 1). 3. Key property: The function is zero-centered. 4. Symmetry: tanh(-x) = -tanh(x).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. (1-exp(-2x))/(1+exp(-2x)); 2. (-1,1); 3. zero; 4. -tanh(x)",
+      "note": "Correct. Student gives the standard (e^x-e^-x)/(e^x+e^-x) form which is equivalent to the key's form; all four parts correct."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "1. Input layer: 784. 2. Two hidden layers: 256 and 128. 3. Output: 10 neurons with Softmax. 4. Hidden activation: ReLU.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "784 input; 1-2 hidden layers 128-512 neurons each (e.g., 256->128); 10 outputs with Softmax; ReLU for hidden layers",
+      "note": "Student's design (784->256->128->10, ReLU, Softmax) exactly matches the key's example architecture and justifications."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "Part A: gradient = 0.25. Part B: 0.25^5 ≈ 0.001. Part C: ReLU derivative is 1 for active neurons, preventing exponential shrinkage.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: 0.25; Part B: (0.25)^5 ≈ 0.001 (99.9% reduction); Part C: ReLU gradient=1 for x>0, no attenuation",
+      "note": "All three parts correct with accurate calculations and clear reasoning."
+    },
+    {
+      "file": "question_10_application.md",
+      "studentAnswer": "1-B (Sigmoid), 2-C (Softmax), 3-A (Linear), 4-B (Sigmoid).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1-B, 2-C, 3-A, 4-B",
+      "note": "All four correct with strong justifications for each."
+    },
+    {
+      "file": "question_11_application.md",
+      "studentAnswer": "Weights: 535,040; Biases: 778; Total: 535,818; Memory: ~2.04 MB",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Weights: 535,040; Biases: 778; Total: 535,818; Memory: 2,143,272 bytes ≈ 2.04 MB",
+      "note": "All calculations match the key exactly."
+    },
+    {
+      "file": "question_12_application.md",
+      "studentAnswer": "Problems: overfitting (95% vs 70% gap) and vanishing gradients (sigmoid in 6 deep layers). Solutions: reduce network size to [64,32] or [128,64], switch to ReLU, add dropout/L2.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Problem A: Overfitting (25% train/val gap); Problem B: Vanishing gradients (deep sigmoid). Fix: reduce to 2-3 layers, fewer neurons, ReLU activation, dropout/L2.",
+      "note": "Both problems correctly identified; solutions align with key's recommended architecture."
+    },
+    {
+      "file": "question_13_application.md",
+      "studentAnswer": "A: output=3.5, grad=1, back=0.5. B: output=0, grad=0, back=0. C: grad=0.16, back=0.08. D: grad=0.64, back=0.32.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: 3.5, deriv=1, passed=0.5; B: 0, deriv=0, passed=0; C: deriv=0.16, passed=0.08; D: deriv=0.64, passed=0.32",
+      "note": "All four scenarios computed correctly."
+    },
+    {
+      "file": "question_14_application.md",
+      "studentAnswer": "Option A: 95,575 params. Option B: 62,045 params. Recommends Option B (deep) for complex tasks due to hierarchical learning. Flags that Option B only uses ~62k of ~100k budget.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Option B uses only ~62k parameters while Option A uses ~95k, so they aren't really on the same budget - the question says 'fixed parameter budget of ~100,000' but Option B uses much less. This makes the comparison a bit odd since you could widen Option B considerably and still stay within budget.",
+      "result": "correct",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "A: 95,575; B: 62,045; choose B (deep) for complex pattern recognition due to hierarchical feature learning and parameter efficiency.",
+      "note": "Parameter counts and recommendation match key. Student's issue is justified: the question frames both as fitting the ~100k budget, but Option B uses only 62% of it, making the stated budget constraint somewhat misleading."
+    },
+    {
+      "file": "question_15_application.md",
+      "studentAnswer": "Ranking: Leaky ReLU > ReLU > Tanh > Sigmoid. No clear overfitting (ReLU gap 4.3% is largest but small). Gradient magnitude directly correlates with training speed. Recommends Leaky ReLU.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Rank: Leaky ReLU > ReLU > Tanh > Sigmoid. No clear overfitting (all gaps <5%). Gradient magnitude directly correlates with convergence speed. Recommend Leaky ReLU.",
+      "note": "Student's answer matches key on all four parts. Minor note: student initially says ReLU shows the largest train-val gap (4.3%) and calls it overfitting, but then correctly notes these are small gaps - this minor ambiguity doesn't affect the score."
+    },
+    {
+      "file": "question_16_application.md",
+      "studentAnswer": "Architecture: Input(20)->Dense(64,ReLU)->Dense(64,ReLU)->Output(12,linear). Output activation: linear for regression. Handle ranges via target normalization. Challenges: sensor noise, correlated outputs, overfitting on small datasets.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Architecture: 20->128->64->32->12, ReLU hidden, linear output. Normalize targets to [-1,1] then rescale. Challenges: real-time perf, different output scales, temporal dependencies.",
+      "note": "Student's architecture is simpler (2 hidden layers vs 3 in key) but valid and within constraints. Core choices (linear output, normalization strategy) match the key. Open-ended design question; student's answer is substantively equivalent."
+    },
+    {
+      "file": "question_17_application.md",
+      "studentAnswer": "Primary cause: constant weight initialization (all 0.5) causes symmetry problem. Loss=0.693 because -log(0.5)=ln(2). Fix: use Xavier/He initialization. Additional: LR scheduling, batch norm, dropout.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Primary cause: all weights=0.5 causes symmetry problem. Loss=0.693=ln(2)=-ln(0.5). Fix: He/Xavier initialization. Additional: dropout, weight decay, batch norm.",
+      "note": "All four parts correct. Student precisely explains the symmetry problem, the ln(2) loss value, and appropriate fixes."
+    },
+    {
+      "file": "question_18_application.md",
+      "studentAnswer": "Arch A: 814,090 params, ~3.1 MB. Arch B: 335,114 params, ~1.28 MB. B likely better for complex patterns due to hierarchical learning and parameter efficiency. B also ~2.4x fewer ops per forward pass.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Arch A: 814,090 params, ~3.1 MB; Arch B: 335,114 params, ~1.3 MB. B preferred for complex patterns (hierarchical learning, parameter efficiency). B is 2.4x more computationally efficient.",
+      "note": "All calculations correct. Analysis matches key including 2.4x efficiency advantage for Architecture B."
+    }
+  ]
+}

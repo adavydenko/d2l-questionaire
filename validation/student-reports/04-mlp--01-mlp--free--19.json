@@ -1,0 +1,39 @@
+{
+  "unit": "04-mlp--01-mlp--free--19",
+  "overallComment": "The student demonstrated strong understanding of MLP implementation details. Question 19 and 21 answers were thorough and correct; Question 20 missed a couple of minor issues but captured all major bugs. The student's clarity complaint on Question 19 (about what bugs to fix in the test code) is justified, and the hardware/context concern on Question 21 is reasonable.",
+  "questions": [
+    {
+      "file": "question_19_coding.md",
+      "studentAnswer": "Implemented get_activation_function via a dict lookup returning the matching function, raising ValueError for unknown names. Implemented forward iterating over self.layers[:-1] applying activation, then the output layer without activation. count_parameters sums p.numel() for all parameters. Gradient flow analysis: dummy backward pass on small batch, then inspects layer.weight.grad for None or all-zero values. Notes the test code appears correct as written and no obvious bugs are present.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "Task 3 says 'fix any bugs in the test code' but the test code appears correct as written — there is nothing obviously broken. It is unclear what bugs are being referred to.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Implement forward (activation on hidden layers only, none on output), get_activation_function (relu/tanh/sigmoid dispatch), count_parameters (sum numel), check_gradient_flow (backward pass + inspect grad norms per layer); test code has no actual bugs.",
+      "note": "Student's implementation is substantively equivalent to the key. The complaint about 'fix any bugs in test code' is justified: the test code in the question is not actually buggy, making Task 3 misleading."
+    },
+    {
+      "file": "question_20_coding.md",
+      "studentAnswer": "Identified 8 bugs: (1) self.layers is a plain list not nn.ModuleList, (2) custom_relu uses torch.max(x,0) incorrectly, (3) weight init std=10 too large, (4) sigmoid on all hidden layers causes vanishing gradients, (5) ReLU on output layer is wrong for classification, (6) MSE loss should be CrossEntropyLoss, (7) y shape/type mismatch (needs torch.long shape (100,)), (8) optimizer.zero_grad() called after loss.backward(). Provided fixes for all identified issues.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "10 issues: plain list (not ModuleList), std=10 init, constant bias init, buggy custom_relu, unstable sigmoid, sigmoid for all hidden layers, ReLU on output, MSE for classification, target format (float not long), no gradient monitoring.",
+      "note": "Student missed bias init (constant 1.0) and no-gradient-monitoring as explicitly named issues. All major bugs caught. Minor omissions make this partial."
+    },
+    {
+      "file": "question_21_coding.md",
+      "studentAnswer": "Identified three main bottlenecks: per-sample inner loop with torch.mm (breaks vectorisation), cloning/accumulating all intermediate activations causing memory leak, and predict_batch processing one sample at a time. Provided FastMLP using nn.Sequential with proper mini-batch prediction. Mentioned TorchScript, half-precision, and torch.quantization as additional strategies. Noted benchmarking approach using time.perf_counter().",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Question asks to 'reduce inference time by at least 50%' and 'reduce memory usage significantly' but does not specify hardware, batch size, or GPU availability — exact speedup depends on environment. The dummy torch.mm inner loop is obviously artificial, making it unclear whether to remove or replace it.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Remove per-sample loop, activation history storage, and one-sample-at-a-time prediction; use vectorised forward pass, proper batching, in-place ops, optional quantization/pruning; benchmark with timing and memory monitoring.",
+      "note": "Student's clarity complaint about missing hardware/batch-size context and the artificial inner loop is justified — the question sets an environment-dependent performance target without specifying the environment."
+    }
+  ]
+}

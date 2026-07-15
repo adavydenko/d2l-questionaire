@@ -1,0 +1,105 @@
+{
+  "unit": "04-mlp--04-numerical-stability-and-init--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) Gradients become progressively smaller as they propagate backward through many layers, making it difficult to train early layers. This happens because during backpropagation, gradients are multiplied through many layers via the chain rule; if the Jacobian matrices have singular values less than 1, those small factors compound and the gradient signal shrinks to near zero by the time it reaches the first few layers.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Gradients become progressively smaller as they propagate backward through many layers, making it difficult to train early layers.",
+      "note": "Student correctly identified B and gave a precise mechanistic explanation using Jacobian singular values, which aligns with and extends the official key."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "True. The derivative of sigmoid is sigma'(x) = sigma(x) * (1 - sigma(x)), which has a maximum value of 0.25 at x=0 and approaches 0 as x goes to +infinity or -infinity (the saturation regions). When inputs are very large in magnitude, the neuron saturates and the gradient is essentially zero, so when this is chained across many layers in backpropagation, the product of these near-zero gradients causes the vanishing gradient problem.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True. Sigmoid derivative approaches 0 for large |x| (max = 0.25 at x=0); multiplying these near-zero gradients across layers causes vanishing gradients.",
+      "note": "Student's answer is fully correct and covers all key points: correct True/False, derivative formula, maximum value, saturation behavior, and chain-rule compounding."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "A) 2/(n_in + n_out). Xavier initialization sets the variance to 2/(n_in + n_out), which ensures that both the forward pass activations and the backward pass gradients have roughly unit variance, by balancing between keeping variance constant going forward (which would suggest 1/n_in) and going backward (which would suggest 1/n_out).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) 2/(n_in + n_out). Compromise between forward-pass (1/n_in) and backward-pass (1/n_out) variance preservation.",
+      "note": "Exactly matches the key answer; student also correctly explains the forward/backward trade-off derivation."
+    },
+    {
+      "file": "question_04_application.md",
+      "studentAnswer": "Part A: Vanishing gradient problem. Sigmoid max derivative 0.25, so 0.25^7 ~ 6e-5 at early layers. Part B: Switch to ReLU (gradient=1 for positive inputs); Use Xavier/He initialization. Part C: Xavier variance = 2/(256+128) = 2/384 = 0.0052.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Vanishing gradients via sigmoid saturation (~0.25^7). Part B: ReLU activations; residual connections or Xavier/He init. Part C: sigma^2 = 2/384 ~ 0.0052.",
+      "note": "All three parts are correct. Student chose Xavier init as Solution 2 (listed as an alternative in the key), which is fully acceptable. Numerical calculation matches exactly."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "B) Exploding gradient problem due to poor initialization; reduce initialization variance. Initializing from N(0,1) means weights have variance 1, which is typically far too large. During the forward pass, activations scale up by roughly sqrt(n_in) per layer, and during backpropagation the gradients compound multiplicatively, blowing up exponentially. Reducing initialization variance (e.g., using Xavier or He init) so that activations and gradients stay near unit variance would fix this.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Exploding gradient problem due to poor initialization with N(0,1); reduce initialization variance using Xavier/He init.",
+      "note": "Correct choice and explanation. Student correctly identifies that N(0,1) causes output variance to scale with n_in, leading to exponential gradient explosion."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Network A (sigmoid, Xavier). Network B (ReLU, He init). Network C (tanh, Xavier). He variance for Network B layer 2: 2/512 = 0.00391, std dev ~0.0625.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question asks for 15 points worth of analysis which is a lot for a short-answer format; I may not have included enough depth per sub-point.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Network A: Xavier (sigmoid); Network B: He (ReLU); Network C: Xavier (tanh). Network B layer 2 (512->512): He variance = 2/512 ~ 0.0039.",
+      "note": "All recommendations match the key exactly. Numerical calculation for Part 3 is correct. Student's complaint about question scope is partially justified given 15 points across three networks in 7 minutes is tight."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "1. Primary: exploding gradients; Secondary: Adam momentum amplifying gradient spikes. 2. Smaller batch size increases gradient variance and destabilizes BN statistics. 3. Gradient clipping; reduce learning rate; add weight decay; increase batch size. 4. Fewer layers in small experiments means less gradient compounding; also shorter training duration doesn't expose late-epoch instabilities.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question has 17 total points and mentions a CNN but the course section is about MLPs/initialization - some of the CNN-specific reasoning goes slightly beyond core d2l section content.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Primary: gradient explosion (BN + He init insufficient for 12 layers); Secondary: BN instability with small batches. Solutions: gradient clipping, LR scheduling with warmup, improved BN strategy (larger batches/alt norm), residual connections.",
+      "note": "Student correctly identifies gradient explosion as primary and batch size instability effect. However, the secondary cause should be batch normalization instability (not Adam momentum amplifying spikes) per the key. Solutions in Part 3 are mostly valid but weight decay is weaker than the key's BN strategy / residual connection suggestions. Part 4 reasoning is correct. Overall coverage is about 60-70% of expected points."
+    },
+    {
+      "file": "question_08_synthesis.md",
+      "studentAnswer": "Architecture: Input -> BatchNorm -> 256 -> 128 -> 64 -> 32 -> 1 with ReLU hidden layers, sigmoid output. He init for ReLU layers, adapting variance to actual n_in for variable input. Monitoring: gradient norms, weight update ratios, activation stats, loss variance. Xavier vs He: Xavier for linear activations, He for ReLU; standard init fails because n_in varies (50-500). Math: Var(W^T x) = n_in * (2/n_in) * 1 = 2, after ReLU ~1.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "This question is very open-ended and spans well beyond the scope of the specific d2l section. The 'prove mathematically' part is quite demanding for a 15-minute question. The point allocation (25 total) seems high.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Architecture: adaptive input layer + Swish/GELU hidden layers + Layer Norm (not Batch Norm) + residual connections. Init: feature-aware adaptive variance per input dim. Monitor: gradient norms, activation stats, auto-rollback. Theory: standard init fails due to variable n_in and feature scale disparity.",
+      "note": "Student correctly addresses variable dimensionality, He init for ReLU, and monitoring. Key differences: the official key recommends Swish/GELU (not ReLU) and Layer Normalization (not Batch Norm, because BN is poor for variable batch sizes in real-time). Student misses residual connections and the feature-scale disparity analysis. The student's clarity complaint about scope and 'prove mathematically' demand is justified."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "1. AVP formula's 1/depth term lacks derivation; single formula for all activations is suspect; hyperparameters negate 'no tuning' claim; 1000-layer claim unverified. 2. Experiments only go to 200 layers; only CIFAR-10/ImageNet; missing extreme depths, RNNs, transformers, mixed activations, other domains; hyperparameters tuned on benchmark. 3. AVP likely overfits hyperparameters to tested activations/depths; within tested regime any reasonable init performs similarly. 4. Counter-experiments: test 500/1000 layer networks; test novel activation functions not seen during hyperparameter fitting; test on different domains without retuning.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "This is a very hard question that requires graduate-level critical thinking. The 'prove mathematically' aspect is quite demanding for a 3rd year student. The scope (20 min, 25 points) feels like a lot.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Theory: sigmoid vs ReLU derivative bounds preclude universal formula; linear depth scaling cannot fix exponential gradient decay; hyperparameter circularity. Experiment: missing >200 layers, non-vision domains, unfair comparison. Alt hypothesis: BN/residual connections mask poor init; 4-param family overfits. Counter-experiments: pure test (no BN/Adam), pathological activation test, architecture generalization.",
+      "note": "Student covers most key theoretical critiques and experimental gaps well. However, the counter-experiments lack the 'pure initialization test' insight (removing BN/residual connections to expose limitations without compensating techniques) which is the most powerful counter-experiment per the key. Mathematical justification in the counter-experiments is less rigorous than the key requires. Student's complaint about demanding scope is justified for this question."
+    }
+  ]
+}

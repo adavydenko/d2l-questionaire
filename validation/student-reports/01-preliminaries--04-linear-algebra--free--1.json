@@ -1,0 +1,127 @@
+{
+  "unit": "01-preliminaries--04-linear-algebra--free--1",
+  "overallComment": "Strong performance across all difficulty levels. The student demonstrates solid command of linear algebra fundamentals (norms, matrix ops, tensor hierarchy), confident application to neural-network scenarios (batch norm, attention, neural layers), and reasonable depth on hard synthesis questions (PCA, ridge regression). A minor arithmetic discrepancy in Q4 (student's number 6,422,528 is actually correct while the official key states 6,291,456) and a justified ambiguity flag on Q5 sub-task 1 are the only notable points. The student's self-reported confidence and clarity ratings are accurate.",
+  "questions": [
+    {
+      "file": "question_01_foundational_easy.md",
+      "studentAnswer": "B) Scalars are 0th-order tensors, vectors are 1st-order tensors, and matrices are 2nd-order tensors. This is the standard hierarchy: a scalar has no axes (rank 0), a vector has one axis (rank 1), a matrix has two axes (rank 2), and higher-rank objects are tensors in the more general sense. All of these are tensors of different orders.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Scalars are 0th-order tensors, vectors are 1st-order tensors, and matrices are 2nd-order tensors.",
+      "note": "Exact match to the key; explanation correctly covers all tensor orders."
+    },
+    {
+      "file": "question_02_foundational_easy.md",
+      "studentAnswer": "False. The Hadamard product (element-wise multiplication, denoted A ⊙ B) multiplies corresponding elements and requires the two matrices to have exactly the same shape, producing a result of that same shape. Standard matrix multiplication requires the inner dimensions to match (m×n times n×p gives m×p) and computes dot products of rows and columns. Even for two square matrices of the same size n×n, the results are generally different: Hadamard gives element-wise products while matrix multiplication sums products across an entire row-column pair.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False. Hadamard product is element-wise (same shape required, O(mn)); matrix multiplication computes row-column dot products (inner dims must match, O(mnp)); results differ as shown by concrete 2×2 example.",
+      "note": "Correct answer with accurate explanation. Consistent with key's concrete example logic."
+    },
+    {
+      "file": "question_03_foundational_easy.md",
+      "studentAnswer": "1. L2 norm: ||x||_2 = sqrt(x_1^2 + x_2^2 + ... + x_n^2). 2. L1 norm: ||x||_1 = |x_1| + |x_2| + ... + |x_n|. 3. General Lp norm: ||x||_p = (sum_i |x_i|^p)^(1/p). 4. Frobenius norm: ||X||_F = sqrt(sum_i sum_j x_ij^2).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "L2: sqrt(sum x_i^2); L1: sum |x_i|; Lp: (sum |x_i|^p)^(1/p); Frobenius: sqrt(sum_ij x_ij^2).",
+      "note": "All four formulas match the key exactly."
+    },
+    {
+      "file": "question_04_application_medium.md",
+      "studentAnswer": "1. Output = X * W^T + b. 2. Shape (32, 256). 3. Batch matrix-matrix multiplication exploits GPU parallelism and BLAS-level efficiency over 32 separate matrix-vector ops. 4. Total multiplications = 32 * 784 * 256 = 6,422,528.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "Slight ambiguity on XW^T vs WX^T convention.",
+      "result": "correct",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "Y = X W^T + b; shape (32, 256); batch processing leverages GPU parallelism; 6,291,456 multiplications (32×784×256).",
+      "note": "Student computed 6,422,528 which is arithmetically correct (32×784×256). Official key states 6,291,456, which appears to be an arithmetic error in the key. Student's answer is actually more accurate."
+    },
+    {
+      "file": "question_05_application_medium.md",
+      "studentAnswer": "1. mean over axis=(1,2) → shape (5,). 2. max over axis=(1,2) → shape (5,). 3. var over axis=(0,1) → shape (24,). 4. city_mean/std with keepdim=True shape (5,1,1); normalize; broadcasting expands (5,1,1) to (5,30,24). 5. daily_avg = mean(dim=2) → (5,30); mean-center; cov = daily_avg_centered @ daily_avg_centered.T / 29 → (5,5).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Sub-task 1 ambiguous: could mean per-day averages (5,30) or single mean per city (5,). Sub-task 3 could keep city dimension.",
+      "result": "correct",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "1. mean(axis=[1,2]) → (5,); 2. max(axis=[1,2]) → (5,); 3. var(axis=[0,1]) → (24,); 4. keepdims=(5,1,1) statistics, subtract and divide; 5. daily_avg mean(axis=2)→(5,30), center, @ .T / 29 → (5,5).",
+      "note": "Student's interpretation matches the key on all five sub-tasks. Ambiguity about sub-task 1 phrasing ('average daily temperature') is genuine."
+    },
+    {
+      "file": "question_06_application_medium.md",
+      "studentAnswer": "1. Dot product / cosine similarity. 2. Without normalization magnitude bias skews scores. 3. U (1000×50) @ M.T → (1000,5000). 4. Weighted dot product of similarity scores times ratings. 5. scores = u_Alice @ M.T; filter indices where score > 0.7.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Cosine similarity (normalized dot product); 2. Magnitude bias without normalization; 3. U_norm @ M_norm.T → (1000,5000); 4. Weighted average using similarity weights; 5. Boolean mask on similarity vector.",
+      "note": "All five sub-tasks match the key's approach accurately."
+    },
+    {
+      "file": "question_07_application_medium.md",
+      "studentAnswer": "1. C1 = S*R = [[0,-2],[0.5,0]]; result [[-4,-2,2],[0.5,1.5,-1]]. 2. C2 = R*S = [[0,-0.5],[2,0]]; result [[-1,-0.5,0.5],[2,6,-4]]. 3. Not same because matrix mult is non-commutative. 4. Point (1,2): rotate-then-scale→(-4,0.5); scale-then-rotate→(-1,2). 5. Combined C = Tn*...*T1, rightmost applied first.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Manual matrix arithmetic may contain errors.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "T1=SR=[[0,-2],[0.5,0]], final pts (-4,0.5),(-2,1.5),(2,-1); T2=RS=[[0,-0.5],[2,0]], final pts (-1,2),(-0.5,6),(0.5,-4); non-commutative; combined matrix = Tn...T1.",
+      "note": "All matrices and final point coordinates match the key exactly. Student's self-doubt about arithmetic was unfounded."
+    },
+    {
+      "file": "question_08_synthesis_hard.md",
+      "studentAnswer": "1. Covariance C = X_centered^T X_centered/(n-1); eigendecomposition gives variance directions; eigenvalues = variance explained. 2. SVD preferred over eigen-decomp of covariance for numerical stability (avoids squaring condition number). 3. Mean-center with broadcasting; SVD for PCA; without centering first PC captures mean direction. 4. Frobenius norm optimal for reconstruction; L1 robust; k chosen by cumulative explained variance threshold. 5. Incremental PCA via Oja's rule / mini-batch SVD; new data: x_new_centered = x_new - mu, z = W @ x_new_centered.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Some details (incremental PCA, Oja's rule) go beyond d2l chapter 1.4.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Covariance C=X^T X/(n-1); eigenvalues = explained variance; SVD more stable (avoids condition number squaring); mean-center with broadcasting; without centering first PC captures mean; Frobenius norm optimal; k via cumulative variance threshold; incremental SVD for streaming; new points: X_new_centered @ components.",
+      "note": "Comprehensive and accurate on all five sub-topics. Depth on streaming PCA and numerical stability matches or exceeds the key."
+    },
+    {
+      "file": "question_09_synthesis_hard.md",
+      "studentAnswer": "1. Closed form: w* = (X^T X + lambda I)^{-1} X^T y; unique for lambda>0; L1 sparse, L2 shrinks, elastic net combines. 2. Normal equations O(nd^2+d^3) impractical; SVD O(10^13) stable; iterative (SGD/CG) O(k*nd) preferred. 3. Normal eqs square condition number; SVD avoids it; regularization raises small singular values. 4. Mini-batch SGD for memory-efficient training; gradient norm or loss change as stopping criterion. 5. Mean/median imputation for missing data; one-hot for categoricals; Sherman-Morrison for incremental updates.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Some material (Sherman-Morrison, elastic net) beyond core d2l chapter 1.4. 15-minute estimate feels optimistic.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "w*=(X^TX+λI)^{-1}X^Ty; unique for λ>0; L1 sparse/L2 shrinks/elastic net; normal eqs O(10^13) poor stability; SVD stable; CG iterative preferred; condition number squaring problem; mini-batch SGD for large data; imputation and one-hot for real-world data; Sherman-Morrison for incremental updates.",
+      "note": "All five sub-topics covered accurately and at appropriate depth. Matches key's recommendation of iterative methods."
+    },
+    {
+      "file": "question_10_coding_medium.md",
+      "studentAnswer": "Bug 1: axis=1→axis=0 for mean. Bug 2: axis=1→axis=0 for variance, add unbiased=False. Bug 3: X+batch_mean → X-batch_mean. Bug 4: gamma/beta should be dtype-matched tensors of shape (D,). Bug 5: subtract beta → add beta. Input validation: check ndim==2, epsilon>0, shape compatibility.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Bug1: dim=0 for mean (shape D); Bug2: dim=0, unbiased=False for variance; Bug3: X-batch_mean not X+batch_mean; Bug4: proper dtype/device matching and shape validation for gamma/beta; Bug5: +beta not -beta.",
+      "note": "All five bugs correctly identified and fixed with accurate explanations."
+    },
+    {
+      "file": "question_11_coding_hard.md",
+      "studentAnswer": "scaled_dot_product_attention: scores = Q @ K^T / sqrt(d_k); masked_fill(mask==0, -1e9); F.softmax(scores, dim=-1); optional dropout; output = attn_weights @ V. create_causal_mask: torch.tril(ones(seq_len, seq_len)). multi_head_attention: split d_model into heads, reshape to (batch, heads, seq, d_k), apply attention, concatenate, linear project back.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "multi_head_attention function signature lacks weight matrices (W_Q, W_K, W_V, W_O) for learned projections.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "scores=Q@K^T/sqrt(d_k); masked_fill(mask==0, -inf); numerically stable softmax; dropout; output=attn_weights@V; causal_mask=tril(ones(seq_len,seq_len)); multi_head: reshape to (batch,heads,seq,d_k), parallel attention, concat, project.",
+      "note": "Core algorithm matches key. Student correctly identifies the missing linear projection matrices as a limitation of the given function signature — key also acknowledges this omission."
+    }
+  ]
+}

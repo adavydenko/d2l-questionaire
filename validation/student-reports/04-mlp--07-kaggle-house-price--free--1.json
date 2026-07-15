@@ -1,0 +1,138 @@
+{
+  "unit": "04-mlp--07-kaggle-house-price--free--1",
+  "overallComment": "Strong performance across all question types. The student demonstrated solid command of dataset facts, preprocessing rationale, cross-validation mechanics, and data-leakage detection. The synthesis and coding answers were thorough and well-reasoned. The only notable shortfall was in question 13, where the student described the implementation at a high level rather than providing working code. The student's identification of a real bug in the reference solution for question 13 is impressive.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) 1460 training examples, 80 original features, covers period 2006-2010.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Uncertain whether '80 original features' counts ID and label.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) 1460 training examples, 80 original features, covers period 2006-2010.",
+      "note": "Exact match. The chapter states '1460 examples, 80 features, and one label'; the student's uncertainty about counting is irrelevant — the selected option is correct."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "C) Replacement of missing values with mean, then standardization to zero mean and unit variance.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Replace missing values with mean, then standardize to zero mean and unit variance.",
+      "note": "Exact match including the correct two-step order."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "Feature count increases from 79 to 331 after one-hot encoding.",
+      "confidence": "low",
+      "clarity": 4,
+      "studentIssues": "Uncertain about the exact post-encoding count; may be off.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "79 to 331 (chapter states this explicitly).",
+      "note": "Both numbers are correct. Student expressed unnecessary doubt but got the right answer. Clarity complaint (4/5) is not fully justified — the chapter quotes the numbers directly."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "1. True 2. False 3. True 4. True",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. True 2. False 3. True 4. True",
+      "note": "All four T/F answers correct with sound explanations."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "Part A: 292 per fold. Part B: X=0.174. Part C: Overfitting — add regularization, simplify architecture, early stopping, more data.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: 292. Part B: X=0.174. Part C: Overfitting; add regularization, reduce complexity, increase data.",
+      "note": "All three parts match the key exactly, including arithmetic and diagnosis."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Option A creates 26 features (25 neighborhoods + 1 missing indicator). Option B preferred: reduces sparsity, handles rare categories, lower overfitting risk with 1460 examples.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Option A creates 26 features. Option B recommended: balances dimensionality and information; group neighborhoods < 2% into 'Other'.",
+      "note": "Feature count, trade-off analysis, and recommendation all match the key."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Part A: average log = 12.1, e^12.1 ≈ $179,872. Part B: Weighted averaging (#3) most robust. Part C: Use inverse-loss weights; poor model gets weight 4.0 vs ~6.25 for better ones.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: $179,872. Part B: Weighted averaging most robust. Part C: Inverse-loss weighting (1/val_loss), normalize to sum to 1.",
+      "note": "All parts correct including exact price calculation and weighting values."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "Part A: LR=0.01, L2=0.01 is best (lowest mean 0.168 and lowest std 0.012). Part B: LR=0.001 underfits (not converged); LR=0.1 unstable (high variance); L2 sweet spot at 0.01. Part C: Finer grid, LR scheduling, more epochs for low LR, deeper MLP.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "LR=0.01, L2=0.01 best. LR=0.001 underfit, LR=0.1 unstable, L2 sweet spot ~0.01. Next: finer grid, LR scheduling, more epochs, different architectures.",
+      "note": "All three parts align with the key's analysis and suggestions."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "A: YES (leakage — test stats used). B: YES (leakage — test categories shape feature space). C: YES (leakage — feature selection uses whole training set before CV). D: NO (correct — fold training median only).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: YES, B: YES, C: YES, D: NO — all with matching explanations.",
+      "note": "All four scenarios correctly classified with accurate explanations."
+    },
+    {
+      "file": "question_10_synthesis.md",
+      "studentAnswer": "Company A: shallow MLP, strong L2/dropout, 10-fold CV. Company B: deep MLP + gradient-boosted trees, BERT/ResNet for text/images, temporal CV. Company C: moderate MLP, missing indicators, quantization, rolling-window CV. Multi-modal: tabular + text + image branches concatenated.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Open-ended; many valid answers. Less detailed than model answer.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Framework: Company A simple MLP + strong regularization; B deep ensemble + multi-modal; C moderate MLP + fast inference design. Multi-modal via separate branches fused by concatenation.",
+      "note": "Covers all required dimensions (architecture, preprocessing, validation, risks, metrics) for each company. Depth is sufficient given the open-ended 'Suggested Answer Framework' framing."
+    },
+    {
+      "file": "question_12_coding.md",
+      "studentAnswer": "Bug 1: data leakage (fit_transform on combined set). Bug 2: fillna(mean()) skips categoricals. Bug 3: missing log transform of y_train. Part B: predictions cluster because log-space targets not used or exp not applied at inference. Part C: test shape match, no NaN/inf, y_train in log range (10-14).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Bug 1: data leakage (use train-only stats). Bug 2: fillna(mean()) does not handle categoricals. Bug 3: missing log transform. Bug 4 (key only): inconsistent one-hot encoding if done separately. Part B: missing exp() at inference. Part C: test leakage, NaN, feature consistency, log-scale labels.",
+      "note": "The key lists 4 bugs; the student found the 3 most critical ones. Bug 4 (separate encoding) does not apply to the buggy code as written (encoding is done on the combined frame), so it is not a missed bug in context. All other parts correct."
+    },
+    {
+      "file": "question_13_coding.md",
+      "studentAnswer": "High-level prose description of how to implement AdvancedKFold: store params in __init__, sort by date for temporal splits, stratify by price bins, collect fold losses, use inverse weights for ensemble, compute t-distribution confidence bounds. Also correctly identifies the bug in the reference solution (avg_scores loop always fetches 'mse' regardless of metric key).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Question asks to implement a large class from scratch — very demanding for exam. Reference solution contains a real bug that could confuse students.",
+      "result": "partial",
+      "diagnosis": "too_demanding",
+      "keyAnswer": "Full Python implementation of AdvancedKFold with __init__, split (stratified + temporal), cross_validate (training loop, metrics), and ensemble_predict (simple/weighted, t-distribution CI).",
+      "note": "Student described the correct logic for every method but provided no runnable code. The question requires full implementation (40-45 min estimate) which is extremely demanding. Student's correct identification of the bug in the reference solution (avg_scores always reads 'mse') shows deep understanding."
+    }
+  ]
+}

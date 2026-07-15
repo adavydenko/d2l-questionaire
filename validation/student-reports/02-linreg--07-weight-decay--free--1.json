@@ -1,0 +1,116 @@
+{
+  "unit": "02-linreg--07-weight-decay--free--1",
+  "overallComment": "Student demonstrates strong command of foundational weight decay concepts (Q1-Q6), answering all six with correct reasoning and appropriate detail. Performance drops on application questions (Q8-Q10) where the student apparently received truncated question files missing the explicit sub-questions — this explains the confusion rather than indicating knowledge gaps. The synthesis question (Q17) is answered with reasonable but speculative depth; the student honestly flags that it exceeds the scope of the studied material.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) To prevent overfitting by constraining the magnitude of model weights. Weight decay adds an L2 penalty on the weights to the loss, which discourages the optimizer from growing weights large, thereby reducing overfitting.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) To prevent overfitting by constraining the magnitude of model weights",
+      "note": "Answer matches key exactly; explanation correctly describes the L2 penalty mechanism."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "B) w₁² + w₂² + w₃². The squared L2 norm ‖w‖² is the sum of squared components. Note that option D is the L2 norm itself (the square root), while the question asks for ‖w‖², so B is correct.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "Slight ambiguity: the question writes ‖w‖² which is the squared norm, and option B matches that. Option D would be ‖w‖ (unsquared). The notation is correct but a student might confuse norm vs squared norm if rushing.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) w₁² + w₂² + w₃² (the squared L2 norm is the sum of squared components)",
+      "note": "Correct answer with accurate additional note distinguishing norm from squared norm. Clarity complaint is mildly justified — the question header says 'L2 norm' but asks for ‖w‖² (the squared form), which could cause confusion."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "False. It is L1 regularization (Lasso) that tends to drive some weights exactly to zero, making it useful for feature selection. L2 regularization (Ridge) shrinks all weights toward zero but rarely sets them exactly to zero — it distributes the penalty smoothly across all parameters.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — L1 (Lasso) drives weights to zero; L2 (Ridge) shrinks weights toward zero but rarely to exactly zero.",
+      "note": "Complete and accurate explanation matching the key."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "C) The model becomes simpler with smaller weights. A larger λ increases the penalty on weight magnitude, so the optimizer is forced to keep weights small to minimize the total loss, which constrains model complexity and helps prevent overfitting.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) The model becomes simpler with smaller weights",
+      "note": "Answer matches key with correct intuition about the penalty-strength relationship."
+    },
+    {
+      "file": "question_05_foundational.md",
+      "studentAnswer": "B) Ridge Regression. Ridge regression adds an L2 penalty (λ‖w‖²) to the ordinary least-squares loss, which is exactly what weight decay does in deep learning — the two are mathematically identical.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Ridge Regression (also known as L2 regularization or Tikhonov regularization)",
+      "note": "Correct with accurate cross-field terminology connection."
+    },
+    {
+      "file": "question_06_foundational.md",
+      "studentAnswer": "B) (1 - ηλ). When you take the gradient of the regularized loss L_original + (λ/2)‖w‖² with respect to w, the extra term contributes λw to the gradient. The update becomes w ← w - η(∇L_original + λw) = (1 - ηλ)w - η∇L_original. The factor (1 - ηλ) is why the technique is called 'weight decay' — it shrinks the weights a little at every step.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) (1 - ηλ); full derivation: w ← (1 - ηλ)w - η∇L_original",
+      "note": "Complete derivation with correct result and accurate intuition about the decay factor."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "The question provides two code snippets (manual L2 penalty vs. optimizer weight_decay parameter) but does not include an explicit question prompt — the file ends after the code blocks. Taking the learning objective as the intended question ('compare the two approaches'): Both approaches implement L2 weight decay and should give mathematically equivalent results. Approach A adds the penalty directly to the loss, which is transparent and educational. Approach B uses the framework's built-in weight_decay argument, which is cleaner and less error-prone in practice (the framework handles the gradient computation). One potential difference: Approach A applies the penalty to whichever 'weights' tensor is passed in, while Approach B applies it to all parameters returned by model.parameters() — so care is needed not to regularize the bias when using Approach A, or to exclude biases from the parameter group in Approach B.",
+      "confidence": "medium",
+      "clarity": 1,
+      "studentIssues": "The question file ends after showing the two code blocks with no explicit question prompt. It is unclear what is being asked — compare them? Identify bugs? State which is preferable? Clarity rated 1 because the actual question is missing.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "Part A: lambda_reg ≡ weight_decay (mathematically equivalent, but applied at different points); Part B: Approach B for production (efficiency, simplicity); Part C: Approach A for custom/layer-specific regularization or research.",
+      "note": "Student's exam copy appears to have lacked the three explicit sub-questions (Parts A/B/C). The student partially covers the key ideas but misses Part A's specific equivalence point and Part B's production reasoning. Clarity complaint is justified — student received a truncated file."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "The question describes a scenario (500 samples, 2000 features, 99% train / 60% test accuracy) but does not include an explicit question prompt. Assuming the intended question is 'what would you recommend to address the overfitting?': This is a classic high-variance / overfitting situation with far more features than samples (p >> n). I would apply L2 weight decay (or L1 if interpretability and feature selection are needed for regulatory approval). Given the interpretability constraint, L1 regularization (Lasso) might be preferable because it zeros out irrelevant genetic markers, making it clearer which features drive predictions. I would tune λ via cross-validation on the small dataset, and possibly combine regularization with dimensionality reduction or domain-expert feature selection.",
+      "confidence": "medium",
+      "clarity": 1,
+      "studentIssues": "The question file ends after the scenario description with no actual question prompt. Completely unclear what answer is expected — 'What would you do?', 'What type of regularization?', 'Estimate the λ value?', or something else entirely. Clarity rated 1.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "Part A: high-dimensional data (2000 >> 500), clear overfitting, medical domain risk, regulatory needs; Part B: L1 vs L2 tradeoffs, Elastic Net, medical-specific concerns, fairness; Part C: stratified k-fold CV, grid search over alpha/l1_ratio, AUC-ROC evaluation.",
+      "note": "Student lacked the three sub-questions. Content is partially correct (correctly identifies p>>n overfitting, favors L1 for interpretability, mentions cross-validation) but misses several key structured points. Clarity complaint is justified — student received a truncated file."
+    },
+    {
+      "file": "question_10_application.md",
+      "studentAnswer": "The question shows weight decay implementation in PyTorch, TensorFlow/Keras, and JAX/Optax but does not include an explicit question prompt. Assuming the intended question is 'compare and contrast these implementations': All three achieve the same mathematical effect — adding an L2 penalty to the weights (not the bias). PyTorch's approach is the most explicit: it uses parameter groups, which makes it easy to selectively apply weight decay (e.g., skip bias). TensorFlow/Keras applies regularization at the layer definition level, which tightly couples the regularization to the layer but is less flexible for mixed settings. JAX/Optax uses function composition via optax.chain, which is functional and composable but slightly harder to read at first glance. A notable concern with the JAX version is that optax.additive_weight_decay may apply to all parameters including biases, depending on the version.",
+      "confidence": "medium",
+      "clarity": 1,
+      "studentIssues": "Like questions 8 and 9, this file ends after the code snippets with no actual question prompt. Completely unclear what is being asked. Clarity rated 1.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "Part A: PyTorch=optimizer-level granular control; TF/Keras=layer-level declarative; JAX/Optax=functional composable but global. Part B: PyTorch most flexible (parameter groups, runtime control). Part C: use case scenarios for each framework.",
+      "note": "Student lacked the three sub-questions but reconstructed a reasonable comparison. Correctly identifies PyTorch's granular control, Keras's declarative style, and JAX's functional approach. Misses Part C's scenario-based guidance. Clarity complaint is justified — student received a truncated file."
+    },
+    {
+      "file": "question_17_synthesis.md",
+      "studentAnswer": "This is an open-ended design problem about regularization for 'Dynamic Parameter Networks' with dynamic architecture, parameter sharing, temporal parameters, and hierarchical structure. Part A (math): I would propose: (1) a hierarchical regularization term that penalizes the difference between parent and child parameter magnitudes, e.g., Σ λ_h ‖w_parent - w_child‖², to enforce smooth hierarchical influence; (2) a sharing consistency term that penalizes deviation among parameters that are supposed to be shared, e.g., λ_s Σ_{shared sets} Var(w in set); (3) a temporal smoothness term for time-varying parameters, e.g., λ_t Σ_t ‖w(t) - w(t-1)‖²; and (4) an architecture-adaptive penalty that scales λ with the current number of active neurons. Part B (algorithm): At each training step, recompute which parameters are active and which are shared; compute the regularization gradient analytically; apply standard SGD/Adam on the sum. Part C (theory): The hierarchical term induces inductive bias toward smooth tree-structured functions; the temporal term acts like a form of regularization through time similar to TBPTT in RNNs. Part D (experiments): Compare against vanilla L2 on a synthetic DPN task with known ground truth, varying network sizes and temporal horizons, measuring test generalization and the degree of weight sparsity at different levels of the hierarchy. — I should be honest that this question goes well beyond what I studied in d2l section 02-07; my answer is mostly reasoned speculation.",
+      "confidence": "low",
+      "clarity": 3,
+      "studentIssues": "This question is significantly beyond the scope of the 'weight-decay' section of d2l and requires research-level knowledge about novel architectures. It also includes a 'Sample Complete Answer' at the bottom of the question file, which is unusual and potentially confusing (is the student supposed to complete the sample answer, or write their own?). The 'Dynamic Parameter Networks' concept seems invented for this question, making it hard to ground answers in prior knowledge.",
+      "result": "partial",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "Novel multi-term regularization: hierarchical tree penalty, dynamic architecture penalty, usage-weighted sharing penalty, temporal smoothness penalty; combined as L_total = L_task + λ_h L_hierarchy + λ_d L_dynamic + λ_s L_sharing + λ_t L_temporal; with full algorithm and Bayesian/complexity theory.",
+      "note": "Student correctly identifies all four regularization axes and proposes mathematically sound terms that align with the key's approach. Lacks mathematical rigor, code, and convergence/complexity analysis. Both complaints are justified: question is too_demanding for this unit, and the embedded 'Sample Complete Answer' is ambiguous about what the student is expected to produce."
+    }
+  ]
+}

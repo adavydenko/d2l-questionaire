@@ -1,0 +1,160 @@
+{
+  "unit": "03-linclass--01-softmax-regression--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "A) To convert raw scores into a probability distribution. The softmax function takes raw logits (unbounded real numbers) and maps them to values between 0 and 1 that sum to 1, which is exactly what you need to interpret the output as probabilities over classes.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) To convert raw scores into a probability distribution",
+      "note": "Correct choice with accurate and complete explanation of the softmax mechanism."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "True. The softmax formula exp(z_i) / sum(exp(z_j)) guarantees each output is strictly positive (exp is always positive) and therefore between 0 and 1, and since you divide each term by the same total sum, all outputs add up to exactly 1 by construction.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True — softmax outputs are in (0,1) and sum to exactly 1.",
+      "note": "Correct answer with clear mathematical justification matching the key explanation."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "The cross-entropy loss measures the divergence (or dissimilarity / difference) between the predicted probability distribution and the true class labels. L = -Σᵢ yᵢ log(ŷᵢ), where ŷᵢ represents the predicted (softmax) probability for class i.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The blanks are slightly ambiguous in the printed formula because the second blank is inside the log and the third blank describes that same term.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. difference/dissimilarity  2. ŷᵢ (predicted probability)  3. predicted probability",
+      "note": "All three blanks answered correctly. Student's clarity complaint is mildly justified — the question formula has two blanks that overlap in meaning, but the wording is intelligible enough that 'ambiguous' is an overstatement."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "A) Softmax uses multiple output neurons while logistic regression uses only one.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) Softmax uses multiple output neurons while logistic regression uses only one.",
+      "note": "Correct choice with accurate explanation of sigmoid vs softmax output architecture."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "B) The probabilities will become more peaked. Modified logits [4.0, 2.0, 1.0] after dividing by T=0.5 amplify differences, making the distribution sharper.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) The probabilities will become more peaked (the highest probability will increase further).",
+      "note": "Correct answer with correct numerical example matching the key explanation."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Scenario A: L = -log(0.7) ≈ 0.357. Scenario B: L = -log(0.4) ≈ 0.916. Scenario B has higher loss because the model assigns lower probability to the correct class.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Scenario A loss ≈ 0.357; Scenario B loss ≈ 0.916; Scenario B is higher because predicted probability for true class is lower (0.4 vs 0.7).",
+      "note": "Exact numerical values and interpretation match the key."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Part A: exp(1000) overflows float64. Part B: log-sum-exp trick — subtract max before exponentiating. Part C: subtract max=1002, get [-2,-1,0], softmax ≈ [0.090, 0.245, 0.665].",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: exp(large) overflows float representation. B: subtract max (log-sum-exp trick). C: [1000,1001,1002] → [-2,-1,0] → softmax ≈ [0.090, 0.245, 0.665].",
+      "note": "All three parts answered correctly with accurate numerical result."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "1. Yes, appropriate (5 mutually exclusive classes, confidence scores needed). 2. Advantages: calibrated probability vector over all classes, interpretable. 3. Class imbalance causes bias toward benign mole; mitigations: class-weighted loss, oversampling, focal loss.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Could be a trick question since a linear softmax model on raw images is quite weak.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Yes appropriate; advantages: interpretable probabilities and uncertainty quantification; challenges: bias toward majority class, poor minority detection; mitigations: weighted loss, balanced sampling, calibration.",
+      "note": "All three sub-questions addressed correctly. Student's note about linear model weakness is a valid real-world concern but does not affect the conceptual correctness of the answer."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "Part A: convexity via log-convexity of softmax + composition with linear map. Part B: gradient is (ŷ-y)x in both cases; softmax requires K exponentials vs one sigmoid. Part C: flat gradients near optimum; use Adam, LR schedule, mini-batch noise.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part A asks about convexity proofs at a level slightly beyond what d2l's softmax chapter covers.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: convex because Hessian is PSD (composition of log-convex softmax with linear map). B: binary gradient is scalar (ŷ-y)x vs softmax gradient matrix X^T(ŷ-Y); coupling through normalization. C: flat regions / small gradients near optimum; use Adam, LR scheduling, batch norm, label smoothing.",
+      "note": "Answer is substantively correct across all three parts. Student's self-flag about going beyond d2l scope is accurate but the answer quality is satisfactory. Student's clarity complaint about Part A depth is justified — this is a hard synthesis question that demands proof-level reasoning beyond typical d2l Chapter 4.1 coverage."
+    },
+    {
+      "file": "question_10_synthesis.md",
+      "studentAnswer": "Approach A: joint training, simplest, retraining needed for new classes. Approach B: independent classifiers, scalable, no valid probability distribution. Approach C: cheaper inference via traversal, error compounding, hierarchy needed. Recommendation: A for 20 classes, B if evolving categories, C if inference speed matters and hierarchy exists.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Less sure about exact computational complexity analysis for hierarchical softmax.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Comprehensive analysis across 5 dimensions; Approach A best for stable balanced data, B for imbalanced/evolving categories, C when natural hierarchy exists; hybrid possible for large-scale production.",
+      "note": "Covers all required dimensions adequately. Complexity numbers not precisely enumerated but qualitative analysis is correct. Recommendation aligns with the key's Scenario 1 and 2 guidance."
+    },
+    {
+      "file": "question_11_coding.md",
+      "studentAnswer": "Numerically stable softmax using row-wise max subtraction and keepdims=True. Code uses np.max with keepdims, np.exp, np.sum with keepdims. Raises ValueError for non-ndarray input.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Use np.max(logits, axis=axis, keepdims=True) to shift, then np.exp and np.sum with keepdims=True; include input validation.",
+      "note": "Implementation is functionally correct and matches the key solution. Input validation raises ValueError for non-ndarray but the key uses np.asarray (more permissive); this is a minor stylistic difference, not a bug."
+    },
+    {
+      "file": "question_12_coding.md",
+      "studentAnswer": "Bug 1: nn.Softmax() missing dim=1. Bug 2: should return raw logits not softmax output. Bug 3: lr=0.1 too high, use 0.01. Bug 4: missing optimizer.zero_grad(). TODOs: track loss, add validation under no_grad(), implement early stopping.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "Whether lr=0.1 is truly a bug vs questionable hyperparameter is somewhat subjective.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Bug 1: Softmax missing dim (or remove it entirely). Bug 2: return logits not probabilities. Bug 3: reduce lr to 0.01. Bug 4: add optimizer.zero_grad() before backward. TODOs: loss tracking, validation loop, early stopping.",
+      "note": "All four bugs correctly identified. The key's fix for Bug 1 actually removes the softmax entirely (rather than adding dim=1), but the student's diagnosis of the root cause is correct. Student's self-note on lr as 'debatable' is valid but the official key marks it as a bug."
+    },
+    {
+      "file": "question_13_application.md",
+      "studentAnswer": "Issue 1 (overfitting): add L2 regularization, reduce complexity, data augmentation. Issue 2 (class imbalance): class-weighted CrossEntropyLoss, oversampling, focal loss. Issue 3 (slow convergence): increase lr, switch to Adam, LR scheduler, normalize inputs.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Issue 1: overfitting — add L2/weight decay, early stopping, dropout. Issue 2: class imbalance — weighted loss, balanced sampling, focal loss. Issue 3: poor optimization — LR scheduling, Adam optimizer, weight initialization, gradient clipping.",
+      "note": "All three diagnoses and solution sets match the key. Minor omission of early stopping for Issue 1 and weight initialization for Issue 3 but core solutions are all present."
+    },
+    {
+      "file": "question_14_foundational.md",
+      "studentAnswer": "Part A: cross-entropy measures average bits to encode events from p using code for q; H(p,q) = H(p) + KL(p||q). Part B: natural because minimising cross-entropy = minimising KL divergence = MLE; differentiable, proper scoring rule. Part C: confident+correct → 0; confident+wrong → infinity; uniform → log(C).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: average bits using wrong codebook; H(p,q)=H(p)+KL(p||q). B: differentiable, proper scoring rule, asymmetric penalty, minimising H(p,q) minimises KL. C: loss=0 / loss=∞ / loss=log(C).",
+      "note": "All parts answered correctly with accurate information-theoretic framing."
+    }
+  ]
+}

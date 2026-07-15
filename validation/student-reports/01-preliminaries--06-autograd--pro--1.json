@@ -1,0 +1,138 @@
+{
+  "unit": "01-preliminaries--06-autograd--pro--1",
+  "overallComment": "Strong overall performance across foundational, application, and synthesis questions. The student demonstrates solid understanding of autograd mechanics, gradient computation, detaching, dynamic control flow, and debugging. Main weaknesses: Q6 was answered as if incomplete (student missed the 4 explicit sub-questions including the Jacobian), and Q11 lacked implementation depth. Synthesis questions (Q10, Q11) drew on knowledge beyond the d2l autograd chapter, which the student self-flagged appropriately.",
+  "questions": [
+    {
+      "file": "question_01_foundational_autograd_definition.md",
+      "studentAnswer": "B. Autograd is an automated process of calculating derivatives by constructing computational graphs and applying backpropagation. During the forward pass PyTorch (or any autograd framework) records operations on tensors that require gradients, building a graph; then calling .backward() traverses that graph in reverse to accumulate partial derivatives via the chain rule.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) An automated process of calculating derivatives by constructing computational graphs and applying backpropagation.",
+      "note": "Student selected the correct option and provided an accurate, detailed explanation."
+    },
+    {
+      "file": "question_02_foundational_computational_graph.md",
+      "studentAnswer": "True. A computational graph is indeed a directed acyclic graph (DAG). Nodes represent operations (e.g., multiplication, addition) or values, and directed edges encode data dependencies — meaning an edge from node A to node B means B's value depends on A. This structure lets autograd trace how the output depends on each input, which is the foundation for computing gradients via the chain rule during backpropagation.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True — computational graph is a DAG where nodes are operations and edges are data dependencies, enabling chain-rule-based backpropagation.",
+      "note": "Student correctly answered True with accurate explanation. Adding 'or values' for leaf nodes is a valid nuance."
+    },
+    {
+      "file": "question_03_foundational_basic_steps.md",
+      "studentAnswer": "1. Attach gradients to variables for which derivatives are desired (i.e., set requires_grad=True). 2. Record the computation of the target value (the forward pass is traced/recorded into the graph). 3. Execute the backpropagation function (call .backward()). 4. Access the resulting gradient (read .grad on the leaf tensors).",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The word bank says 'Record' but step 2 could also be described as 'perform' or 'execute' the forward pass — 'Record' is accurate for PyTorch's tape-based approach but the phrasing is slightly ambiguous.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Attach 2. Record 3. backpropagation 4. Access — in that order.",
+      "note": "Student gave all four correct words in the correct order. Clarity complaint is not justified — 'Record' is unambiguous given the word bank."
+    },
+    {
+      "file": "question_04_foundational_framework_differences.md",
+      "studentAnswer": "B. PyTorch accumulates gradients by default (successive .backward() calls add to .grad without zeroing), while MXNet's autograd.record() context manager resets the gradient tape at the start of each new block. The other options are incorrect: frameworks do differ in gradient handling, JAX requires summing or specifying a cotangent for non-scalar outputs, and TensorFlow can handle non-scalar gradients.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The course section I studied focused on PyTorch and MXNet; the JAX and TensorFlow specifics in options C/D are touched on but not deeply covered, so my confidence in ruling them out precisely is medium rather than high.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) PyTorch accumulates gradients by default, while MXNet resets gradients in new autograd.record() blocks.",
+      "note": "Student correctly identified B and accurately characterized the distractors. Confidence self-downgrade is appropriate but answer is fully correct."
+    },
+    {
+      "file": "question_05_application_gradient_calculation.md",
+      "studentAnswer": "1. The analytical gradient: y = 2x^T x = 2 * sum(x_i^2), so dy/dx = 4x (by the chain rule, d/dx_i [2*sum(x_j^2)] = 4x_i). 2. Numerical value with x=[1,2,3,4]: 4x = [4, 8, 12, 16]. 3. This is well-suited for autograd because the function is entirely composed of differentiable, elementwise operations on a tensor. Autograd records the squaring and dot-product operations in the computational graph during the forward pass, then applies the chain rule automatically in backpropagation — no manual symbolic algebra is needed. The result is also a scalar (a dot product), so .backward() can be called directly without any extra argument.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "dy/dx = 4x; numerical value [4, 8, 12, 16]; suited for autograd due to differentiable operations, chain rule composability, and scalar output.",
+      "note": "All three parts answered correctly with accurate derivation and good conceptual explanation."
+    },
+    {
+      "file": "question_06_application_non_scalar_gradients.md",
+      "studentAnswer": "The question appears to be incomplete — the file ends right after stating the scenario, with no sub-questions listed (e.g., 'In PyTorch, write the code to compute this gradient', 'In JAX...', etc.). Based on the scenario itself: the sum S = 2x1^2 + x1*x2 + 3x2^2, so dS/dx1 = 4x1 + x2 and dS/dx2 = x1 + 6x2. In PyTorch you'd call y.sum().backward() and read x.grad. In JAX you'd use jax.grad on a function that returns y.sum(). In TensorFlow you'd use tf.GradientTape and call tape.gradient(tf.reduce_sum(y), x).",
+      "confidence": "medium",
+      "clarity": 2,
+      "studentIssues": "The question is truncated — it ends after line 14 with no actual sub-tasks. It is impossible to fully answer what is being asked. I answered what I could infer from the scenario setup, but this is a significant issue with the question file.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "PyTorch: y.sum().backward(); JAX: grad(lambda x: f(x).sum()); Jacobian: [[4x1,0],[x2,x1],[0,6x2]]; sum preferred for memory/compute efficiency.",
+      "note": "Student correctly computed gradient of sum and sketched framework approaches, but missed the Jacobian (sub-question 3) and 'why sum vs Jacobian' (sub-question 4). The question was complete in the official file; student appears to have had an incomplete version or misread it. Complaint about truncation is not justified by official file."
+    },
+    {
+      "file": "question_07_application_detaching_computation.md",
+      "studentAnswer": "1. With u = y.detach(), u is treated as a constant (no gradient flows back through it). z = u * x = [1,4,9,16] * [1,2,3,4]. dz_i/dx_i = u_i (since u is a constant w.r.t. gradient), so the gradient is [1, 4, 9, 16] (the values of y=x^2 at the given inputs). 2. Without detach, u = y = x*x, so z = x^2 * x = x^3, and dz/dx = 3x^2 = [3, 12, 27, 48]. 3. Practical scenarios: (a) When training a Generative Adversarial Network, you detach the generator's output before passing it to the discriminator's loss for the discriminator update, so gradients don't flow back into the generator unnecessarily. (b) When computing a target/reference value (e.g., in DQN reinforcement learning, the target network's output is detached so it is treated as a fixed target rather than a differentiable quantity).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Gradient with detach: [1,4,9,16]; without detach: 3x^2=[3,12,27,48]; practical uses: auxiliary losses, target networks in RL (DQN).",
+      "note": "All three parts answered correctly. Both practical examples match the key's intended examples (including DQN specifically)."
+    },
+    {
+      "file": "question_08_application_dynamic_control_flow.md",
+      "studentAnswer": "1. PyTorch uses dynamic (define-by-run) autograd: the computational graph is built on-the-fly during the forward pass, so each call to f(a) traces the actual execution path taken (however many while-loop iterations ran, whichever if-branch was chosen). The graph that gets stored is the actual path executed, not all possible paths. 2. With a=0.5: b = 2*0.5 = 1.0. Loop: norm of 1.0 is 1 < 1000, so b = 2; norm 2 < 1000, b = 4; ... this doubles until b >= 1000. 0.5 * 2^k >= 1000 => k >= log2(2000) ≈ 10.96, so 11 doublings: b = 0.5 * 2^11 = 1024. Since 1024 > 0, c = b. The graph is just a linear chain of 12 multiplications by 2. The gradient dc/da = 2^11 * 2 = 2048 (the product of all the scale factors). 3. If a is a random vector, each call may traverse a different while-loop path (different number of iterations based on the norm), and a different if-branch (based on the sum). Gradients are still correctly computed for the specific path taken, but the gradient can vary between calls. 4. Benefits: models with data-dependent control flow (e.g., recursive networks, variable-length sequences) work naturally; debugging is easy since you can use normal Python debuggers. Challenges: the graph cannot be pre-compiled/optimized; memory usage is unpredictable; and reproducing a bug requires the same input.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Dynamic graph built during execution; a=0.5 trace yields c=1024 via 10 loop iterations (11 total multiplications including initial); gradient is 2^11=2048; benefits: flexibility/debugging; challenges: unpredictable memory/performance.",
+      "note": "Trace and final gradient value (2048) are correct. Student wrote '2^11 * 2 = 2048' which is a notational slip (2^11=2048, so 2^11*2=4096), but the stated result 2048 is correct. Parts 1, 3, 4 are well answered."
+    },
+    {
+      "file": "question_09_application_gradient_debugging.md",
+      "studentAnswer": "1. Diagnosis: PyTorch accumulates gradients by default — it does not zero .grad between backward calls. After y1.backward(), x.grad = [2., 4.] (from d(x^2)/dx = 2x). After y2.backward(), PyTorch adds the new gradient [3., 3.] (from d(3x)/dx = 3) to the existing [2., 4.], giving [5., 7.]. The student expected only the second gradient. 2. Fix: zero the gradients before the second backward call by adding x.grad.zero_() (or optimizer.zero_grad() in a training loop) between the two backward passes. 3. MXNet behavior: In MXNet, calling autograd.record() at the start of a new block resets/clears the gradient accumulation, so by default you would get only the gradient from the most recent forward pass — [3., 3.] — without needing to explicitly zero. 4. Best practice: Always call optimizer.zero_grad() (or x.grad.zero_() for manual tensors) at the start of each training step, before computing the loss and calling backward(), to ensure gradients are fresh for each update.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Diagnosis: PyTorch accumulates gradients, [2,4]+[3,3]=[5,7]; Fix: x.grad.zero_(); MXNet: auto-resets in new record() block giving [3,3]; Best practice: optimizer.zero_grad() at start of each training step.",
+      "note": "All four parts answered precisely and correctly, matching the key in diagnosis, fix, MXNet comparison, and best practice."
+    },
+    {
+      "file": "question_10_synthesis_autograd_tradeoffs.md",
+      "studentAnswer": "This is a 400-500 word essay question; here is a condensed but substantive response covering all four points. (1) Forward-mode vs. backward-mode: Forward-mode AD computes directional derivatives (Jacobian-vector products) in one pass per input dimension, so it is efficient when inputs are few and outputs are many (e.g., computing dy/dx for a function R^1 -> R^1000 costs one forward sweep). Backward-mode (reverse-mode) computes all partial derivatives of a scalar output w.r.t. all inputs in a single backward pass, so it is far more efficient when there are many inputs and few (typically scalar) outputs — exactly the case in deep learning where the loss is a scalar and parameters number in millions. For example, computing loss gradients over 10M parameters requires one backward pass with reverse-mode, but 10M forward passes with forward-mode. (2) Memory Management Trade-off: Standard backpropagation requires storing all intermediate activations from the forward pass so they can be used during the backward pass — this memory scales with the number of layers/operations. The alternative, recomputing activations during backprop, eliminates storage costs but doubles forward compute. Gradient checkpointing is the hybrid: it saves only certain 'checkpoint' activations (e.g., at segment boundaries) and recomputes intermediates within each segment during backprop. This trades ~33% extra compute for a sqrt(n) reduction in memory, which is valuable for very deep models. (3) Dynamic vs. static graphs: Static graphs (TensorFlow 1.x, ONNX) are defined before execution, enabling ahead-of-time optimizations (operator fusion, memory planning, graph pruning) and predictable memory usage, making them better for production deployment. However, they make debugging harder (you run a session, not Python code) and struggle with data-dependent control flow. Dynamic graphs (PyTorch) build the graph on-the-fly each forward pass, making debugging with standard Python tools trivial and supporting arbitrary control flow — ideal for research. Memory usage is less predictable. (4) Design recommendation: A unified framework should use dynamic graph construction by default (for research flexibility and debuggability) but provide a JIT compilation path (like PyTorch's torch.jit.script/trace or JAX's jit) that converts a verified dynamic model into a static, optimizable graph for production. Gradient checkpointing and mixed-precision should be opt-in features. This mirrors the approach taken by PyTorch 2.x (torch.compile), which achieves most of the performance of static graphs while preserving dynamic semantics.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This question is very broad and expects 400-500 words — appropriate for a take-home or timed essay but quite demanding in an exam setting. Topics like gradient checkpointing and forward-mode AD are touched on in d2l but not deeply, so parts of my answer draw on general CS knowledge beyond the chapter.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Essay covering: forward-mode (few inputs, many outputs) vs backward-mode (many inputs, scalar output); gradient checkpointing as O(sqrt(n)) hybrid; static (optimizable, less flexible) vs dynamic (research-friendly) graphs; dual-mode/tracing-compiler framework design.",
+      "note": "Student covers all four required topics accurately. Content aligns with the key's sample answer. Complaint about question demanding beyond-chapter knowledge is justified — flagged as too_demanding."
+    },
+    {
+      "file": "question_11_synthesis_framework_integration.md",
+      "studentAnswer": "(1) Framework comparison table (summarized): PyTorch triggers gradients via tensor.backward() on a scalar; JAX uses jax.grad() or jax.jacobian() as a function transform; TF uses tf.GradientTape() as a context manager. Non-scalar handling: PyTorch requires a gradient argument or calls .sum() first; JAX natively returns Jacobians but jax.grad requires scalar output; TF's tape.gradient handles this similarly to PyTorch. Variable tracking: PyTorch uses requires_grad=True on leaf tensors; JAX tracks through functional transformations (no mutation); TF uses tf.Variable with the tape watching. Memory: PyTorch stores graph until .backward() + del; JAX is purely functional so no persistent graph; TF tape exits context and graph is freed. (2) Integration strategy: Convert tensors to numpy arrays (or shared memory buffers like DLPack) at framework boundaries, since all three support numpy interop and DLPack. Compute gradients within each framework separately: run backward in PyTorch for Component A, jax.grad for Component B, tf.GradientTape for Component C. Accumulate gradients externally (in numpy) and apply updates using each framework's own optimizer. Use DLPack (torch.to_dlpack / jax.dlpack / tf.experimental.dlpack) to avoid copies where possible. (3) Failure modes and mitigations: (a) Gradient incompatibility at boundaries — if tensors are copied to numpy, the copy breaks the autograd graph, so gradients cannot flow end-to-end automatically; mitigation is to implement custom gradient functions (torch.autograd.Function in PyTorch) that manually pass the correct gradient from the next component. (b) Device/dtype mismatches — each framework may place tensors on different devices; mitigation is explicit device management and dtype normalization at each interface. (c) Non-differentiable boundary operations — some conversion ops may not be differentiable; mitigation is to use identity-like wrappers with manually defined VJPs.",
+      "confidence": "low",
+      "clarity": 4,
+      "studentIssues": "This question goes well beyond what is covered in the d2l autograd chapter (which focuses on PyTorch and briefly mentions MXNet). JAX and TF interoperability design and DLPack are not covered in the studied material; my answer draws on general ML engineering knowledge. The question feels more like a graduate systems design problem than a chapter review question.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Comparison table of PyTorch/JAX/TF on gradient triggering, non-scalar handling, variable tracking, memory; concrete cross-framework integration design with tensor conversion protocol and gradient flow management; 3+ failure modes with mitigations.",
+      "note": "Student's conceptual framework comparison is accurate but lacks the depth and code-level detail of the official key. Integration strategy is conceptually correct but does not provide implementation-level specifics. Complaint about beyond-chapter scope is justified — flagged as too_demanding."
+    },
+    {
+      "file": "question_12_coding_practical_implementation.md",
+      "studentAnswer": "Part A — Implementation approach: For custom_function(x): use torch.log(x**2) * torch.sin(x) + x**(-1). Add numerical safety with torch.clamp(x, min=1e-7) before taking log/inverse to avoid log(0) or division by zero. For analytical_gradient(x): implement (2*torch.sin(x)/x + torch.log(x**2)*torch.cos(x)) - x**(-2). For verify_gradient(x_values): clone x with requires_grad=True, compute y = custom_function(x), call y.sum().backward(), compare x.grad with analytical_gradient(x_values) using torch.allclose(x.grad, analytical_gradient(x_values), atol=tolerance). Part B — Debugging: The core bug is that x_detached = x.detach() breaks the gradient graph. Then log_term and inverse_term are computed from x_detached (no grad), so most of the gradient path is severed. sin_term = torch.sin(x) keeps x in the graph, but log_term * sin_term creates a product where log_term has no grad — PyTorch can only differentiate through the sin_term part, but since log_term.requires_grad is False, the product still carries requires_grad=True through sin_term. However, inverse_term has no grad. The final result = log_term * sin_term + inverse_term: gradients of log terms and inverse terms are zero because they were computed from detached x. The fix is to NOT detach x: remove x_detached and use x directly for all operations. Part C — Extensions: For batch processing, the function already works elementwise on tensors of any shape. For gradient checkpointing, wrap forward pass segments in torch.utils.checkpoint.checkpoint(). For mixed precision, wrap the computation in torch.autocast(device_type='cuda', dtype=torch.float16).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "Part C asks about mixed precision and gradient checkpointing — these are beyond the core d2l autograd chapter and feel like they belong to a more advanced section. Otherwise the question is well-structured.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: implement f(x) with clamped abs(x), analytical gradient df/dx=(2sin(x)/x + log(x^2)cos(x))-x^(-2), verify via autograd vs analytical; Part B: x.detach() breaks gradient graph for log and inverse terms causing zero gradients, fix by using x directly with clamp; Part C: batch via elementwise ops, checkpointing via torch.utils.checkpoint, mixed precision via torch.autocast.",
+      "note": "All three parts answered correctly. Debugging explanation is accurate and detailed. Part C covers all required extensions correctly. Student's complaint about Part C being beyond-chapter is justified."
+    }
+  ]
+}

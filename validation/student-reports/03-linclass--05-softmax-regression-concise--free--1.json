@@ -1,0 +1,171 @@
+{
+  "unit": "03-linclass--05-softmax-regression-concise--free--1",
+  "overallComment": "Strong performance across all questions. The student demonstrated solid understanding of the LogSumExp trick, numerical stability, concise PyTorch implementation, and debugging techniques. The only factual error was on the specific numeric bounds for float32 stability (Q3). On application-heavy questions (Q12, Q13), the student produced defensible answers that partially overlapped with the official key. Clarity complaints on Q13 are justified given the question goes well beyond the scope of the chapter.",
+  "questions": [
+    {
+      "file": "question_01.md",
+      "studentAnswer": "B) To convert the multi-dimensional input tensor to a 2D tensor while preserving the batch dimension. Images in datasets like Fashion-MNIST come as 3D tensors (batch, height, width) or 4D with channels, and the linear layer expects 2D input (batch, features). Flatten collapses all dimensions except the batch dimension so the linear layer can operate on them.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) The Flatten layer converts the fourth-order tensor to second-order by keeping the batch dimension unchanged, so the linear layer can operate on 1D feature vectors.",
+      "note": "Exact match with correct answer B, explanation aligns with key."
+    },
+    {
+      "file": "question_02.md",
+      "studentAnswer": "False. Built-in cross-entropy functions like F.cross_entropy provide real computational advantages beyond convenience. Specifically, they implement the LogSumExp trick internally, which avoids numerical overflow/underflow that would occur if you manually applied softmax (causing exp of large numbers to overflow to inf) and then took the log. The fused implementation is both numerically stable and often faster.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False. Built-in functions provide numerical stability via LogSumExp trick, avoid log(0), and include hardware-specific optimizations.",
+      "note": "Correctly identified False with all key reasons: LogSumExp, overflow/underflow prevention, optimized implementation."
+    },
+    {
+      "file": "question_03.md",
+      "studentAnswer": "The interval is approximately [-87, 88] (or roughly [-87.3, 88.7]) for single-precision float32. When logit values fall outside this range, exp(o_i) either underflows to 0 or overflows to infinity, causing NaN in the softmax output.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "I recall the concept clearly but I'm not 100% certain of the exact numeric bounds cited in d2l - the textbook may give slightly different numbers (e.g. [-87, 88] or [-104, 88]). The question asks for a specific interval which makes exact recall important.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "[-90, 90]. Single-precision float covers ~10^-38 to 10^38; exp(o) overflows/underflows outside this symmetric interval.",
+      "note": "Concept correct, specific bounds wrong. Key gives [-90, 90]; student said [-87, 88]. Student's complaint about exactness is partially justified since the question requires a specific textbook-cited number."
+    },
+    {
+      "file": "question_04.md",
+      "studentAnswer": "B) nn.Sequential(nn.Flatten(), nn.LazyLinear(num_outputs)). This is the canonical concise softmax regression: Flatten to reshape the image input, then a single linear layer that outputs logits for each class. Softmax is NOT included explicitly because it gets fused into the cross-entropy loss for numerical stability.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) nn.Sequential(nn.Flatten(), nn.LazyLinear(num_outputs)) — the exact implementation shown in the material.",
+      "note": "Exact match with key. Correct explanation about softmax not being explicitly included."
+    },
+    {
+      "file": "question_05.md",
+      "studentAnswer": "The LogSumExp trick rewrites log(sum(exp(o_i))) as max(o) + log(sum(exp(o_i - max(o)))). By subtracting the maximum logit before exponentiating, the largest term becomes exp(0)=1, so you avoid computing exp of a huge number (overflow). It is important for numerical stability because during softmax computation, exp(o_i) can overflow to infinity for large logits, turning softmax outputs to NaN. The trick keeps all exponents in a safe numeric range without changing the mathematical result.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "LogSumExp computes log(sum(exp(o_j))) as o_j - max(o) - log(sum(exp(o_k - max(o)))). Prevents overflow by shifting exponents below 0, prevents underflow and log(0), maintains precision.",
+      "note": "Correct mathematical formulation and explanation of why it matters. Covers all key points: overflow prevention, NaN avoidance, mathematical equivalence."
+    },
+    {
+      "file": "question_06.md",
+      "studentAnswer": "B) You will encounter numerical overflow, resulting in NaN or infinity values. The largest logit here is 123.4, which is well outside the safe float32 range for exp. Computing exp(123.4) overflows to infinity in float32, and inf/inf = NaN when normalizing the softmax probabilities.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Numerical overflow causing NaN or infinity. exp(123.4) ≈ 10^53 exceeds float32 max (~10^38); leads to inf in numerator and NaN probabilities.",
+      "note": "Correct answer B with accurate mechanism. Note: student used the textbook boundary of ~88 implicitly (123.4 > 90), consistent with key's [-90,90] interval."
+    },
+    {
+      "file": "question_07.md",
+      "studentAnswer": "Part A: 224*224*3 = 150,528 features, 150,528*1000 weights + 1000 biases = 150,529,000 parameters (~150.5 million). Part B: The numbers match closely, so minor differences could be from framework overhead or rounding. Part C: (1) Downsample input to smaller resolution. (2) Apply average pooling or PCA to reduce features before linear layer.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The calculation actually gives ~150.5M which nearly matches the premise, making Part B a bit redundant.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: 150,528 × 1000 + 1000 = 150,529,000 (~150.5M). Part B: numbers match closely; minor differences from framework overhead. Part C: resize images (e.g. 64x64), apply PCA/dimensionality reduction.",
+      "note": "Calculation exactly matches key. Part B correctly notes no real discrepancy. Part C gives valid methods (resize + pooling/PCA) matching key's suggestions."
+    },
+    {
+      "file": "question_08.md",
+      "studentAnswer": "Covers all 5 aspects: (1) Learning/Understanding, (2) Development Speed, (3) Numerical Stability (framework uses LogSumExp automatically), (4) Customization, (5) Performance. Notes d2l does scratch first then concise.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The question asks for 'specific examples from the course material' - I can answer conceptually but may miss specific code snippets or phrasing from the textbook.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Comparison across Learning, Development Speed, Numerical Stability, Customization, Performance. Examples: F.cross_entropy handles LogSumExp; concise model is just 2 lines vs manual gradient computation. Framework quote: 'a blessing and a curse.'",
+      "note": "Student covered all 5 required aspects with correct content. Missed the specific textbook quote but answered all conceptual components accurately."
+    },
+    {
+      "file": "question_09.md",
+      "studentAnswer": "Part A: Device mismatch — model on GPU, data on CPU. Fix: move data with .to(device). Part B: Three causes: (1) learning rate too high, (2) numerical overflow from naive softmax, (3) bad/NaN data in inputs. Part C: Check devices, reduce LR, print logit ranges, use autograd.set_detect_anomaly(True), sanity check small batch.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Model/data on different devices; fix with .to(device) for model and data in training loop. Part B: High LR, numerical instability in softmax, gradient explosion. Part C: Check devices, monitor gradient norms, validate loss function, LR sensitivity analysis.",
+      "note": "All parts answered correctly. Student's third cause (bad data) is slightly different from key's gradient explosion but equally valid. Debugging approaches are substantively equivalent."
+    },
+    {
+      "file": "question_10.md",
+      "studentAnswer": "Part A: Epochs 1-3 healthy learning, 4-7 plateau near capacity, 8-10 overfitting (training loss drops, validation accuracy falls). Part B: Early stopping at epoch 7, add regularization (L2/dropout), LR scheduling. Part C: D2l fixes epoch count but monitoring validation matters; more epochs not always better.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Epochs 1-3 healthy learning; 4-7 plateau at capacity limit; 8-10 overfitting. Part B: Early stopping (epoch 6-7), dropout, weight decay, LR scheduling. Part C: Relates to Exercise 3 in material about why validation decreases with more epochs.",
+      "note": "All phases correctly diagnosed. Recommendations match key. Connection to course material is accurate though student didn't cite the specific exercise."
+    },
+    {
+      "file": "question_11.md",
+      "studentAnswer": "Part A: net = nn.Sequential(nn.Flatten(), nn.LazyLinear(5)), loss = nn.CrossEntropyLoss(), optimizer = SGD/Adam. 512x512 = 262,144 features, ~1.3M parameters. Part B: Large input size, medical accuracy requirements, class imbalance. Part C: Resize images to smaller resolution, acknowledge softmax as baseline only, use weighted cross-entropy for imbalance.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: MedicalSoftmaxRegression with Flatten, Dropout(0.3), Linear(512*512, 5). Part B: Class imbalance, high-stakes decisions, large dimensionality. Part C: Weighted loss, confidence estimation, image resizing/regularization.",
+      "note": "Student's architecture lacks dropout present in key's design but is functionally valid. Three challenges identified match key exactly. Solutions are substantively equivalent. Minor difference in architecture detail."
+    },
+    {
+      "file": "question_12.md",
+      "studentAnswer": "Part A: Concise preferred for safety-critical use (battle-tested, numerically stable, optimized). Part B: Softmax regression NOT appropriate for 1920x1080 RGB (6.2M features, linear classifier insufficient for road signs). Part C: Accuracy/F1 per class, latency benchmarking, adversarial testing, OOD detection, confusion matrix, road testing. Part D: LogSumExp ensures deterministic, consistent outputs across hardware — important for safety/reproducibility.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Part D asks about LogSumExp 'beyond numerical stability' which is somewhat open-ended. I gave a reasonable answer but I'm not sure this is exactly what the question intends.",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "Part A: Framework preferred (reliability, performance, maintenance) vs scratch (full control, certification potential). Part B: Not appropriate — 6.2M features, linear model insufficient, 620M params. Part C: Functional/performance/robustness/safety/certification metrics. Part D: Deterministic behavior, gradient quality, confidence reliability, hardware efficiency.",
+      "note": "Parts B and C are fully correct. Part A is partial (student favors concise but key presents balanced view). Part D covers determinism but misses gradient quality, confidence reliability, hardware efficiency from key."
+    },
+    {
+      "file": "question_13.md",
+      "studentAnswer": "Part A: Viable as baseline for interpretability/simplicity, but 95% accuracy unlikely for linear model on complex legal text; class imbalance a concern. Part B: Per-class accuracy/F1, false negative rate, latency, multilingual test sets, interpretability with domain experts. Part C: Phase 1 softmax baseline, Phase 2 preprocessing/imbalance, Phase 3 multilingual embeddings, Phase 4 fine-tune transformer. Part D: With 50 classes, LogSumExp critical to prevent overflow across all classes; dominant class could cause gradient bias.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "This question goes significantly beyond the scope of a concise softmax regression chapter. The connection to the specific course content is quite thin.",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "Part A: Advantages (interpretability, resource efficiency, baseline) vs limitations (feature engineering complexity, capacity, scalability). Part B: Accuracy per language/category, fairness, interpretability validation, latency, cost analysis. Part C: Phase 1 TF-IDF baseline, Phase 2 enhanced preprocessing, Phase 3 multilingual BERT, Phase 4 production optimization. Part D: Cross-lingual vocab scaling causes extreme logits; class imbalance compounds instability; normalization strategies needed.",
+      "note": "Student's phase strategy matches key's structure well. Part D is weaker — key focuses on cross-lingual vocabulary scaling and feature magnitude differences, while student gives generic observation. Student's clarity complaint is justified: Q13 far exceeds chapter scope."
+    },
+    {
+      "file": "question_14.md",
+      "studentAnswer": "Part A: (1) Missing Flatten — 4D tensor passed to Linear. (2) Explicit Softmax before CrossEntropyLoss causes double-softmax numerical error. (3) Shape mismatch without flattening. Part B: Remove softmax layer, add Flatten/view before linear. Part C: Without flatten causes RuntimeError; with double softmax, gradients become tiny/incorrect. Part D: Validate input shapes, catch NaN in loss, assert target range.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Issues: (1) Missing Flatten, (2) Unnecessary Softmax before CrossEntropyLoss (double-softmax), (3) Tensor shape mismatch (same as 1). Fix: add nn.Flatten(), remove self.softmax. Problems: RuntimeError on forward, compressed gradients, loss function inconsistency.",
+      "note": "All three issues correctly identified. The key counts issues 1 and 3 as the same root issue (missing flatten causing shape mismatch). Student's corrections and explanations are accurate and complete."
+    },
+    {
+      "file": "question_15.md",
+      "studentAnswer": "Part A: Naive softmax and stable softmax (subtracting max before exp). Part B: Naive CE with log(probs), stable CE using log-sum-exp directly. Part C: Test with large logits [1000, 2, 3] to show naive fails with NaN, stable succeeds; check with torch.isnan(). Part D: Naive fails for logits > ~88 (overflow) or very negative (underflow). Stable always bounded since exp(o_i - max) in (0,1]. Performance similar FLOP count, stable has extra max op which is negligible.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The question asks for 'performance comparison' which could mean either runtime benchmarking or accuracy/numerical comparison.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Naive exp(x)/sum(exp(x)); Stable: subtract max first. Part B: Naive uses softmax+log+epsilon; Stable uses log_softmax directly. Part C: Tests with normal, large positive (>90), large negative, mixed extreme values. Part D: PyTorch fastest, then stable, then naive; naive fails when max logit >~88 or all very negative.",
+      "note": "Implementations described correctly. Test strategy is sound. Part D analysis matches key well. Student's concern about 'performance comparison' meaning is minor — both interpretations addressed."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "unit": "04-mlp--05-generalization-deep--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_easy.md",
+      "studentAnswer": "B) The difference between the model's performance on training data and test data. The generalization gap measures how much worse a model does on unseen examples compared to the training set it was optimized on — a large gap signals overfitting.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) The difference between the model's performance on training data and test data",
+      "note": "Student answer matches the key exactly and adds accurate elaboration about overfitting."
+    },
+    {
+      "file": "question_02_easy.md",
+      "studentAnswer": "False. Deep neural networks are massively over-parametrized: they typically have many more parameters (sometimes billions) than the number of training examples. This is the opposite of classical linear models, which are usually constrained to have fewer parameters than data points to avoid overfitting. The surprising finding in deep learning is that such over-parametrized networks can still generalize well.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False. Deep networks are over-parametrized with many more parameters than training examples, enabling interpolation of training data.",
+      "note": "Student correctly identifies the false statement, provides the right characterization, and adds the key nuance about surprising generalization."
+    },
+    {
+      "file": "question_03_easy.md",
+      "studentAnswer": "1. Early stopping. 2. The patience criterion (sometimes called the epsilon-patience criterion). 3. Ridge (L2) regularization and Lasso (L1) regularization.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Early stopping 2. Patience criterion 3. Ridge (L2) and Lasso (L1)",
+      "note": "All three blanks match the official key precisely."
+    },
+    {
+      "file": "question_04_easy.md",
+      "studentAnswer": "B) Any learning algorithm generalizes better on some data distributions and worse on others. The no-free-lunch theorem says there is no universally best learning algorithm — every method must make assumptions (inductive biases) about the data, and those assumptions can help on some distributions while hurting on others.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Any learning algorithm generalizes better on some data distributions and worse on others",
+      "note": "Student selects the correct option and provides accurate explanation referencing inductive biases."
+    },
+    {
+      "file": "question_05_medium.md",
+      "studentAnswer": "1. Around epoch 50. 2. Model is overfitting — memorizing noise and mislabeled scans while validation loss climbs. 3. Mislabeling is unavoidable and wrong predictions can be life-critical; early stopping prevents memorizing annotation errors. 4. Monitor validation loss each epoch, stop when not improved by epsilon for 5-10 consecutive epochs, save best checkpoint.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Stop around epoch 50-55; overfitting/memorizing noise in 51-100; label noise + life-critical stakes; patience criterion with epsilon and best-model saving.",
+      "note": "All four sub-questions answered correctly and match the key, including the clean-before-noisy learning order note."
+    },
+    {
+      "file": "question_06_medium.md",
+      "studentAnswer": "1. Double-descent phenomenon. 2. Classical theory predicts monotonically increasing error after overfitting threshold; second descent contradicts this. 3. (a) Do not stop at first generalization valley; (b) Interpolation-threshold region is the danger zone. 4. Classical regularization theory is most applicable in the small-to-medium range (50-800 neurons).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Double-descent; classical theory predicts monotonic increase; two practical implications; classical theory most applicable at 900-1500 neurons (classical overfitting region).",
+      "note": "Sub-question 4 is incorrect: student says 50-800 neurons, but key says 900-1500 (the classical overfitting peak). All other parts correct."
+    },
+    {
+      "file": "question_07_medium.md",
+      "studentAnswer": "1. 1-NN assigns each training point to itself (distance 0); over-parametrized NN has capacity to memorize every label — both interpolate. 2. Distance metric in k-NN ~ learned feature representation / embedding space in deep nets. 3. 1-NN biases via metric space locality; deep net via architecture (CNN) and SGD implicit bias. 4. Deep net expected to generalize better on images due to spatial hierarchy / translation invariance; factors: metric quality, dataset size, alignment with CNN inductive bias.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Both interpolate training data; distance metric maps to learned feature representation/architecture; different inductive biases (locality vs. hierarchy); deep network likely better for images.",
+      "note": "Answer covers all four sub-questions accurately and aligns well with the key."
+    },
+    {
+      "file": "question_08_medium.md",
+      "studentAnswer": "1. Optimal stopping shifts earlier as noise increases: epochs 60, 45, 30, 15. 2. Over-parametrized networks can memorize arbitrary labels — capacity far exceeds dataset size. 3. Clean examples learned first, noisy/mislabeled last. 4. Monitor validation accuracy, stop if no improvement > epsilon for patience window (5-10 epochs), save best checkpoint. 5. Real data always has noise; early stopping is essential, not optional.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Noise increases -> optimal stopping moves earlier; over-parametrization enables arbitrary-label memorization; clean patterns learned first (Rolnick et al.); patience-based adaptive stopping; real data always noisy so early stopping is essential.",
+      "note": "All five sub-questions addressed correctly and with appropriate depth."
+    },
+    {
+      "file": "question_09_medium.md",
+      "studentAnswer": "1. L1/L2 cannot prevent interpolation but constrain geometry — biasing toward small-norm or sparse weights among all interpolating solutions. 2. Early stopping halts before noise memorization; clean patterns learned first. 3. L2 biases toward diffuse small weights; L1 biases toward sparse weights with automatic feature selection. 4. Hybrid: L2 weight decay + early stopping; predicted ~88-90% validation accuracy. 5. L1 when sparsity/interpretability needed; L2 when most features are relevant or smooth decision boundary desired.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "L1/L2 work by encoding inductive biases (not capacity control); early stopping catches model before noise memorization; L2=distributed small weights, L1=sparse weights; hybrid approach with patience+weight decay; L1 for interpretability/sparsity, L2 when all features matter.",
+      "note": "All five sub-questions answered with correct reasoning matching the key's perspective, including the chapter's nuance about inductive bias rather than capacity reduction."
+    },
+    {
+      "file": "question_10_hard.md",
+      "studentAnswer": "Essay covering: classical bounds vacuous for over-parametrized networks; double-descent unpredictability; cannot certify safety formally. Design strategy using CNN inductive biases, early stopping, L2 weight decay, data augmentation, and nonparametric hybrid view. Trade-offs: performance vs. interpretability; no theoretical guarantees force empirical testing. Future: PAC-Bayes bounds, distribution shift theory, double-descent theory, certified robustness.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The essay asks for 800-1000 words; my answer is more condensed than that. The question is clear but very open-ended, so the depth expected is hard to judge.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Discuss theoretical gaps (bounds failure, optimization mystery, double-descent, interpolation paradox); design with inductive bias engineering, regularization strategy, nonparametric insights, validation framework; trade-off analysis; future directions (generalization theory, uncertainty quantification, verification, regulatory frameworks).",
+      "note": "Student covers all four required dimensions with correct concepts. Somewhat more condensed than expected for an 800-1000 word essay but substantively complete and accurate. Clarity complaint about open-endedness is partially justified given the word-count guidance."
+    },
+    {
+      "file": "question_11_hard.md",
+      "studentAnswer": "Essay addressing all four paradoxes using classical statistics, nonparametric, and NTK frameworks. Notes NTK may be outside chapter scope. Evaluates strengths/limitations of each framework. Synthesizes a multi-regime picture. Proposes: PAC-Bayes bounds, lazy-training vs. feature-learning regime study, ablation experiments on inductive bias, double-descent under distribution shift, empirical comparisons of minimum-norm interpolation.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question asks for 1000-1200 words; my answer is somewhat shorter. It also references 'neural tangent kernel theory' as something discussed in the chapter — I know NTK from broader coursework but I am not sure the d2l chapter at this level covers it in depth. If NTK is not in the chapter, part of my answer may reference out-of-scope material.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Reconcile four paradoxes via classical/nonparametric/NTK frameworks; evaluate strengths and limitations of each; synthesize unified multi-regime perspective; propose experiments/research directions. NTK is explicitly included in the question.",
+      "note": "NTK is required by the question itself so student's concern is unwarranted. All four tasks addressed accurately. Answer is shorter than 1000-1200 words but substantively correct and sophisticated. Student's concern about NTK scope is a false alarm — the question explicitly names NTK theory."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "unit": "05-builders--06-read-write--free--1",
+  "overallComment": "Strong performance overall. The student demonstrates solid understanding of PyTorch file I/O concepts (state_dict, save/load, checkpointing) and applies them correctly to application-level scenarios. The student appropriately flagged legitimate ambiguities in several questions. Performance drops slightly on Q9 due to the question requiring chapter-specific examples for frameworks (JAX, MXNet) that are barely covered in the d2l chapter, which is a genuine missing-context issue.",
+  "questions": [
+    {
+      "file": "question_01_foundational_easy.md",
+      "studentAnswer": "B) To save trained models for deployment and create checkpoints during training. Training a neural network can take hours or days, and once done you want to reuse the weights without retraining. Saving also lets you resume from an intermediate checkpoint if something goes wrong, and ship the weights to a production server.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) To save trained models for deployment and create checkpoints during training.",
+      "note": "Exact match with correct answer; explanation elaborates correctly on both deployment and checkpointing purposes."
+    },
+    {
+      "file": "question_02_foundational_easy.md",
+      "studentAnswer": "False. The d2l chapter covers two distinct approaches. When you call torch.save(model.state_dict(), ...) you save ONLY the learned parameters (weights and biases), not the architecture. To load them back you must first instantiate the model class separately and then call model.load_state_dict(...). If you call torch.save(model, ...) (saving the whole object), PyTorch does serialize the architecture as well, but this is the less-recommended approach and it relies on pickling the class definition, which can break across code changes. The standard recommended pattern saves only the state_dict, so the statement 'both are saved together in a single file' describes the non-standard path, not the primary one taught in d2l.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "Slightly tricky because torch.save(model, ...) technically DOES save both, while torch.save(model.state_dict(), ...) does NOT. The intended answer is False based on the recommended workflow taught, but a student who knows about whole-model saving might argue True for that variant. The question would be clearer if it specified 'the recommended approach'.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — only model parameters are saved (not the architecture); architecture must be defined in code before loading.",
+      "note": "Student correctly answers False and provides accurate nuance about both saving approaches. Clarity complaint is justified: the question says 'framework-specific save functions' without specifying state_dict vs whole-model, which genuinely admits two readings."
+    },
+    {
+      "file": "question_03_foundational_easy.md",
+      "studentAnswer": "torch.save(x, 'tensor_data'). The three blanks fill in as: torch . save ( x , 'tensor_data' ).",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The blank structure _________.______(_____, _________) has five blanks but the function call only needs four tokens (module, method, object, filename). The number of underscored slots is a bit confusing, though the answer is unambiguous.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "torch.save(x, 'tensor_data')",
+      "note": "Correct answer. Student's clarity complaint about the number of blank slots is justified — the template has 5 slots but the answer has 4 meaningful tokens, which is mildly confusing."
+    },
+    {
+      "file": "question_04_application_medium.md",
+      "studentAnswer": "Approach 1 - save separately: call torch.save(features, 'features.pt'), torch.save(labels, 'labels.pt'), torch.save(metadata, 'metadata.pt'). Advantage: each tensor can be loaded independently without touching the others. Approach 2 - save as a dictionary: torch.save({'features': features, 'labels': labels, 'metadata': metadata}, 'all_data.pt'). Advantage: a single file keeps related data together, and all tensors are loaded atomically.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Approach 1: save as a list (torch.save([features, labels, metadata], ...)); Approach 2: save as a dictionary with named keys.",
+      "note": "The key answer expects list vs dictionary as the two approaches. The student gave save-separately vs dictionary. The dictionary approach is correct; however, the 'save separately in multiple files' approach is not one of the two approaches in the key (list is the other). The student's approach 1 is not wrong in principle but misses the list-based approach that the chapter specifically demonstrates. Partial credit appropriate."
+    },
+    {
+      "file": "question_05_application_medium.md",
+      "studentAnswer": "The problem is that torch.save(model.state_dict(), ...) saves only the parameter dictionary, NOT a callable model object. So torch.load('trained_model.pth') returns an OrderedDict, and calling loaded_model(test_data) on a dictionary raises a TypeError. The fix is to instantiate the architecture first, then load the state dict into it: loaded_model = SimpleNet(); loaded_model.load_state_dict(torch.load('trained_model.pth')); loaded_model.eval(); predictions = loaded_model(test_data). The SimpleNet class definition must also be available in the loading script.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Problem: torch.load() returns the state_dict (not a model object). Fix: recreate SimpleNet(), call load_state_dict(), then call eval() before inference.",
+      "note": "Correct identification of the problem and correct fix. Student also correctly notes eval() and class availability requirement."
+    },
+    {
+      "file": "question_06_application_medium.md",
+      "studentAnswer": "B) Convert tensors to NumPy arrays and save using np.save(), then load in TensorFlow. NumPy's .npy/.npz format is framework-agnostic: PyTorch tensors convert easily via .numpy(), and TensorFlow can load NumPy arrays with tf.constant() or np.load(). Option A is wrong (no such tf.load for PyTorch files), C is for model graphs not raw tensors, and D is impractical for large tensors.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Convert tensors to NumPy arrays and save using np.save(), then load in TensorFlow.",
+      "note": "Exact match. Student correctly identifies NumPy as the cross-framework bridge and correctly evaluates all distractors."
+    },
+    {
+      "file": "question_07_application_medium.md",
+      "studentAnswer": "For a 48-hour training run: (1) Save model state_dict, optimizer state_dict, current epoch, current loss, and a random-seed value in every checkpoint. (2) Checkpoint every ~30-60 minutes or every N steps. (3) To resume, load the checkpoint dict, call model.load_state_dict() and optimizer.load_state_dict(), and continue from saved epoch. (4) Keep only last K checkpoints (e.g., K=3) plus the all-time best by validation loss. Includes code for save and load.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Save model state_dict, optimizer state_dict, epoch, loss, and RNG state; checkpoint every epoch or N steps; reload and resume; keep last N checkpoints and best model separately.",
+      "note": "Comprehensive and accurate. Matches all key points: what to save, frequency, resume procedure, and disk management. Student also correctly saves random seed (RNG state) for reproducibility."
+    },
+    {
+      "file": "question_08_synthesis_hard.md",
+      "studentAnswer": "Covers framework compatibility via ONNX, version control via MLflow/DVC with UUID+semantic versioning, metadata including hyperparameters/dataset hash/code commit/env/metrics, reproducibility via pinning seeds/dataset versions/library versions, and security via AES-256 encryption and IAM. Lists failure points: ONNX op gaps, dataset license issues, distributed checkpointing clock-skew, gradient inversion attacks.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question is much broader than the d2l chapter, which only covers basic torch.save/load and state_dict. Answering well requires knowledge of MLOps tools (MLflow, DVC, ONNX) that are outside the chapter. My answer draws on general CS knowledge rather than chapter content specifically.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Addresses: ONNX for cross-framework compatibility, semantic+experiment versioning with rollback, comprehensive metadata (hyperparams, data hash, env, metrics), reproducibility package, AES-256 + access control + audit logging, and trade-off analysis.",
+      "note": "Student's answer aligns well with the key on all five dimensions. Student's concern that the question goes beyond chapter material is valid but the question explicitly says 'synthesizes all chapter concepts while addressing real-world enterprise challenges' — this is expected for a hard synthesis question."
+    },
+    {
+      "file": "question_09_synthesis_hard.md",
+      "studentAnswer": "Student covers PyTorch (explicit state_dict, Pythonic), TensorFlow/Keras (model.save() bundles everything, batteries-included), JAX (plain Python/NumPy structures, functional, no nn.Module), and MXNet (parameters saved separately). Discusses performance (PyTorch loads faster for weights-only), developer experience (TF easier for beginners, PyTorch more explicit), and ecosystem impact (PyTorch encourages smaller files, TF SavedModel enables TF Serving). Admits limited confidence on JAX and MXNet.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question asks to 'provide specific examples from the chapter' for JAX and MXNet, but the d2l chapter (05-builders/06-read-write) as I studied it focuses almost entirely on PyTorch, with only light treatment of other frameworks. A student who only read the assigned chapter cannot give a thorough comparative analysis. This feels like it references material beyond what was covered.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "PyTorch: torch.save/load_state_dict (pickle-based, Pythonic); TF: SavedModel format for cross-platform serving; JAX: no built-in API, uses Flax checkpoints (functional/explicit state); MXNet: save_parameters/load_parameters (optimized binary). Plus performance, developer experience, ecosystem, and future-evolution analysis.",
+      "note": "Student correctly characterizes PyTorch and TensorFlow but gives inaccurate JAX details (JAX params are NOT just plain numpy.save — the framework has no built-in checkpoint API and relies on Flax) and misses MXNet's specific API. The clarity complaint is justified: the question asks for chapter-specific examples from JAX/MXNet material that is not substantively covered in the assigned section."
+    },
+    {
+      "file": "question_10_coding_exercise.md",
+      "studentAnswer": "Bug 1: SimpleNN(10, 20) missing output_size, fix: SimpleNN(10, 20, 5). Bug 2: torch.save(model, ...) should use state_dict; fix: torch.save(model.state_dict(), ...). Bug 3: torch.load returns state_dict not model; fix: instantiate then load_state_dict. Bug 4 prediction: save_model_safely stub returns None so load_model_safely returns None and new_model(test_input) fails with TypeError/AttributeError. Provides implementations for save_model_safely, load_model_safely, save_checkpoint, load_checkpoint, and describes ModelManager class.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Bug 2 (torch.save(model,...)) is called a bug but it technically works, just not best practice. Also save_model_safely is called with 5 args but signature only has 2, causing TypeError before body executes — an implicit bug not labeled in the problem. The question is quite long for 10 minutes.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Fix Bug 1: add output_size=5; Fix Bug 2: save state_dict not whole model; Fix Bug 3: instantiate model then load_state_dict + eval(); Bug 4: TypeError from missing output_size parameter at line 1 (before try block). Implement save/load helpers with error handling and ModelManager with versioning.",
+      "note": "Student correctly identifies all three labeled bugs and their fixes. For Bug 4, the key says the error occurs at model instantiation (line 36, before the try block) due to Bug 1; the student's prediction (error inside try from None return) describes what happens AFTER Bug 1 is fixed — minor misattribution of where the first error occurs. All implementations are substantively correct. Student clarity complaints about Bug 2 and the extra-arg issue are justified."
+    }
+  ]
+}

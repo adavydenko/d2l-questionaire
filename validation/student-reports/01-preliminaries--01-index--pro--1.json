@@ -1,0 +1,171 @@
+{
+  "unit": "01-preliminaries--01-index--pro--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "foundational_01_survival_skills.md",
+      "studentAnswer": "C) Advanced understanding of neural network architectures. The D2L preliminaries chapter lists foundational pre-requisites needed *before* diving into deep learning: data manipulation, linear algebra, calculus, probability, automatic differentiation, and documentation/API skills. An advanced understanding of neural network architectures is the thing you are supposed to *acquire* during the course, not a prerequisite survival skill you must already have.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Advanced understanding of neural network architectures",
+      "note": "Exact match; explanation correctly references all seven skills and the rationale for excluding C."
+    },
+    {
+      "file": "foundational_02_tensor_operations.md",
+      "studentAnswer": "True, with a small but important nuance. Broadcasting does allow operations between tensors of different shapes by logically treating the smaller tensor as if it were expanded to match the larger one. The key claim that no data is actually copied in memory is also correct in PyTorch: the expansion is done implicitly during the computation without allocating a new expanded tensor, which is what makes broadcasting memory-efficient. So the statement is essentially true.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True – broadcasting expands shapes conceptually without copying data in memory.",
+      "note": "Correct answer with accurate elaboration on memory efficiency; aligns with the official explanation."
+    },
+    {
+      "file": "foundational_03_calculus_concepts.md",
+      "studentAnswer": "1. gradients. 2. chain rule. 3. partial. 4. gradient. These map directly from the word bank: gradients indicate steepest ascent, the chain rule is used for composite-function derivatives (central to backprop), partial derivatives isolate one variable at a time, and we move opposite to the gradient to minimize loss.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The answer key is already provided in the question file itself, which makes this a bit of a giveaway during the exam.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. gradients  2. chain rule  3. partial  4. gradient",
+      "note": "All four blanks correct. Student's complaint that the answer key appears in the question file is a genuine concern — the key is visible in the 'Correct Answers' section of the exam sheet."
+    },
+    {
+      "file": "foundational_04_probability_concepts.md",
+      "studentAnswer": "B) To serve as the primary language for reasoning under uncertainty. Deep learning models rarely produce perfectly deterministic correct answers; they deal with noisy data, partial information, and inherently stochastic processes. Probability gives us a principled way to express and manipulate that uncertainty rather than pretending outcomes are exact or deterministic.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) To serve as the primary language for reasoning under uncertainty",
+      "note": "Exact match with correct option; explanation consistent with the official key."
+    },
+    {
+      "file": "foundational_05_automatic_differentiation.md",
+      "studentAnswer": "True, in spirit. The D2L chapter does make the somewhat tongue-in-cheek remark that autograd lets you 'forget much of the calculus you just learned' because the framework computes derivatives automatically. That said, you still need conceptual understanding of calculus to debug training and design loss functions — so 'forget' is rhetorical, not literal. The statement accurately captures the framing used in the chapter.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question is testing recall of a specific rhetorical phrase in the textbook. If a student paraphrased it slightly differently they might overthink whether 'True' is appropriate, since in practice you still need calculus understanding.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True – the D2L chapter states autograd allows you to 'forget much of the calculus you just learned'.",
+      "note": "Correct answer; the student's caveat about rhetorical vs literal is appropriate nuance and the official key acknowledges the same point. Clarity complaint is justified: the question ties correctness to a specific rhetorical phrase from the text."
+    },
+    {
+      "file": "application_06_data_preprocessing.md",
+      "studentAnswer": "Addresses all 5 issues: (1) Missing BMI: median imputation with risk/validation discussion. (2) BP format: extract systolic column via parsing, notes diastolic loss risk. (3) Family History: keyword-based binary encoding. (4) Exercise Hours: cap at 168, floor at 0 for impossible values. (5) Age: treat invalid values as missing, impute or remove. Each issue includes technique, rationale, risk, and validation approach.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Address all 5 issues with appropriate technique, rationale, risks, and validation; median imputation for BMI; regex parse for BP; text encoding for family history; bounds/winsorization for exercise; removal for invalid age.",
+      "note": "Covers all 5 issues fully; technique choices are appropriate and risks/validation are discussed. Minor: key prefers extracting both systolic+diastolic as separate features; student discards diastolic, noting the risk — defensible but slightly less thorough."
+    },
+    {
+      "file": "application_07_linear_algebra.md",
+      "studentAnswer": "Part A: shape (100,32) correct; broadcasting explanation correct. For memory-saving techniques student gives in-place ops and chaining (not storing intermediates). Key also mentions torch.no_grad(). Part B: Y@r correct; L2 norm justification correct; formula correct using torch.linalg.norm. Part C: in-place vs new tensor reasoning correct with autograd caveat.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Y shape (100,32); broadcast adds b[j] to every row; result is float; use Y@r for dot products; L2 norm for cosine similarity; in-place ops and no_grad for memory efficiency.",
+      "note": "All parts correct. Student uses torch.linalg.norm (more modern API) vs torch.norm in the key — both acceptable. The second memory technique (chaining to avoid storing intermediates) is a valid alternative to the key's torch.no_grad()."
+    },
+    {
+      "file": "application_08_gradient_analysis.md",
+      "studentAnswer": "A) Vanishing gradients + Dead ReLU. Explains Obs 1 (10^-7 gradients) via vanishing, Obs 2 (60% zero) via dead ReLU, Obs 3 (slow loss) as combined effect. Chain rule analysis: product of derivatives shrinks. Solutions: He initialization and Leaky ReLU/ELU.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) Vanishing gradients + Dead ReLU; chain rule multiplies small/zero factors; solutions include Leaky ReLU/ELU and better weight initialization.",
+      "note": "Exact match on answer and all required follow-up components. Solutions align with key's primary and alternative suggestions."
+    },
+    {
+      "file": "application_09_broadcasting_problem.md",
+      "studentAnswer": "Part A: identifies shape mismatch (64,) vs (32,64,28,28), explains right-to-left alignment, predicts intermediate shapes correctly. Part B: diagnoses that (64,) aligns to width not channel dim; fixes with .view(1,64,1,1); explains singleton broadcasting; gives alternative using torch.nn.functional.batch_norm. Part C: epsilon handles zero variance; in-place ops for memory; warns about breaking autograd with in-place ops.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Shapes (64,) must be reshaped to (1,64,1,1) so channel dim aligns; epsilon guards zero variance; in-place ops save memory but break autograd graphs.",
+      "note": "All parts correct and detailed. Student correctly notes (64,) aligns to width=28 producing a mismatch, matching the official error diagnosis."
+    },
+    {
+      "file": "application_10_probability_ml.md",
+      "studentAnswer": "Part A: P(Free)=0.31 correct; P(Spam|Free)≈0.774 correct; interpretation correct. Part B: likelihoods 0.54 and 0.0001 correct; P(Spam|all)≈0.9996 correct; decision spam correct; feature contribution: student initially says exclamation marks (LR=18) then self-corrects to suspicious links (LR=37.5) — final answer correct. Part C: accuracy ~77.4% correct with correct reasoning about all-spam classification; uncertainty quantification benefits correct; real-world violations correct (independence, drift, adversarial adaptation).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "P(Free)=0.31; P(Spam|Free)≈0.774; P(Spam|all three)≈0.9996 → classify spam; suspicious links (LR=37.5) is top feature; accuracy on 'Free' emails ≈77.4%.",
+      "note": "All calculations correct. Student shows good reasoning by self-correcting the feature contribution analysis mid-answer. Accuracy interpretation matches the key's nuanced explanation (TN=FN=0 when all predicted spam)."
+    },
+    {
+      "file": "application_11_documentation_api.md",
+      "studentAnswer": "Part A: priority order is API reference > tutorials > forums (student) vs tutorials > API reference > examples (key). Search terms and validation approach are sound. Part B: missing information identified correctly; research plan reasonable; skeleton implementation provided with appropriate TODOs; testing plan covers shape, bias update, gradient check. Part C: diagnostic steps correct (print shapes, check broadcasting, reshape); forum engagement guidance correct; documentation strategy (comment + wiki + GitHub issue) correct.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "Priority: Tutorials first (structured examples), then API reference, then example repos; search terms specific to DeepFlow; validate by cross-referencing versions and running snippets.",
+      "note": "Substantively strong answer. The only divergence is priority order: student puts API reference first, key puts tutorials first. The key's rationale (tutorials give structure and context before diving into API) is stated but the student's ordering (authoritative source first) is equally defensible for a proficient developer. Diagnosis: debatable_key on this sub-point; overall answer is very close to correct."
+    },
+    {
+      "file": "synthesis_12_system_design.md",
+      "studentAnswer": "Covers all 7 areas with specific technical details for pneumonia detection: tensors for images, DICOM preprocessing, convolutions as linear algebra, cross-entropy/focal loss for calculus, PyTorch autograd for differentiation, Monte Carlo Dropout for uncertainty quantification, and REST API + documentation for maintainability. Includes cross-concept connections, critical analysis of distribution shift and independence assumption risks.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question requests an essay with specific word counts (800-1000 words for the body) that is hard to precisely fulfill in this format. My answer is condensed but covers all required points.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Comprehensive design integrating all 7 preliminary areas with specific technical details, cross-concept connections, limitations analysis, and identification of probability/statistics as most critical concept for medical AI.",
+      "note": "All 7 areas covered with appropriate technical specifics. Cross-concept connections, critical limitations (distribution shift, independence assumption), and conclusion match the key's framework. Student correctly identifies probability as most critical concept, aligning with the key's conclusion. Word-count concern is justified for a simulated exam format."
+    },
+    {
+      "file": "synthesis_13_framework_analysis.md",
+      "studentAnswer": "Part A: covers all 7 areas comparing Framework X (research) vs Framework Y (production) with impacts on both orgs. Part B: recommends X for Academic Lab (rapid iteration, student accessibility), Y for Financial Services (latency, compliance). Part C: notes technical debt, research/production convergence, and framework landscape changes including torch.compile narrowing the gap.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The fictional 'Framework X' and 'Framework Y' labels are a bit abstract — the question seems to be mapping onto PyTorch vs TensorFlow/JAX, but never says so explicitly. A student might want to name real frameworks to ground the analysis. The essay length expected (25 minutes) is ambitious for an exam setting.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Compare Framework X vs Y across all 7 preliminary areas; recommend X for Academic Lab (documentation, ease), Y for Financial Services (linear algebra efficiency, autograd performance, enterprise support); critical evaluation addresses oversimplified research/production dichotomy.",
+      "note": "Covers all required sections with matching recommendations and rationale. Student's clarity concern about abstract framework labels is valid — the question is inherently ambiguous about real-world mappings, which could cause different students to frame their analysis differently."
+    },
+    {
+      "file": "synthesis_14_optimization_design.md",
+      "studentAnswer": "C) approximately 0.000740. Traces: gradient_mean updated to 0.2 in step 1; step 2 uses this new value giving gradient_variance=1.224; uncertainty_inv≈0.9039; adaptive_lr≈0.0008187; product≈0.000740. Correctly explains why B uses old gradient_mean (wrong) and D uses |g|² (wrong).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C ≈ 0.000740; step 1 overwrites gradient_mean to 0.2 before step 2 reads it, giving variance=1.224, uncertainty_inv≈0.904, adaptive_lr≈0.000819, product≈0.000740.",
+      "note": "Correct answer with complete worked trace matching the official solution exactly. Student correctly identifies the sequential in-place update as the key subtlety."
+    },
+    {
+      "file": "coding_15_debugging_pipeline.md",
+      "studentAnswer": "Part A: Identifies Bug 1 (Resize single int), Bug 2 (.convert RGB missing), Bug 3 (transpose not rotation/shape mismatch), Bug 4 (in-place ops note), Bug 5 (label dtype), Bug 6 (statistics on normalized data — framed as cascade from Bug 3), Bug 7 (channel_means dim). Part B: enhancements for lazy loading with Dataset/DataLoader, error handling with try/except, and augmentation in transform pipeline.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The question says 'at least 6 major issues' but some of the issues in the code overlap or cascade from one root cause (Bug 3 causes the stack failure in compute_statistics). Counting exactly 6 distinct bugs requires some judgment calls.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Bugs: (1) Resize needs tuple, (2) transpose is wrong augmentation/shape mismatch causing stack failure, (3) missing .convert('RGB'), (4) label dtype needs torch.long, (5) statistics computed on normalized data, (6) memory inefficiency loading all images. Enhancements: error handling, DataLoader/Dataset, configurable augmentation pipeline.",
+      "note": "Student identifies all major bugs. Bug 2 (missing .convert RGB) is a valid addition beyond the key's list. Cascade relationship between transpose bug and stack failure is correctly identified. Enhancements align with key's three suggested improvements. Student's counting concern is valid — the key's Bug 4 (memory) and the cascade from Bug 3 make the '6 distinct bugs' threshold somewhat ambiguous."
+    }
+  ]
+}

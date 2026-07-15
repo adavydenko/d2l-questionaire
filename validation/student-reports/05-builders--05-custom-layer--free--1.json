@@ -1,0 +1,105 @@
+{
+  "unit": "05-builders--05-custom-layer--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_easy.md",
+      "studentAnswer": "B) When the required layer functionality doesn't exist in the framework and you need specific architectural designs. Built-in layers cover common operations, but research or novel architectures often require operations that don't exist yet — custom layers let you define exactly what computation happens in the forward pass while still plugging into the framework's gradient and optimization machinery.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) When the required layer functionality doesn't exist in the framework and you need specific architectural designs.",
+      "note": "Selects the correct option with a well-reasoned explanation."
+    },
+    {
+      "file": "question_02_easy.md",
+      "studentAnswer": "True. PyTorch's nn.Module tracks parameters, gradient computation, serialization (state_dict), and sharing only for tensors registered via nn.Parameter(). A plain tensor assigned as self.w = torch.randn(...) is just a Python attribute — it won't appear in model.parameters(), won't have requires_grad=True by default, and won't be saved/loaded with the model's state dict.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True — learnable tensors must be wrapped in nn.Parameter() to be tracked for gradients and serialization; plain tensor attributes are invisible to the optimizer and state_dict().",
+      "note": "Fully correct and well-elaborated."
+    },
+    {
+      "file": "question_03_easy.md",
+      "studentAnswer": "1. First blank: Module. 2. Second blank: forward.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Module  2. forward",
+      "note": "Both blanks are correct with accurate explanations."
+    },
+    {
+      "file": "question_04_medium.md",
+      "studentAnswer": "1. nn.Module. 2. X / X.abs().max(). 3. Deterministic data-driven normalization, no parameters need to be learned. 4. Pass instance to nn.Sequential like any built-in layer.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. nn.Module  2. return X / torch.max(torch.abs(X))  3. Deterministic transformation based on input statistics  4. Pass CustomNormalizationLayer() inside nn.Sequential(...).",
+      "note": "Student's forward formula X / X.abs().max() is equivalent to the key's X / torch.max(torch.abs(X)) — both are correct."
+    },
+    {
+      "file": "question_05_medium.md",
+      "studentAnswer": "B) The weight and bias are not wrapped in nn.Parameter().",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) The weight and bias are not wrapped in nn.Parameter(), so they are not tracked for gradient computation or optimization.",
+      "note": "Correct option with a solid explanation of why."
+    },
+    {
+      "file": "question_06_medium.md",
+      "studentAnswer": "1. GLU implemented via forward splitting X along last dim and multiplying first half by sigmoid of second half. 2. No parameters because GLU is a fixed deterministic transformation. 3. Output shape (batch_size, 128) for input (batch_size, 256).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. class GatedLinearUnit(nn.Module) with forward: split in half along last dim, return first_half * torch.sigmoid(second_half).  2. No learnable weights needed — pure mathematical transformation.  3. Output shape: (batch_size, 128).",
+      "note": "All three parts correct; implementation logic matches the key."
+    },
+    {
+      "file": "question_07_medium.md",
+      "studentAnswer": "1. PyTorch initializes parameters immediately in __init__ with explicit shapes; TensorFlow defers to build() after seeing first input. 2. TensorFlow uses build() for lazy shape inference and flexibility. 3. PyTorch is explicit/debuggable but requires knowing shapes upfront; TensorFlow is flexible but less explicit.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question asks about TensorFlow which we didn't deeply study in d2l — I know PyTorch very well but TensorFlow knowledge is from prior reading, not the specific course section.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. PyTorch: parameters created in __init__ with explicit shapes. TensorFlow: parameters created lazily in build() from first input.  2. TF uses build() for automatic shape inference, dynamic shapes, memory efficiency.  3. PyTorch: explicit/debuggable but needs input dims upfront. TF: flexible but less explicit.",
+      "note": "Answer aligns well with key on all three questions. Student complaint about TF coverage not affecting answer quality."
+    },
+    {
+      "file": "question_08_hard.md",
+      "studentAnswer": "1. Store raw_weights as nn.Parameter and apply F.softmax with temperature. 2. Accept *inputs in forward, fix n_inputs at __init__ time. 3. Applications: ensemble fusion, multi-scale features, attention-like pooling. 4. O(n * tensor_size) complexity; softmax with low temperature causes near-sparse gradients and starves other branches. 5. Compute weights via softmax, stack inputs, weighted sum with broadcasting.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question says 'variable number of inputs' but nn.Parameter must be fixed size — there's a slight tension in the design requirements. Also 'temperature parameter' is unclear if it should be learned or fixed; I assumed fixed.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Use softmax with temperature: weights = F.softmax(self.raw_weights / self.temperature, dim=0).  2. Fix max_inputs at construction (slice in forward) or use ParameterList.  3. Multi-modal fusion, ensemble, attention, temporal fusion.  4. O(n * tensor_size); weight collapse and gradient starvation are challenges.  5. Stack inputs, broadcast weights, vectorized weighted sum; return weights for interpretability.",
+      "note": "Student's complaint about tension in requirements is partially justified — the key acknowledges this design constraint explicitly. Temperature treated as fixed hyperparameter is one valid design choice (key also allows learnable)."
+    },
+    {
+      "file": "question_09_hard.md",
+      "studentAnswer": "1. Approach A (many specialized): simpler, unit-testable, slower velocity long-term; Approach B (general): higher upfront cost, faster long-term. Recommendation B. 2. Specialized layers have optimized paths; general layers have conditional overhead but difference negligible. 3. A is more readable in model.summary(); B can produce cryptic names. A for research. 4. B is easier to serialize; fewer classes at deployment. 5. A has lower onboarding cost; B needs more expertise. Hybrid: general base layers with thin named subclasses.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Very open-ended essay question with no single correct answer; 'sequential data' context in intro felt dangling and didn't constrain the analysis.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Analysis of 5 dimensions: maintainability (hybrid recommended), efficiency (specialized for critical paths), interpretability (specialized), deployment (specialized), team collaboration (hybrid). Overall recommendation: layered hybrid approach.",
+      "note": "Student covers all 5 required dimensions with trade-offs, examples, and recommendations. Some per-dimension recommendations differ from key (e.g., serialization point favors B vs key favoring A for deployment), but essay question allows defensible variation. Student's complaint about open-endedness is justified."
+    }
+  ]
+}

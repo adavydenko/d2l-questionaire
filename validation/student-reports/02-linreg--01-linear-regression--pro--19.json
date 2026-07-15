@@ -1,0 +1,127 @@
+{
+  "unit": "02-linreg--01-linear-regression--pro--19",
+  "overallComment": "Strong performance across this pro set. The student demonstrates solid understanding of coefficient interpretation, data quality handling, evaluation metrics, neural network foundations, optimization theory, mathematical derivations, and PyTorch debugging. The main weaknesses are in the two most advanced open-ended questions (Q24 system design, Q29 advanced optimization), where depth of implementation is lower than the key. Several clarity complaints are well-founded: bugs labeled in the debugging exercise, out-of-scope material (MLOps, batch norm connections, advanced statistics tests) appearing in a foundational linear regression chapter.",
+  "questions": [
+    {
+      "file": "question_19_coefficient_interpretation.md",
+      "studentAnswer": "Correctly interpreted all 5 coefficients in business terms. Ranked by absolute magnitude. Calculated store size impact as $15,500 (matching key exactly). Calculated competitor impact as ~$1,937/month (matching key's $1,938). Provided actionable recommendations.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Question asks for raw-unit calculation on standardized features, requiring back-conversion using std. Student notes this is a potential source of confusion.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Interpret standardized coefficients, rank by absolute value, 3k vs 2k sq ft gives $15,500 difference, competitor +1 gives -$1,938/month, provide business recommendations.",
+      "note": "Student's clarity complaint about back-conversion from standardized units is mildly justified — all info is present but the multi-step conversion is easy to bungle."
+    },
+    {
+      "file": "question_20_data_quality_outliers.md",
+      "studentAnswer": "Covered all three issue categories with investigation-first approach. Addressed OLS squared-loss sensitivity to outliers. Proposed validation methods including before/after distribution plots. Recommended Huber regression, LAD, and tree-based models as robust alternatives.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Investigate each outlier type individually; handle 0-bedroom/0-bathroom/0-subway-distance cases; explain squared-loss outlier sensitivity, selection bias from missingness; recommend robust losses (Huber, MAE), transformations, RANSAC.",
+      "note": ""
+    },
+    {
+      "file": "question_21_evaluation_metrics.md",
+      "studentAnswer": "Scenario A: Weighted MSE with higher weights for high-dosage errors (matches key). Scenario B: MAPE as primary (matches key). Scenario C: Asymmetric loss penalizing underestimation more (matches key's Asymmetric MSE). Secondary metrics are reasonable though not identical to key.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Weighted MSE listed as option but 'custom weights' label — question could clarify whether students must define the weights.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: Weighted MSE with dosage-proportional weights + stratified MAE secondary; B: MAPE primary + R² secondary; C: Asymmetric MSE with underestimate penalty 5x + MAE secondary.",
+      "note": "Student's complaint about the Weighted MSE 'custom weights' ambiguity is partially justified — the question invites but does not require students to specify the weight function."
+    },
+    {
+      "file": "question_22_neural_network_foundation.md",
+      "studentAnswer": "Part A: Correctly mapped features→input neurons, weights→connections, bias→bias neuron; explained non-linear activation effects and loss function continuity. Part B: Correctly described gradient descent→backpropagation via chain rule; identified vanishing/exploding gradients, non-convexity, computational cost. Part C: Correctly linked universal approximation theorem to linear regression limitations; Gaussian likelihood→MSE connection; Ridge→weight decay, Dropout→ensemble analogy. Noted batch normalization connection is loose.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part C on batch normalization and dropout feels beyond scope of d2l linear regression chapter.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Map features/weights/bias to neural network components; adding non-linearity → loss of convexity and increased expressiveness; GD→backpropagation via chain rule; vanishing gradients/non-convexity as deep-network challenges; universal approximation requires non-linearity; Gaussian→MSE via MLE; Ridge→weight decay, Lasso→sparse nets, dropout→ensemble-like regularization, BN→adaptive feature scaling.",
+      "note": "Student complaint about dropout/batch normalization being out of chapter scope is justified — the key asks for these connections but they are not covered in the d2l linear regression chapter."
+    },
+    {
+      "file": "question_23_optimization_tradeoffs.md",
+      "studentAnswer": "Part A: Correctly stated convergence conditions for each method; provided O-notation rates (O(nd^2+d^3) analytical, O(nd) per-iter batch GD, O(d) per-iter SGD). Part B: Memory and scalability analysis correct. Part C: Decision framework matches key's decision tree well. Acknowledged uncertainty about formal convergence rate analysis.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "O-notation convergence rates require optimization theory knowledge beyond the d2l linear regression chapter.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Analytical: O(nd^2+d^3), one-step; Batch GD: O(log(1/eps)) iters, requires LR < 2/lambda_max; SGD: O(1/eps^2) iters, Robbins-Monro conditions; Minibatch: between batch/SGD; Adam: similar worst-case but faster empirically; compare memory requirements; provide decision tree based on n, d, memory constraints, online learning needs.",
+      "note": "Student complaint that formal O-notation convergence rate analysis (Robbins-Monro, condition-number-dependent rates) is beyond the chapter scope is justified."
+    },
+    {
+      "file": "question_24_ml_system_design.md",
+      "studentAnswer": "Described real-time data pipeline (Kafka), feature store (Redis), model serving layer, batch retraining. Feature engineering covers temporal, zone, weather, event, interaction features. Training uses minibatch SGD/periodic retrain with MLflow versioning and A/B testing. Scaling analysis covers zone parallelization, autoscaling. Business value validated via driver allocation metrics.",
+      "confidence": "low",
+      "clarity": 3,
+      "studentIssues": "Question goes well beyond linear regression chapter — requires MLOps, distributed systems, production engineering knowledge.",
+      "result": "partial",
+      "diagnosis": "too_demanding",
+      "keyAnswer": "Full production architecture: Kafka streaming + Spark batch + Redis feature store + Kubernetes serving + MLflow registry + A/B testing framework + blue-green deployment + Kubernetes HPA autoscaling + hot/warm/cold storage; feature engineering with cyclical encodings, lagged features, event proximity; business integration with pricing engine and driver allocation optimizer.",
+      "note": "Student covers the conceptual components correctly but at much lower depth than the key's detailed production-ready architecture with code, Kubernetes YAML, and SQL partitioning. Question is too_demanding for a linear regression chapter."
+    },
+    {
+      "file": "question_25_theoretical_analysis.md",
+      "studentAnswer": "Part A: Covered all 5 assumptions with detection methods (residual plots, Durbin-Watson, Breusch-Pagan, Q-Q plots, VIF) and remedies. Part B: Correctly predicted stock (poor), medical (moderate), social media (poor), climate (moderate) performance. Part C: Stated Gauss-Markov optimality conditions, bias from non-linearity, fundamental limitations (can only represent hyperplanes).",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Gauss-Markov, Durbin-Watson, Breusch-Pagan are more statistics-course material than d2l deep learning content.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "For each assumption: state mathematical consequences, detection method (DW test, Breusch-Pagan, Q-Q plots, VIF), performance impact, and remedial actions; predict poor/moderate/poor/moderate performance for four scenarios; state BLUE/MLE optimality under Gauss-Markov; list relationships LR cannot capture (thresholds, multiplicative interactions, periodicity, multi-modal).",
+      "note": "Student complaint about advanced statistics tests (Durbin-Watson, Breusch-Pagan) being beyond chapter scope is partially justified, though the key explicitly requires them."
+    },
+    {
+      "file": "question_26_mathematical_foundations.md",
+      "studentAnswer": "Part A: Correctly explained geometric projection interpretation; derived normal equation from gradient=0; explained condition number effects; rank deficiency → infinitely many solutions, regularization needed. Part B: Derived MLE under Gaussian noise → MSE; explained Ridge as Gaussian prior, Lasso as Laplace prior; noted different noise distributions → different losses. Part C: Proved convexity via PSD Hessian; stated convergence rate; compared complexities. Part D: Derived sampling distribution N(w_true, sigma^2(X^TX)^{-1}); stated confidence interval formula and t-test.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Condition number analysis, Bayesian interpretation, and sampling distributions are more statistics-course material than d2l chapter content.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Projection of y onto column space C(X); normal equation derivation from orthogonality; condition number = lambda_max/lambda_min, error amplification; rank deficiency → pseudoinverse; MLE derivation giving MSE loss; Ridge↔Gaussian prior, Lasso↔Laplace prior; convexity via v^T(X^TX)v = ||Xv||^2 >= 0; GD convergence rate (1-eta*lambda_min)^t; sampling distribution N(w, sigma^2(X^TX)^{-1}); CI formula using t_{n-d} distribution.",
+      "note": "Student complaint about statistical inference material (sampling distributions, CI, Bayesian priors) being beyond chapter scope is partially justified."
+    },
+    {
+      "file": "question_27_pytorch_implementation.md",
+      "studentAnswer": "Correctly described: nn.Module subclass with super().__init__(), nn.Linear, forward returning self.linear(x); TensorDataset+DataLoader; MSELoss; SGD; correct training loop order (zero_grad, forward, loss, backward, step); StepLR or CosineAnnealingLR scheduling; model.eval() + torch.no_grad() for evaluation; R^2 = 1 - SS_res/SS_tot; synthetic data generation with randn.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Full implementation: nn.Module with nn.Linear; SGD optimizer; MSELoss; correct training loop (zero_grad→forward→loss→backward→step); StepLR scheduler; model.eval()+no_grad for evaluation; MSE, RMSE, MAE, R^2 metrics; synthetic data y=3x+2+noise; 4-panel visualization (fit, loss curve, residuals, parameter comparison).",
+      "note": ""
+    },
+    {
+      "file": "question_28_debugging_code.md",
+      "studentAnswer": "Identified all 9 bugs: missing super().__init__(), wrong matmul (weight transpose needed), missing zero_grad(), wrong backward/step order, missing model.eval(), missing no_grad(), wrong R^2 denominator (y^2 vs (y-mean)^2), squeeze making tensors 1D, missing preprocessing. Also correctly predicted what would happen.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The bugs are labeled in the code comments (# Bug 1:, # Bug 2:, etc.), making this less of a true debugging exercise.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "All 9 bugs: (1) missing super().__init__(); (2) matmul dimension mismatch — use self.linear(x) instead; (3) missing zero_grad(); (4) step() before backward(); (5) missing model.eval(); (6) missing no_grad(); (7) R^2 denominator should be sum((y-mean(y))^2); (8) squeeze() makes tensors 1D; (9) missing preprocessing/splitting.",
+      "note": "Student's complaint that bugs are pre-labeled in comments (# Bug 1, # Bug 2, etc.) is fully justified — this undermines the debugging exercise by telling students exactly where each bug is."
+    },
+    {
+      "file": "question_29_advanced_optimization.md",
+      "studentAnswer": "Described Ridge/Lasso regularization terms added to loss, Adam/SGD optimizer, StepLR/ReduceLROnPlateau scheduling, early stopping with patience counter + model.state_dict() for best weights, KFold cross-validation, grid search over alpha values. Noted L2 regularization corresponds to (X^TX + alphaI)^{-1} X^T y analytical form.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Question is very long (25 min) and asks for production-quality code. Using sklearn in a d2l PyTorch course feels slightly out of scope.",
+      "result": "partial",
+      "diagnosis": "too_demanding",
+      "keyAnswer": "Full AdvancedLinearRegression class with RegularizedLinear submodule (l1_penalty, l2_penalty methods), EarlyStopping class with patience/restore_best_weights/load_state_dict, LearningRateScheduler supporting step/exponential/plateau/cosine, gradient clipping, cross_validate with KFold model reinitialization per fold, hyperparameter_tune with ParameterGrid, comprehensive training history tracking, plot_training_history visualization.",
+      "note": "Student correctly identifies all concepts but provides prose description rather than production-ready implementation. Question is too_demanding for a single exam question (25 min, full ML framework)."
+    }
+  ]
+}

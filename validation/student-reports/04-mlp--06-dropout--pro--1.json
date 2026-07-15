@@ -1,0 +1,160 @@
+{
+  "unit": "04-mlp--06-dropout--pro--1",
+  "overallComment": "Strong performance across the board. The student demonstrates solid conceptual understanding of dropout from basic mechanics through theoretical analysis. Most errors are omissions or minor deviations from the official key rather than conceptual mistakes. The student's own flagged concerns on Q6, Q11, Q12 are largely justified.",
+  "questions": [
+    {
+      "file": "question_01_foundational_dropout_definition.md",
+      "studentAnswer": "B) To reduce overfitting by preventing co-adaptation of neurons.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) To reduce overfitting by preventing co-adaptation of neurons.",
+      "note": "Exact match with explanation aligned to official rationale."
+    },
+    {
+      "file": "question_02_foundational_dropout_mechanism.md",
+      "studentAnswer": "False. Dropout is applied only during training; at test time all neurons active with inverted-dropout scaling.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — dropout active in training only; disabled at test time so all neurons used.",
+      "note": "Student correctly adds the inverted-dropout scaling detail, which is consistent with and richer than the key."
+    },
+    {
+      "file": "question_03_foundational_mathematical_formula.md",
+      "studentAnswer": "h'={0 with prob p; h/(1-p) otherwise}; E[h']=h.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "h'={0 with prob p; h/(1-p) otherwise}; E[h']=h.",
+      "note": "Verbatim match with the official formula and explanation."
+    },
+    {
+      "file": "question_04_foundational_dropout_probability.md",
+      "studentAnswer": "B) Lower dropout probabilities for layers closer to the input.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Some sources argue the opposite or use uniform rates; the d2l example (0.2 first, 0.5 second) supports B.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Lower dropout probabilities for layers closer to the input.",
+      "note": "Student is right and self-aware. The student's concern about it being a convention is fair but B is the official key."
+    },
+    {
+      "file": "question_05_application_overfitting_scenario.md",
+      "studentAnswer": "Part A: severe overfitting (98% train vs 72% val). Part B: dropout after hidden layers, p=0.5 for FC, p=0.2 for conv. Part C: check if train-val gap shrinks without major val accuracy drop.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Severe overfitting; add dropout after FC layers (0.2 first, 0.3-0.5 middle, 0.5 deepest); evaluate by monitoring reduced train-val gap and stable/improving val loss.",
+      "note": "All three parts substantively match the key. Specific probability choices are consistent."
+    },
+    {
+      "file": "question_06_application_architecture_config.md",
+      "studentAnswer": "C) Apply 0.5 dropout only to the fully connected layers.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Options B and C are both defensible; B vs C is not clear-cut in practice.",
+      "result": "incorrect",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "B) Apply 0.2 dropout to embedding, 0.3 to LSTM, 0.4 to FC1, 0.5 to FC2.",
+      "note": "Official key is B; student chose C. Student's reasoning is defensible — embedding/LSTM dropout is genuinely optional — making this a debatable choice rather than a clear student error."
+    },
+    {
+      "file": "question_07_application_debugging_issues.md",
+      "studentAnswer": "S1: dropout not disabled at test (model.eval() fix). S2: dropout prob too high, reduce to 0.3-0.5. S3: over-regularisation/underfitting, reduce dropout or remove from early layers.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "S1: dropout active at test time or missing rescaling; S2: dropout too high or wrong rescaling; S3: dropout too high causing underfitting.",
+      "note": "Diagnoses match key. Student correctly includes the alternative cause (missing rescaling) for S1 as well."
+    },
+    {
+      "file": "question_08_application_regularization_comparison.md",
+      "studentAnswer": "Part A: Data Aug > BN > Weight Decay > Dropout. Part B: BN before dropout recommended; interaction issue noted. Part C: Data Augmentation + BN.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "BN-dropout interaction is nuanced; ranking could vary.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Data Aug > BN > Weight Decay > Dropout. Part B: use together carefully, apply dropout after BN or only in FC layers. Part C: Data Aug + BN.",
+      "note": "All three parts align with the key. Student's BN-before-dropout recommendation matches official best practice (slight phrasing difference is immaterial)."
+    },
+    {
+      "file": "question_09_application_layer_types.md",
+      "studentAnswer": "C) Use different dropout strategies: light for conv, moderate for LSTM/attention, higher for FC.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Use different dropout strategies: light for conv, moderate for LSTM/attention, higher for FC.",
+      "note": "Exact match with full correct justification."
+    },
+    {
+      "file": "question_10_application_tradeoffs.md",
+      "studentAnswer": "Part A: Model B for production (better val acc, smaller gap, same inference). Part B: test set eval, tuning dropout probs, seeded runs, OOD testing. Part C: choose Model A if data perfectly representative or very large or on closed-distribution task.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Model B for production; additional experiments include test set, cross-val, learning curves, dropout tuning; choose Model A when training data is representative, computational constraints exist, or data abundance.",
+      "note": "All parts match the key well. Student omits cross-validation and ensemble testing from Part B but covers the most critical experiments."
+    },
+    {
+      "file": "question_11_synthesis_theoretical_analysis.md",
+      "studentAnswer": "Part A: Bishop noise-Tikhonov connection; dropout as multiplicative Bernoulli noise approximating L2 on activations. Part B: input noise only regularises first layer; internal dropout regularises whole hierarchy. Part C: for ensemble — shared sub-networks, variance reduction; against — shared weights, limited diversity; holds for wide nets with small p. Part D: shallow nets harmed by high p; deep nets more tolerant per-layer but gradient noise may worsen.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Tikhonov equivalence derivation not fully rigorous; Part D may miss specific expected predictions.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: noise adds smoothness/implicit L2; Part B: internal layers regularise full hierarchy, prevent co-adaptation; Part C: for (sub-networks share weights, variance reduced), against (no independence, limited diversity); holds for linear/wide/small-p. Part D: deep nets accumulate noise, may see diminishing benefit at extreme depth; shallow benefit moderately.",
+      "note": "Student's answer covers all four parts at sufficient depth. Part D prediction slightly diverges from the key (key predicts diminishing benefit in very deep; student predicts tolerance in deep and harm in shallow) — both are defensible theoretical views. Justified complaint that Part D is open-ended."
+    },
+    {
+      "file": "question_12_synthesis_design_decision.md",
+      "studentAnswer": "Part A: Strategy A has disruption risk to ViT attention; B is safe but may under-regularise backbone; C is theoretically appealing but complex. Part B: recommends B (conservative, only FC/prediction heads). Part C: baseline all three with same LR/decay, ablation, multiple seeds, combined val loss.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Question goes well beyond d2l chapter into ViT territory; adaptive dropout not covered in d2l.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Strategy A: classical but may disrupt ViT attention; B: conservative/stable but may miss regularisation; C: optimal but complex. Recommend modified B (FC heads + light CNN/attention additions). Validate via phased experiment with ablations.",
+      "note": "Student's recommendation aligns with official (Strategy B); Part C evaluation protocol is less detailed but captures the essentials. Student's concern that this question goes beyond d2l scope is justified."
+    },
+    {
+      "file": "question_13_coding_pytorch_implementation.md",
+      "studentAnswer": "Part A: correct inverted dropout (rand > p, scale by 1/(1-p), return x if not training). Part B: Bug 1 mask inverted (< p should be >= p); Bug 2 missing /（1-p); Bug 3 p==0 should return x not zeros. Part C: dropout active in S1 and S3, inactive in S2; output3 != output4; expected magnitudes approximately equal.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "Bug 1 wording slightly ambiguous but identification is correct.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: mask=rand>p, output=x*mask/(1-p), return x if not training. Bugs: 1) < p keeps with prob p (wrong), fix to > p; 2) missing /(1-p); 3) p==0 returns zeros, fix to return x. Part C: S1 and S3 active, S2 inactive; outputs not identical (random masks); expected magnitudes equal due to inverted dropout.",
+      "note": "All three parts correctly match the key. Minor wording note on Bug 1 is not a grading issue."
+    },
+    {
+      "file": "question_14_coding_practical_analysis.md",
+      "studentAnswer": "Part A: large activation tensor, apply dropout at p=[0.1,0.3,0.5,0.7], collect mean/variance/zero-fraction, plot histograms — mean preserved, variance increases with p. Part B: AdaptiveDropout stores current_p, increases on rising val loss, decreases on falling, clamps to [min_p, max_p], applies F.dropout in forward.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Question underspecifies exact statistics/plots required; AdaptiveDropout detection criterion is open-ended.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: tensor with known stats, apply inverted dropout at multiple p, show mean preserved and variance increases, histogram visualisation. Part B: AdaptiveDropout with trend detection (polyfit or difference), bounded update, forward applies current_p dropout.",
+      "note": "Student describes the correct approach for both parts, matching key intent. The underspecification concern is justified — the question accepts many valid implementations."
+    }
+  ]
+}

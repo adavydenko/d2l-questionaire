@@ -1,0 +1,171 @@
+{
+  "unit": "01-preliminaries--05-calculus--pro--1",
+  "overallComment": "Strong performance across all 15 questions. The student demonstrates solid command of derivative definitions, rules, partial derivatives, gradients, chain rule, and backpropagation. Computational answers are accurate. Essay answers cover all required dimensions with appropriate mathematical depth. The student self-audited well on questions 10 and 11, flagging genuine (minor) ambiguities. The only substantive concern is that question 14 requires knowledge (focal loss, adaptive clipping schedules, OneCycleLR) that extends well beyond the d2l.ai calculus chapter, making it disproportionately demanding for its stated chapter scope.",
+  "questions": [
+    {
+      "file": "question_01.md",
+      "studentAnswer": "B. The derivative is defined as the limit of the difference quotient as h approaches 0: f'(x) = lim_{h->0} [f(x+h) - f(x)] / h. Option A is wrong because it uses any h > 0 without taking the limit. Option C is the backward difference but is missing the formal limit notation. Option D is a finite difference with step 1, not a derivative.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B: f'(x) = lim_{h->0} [f(x+h)-f(x)]/h — the formal limit definition of the derivative.",
+      "note": "Correct choice with accurate reasoning for all distractors."
+    },
+    {
+      "file": "question_02.md",
+      "studentAnswer": "True. All four statements are correct standard derivative rules. (1) The derivative of any constant is 0. (2) The power rule gives nx^(n-1). (3) e^x is its own derivative. (4) d/dx ln(x) = 1/x = x^(-1). These are all basic rules covered in any calculus course and confirmed by the d2l.ai material.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True — all four derivative rules (constant, power, exponential, logarithm) are correct as stated.",
+      "note": "All four rules correctly identified and explained."
+    },
+    {
+      "file": "question_03.md",
+      "studentAnswer": "A. We treat all variables except x_i as constants. That is the definition of a partial derivative: you fix every other input variable and differentiate only with respect to the chosen one.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) except x_i — all other variables are held constant when computing the partial derivative.",
+      "note": "Exactly matches the key definition."
+    },
+    {
+      "file": "question_04.md",
+      "studentAnswer": "B. The gradient is the column vector of all partial derivatives: [df/dx_1, df/dx_2, ..., df/dx_n]^T. It points in the direction of steepest ascent and has the same dimension as the input vector x.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B: gradient = [df/dx_1, ..., df/dx_n]^T — a vector of all partial derivatives.",
+      "note": "Correct answer with accurate description of gradient properties."
+    },
+    {
+      "file": "question_05.md",
+      "studentAnswer": "B. The chain rule lets us differentiate compositions of functions, which is exactly what deep neural networks are - stacked layers. Backpropagation is essentially the chain rule applied repeatedly through the network to propagate loss gradients back to each weight.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B: chain rule allows derivatives of deeply nested functions, foundational to backpropagation.",
+      "note": "Correct with clear connection to deep learning."
+    },
+    {
+      "file": "question_06.md",
+      "studentAnswer": "Differentiate term by term: (1) d/dx[3x^2] = 6x (power rule). (2) d/dx[-4x] = -4. (3) d/dx[2e^x] = 2e^x. (4) d/dx[-5/x] = 5/x^2. Final answer: f'(x) = 6x - 4 + 2e^x + 5/x^2.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "f'(x) = 6x - 4 + 2e^x + 5/x^2",
+      "note": "All four terms computed correctly with rules identified."
+    },
+    {
+      "file": "question_07.md",
+      "studentAnswer": "Let r = 2w_1+3w_2+b-5. dL/dw_1 = 2r, dL/dw_2 = 3r, dL/db = r, all expressed in factored form using chain rule.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "dL/dw_1=2(2w_1+3w_2+b-5), dL/dw_2=3(2w_1+3w_2+b-5), dL/db=(2w_1+3w_2+b-5).",
+      "note": "Factored form is algebraically equivalent to the expanded key answer."
+    },
+    {
+      "file": "question_08.md",
+      "studentAnswer": "Gradient = (A+A^T)x+b = 2Ax+b (since A symmetric). At x0=[1,0]^T: gradient=[8,0]^T. Move in direction -[8,0]^T.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: (A+A^T)x+b = [[4,2],[2,6]]x+[4,-2]^T. Part B: -[8,0]^T.",
+      "note": "Matrix gradient and evaluation at x0 both correct."
+    },
+    {
+      "file": "question_09.md",
+      "studentAnswer": "dL/dw_1 = (z_2-y) * w_2 * sigma(z_1)*(1-sigma(z_1)) * x, derived step by step via chain rule.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "dL/dw_1 = (z_2-y)*w_2*sigma(z_1)*(1-sigma(z_1))*x",
+      "note": "Exact match to key; each factor correctly identified."
+    },
+    {
+      "file": "question_10.md",
+      "studentAnswer": "dL_A/dtheta_1 = -8; dL_B/dtheta_1 = -2; MSE larger update because gradient scales with error; MSE gradient -> 0 smoothly as error -> 0, MAE gradient stays constant.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The problem does not state whether this is a sum or average over n samples; I assumed n=1 since only one sample is described, but the factor of 2 in MSE could also be absorbed depending on the convention used.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "dL_A/dtheta_1=-8, dL_B/dtheta_1=-2; MSE leads larger updates; MSE gradient -> 0 smoothly, MAE stays constant.",
+      "note": "Numbers and explanations match key. Student's 1/n concern is valid but n=1 is the intended reading; does not affect correctness."
+    },
+    {
+      "file": "question_11.md",
+      "studentAnswer": "Gradient=[2x+2y+4, 2x+6y-6]^T. Step 1: (-0.4, 0.6). Step 2: (-0.84, 0.92). Yes, converging because function is convex quadratic.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The gradient magnitude is not obviously decreasing after two steps (df/dx went from 4 to 4.4), which makes part (d) slightly tricky. I may have made an arithmetic error.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Gradient=[2x+2y+4, 2x+6y-6]. (x1,y1)=(-0.4,0.6). (x2,y2)=(-0.84,0.92). Yes, function value decreasing toward minimum (-4.5, 2.5).",
+      "note": "All parts correct. Total gradient magnitude does decrease (7.21->5.44) even though x-component rose; student's self-doubt was unwarranted."
+    },
+    {
+      "file": "question_12.md",
+      "studentAnswer": "Essay covering: L2 gradient proportional to error (smooth convergence); L1 constant-magnitude gradient (oscillation near min); cross-entropy explodes for confident wrong predictions. Recommendations: decay LR for L1, gradient clipping for cross-entropy, constant/mild decay for L2. Trade-offs discussed.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The essay length requirement (400-500 words) is hard to fully meet in a structured answer format. The question is well-written but the expected depth is quite high for a single exam question.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Essay: L2 gradient proportional to error; L1 sign-only constant gradient; cross-entropy large when p_i near 1 wrong. Recommendations per loss type; trade-offs analyzed.",
+      "note": "All key concepts covered at appropriate depth. Format complaint is minor; content meets 'Good Response' (80-89%) criteria."
+    },
+    {
+      "file": "question_13.md",
+      "studentAnswer": "Part A: Full backprop equations for W2, b2, W1, b1 derived with chain rule. Part B: Skip connection provides dual gradient path bypassing ReLU; explains vanishing gradient mitigation; remaining issues (W2 shrinking, explosion). Part C: Leaky ReLU and batch normalization proposed with chain-rule justification.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This question is long and dense. The matrix dimensions are left implicit (x could be a vector or scalar), so I gave the answer in general matrix form.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: dL/dW2=(z2-y)*a2^T, dL/dW1=(z2-y)*W2*ReLU'(z1)*x^T. Part B: dual paths, gradient highway via skip, W2 small still problematic. Part C: Leaky ReLU and BatchNorm.",
+      "note": "All three parts match the key. Matrix notation concern is legitimate but does not affect correctness."
+    },
+    {
+      "file": "question_14.md",
+      "studentAnswer": "Part A: wild oscillations from large gradients/poor LR; zero predictions from cross-entropy dominated by frequent classes; gradient alternation from curvature variation; forgetting from gradient interference. Part B: focal loss with inverse-frequency class weights. Part C: global-norm gradient clipping. Part D: warm-up + cosine annealing + Adam. Part E: monitor per-layer gradient norms and per-class recall.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question is very long (800-900 word response expected) and mixes advanced practical knowledge beyond what is strictly covered in the d2l.ai calculus chapter. Concepts like focal loss and OneCycleLR go beyond chapter 01-05 preliminaries. This feels like it belongs in a later, more applied chapter's exam.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Comprehensive essay: root-cause calculus analysis of each issue; focal-weighted cross-entropy loss; adaptive gradient clipping + layer-wise scaling; cosine LR with gradient-responsive restarts; integration and monitoring plan.",
+      "note": "Student's content is substantively correct and covers all five parts. Clarity complaint about scope is justified — question draws on applied concepts (focal loss, advanced LR schedules) beyond the calculus chapter."
+    },
+    {
+      "file": "question_15.md",
+      "studentAnswer": "numerical_derivative: return (func(x+h)-func(x))/h. analytical_derivative: return 6*x-4. gradient_descent_step: return x_current - learning_rate*numerical_derivative(func,x_current,1e-6). Part B: U-shape error, optimal h ~1e-8. Part C: converges to x=2/3.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "numerical_derivative=(f(x+h)-f(x))/h; analytical=6x-4; gradient_descent_step=x-lr*numerical_derivative(f,x,1e-8). Error U-shape, optimal h~1e-5 to 1e-8. Converges to x=2/3.",
+      "note": "All implementations correct. Student used h=1e-6 (acceptable; key uses 1e-8, both fall in optimal range). Analysis accurate."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "unit": "01-preliminaries--03-pandas--free--1",
+  "overallComment": "Strong performance across the board. The student demonstrates solid command of pandas preprocessing concepts, one-hot encoding, imputation strategies, and tensor conversion. The hard essay questions show genuine depth. The main gap is in Q7, where the student omits explicit handling of missing target values (Price NaN), which the key treats as a required pipeline step.",
+  "questions": [
+    {
+      "file": "question_01_easy.md",
+      "studentAnswer": "B) `pd.read_csv()`. This is the standard pandas function for reading CSV files into a DataFrame; the other options don't exist in the pandas API.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) `pd.read_csv()`",
+      "note": "Perfect match with the key and correct reasoning about the other options not existing."
+    },
+    {
+      "file": "question_02_easy.md",
+      "studentAnswer": "NaN (Not a Number). Pandas uses `numpy.nan` (or `pd.NA` in newer nullable dtypes) to represent missing values when loading data, whether the source cell is empty or contains 'NA'.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "NaN (not a number) / NaN",
+      "note": "Correct. The mention of `pd.NA` as a newer alternative is accurate bonus context not required by the key."
+    },
+    {
+      "file": "question_03_easy.md",
+      "studentAnswer": "True. In supervised learning it is standard practice to separate the feature matrix (inputs/predictors) from the target vector (labels/outputs) before training, because models learn a mapping from inputs to targets.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True",
+      "note": "Correct with strong justification matching the key's explanation."
+    },
+    {
+      "file": "question_04_medium.md",
+      "studentAnswer": "C) 4 columns. The three unique non-null categories are 'Car', 'Bus', and 'Train', giving 3 indicator columns. Because `dummy_na=True` is specified, an additional column (e.g., 'Transportation_nan') is created for the NaN entries, totalling 4 columns.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) 4 columns (3 unique categories + 1 NaN column from dummy_na=True)",
+      "note": "Exactly correct, with accurate enumeration of the resulting column names."
+    },
+    {
+      "file": "question_05_medium.md",
+      "studentAnswer": "For Age: mean imputation (fillna with column mean). For Education Level: treat NaN as separate category via dummy_na=True. Justification covers natural average for numerical vs. potentially meaningful missingness for categorical.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Age: fillna(column.mean()); Education Level: pd.get_dummies(dummy_na=True). Justification: numerical has natural central tendency; categorical missingness may carry signal.",
+      "note": "Fully matches the expected answer on both strategy and justification."
+    },
+    {
+      "file": "question_06_medium.md",
+      "studentAnswer": "B) The `to_numpy()` method is used as an intermediate step before framework-specific tensor creation. After preprocessing in pandas, calling `.to_numpy()` gives a plain NumPy array, which each framework then converts with its own constructor.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) `to_numpy()` is used as an intermediate step before framework-specific tensor creation.",
+      "note": "Correct answer with accurate elaboration on each framework's distinct conversion function."
+    },
+    {
+      "file": "question_07_medium.md",
+      "studentAnswer": "Six-step pipeline: load CSV, drop EmployeeID, separate inputs/targets, get_dummies with dummy_na, fillna with mean for YearsExperience, convert to tensors. No explicit step handling missing target (Price NaN in row 3).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Pipeline includes: load, separate inputs/targets (dropping EmployeeID), get_dummies+fillna for inputs, explicit mask step to drop rows with missing targets, tensor conversion.",
+      "note": "Pipeline is correct for inputs but omits the required step of handling missing Salary (Price) values in the target before tensor conversion."
+    },
+    {
+      "file": "question_08_hard.md",
+      "studentAnswer": "Essay on 'Data quality issues: outliers, faulty measurements, recording errors'. Covers all 4 required points: complexity vs simple CSV, strategies (z-score, IQR, robust imputation, Great Expectations), algorithm impact (tree vs linear vs NN sensitivity to outliers), real-world example (EHR blood pressure 0 artifact).",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question is broad and open-ended; multiple valid essays are possible, so grading rubric matters a lot.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Any one of three listed challenges, addressing: (1) complexity over simple CSV, (2) strategies/technologies, (3) algorithm/performance impact, (4) real-world domain example.",
+      "note": "Covers all 4 required components thoroughly. Justified clarity complaint acknowledged but does not affect grading since the answer is complete."
+    },
+    {
+      "file": "question_09_hard.md",
+      "studentAnswer": "Analyzes all 5 required points: conditions for each approach (MCAR/dataset size), bias risk (selection bias for A, variance shrinkage for B), computational trade-offs, algorithm-specific impacts (tree/linear/NN), and justified recommendation of Approach B for medical readmission dataset.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Point 4 (impact on different algorithms) is quite broad - grading consistency might be tricky.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "All 5 points addressed: conditions, bias/generalization, computational cost, algorithm impacts (tree/linear/NN), recommendation with scenario justification.",
+      "note": "Substantively complete. Student's clarity complaint about breadth of point 4 is mildly justified but the question does explicitly list 5 sub-points so is not genuinely unclear."
+    },
+    {
+      "file": "question_10_coding.md",
+      "studentAnswer": "Part A: Mistake 1=missing dummy_na=True, Mistake 2=fillna using inputs.mean() instead of inputs_encoded.mean(), Mistake 3=torch.tensor needs .to_numpy(dtype=float). Part B: X.shape=(5,5), y.shape=(5,). Part C: mask=targets.notna() then filter both arrays before tensor conversion.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Mistake 1 is debatable - get_dummies without dummy_na is not exactly wrong in all contexts. Also, the exact column count in Part B depends on whether dummy_na is the intended fix for Mistake 1.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Mistake 1: add dummy_na=True; Mistake 2: use inputs_encoded.mean(); Mistake 3: add .to_numpy(dtype=float). X.shape=(5,5), y.shape=(5,). Part C: mask rows with missing targets.",
+      "note": "All three mistakes correctly identified and fixed. Shapes correctly predicted. Part C correct. Student's 'debatable' complaint on Mistake 1 is not strongly justified: NaN silently dropped causes index misalignment, making it a clear bug."
+    }
+  ]
+}

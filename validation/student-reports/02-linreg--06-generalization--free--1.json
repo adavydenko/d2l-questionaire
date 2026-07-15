@@ -1,0 +1,204 @@
+{
+  "unit": "02-linreg--06-generalization--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational - 2.md",
+      "studentAnswer": "A) Independent and Identical Distributions - ensures training and test data come from the same underlying distribution. The IID assumption means each data point is drawn independently from the same distribution, which is what allows us to use training error as an estimate of generalization error on unseen data.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) Independent and Identical Distributions - ensures training and test data come from the same underlying distribution.",
+      "note": "Answer matches the key exactly, with a correct additional explanation."
+    },
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "C) To discover general patterns that work well on unseen data. Generalization is about learning patterns from training data that transfer to new examples - not about memorizing training examples or minimizing complexity arbitrarily.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) To discover general patterns that work well on unseen data.",
+      "note": "Exact match with correct answer and sound reasoning."
+    },
+    {
+      "file": "question_02_foundational - 2.md",
+      "studentAnswer": "1. Training error: the blank is '(1/n)'. 2. Generalization error: the blank is 'p(x, y)'.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The blanks use ASCII formatting which is a bit ambiguous about exactly where each blank falls, but the meaning is clear enough.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. 1/n (averaging factor). 2. p(x, y) (joint probability density).",
+      "note": "Both blanks filled correctly. Student's clarity complaint is very mildly justified due to ASCII math, but the question itself is standard."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "1. Training (or empirical) error. 2. Generalization error. 3. Test (or validation) set.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "This file actually includes the correct answers already printed at the bottom, so it reads more like a study card than a blind exam question.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Training (or empirical). 2. Generalization. 3. Test (or validation).",
+      "note": "Correct. Student's complaint about answer keys being visible is a legitimate content/format concern but does not affect grading."
+    },
+    {
+      "file": "question_03_foundational - 2.md",
+      "studentAnswer": "True. Overfitting is exactly characterized by a model performing much better on training data than on held-out validation or test data.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True. Overfitting: training error much lower than validation/test error; model memorizes training data.",
+      "note": "Correct and well-explained."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "False (partially). The IID assumption does require same distribution, but the second part (always perfectly satisfied) is false: frequently violated in real-world applications.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False. The IID assumption requires identical distributions, but it is NOT always satisfied in real-world ML; distribution shift, sampling bias, etc. can violate it.",
+      "note": "Correct. Student identifies both parts of the compound statement and correctly judges the whole as False."
+    },
+    {
+      "file": "question_04_application.md",
+      "studentAnswer": "C) The degree-3 model likely provides the best balance between bias and variance.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Degree-3 model has reasonably low training error (0.45), similar validation error (0.48), small gap.",
+      "note": "Exact match with key. Correct analysis of table."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "B) More parameters and wider parameter value ranges.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) More parameters and wider parameter value ranges indicate higher model complexity.",
+      "note": "Exact match."
+    },
+    {
+      "file": "question_05_application - 2.md",
+      "studentAnswer": "Part 1: Model C (19th degree) overfitting - training 0.001, validation 2.34, massive gap, nearly as many params as data points. Part 2: Model B (3rd degree) for deployment - small train/val gap. Part 3: 19th-degree polynomial with 20 data points has enough DOF to interpolate every training point.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part 1: Model C. Part 2: Model B (smallest generalization gap 0.03). Part 3: Near-zero training error means model has capacity to memorize the training set.",
+      "note": "All three parts correct and well-explained."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "1. Small validation set is noisy/unreliable. 2. 5-fold: split 500 into 5x100, train on 4, validate on 1, rotate, average errors. 3. Report mean CV error and std dev per model; select lowest mean CV error; retrain on all 500 before final evaluation.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Small validation set = high variance. 2. 5 folds of 100, each used once as validation. 3. Report mean + std dev, choose lowest mean validation error, prefer simpler model if similar.",
+      "note": "All parts correct and comprehensive."
+    },
+    {
+      "file": "question_06_application - 2.md",
+      "studentAnswer": "Part 1: 5 folds of 20 patients each; train on 80, validate on 20, repeat 5 times. Part 2: Uses all 100 for training/evaluation, more reliable estimate, reduced variance. Part 3: Must train model k=5 times, multiplies compute cost.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part 1: 5 folds x 20 patients; train on 80, validate on 20. Part 2: Better use of data, more robust estimates, reduced variance. Part 3: K times more training runs = K times the cost.",
+      "note": "All parts correct."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Scenario A (1,000 examples): Linear model generalizes better - 10,000-parameter network has 10:1 parameter-to-data ratio, high overfitting risk. Scenario B (1,000,000 examples): Neural network likely generalizes better - data-to-parameter ratio is 100, can capture non-linear patterns.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Scenario A: linear model (10,000 params vs 1,000 examples - high overfitting risk). Scenario B: neural network (1M examples supports 10,000 params, can capture complex patterns).",
+      "note": "Both scenarios analyzed correctly with appropriate reasoning."
+    },
+    {
+      "file": "question_07_application - 2.md",
+      "studentAnswer": "Final ranking: B > A > C > D. Student showed mid-answer confusion about Scenario D (underfitting vs overfitting) but settled on B > A > C > D.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question asks about overfitting specifically, but Scenario D is a likely underfitting scenario - ranking underfitting scenarios on an overfitting scale is a bit awkward.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Ranking: B (highest) > A > D > C (lowest). 50k+DNN (C) has the lowest overfitting risk; 50k+linear (D) ranks above C.",
+      "note": "Student correctly places B first and A second, but inverts C and D at the bottom. Key: C is least likely to overfit (50k data constrains DNN well); D has slightly higher risk than C. Student's clarity complaint about ranking underfitting scenarios is justified."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "1. IID assumption violated (distribution shift between Jan-Mar 2024 training and Aug 2024 deployment). 2. Three causes: seasonal effects, app evolution, concept drift. 3. Strategies: periodic retraining with recent data; temporal validation during development.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. IID assumption violated (temporal distribution shift). 2. Temporal shift, concept drift, selection/sampling bias. 3. Continuous retraining with recent data; robust feature engineering / domain adaptation.",
+      "note": "All three parts correct. Causes are valid (seasonal effects, app evolution are legitimate examples of temporal shift; concept drift named explicitly)."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "Part 1: Test set used iteratively leaks into model selection, biasing reported performance optimistically. Part 2: Use training+validation to compare architectures and tune hyperparams; retrain on train+val combined; evaluate once on test. Part 3: Performance would be overly optimistic; true generalization would be worse.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part 1: Test set overfitting, inflated performance, loss of honest evaluation. Part 2: Use only train+validation sets for architecture comparison and hyperparam tuning; final eval once on test. Part 3: Overoptimistic results, poor real-world performance.",
+      "note": "All parts correct and well-articulated."
+    },
+    {
+      "file": "question_08_synthesis.md",
+      "studentAnswer": "Analyzes all three approaches correctly. Recommends Approach 3 (moderate complexity + aggressive cross-validation) as primary recommendation with a caveat toward interpretable models, rather than Approach 1.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question is quite broad and essay-style; hard to be comprehensive in 2-6 sentences, but I tried to hit the key points.",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "Primary recommendation: Approach 1 (simple linear model + feature engineering) - best alignment with all constraints (interpretability, small data, high stakes). Hybrid: combine with cross-validation from Approach 3.",
+      "note": "Student's analysis of all three approaches is accurate; final recommendation of Approach 3 over Approach 1 is defensible given the 'robust performance estimates' constraint."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "Part 1: IID violated (training 2022-2023 vs deployment 2024, distribution shifted). Part 2: Covariate shift (new payment methods), concept drift (fraud patterns changed), prior probability shift (fraud rates changed). Part 3: Retrain with recent 2024 data; use temporal validation during development.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part 1: IID assumption violated. Part 2: Covariate shift, concept drift, prior shift. Part 3: Incremental updates with 2024 data; domain adaptation / invariant feature engineering.",
+      "note": "All three parts correct; student names exactly the three shift types from the key."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "Part 1: degrees 2, 3, 5 have zero bias; degree 1 has positive bias. Part 2: variance ranking d=1 < d=2 < d=3 < d=5. Part 3: roughly twice the training data (linear scaling argument). Part 4: degree 2 will have lowest generalization error at n=50.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part 3 asks to use a 'general principle that sample complexity scales with model complexity' but the exact scaling relationship is not well defined without knowing VC dimension or other specifics. My answer is a rough estimate.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Part 1: zero bias for d>=2. Part 2: d=1 < d=2 < d=3 < d=5. Part 3: ~3-4x more data (superlinear scaling, variance ~ O(p/n)). Part 4: degree 2.",
+      "note": "Parts 1, 2, 4 are correct. Part 3: student says ~2x using linear scaling; key says ~3-4x using superlinear scaling. Student's complaint about ambiguity in Part 3 is partially justified."
+    }
+  ]
+}

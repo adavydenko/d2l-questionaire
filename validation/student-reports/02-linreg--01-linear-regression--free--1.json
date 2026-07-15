@@ -1,0 +1,160 @@
+{
+  "unit": "02-linreg--01-linear-regression--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "C) Features. In the d2l linear regression chapter, features (also called covariates or inputs) are the variables we observe and use to make predictions, while labels/targets are what we're trying to predict and parameters are the learned weights and bias.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "C) Features — input variables used to make predictions (also called covariates).",
+      "note": "Answer is exact. Student correctly explains why the other options are wrong."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "1. subscript j = feature index, superscript (i) = example index. 2. ŷ = predicted target. 3. design matrix X has dimensions n x d.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "1. feature index; example index. 2. predicted (estimated) target. 3. n × d.",
+      "note": "All three parts match the key exactly."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "True. A good loss function should be nonnegative, should decrease toward zero as predictions improve, and should equal zero when predictions perfectly match the true values.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "True — loss functions must be nonnegative, smaller = better, and zero for perfect predictions.",
+      "note": "Correctly identifies all three required properties with appropriate reasoning."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "A and C. Linear relationship between features and target; Gaussian noise assumption. B is wrong (categorical features are fine); D is wrong (more features than examples causes problems).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "A and C — linear relationship assumption and Gaussian noise assumption.",
+      "note": "Correct selection with accurate justification for all four options."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "new_w = [0.48, 1.21, -0.33]; new_b = 0.795. Using update rule theta_new = theta_old - eta * gradient.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "w_new = [0.48, 1.21, -0.33]; b_new = 0.795.",
+      "note": "Calculations are exact and methodology is clearly shown."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "C (128) > B (50) > D (10000) > A (1). Reasoning: 128 optimal for GPU; 50 reasonable; full batch uses too much memory; SGD=1 has noisy gradients.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The ranking question has some subjectivity - reasonable practitioners might prefer B over C or rank D above A depending on specific hardware/goals.",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "C (128) > B (50) > A (1) > D (10000 full batch). Full batch is worst due to memory cost, slow updates, and risk of poor local minima.",
+      "note": "Student swapped A and D. The key judges pure SGD (A) above full batch (D); student reversed this. Both A-last and D-last are defensible, making this debatable rather than a clear student error."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Features: [num_customers, temperature, is_weekend, ad_spend]. Target: daily sales revenue. y_hat = w1*x1 + w2*x2 + w3*x3 + w4*x4 + b. Design matrix: 100 × 4.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "Features x1–x4 as listed; target = daily sales revenue; ŷ = w1x1+w2x2+w3x3+w4x4+b; design matrix 100×4.",
+      "note": "Complete and accurate formulation matching the key in all details."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "Parameters: w (weight vector), b (bias), individual feature coefficients. Hyperparameters: learning rate, minibatch size, number of epochs, gradient clipping threshold.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "Parameters: w, b, individual feature coefficients. Hyperparameters: learning rate, minibatch size, number of epochs, gradient clipping threshold.",
+      "note": "All 7 items classified correctly, matching the key exactly."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "MSE = 0.2875; RMSE ≈ 0.536. Interpretation: model off by ~0.54 units on average, reasonable given value range 1.7–8.3.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "MSE = 0.2875; RMSE ≈ 0.536; reasonably good given range 1.7–8.3.",
+      "note": "All calculations exact. Interpretation matches the key's reasoning."
+    },
+    {
+      "file": "question_10_synthesis.md",
+      "studentAnswer": "Analytic: O(d^3) + O(nd^2), exact solution, impractical for large d. Full batch: O(nd) per step, smooth convergence, needs full data in memory. Minibatch SGD: O(bd) per step, noisy but fast, GPU-friendly, dominant in deep learning.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "Analytic (O(d³), exact, best for small d); full batch GD (O(nd)/iter, stable, small-to-medium data); minibatch SGD (O(bd)/iter, scalable, best for large n).",
+      "note": "Covers all dimensions from the key: complexity, memory, convergence, applicability. Analysis is thorough and accurate."
+    },
+    {
+      "file": "question_11_synthesis.md",
+      "studentAnswer": "Multi-output: weight matrix d×k, MSE across all k outputs. Non-linear: add hidden layers + ReLU, backprop, challenges include vanishing gradients. Classification: sigmoid + cross-entropy loss. Connection to deep learning: same gradient descent loop, last layers of ResNet/classifier, etc.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question is very broad and asks for a lot in 12 minutes. Parts A, B, and C overlap considerably, making it hard to know how much detail to provide for each. A student might run out of time.",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "Multi-output: W becomes d×k, Frobenius norm loss; non-linear: add hidden layers + activations, backprop; classification: sigmoid + binary cross-entropy; connection: same SGD, modularity, transformers/CNNs/ResNets as extensions.",
+      "note": "Student captures all core concepts correctly. Missing some specific formulas (Frobenius norm, gradient formula for classification) and the concrete transformer/CNN/ResNet examples from Part C, but the conceptual coverage is sound. Student's complaint about breadth is justified given 12-minute time limit."
+    },
+    {
+      "file": "question_12_synthesis.md",
+      "studentAnswer": "Derived y|x ~ N(w^T x + b, sigma^2), wrote likelihood, showed log-likelihood maximization = SSE minimization = MSE minimization. Non-Gaussian noise: Laplace → MAE. Loss function choice informed by noise model. Under Gaussian: BLUE via Gauss-Markov.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Slight uncertainty about exact phrasing of Gauss-Markov vs MLE optimality.",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "Probabilistic model with Gaussian noise → likelihood → log-likelihood maximization ≡ MSE minimization; non-Gaussian noise → different losses (Laplace→L1); under assumptions, linear regression is BLUE (Gauss-Markov).",
+      "note": "Derivation is correct and complete. Student's uncertainty about Gauss-Markov is unwarranted — the key explicitly invokes it and the student stated it correctly."
+    },
+    {
+      "file": "question_13_coding.md",
+      "studentAnswer": "Bug 1: w = w - lr * w.grad creates a non-leaf tensor, breaking grad tracking. Fix: use torch.no_grad() with in-place -= operations. Bug 2: gradients never zeroed between iterations, causing accumulation. Fix: w.grad.zero_() and b.grad.zero_() after each update.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "Bug 1: missing gradient reset (grad accumulates). Bug 2: in-place update breaks computational graph (use -= inside no_grad). Bug 3: no torch.no_grad() context for updates.",
+      "note": "Student correctly identifies the two most critical bugs and their fixes. The key lists 3 bugs but Bug 2 and Bug 3 in the key are essentially the same fix (in-place ops inside no_grad), which the student covered as one combined point."
+    },
+    {
+      "file": "question_14_coding.md",
+      "studentAnswer": "Implemented __init__ (w, b tensors with requires_grad), forward (X @ w + b), compute_loss (MSE), train_step (forward → loss → backward → no_grad update → zero grads), train loop (dataloader iteration, epoch loss accumulation), predict (no_grad forward).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "",
+      "keyAnswer": "Complete LinearRegressionModel with proper __init__, forward, compute_loss, train_step (with no_grad updates and grad zeroing), train loop over dataloader, predict with no_grad, and test showing learned parameters close to true values.",
+      "note": "Student's description covers all required components matching the key's reference implementation. Proper gradient management, minibatch processing, and prediction mode all addressed."
+    }
+  ]
+}

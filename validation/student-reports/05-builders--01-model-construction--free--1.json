@@ -1,0 +1,127 @@
+{
+  "unit": "05-builders--01-model-construction--free--1",
+  "overallComment": "Strong performance overall. The student demonstrates solid understanding of PyTorch module fundamentals: parameter registration, nn.ModuleList vs plain lists, super().__init__(), add_module/children, and register_buffer. Synthesis questions (Q6, Q7, Q10) were handled at a conceptual level rather than with full working code, and Q7 notably omitted MXNet and the unified-abstraction design task. Two questions have justified clarity concerns: Q6 has too many open-ended blanks with no unique answer, and Q7 asks for a cross-framework comparative essay plus unified-abstraction design that goes well beyond the d2l chapter scope.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) Neuron → Layer → Module → Model. A neuron is the basic computational unit, neurons are grouped into layers, layers are organized into modules (subnetworks), and modules are composed into a full model. This is the standard hierarchy described in the d2l chapter on model construction.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Neuron → Layer → Module → Model",
+      "note": "Exact match with correct answer and accurate explanation of each level."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "False. You only need to implement the forward propagation method. Deep learning frameworks like PyTorch use automatic differentiation (autograd), so the backward pass and gradient calculations are handled automatically by the framework when you call loss.backward(). Manually implementing backward is only necessary in very special cases (e.g., custom CUDA kernels), and even then the framework provides hooks for it.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — only forward() needs to be implemented; autograd handles backpropagation automatically.",
+      "note": "Matches key. Student correctly identifies that only __init__ and forward() are required, and autograd computes gradients."
+    },
+    {
+      "file": "question_03_application.md",
+      "studentAnswer": "B is the correct answer. Option A is missing the ReLU after hidden2. Option C stores layers in a plain Python list instead of nn.ModuleList, so PyTorch cannot discover and register those parameters. Option B uses nn.Sequential which correctly registers all submodules and satisfies all five requirements.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — uses nn.Sequential, applies ReLU after each hidden layer, dropout after first, 10-unit output; A lacks ReLU after hidden2; C uses unregistered plain list.",
+      "note": "Perfect reasoning matching the official explanation for all three options."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "Blank 1: add_module — registers a submodule with the given string name. Blank 2: children — iterates over directly registered submodules in order.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Blank 1: add_module; Blank 2: children",
+      "note": "Exact match with key. Explanations are accurate."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "Trainable: self.linear.weight, self.linear.bias, self.bias_adjustment. Constant: self.weight_matrix (plain tensor), self.scaling_factor (Python float). Issue: weight_matrix is a raw tensor not tracked by the module system; fix by wrapping as nn.Parameter or registering as buffer with register_buffer.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Trainable: linear.weight, linear.bias, bias_adjustment. Constant: weight_matrix (raw tensor), scaling_factor (Python float). Fix: register_buffer or nn.Parameter.",
+      "note": "All three sub-questions answered correctly and completely, matching the official answer."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "shared_layer = nn.LazyLinear(256); output_layer = nn.LazyLinear(1); register_buffer with torch.randn(256,256). Conditional: if transformed.abs().mean() > 1.0: transformed = F.normalize(transformed, dim=-1). Second shared call: hidden2 = self.shared_layer(transformed). While loop: while output.abs().max() > 1.0: output = output * 0.5.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "The question has many blanks with no stated input/output dimensions and no uniquely correct answer — several reasonable configurations satisfy the stated requirements. The phrase 'condition based on input magnitude' and 'condition to prevent exploding values' are vague. Multiple valid implementations exist, making it hard to know which the instructor expects.",
+      "result": "partial",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "shared_layer=nn.LazyLinear(64), output_layer=nn.LazyLinear(10), register_buffer with torch.randn(64,64); if abs(transformed).mean()>1.0: transformed /= abs(transformed).mean(); hidden2=self.shared_layer(transformed); while abs(output).sum()>1: output/=2.",
+      "note": "Student grasps all key concepts (register_buffer, weight sharing, if/while control flow) but uses different sizes and normalization methods. Key explicitly lists multiple valid alternatives, confirming the question has no unique answer. Clarity complaint is justified."
+    },
+    {
+      "file": "question_07_synthesis.md",
+      "studentAnswer": "Covers PyTorch (OOP, imperative, autograd), TensorFlow/Keras (similar but historically graph-based), JAX/Flax (functional, stateless, explicit params). Discusses trade-offs: PyTorch flexibility vs JAX safety vs TF production tooling. Proposes a unified forward(params, x) functional interface with optional OOP wrapper. Does not cover MXNet specifically.",
+      "confidence": "low",
+      "clarity": 4,
+      "studentIssues": "This question assumes familiarity with multiple frameworks (MXNet, JAX/Flax, TensorFlow) at a level beyond what the d2l chapter 05-01 covers. The chapter focuses on PyTorch (and maybe MXNet for historical context). Asking for a cross-framework comparative essay and a 'unified abstraction design' feels out of scope for this specific chapter and is unreasonably broad for a 15-minute exam question.",
+      "result": "partial",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "Compare PyTorch (imperative, explicit params), JAX/Flax (functional, immutable state, XLA), TensorFlow/Keras (high-level, graph mode), MXNet (hybrid); evaluate explicit vs implicit param management; recommend framework per use case; design a unified abstraction with framework-agnostic interface.",
+      "note": "Student covers three of four frameworks adequately, misses MXNet, and proposes a reasonable but brief unified abstraction without code. Omits the code-example requirement. Clarity complaint is justified — the question demands cross-framework mastery and a novel design well beyond chapter scope."
+    },
+    {
+      "file": "question_08_synthesis.md",
+      "studentAnswer": "Five problems: (1) plain Python list for layers — not registered, optimizer blind; (2) raw tensor output_weights — not trained or moved to GPU; (3) mutable activation_count makes forward non-deterministic and breaks distributed training; (4) manual dropout mask doesn't respect eval mode; (5) conditional normalization every 10 calls is architecturally inconsistent, destabilizes training. Fix: use nn.ModuleList, nn.Parameter, nn.Dropout, always-on LayerNorm, remove counter.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "5 problems: (1) self.layers plain list → use nn.ModuleList; (2) output_weights raw tensor → nn.Parameter or nn.Linear; (3) stateful activation_count → remove counter; (4) manual dropout doesn't handle eval → use nn.Dropout; (5) inconsistent conditional normalization → apply consistently or remove.",
+      "note": "Student identifies all five problems correctly and proposes appropriate fixes, matching the official key."
+    },
+    {
+      "file": "question_09_coding_debug.md",
+      "studentAnswer": "Bug 1: Missing super().__init__() — without it nn.Module is not initialized and setting attributes raises AttributeError. Bug 2: encoder_layers and decoder_layers are plain Python lists, not nn.ModuleList — model.parameters() returns nothing, optimizer cannot update weights. Fix: add super().__init__() and wrap both lists with nn.ModuleList().",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Error 1: missing super().__init__(). Error 2: encoder_layers and decoder_layers are plain Python lists; fix with nn.ModuleList.",
+      "note": "Exactly matches both identified bugs and fixes. Student's description of consequences is accurate."
+    },
+    {
+      "file": "question_10_coding_implementation.md",
+      "studentAnswer": "Describes ResidualBlock with conv1/bn1/conv2/bn2 and downsample shortcut; forward computes F.relu(bn1(conv1(x))), bn2(conv2(...)), adds skip, returns F.relu(result+shortcut). CustomResNet: initial conv, three stages (64→64, 64→128, 128→256 with stride 2), AdaptiveAvgPool2d, flatten, Linear(256, num_classes). Notes LazyLinear could be used for classifier. No actual code provided.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question mixes concepts: it mentions LazyLinear but the test input is 4x3x32x32 (image tensors) which implies convolutions. LazyLinear does not help with conv feature maps in the usual ResNet design. The 'parameter sharing' requirement is also vague for a ResNet. The question is somewhat overloaded.",
+      "result": "partial",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "ResidualBlock with conv1/bn1/conv2/bn2 and conditional skip_connection (1x1 conv+BN when stride!=1 or channels differ); CustomResNet with initial conv+bn+maxpool, three _make_layer stages, AdaptiveAvgPool2d, flatten, Linear classifier; weight init with kaiming/xavier; conditional computation in forward.",
+      "note": "Conceptually correct and covers all required components, but student provides only prose description instead of working code. LazyLinear confusion complaint is partially justified — the key uses conv layers throughout and only a standard nn.Linear at the classifier head, making the LazyLinear requirement in the prompt misleading."
+    },
+    {
+      "file": "question_11_application.md",
+      "studentAnswer": "LocalFeatureExtractor: two nn.Linear (or Conv2d) layers, small hidden size, ReLU. GlobalFeatureExtractor: wider/deeper network. FeatureFusion: concatenates outputs, passes through nn.Linear(local_dim + global_dim, fused_dim). DualBranchNetwork: instantiates all three as submodules in __init__, forward runs both branches in parallel on same input, passes to FeatureFusion, then to classifier.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Four modules: LocalFeatureExtractor (small kernels/fewer layers), GlobalFeatureExtractor (larger kernels/attention), FeatureFusion (concatenation + learned projection or attention weighting), DualBranchNetwork (composes all three as nested submodules, parallel forward, fused output to classifier).",
+      "note": "Student captures all four required components and all design principles: nested modules, parallel branches, feature fusion, proper submodule registration. Answer is prose-level but substantively correct."
+    }
+  ]
+}

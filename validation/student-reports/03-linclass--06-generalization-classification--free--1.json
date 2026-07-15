@@ -1,0 +1,182 @@
+{
+  "unit": "03-linclass--06-generalization-classification--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) Empirical error is the fraction of misclassified instances in a specific dataset, while population error is the expected fraction of misclassifications over the entire underlying distribution. Empirical error is a sample statistic computed on a finite dataset (training or test), whereas population error is the true expected error under the data-generating distribution, which we can only estimate but never observe directly.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Empirical error is the fraction of misclassified instances in a specific dataset, while population error is the expected fraction of misclassifications over the entire underlying distribution.",
+      "note": "Student selected the correct answer and provided accurate additional explanation distinguishing sample statistic from population expectation."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "According to the central limit theorem, the test error converges to the true error at a rate of O(1/sqrt(n)), where n is the number of test samples. This means that to estimate test error twice as precisely (halve the standard error), we need 4 times as many test samples, because halving 1/sqrt(n) requires multiplying n by 4.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "O(1/√n); four times as many samples.",
+      "note": "Both blanks filled correctly with clear supporting reasoning."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "C) 10,000 samples. Using worst-case Bernoulli variance p(1-p) = 0.25 (at p=0.5), the standard error is sqrt(0.25/n). For a 2-sigma (95%) interval of width ±0.01, we need 2*sqrt(0.25/n) = 0.01, so sqrt(0.25/n) = 0.005, giving n = 0.25/0.000025 = 10,000.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) 10,000 samples.",
+      "note": "Correct answer with accurate step-by-step calculation using worst-case Bernoulli variance and 2-sigma rule."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "True. The VC dimension is defined as the size of the largest set of points that can be 'shattered' by the model class, meaning the class can realize every possible binary labeling of those points. If no set of that size can be shattered, the VC dimension is lower.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True. VC dimension is the largest number of points that a function class can shatter (assign any possible binary labeling).",
+      "note": "Correct answer with accurate definition including the 'all possible 2^n labelings' requirement."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "First, the multiple comparisons problem: when you run 20 independent tests each at 95% confidence, the probability that at least one of them produces a misleadingly optimistic estimate by chance alone rises significantly (roughly 1 - 0.95^20 ≈ 64%). The family-wise error rate is much higher than 5%. Second, adaptive overfitting: once you observe which models perform well on the test set and use that information to select a model, the test set is no longer truly held-out. It has indirectly influenced your model selection, so the selected model's test-set score is an optimistically biased estimate of its true population error - the test set has 'leaked' into the selection process.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Problem 1: Multiple hypothesis testing — with 20 models each at 95% confidence, P(at least one misleading result) ≈ 64%. Problem 2: Adaptive overfitting — later models developed after seeing test results violate independence, biasing estimates optimistically.",
+      "note": "Both problems identified with correct quantification (1 - 0.95^20 ≈ 64%) and clear explanation of the independence violation."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "1. For 99% confidence the z-value is approximately 2.576 (z_{0.005}). Using worst-case variance 0.25 and margin epsilon=0.005: n >= (z/epsilon)^2 * 0.25 = (2.576/0.005)^2 * 0.25 = (515.2)^2 * 0.25 ≈ 265,431 * 0.25... let me redo: n >= z^2 * p(1-p) / epsilon^2 = (2.576)^2 * 0.25 / (0.005)^2 = 6.635 * 0.25 / 0.000025 = 1.659 / 0.000025 ≈ 66,356 samples. 2. Collecting ~66,000 labeled test examples is impractical in domains like medical imaging, rare event detection, or expensive annotation pipelines, where labeling costs are very high or data is simply scarce. 3. Alternatives include k-fold cross-validation (reusing data for both training and evaluation), bootstrapping confidence intervals, or using progressive/temporal held-out sets that grow over time as new data arrives.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The arithmetic requires careful z-value lookup; I used 2.576 which is standard but slightly approximate.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "n ≈ 66,358 using z=2.576, worst-case variance 0.25, margin 0.005. Impractical in specialized/medical domains. Alternatives: cross-validation, bootstrap.",
+      "note": "Correct calculation (result matches key within rounding). Impracticality examples and alternatives well-chosen. The arithmetic self-correction mid-answer shows good checking behavior."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "I would use a three-way nested split: approximately 70% (7,000) for training, 15% (1,500) for validation, and 15% (1,500) as a held-out test set that is touched exactly once at the very end. Hyperparameter tuning for each of the 5 architectures is done via cross-validation on the training set only (e.g., 5-fold CV), which avoids leaking test information. Architecture selection is done by comparing their CV-estimated error on the training portion. The validation set (1,500 samples) is used sparingly - ideally only once per architecture, not for iterative tuning - to get a rough sanity check. The final test set is evaluated exactly once on the single selected architecture to give a clean, unbiased performance estimate for publication. This approach keeps the test set strictly clean and uses CV to compensate for the limited training data.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "70/15/15 split (7k/1.5k/1.5k): use validation for architecture selection, cross-validation within training for hyperparameter tuning, test set used exactly once for final evaluation.",
+      "note": "Strategy matches the key's recommended approach with correct split ratios and proper use of each partition."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "1. Linear classifiers in 2D: VC dimension = 3. Any 3 non-collinear points can be shattered by a line (all 8 labelings are achievable). But no 4 points in general position can be shattered - specifically, 4 points arranged so one is inside the triangle formed by the other 3 cannot be labeled with all possible labelings by a single line. 2. Axis-aligned rectangles in 2D: VC dimension = 4. You can shatter any 4 points placed in the 'north/south/east/west' extreme positions (one point at each extreme) - any subset can be captured by choosing the rectangle boundaries appropriately. You cannot shatter 5 points because there is always a point strictly inside the convex hull of the others that gets included in any rectangle containing the extremes. 3. Single decision stumps (depth-1 trees): VC dimension = 2 for a single feature; however, if we can choose which feature to split on and the threshold, the VC dimension in d-dimensional space is... actually for 1D it is 2 (any 2 points can be shattered but not 3, since the middle point cannot be labeled differently from at least one neighbor using a single threshold split). In d dimensions with feature selection it might be higher, but a depth-1 tree with any feature split still has VC dimension 2 because only two intervals are created, limiting achievable patterns.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The depth-1 tree case is a bit ambiguous - the question says 'any feature' which might imply d-dimensional input, making the VC dim calculation less straightforward. I'm not fully confident in my stumps answer for higher dimensions.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Linear classifiers in 2D: VC=3. Axis-aligned rectangles: VC=4. Depth-1 decision trees: VC=2.",
+      "note": "All three VC dimensions correct with valid proof sketches. Student's uncertainty about stumps in higher dimensions is reasonable given question ambiguity, but the answer VC=2 matches the key."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "Classical VC theory predicts that generalization error grows with model complexity: a class with high VC dimension h requires more data to generalize, and the generalization gap is roughly O(sqrt(h/n)). Deep networks have enormous VC dimensions - easily exceeding the training set size - so classical bounds predict catastrophic overfitting. The paradox is that large networks trained on real data achieve excellent test performance, and empirically bigger is often better. This directly contradicts the 'Occam's Razor' intuition embedded in classical theory. Several explanations have been proposed. First, the implicit regularization of SGD: gradient-based optimization with small step sizes may have an inductive bias toward simpler, smoother functions even in overparameterized spaces, meaning the optimizer explores only a small, well-behaved subset of all possible functions the network could represent. The effective model complexity may be far lower than the VC dimension suggests. Second, the double descent phenomenon shows that beyond a certain model size, increasing parameters actually reduces test error again, suggesting the classical bias-variance tradeoff curve is incomplete. Third, the geometry of loss landscapes for large networks may have many equivalent minima with good generalization properties, and SGD naturally finds these flat, generalizing minima rather than sharp, overfitting ones. Fourth, VC bounds are worst-case: they hold for adversarially constructed distributions, whereas real data has structure (images have spatial correlations, natural language has grammar) that networks exploit. The bounds are simply not tight for real-world tasks. The core limitation of classical theory is that VC dimension is a combinatorial, distribution-free measure that ignores everything about how models are actually trained and what distributions real data comes from. Modern work on PAC-Bayes bounds, algorithmic stability, and margin theory attempts to address these gaps by incorporating the training algorithm and data geometry, but no single clean theory yet fully explains deep learning generalization.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Essay is a complex synthesis question - my answer is solid but I'm less certain about some details like double descent and whether the chapter explicitly covered these topics.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Classical VC theory predicts high-VC-dimension models need huge data to generalize. Deep networks have huge VC dim but generalize well — the paradox. Explanations: implicit regularization via SGD, inductive biases in architecture, data structure exploitation, benign overfitting. Limitation: VC dim is distribution-free worst-case, ignores optimization dynamics.",
+      "note": "Comprehensive essay covering all 4 required points. The inclusion of double descent and flat minima is accurate and adds depth beyond the key."
+    },
+    {
+      "file": "question_10_synthesis.md",
+      "studentAnswer": "1. Valid criticisms: VC-based bounds for deep networks are extremely loose - they are often vacuous (greater than 1.0) for practical models. They are distribution-free worst-case bounds that do not capture the structure of real data or the inductive biases of SGD. They also scale poorly with model size, making them useless for telling us whether a specific large model will generalize. 2. Value of theory: Even loose theory provides conceptual scaffolding - ideas like the bias-variance tradeoff, the importance of held-out evaluation, and the dangers of adaptive overfitting are all theory-derived and extremely practically useful. Theory explains why we need separate test sets, why cross-validation works, and why regularization helps. It also guides intuition and prevents practitioners from making obvious mistakes. 3. Risks of purely empirical approaches: Without theoretical grounding, practitioners may not recognize when their evaluation is invalid (test set reuse, distribution shift). They may adopt practices that work empirically in one setting but fail in another without understanding why. There is also the risk of reporting optimistically biased results due to multiple comparisons, which is a real problem in published ML research. 4. Better complement: Theory should be used to identify failure modes and set evaluation protocols, while empirics fill in where theory is too loose. Researchers should develop tighter, data-dependent bounds (e.g., PAC-Bayes, margin bounds) that better reflect real-world settings. The field also needs stronger norms around pre-registration and held-out benchmarks to prevent adaptive overfitting at the community level.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Valid criticisms: overly pessimistic, distribution-agnostic, ignores algorithm. Value: conceptual framework, fundamental insights, worst-case guarantees. Risks of pure empiricism: overconfidence, reproducibility, safety. Complement: algorithm-dependent bounds, distribution-aware analysis, practical theory.",
+      "note": "All 4 points addressed thoroughly and accurately, matching the key's structure and content."
+    },
+    {
+      "file": "question_11_synthesis.md",
+      "studentAnswer": "1. Data management strategy: Implement a time-partitioned data pipeline where data is split by time of arrival. Recent data feeds a rolling validation window; older data forms a growing training pool. Periodically (e.g., weekly) a fresh batch of data is designated as a new held-out test shard and sealed until evaluation. Never use future data for past evaluations. Maintain a versioned data registry so each model version is associated with the exact data split used to evaluate it. 2. Evaluation protocols: Use sequential/temporal cross-validation (train on past, evaluate on future) to avoid leakage. For each candidate model, assign it to a specific, pre-committed test shard it has never influenced. Use a statistical correction (e.g., Bonferroni) when comparing many models on the same shard to control family-wise error. Keep a small 'golden holdout' that is only touched for quarterly business reviews. 3. Statistical safeguards: Track cumulative evaluations against each data partition and apply corrections for multiple comparisons. Require that performance improvements exceed a minimum threshold accounting for statistical uncertainty before declaring a winner. Use prediction intervals rather than point estimates for business metrics. 4. Business constraints: For fast deployment cycles, use a staged approach: pre-screening on validation data (cheap, frequent), followed by shadow deployment where the model runs in production but does not make final decisions, with outcomes collected as fresh labeled data. This generates real-world evaluation data without waiting months. 5. Monitoring and alerting: Set up production monitoring for data drift (input distribution shift), prediction distribution shift, and label drift. Alert when test-set performance reported during development diverges significantly from production metrics, which is a strong signal of adaptive overfitting or distribution shift. Log all evaluations in an immutable audit trail.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This is a very open-ended systems design question; my answer is reasonable but there are many valid approaches and I cannot be sure what the expected depth is.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Temporal holdout sets with hierarchical splits; multi-level validation (daily CV, weekly holdout, quarterly test); Bonferroni/FDR corrections; tiered deployment (hot/warm/cold paths) with A/B testing; monitoring for concept drift and validation-production performance gaps.",
+      "note": "All 5 required areas addressed with appropriate depth. The tiered deployment and shadow deployment ideas match the key's fast-deployment solutions."
+    },
+    {
+      "file": "question_12_coding.md",
+      "studentAnswer": "For empirical_error: return np.mean(predictions != labels). For confidence_interval_asymptotic: compute std_err = sqrt(error_rate*(1-error_rate)/n), then z = stats.norm.ppf((1+confidence)/2), return (error_rate - z*std_err, error_rate + z*std_err). For confidence_interval_hoeffding: using Hoeffding's inequality, epsilon = sqrt(log(2/(1-confidence)) / (2*n)), return (max(0, error_rate - epsilon), min(1, error_rate + epsilon)). For required_samples: if method is 'asymptotic', z = stats.norm.ppf((1+confidence)/2), n = ceil(z**2 * 0.25 / margin_error**2); if 'hoeffding', n = ceil(log(2/(1-confidence)) / (2 * margin_error**2)).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "empirical_error: np.sum(predictions != labels)/len(predictions). confidence_interval_asymptotic: z*sqrt(p*(1-p)/n). confidence_interval_hoeffding: sqrt(-log(delta/2)/(2n)). required_samples asymptotic: ceil((z*0.5/margin)^2); hoeffding: ceil(-log(delta/2)/(2*margin^2)).",
+      "note": "All four methods correctly described. Formulas match the key; z-score computation uses equivalent form stats.norm.ppf((1+confidence)/2) = stats.norm.ppf(1-alpha/2)."
+    },
+    {
+      "file": "question_13_application.md",
+      "studentAnswer": "1. CI for test set (n=1000, error=0.12): using worst-case variance, std_err = sqrt(0.12*0.88/1000) = sqrt(0.1056/1000) ≈ 0.01028. For 95% CI (z=1.96): 0.12 ± 1.96*0.01028 ≈ 0.12 ± 0.020, giving CI of approximately [0.10, 0.14]. 2. Potential issues: The model was selected from 25 architectures using the validation set, meaning the validation set performance is contaminated by model selection - the 8% validation error likely underestimates true error. The test set has only 1,000 samples, giving a fairly wide CI (±2%). The large gap between training (2%) and test (12%) suggests significant overfitting, and the further gap to test (12%) is suspicious - it may indicate the test set has a different distribution, or more likely that adaptive overfitting inflated the gap. 3. Reliability: The reported 12% test error is the most trustworthy number if the test set was truly held out, but 1,000 samples is small for medical AI. The 95% CI of [10%, 14%] means the true error could be quite different. 4. Recommendations: Use a much larger test set (at least 5,000-10,000 samples) given the medical stakes. Apply Bonferroni correction when reporting validation results across 25 architectures. Consider k-fold cross-validation for more robust estimates. Report confidence intervals prominently, not just point estimates.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "95% CI (asymptotic): [9.98%, 14.02%]. Issues: selection bias from 25 architectures, small test set, no multiple-testing correction, large train-test gap. Low reliability. Recommendations: larger test set (5k-10k), nested CV, Bonferroni correction, CI reporting.",
+      "note": "CI calculation correct (student gets [10%, 14%] vs key's [9.98%, 14.02%] — same interval rounded). All major issues and recommendations identified."
+    },
+    {
+      "file": "question_14_coding.md",
+      "studentAnswer": "For create_model: define a small CNN with two Conv2d+ReLU+MaxPool blocks followed by two linear layers outputting 10 classes. For create_random_labels: generate torch.randint(0, 10, (len(dataset),)) and return a modified dataset with these random targets. For train_model: standard loop - for each epoch iterate batches from train_loader, compute cross-entropy loss with nn.CrossEntropyLoss(), backprop with Adam optimizer, track training accuracy and test accuracy. For the main experiment: load CIFAR-10 with standard transforms, run Experiment 1 with real labels and Experiment 2 with random labels, plot training vs test accuracy curves for both. Expected result: with real labels, both training and test accuracy are high (network generalizes). With random labels, training accuracy reaches ~100% (network memorizes) but test accuracy stays near 10% (random chance), showing the network has capacity to memorize but something about training on real data enables generalization that random-label training cannot achieve.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "This is a substantial coding exercise - describing the approach is straightforward but fully implementing and running it in 25 minutes is tight.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "CNN with two Conv+ReLU+MaxPool blocks + two FC layers. train_model with CrossEntropyLoss, Adam optimizer. create_random_labels replaces targets with randint(0,10). Experiment: real labels generalize (high train+test acc), random labels memorize (high train, ~10% test).",
+      "note": "All components correctly described. Expected outcomes accurately predicted. The 'tight timing' complaint is reasonable for a full implementation question."
+    },
+    {
+      "file": "question_15_application.md",
+      "studentAnswer": "Method A (single holdout, selecting best on test): Statistical validity is low - this directly contaminates the test set through model selection, making the reported performance optimistically biased. Computational cost is low (train once per model). Risk of overfitting to test is high. Not suitable for publications claiming unbiased performance. Method B (5-fold CV for selection): Statistical validity is higher since CV averages over data subsets, but there is no clean held-out set, so final reported CV accuracy is still influenced by model selection. Computational cost is moderate-high (5x training). Risk is medium - CV error on the selected model is still optimistic. Method C (nested: train/val/test split): Statistical validity is highest - the test set is used exactly once for the final model. Val set handles model selection, test set gives unbiased final estimate. Computational cost is lowest. Risk of adaptive overfitting is low if the test set is genuinely held out. I recommend Method C because it is the only approach that provides a genuinely clean performance estimate.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "Method A as described explicitly selects the best model on the test set, which is clearly invalid - the question could have been more nuanced by making Method A slightly more ambiguous.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Method A: poor validity, LOW cost, high overfitting risk. Method B: moderate validity, HIGH cost, moderate risk. Method C: excellent validity, MODERATE cost, low risk. Recommend C.",
+      "note": "Student incorrectly states Method C has the lowest computational cost; the key rates it moderate (Method A is lowest, Method B is highest). All other analyses and the recommendation are correct."
+    },
+    {
+      "file": "question_16_foundational.md",
+      "studentAnswer": "B) Finite-sample bounds provide guarantees that hold for any sample size, while asymptotic bounds only hold as n approaches infinity. Hoeffding's inequality is a non-asymptotic bound: it holds exactly for any finite n without assumptions about the distribution shape. CLT-based bounds assume that the distribution of the sample mean is approximately normal, which is only valid for large n. To achieve the same coverage probability, Hoeffding must be more conservative (wider intervals) because it makes no distributional assumptions and must cover worst-case scenarios at finite sample sizes.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Finite-sample bounds provide guarantees that hold for any sample size, while asymptotic bounds only hold as n approaches infinity.",
+      "note": "Correct answer with thorough and accurate explanation of the finite-sample vs. asymptotic trade-off."
+    }
+  ]
+}

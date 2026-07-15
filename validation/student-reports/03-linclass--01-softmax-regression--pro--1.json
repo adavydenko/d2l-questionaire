@@ -1,0 +1,182 @@
+{
+  "unit": "03-linclass--01-softmax-regression--pro--1",
+  "overallComment": "Strong student performance across 16 questions covering softmax regression fundamentals through advanced implementation. The student demonstrates thorough mastery of core material (questions 1-12, 15-16) with accurate reasoning and correct computations. Questions 13 and 14 are legitimately out-of-scope for this chapter, and the student correctly flagged this while still providing substantive answers. Minor numerical imprecision in Q6 (loss = 1.408 vs key answer 1.405) and a one-word ambiguity in Q6 Part B regarding class indexing convention. Questions 13 and 14 go well beyond any material that would be taught in a softmax regression introductory chapter and are unreasonably demanding for this context.",
+  "questions": [
+    {
+      "file": "question_01_classification_vs_regression.md",
+      "studentAnswer": "C) Determining whether an email is spam or not spam. Spam detection outputs a discrete category label (spam or not spam), which is exactly what classification models produce. The other three options all predict continuous numeric values, making them regression problems.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Determining whether an email is spam or not spam",
+      "note": "Correct answer with accurate reasoning about discrete vs continuous outputs."
+    },
+    {
+      "file": "question_02_one_hot_encoding.md",
+      "studentAnswer": "cat: [1, 0, 0, 0], dog: [0, 1, 0, 0], rabbit: [0, 0, 1, 0], bird: [0, 0, 0, 1]",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The question doesn't specify the ordering of categories, so any consistent ordering is valid. I assumed the order given in the list.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "cat:[1,0,0,0], dog:[0,1,0,0], rabbit:[0,0,1,0], bird:[0,0,0,1] (ordering matches list order; any consistent ordering is valid per key)",
+      "note": "Matches the key's canonical ordering. Key itself explicitly notes alternative orderings are valid. Student's clarity complaint is justified — question does not specify ordering."
+    },
+    {
+      "file": "question_03_softmax_properties.md",
+      "studentAnswer": "A) True. The softmax function computes exp(o_i) / sum_j exp(o_j) for each output. Since exponentials are always positive, all outputs are non-negative, and dividing by their sum ensures they add up to exactly 1.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) True — softmax outputs are non-negative and sum to 1, forming a valid probability distribution.",
+      "note": "Correct with valid mathematical justification."
+    },
+    {
+      "file": "question_04_cross_entropy_loss.md",
+      "studentAnswer": "B) l(y, ŷ) = -sum_j y_j log(ŷ_j). The negative sign is essential because log probabilities are negative, and we want the loss to be positive.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) l(y, ŷ) = -Σⱼ yⱼ log(ŷⱼ) — standard cross-entropy / negative log-likelihood.",
+      "note": "Correct with accurate reasoning about the negative sign."
+    },
+    {
+      "file": "question_05_information_theory.md",
+      "studentAnswer": "1. Surprisal(j) = -log P(j). 2. Lower probability has HIGHER surprisal. 3. Entropy H[P] quantifies the EXPECTED amount of information. 4. Surprisal of heads = -log2(0.5) = 1 bit.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The question includes the correct answers directly in the file, which is a bit unusual for an exam question.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. -log P(j), 2. higher, 3. expected, 4. 1 bit",
+      "note": "All four blanks correct. Student's observation that answers appear in the file is accurate — the key is visible in the question file itself, though the student reasoned independently."
+    },
+    {
+      "file": "question_06_softmax_calculations.md",
+      "studentAnswer": "Part A: probabilities [0.665, 0.245, 0.090]. Part B: class 1 (index 0). Part C: true label is class 2 (middle, index 1), CE loss = -log(0.245) ≈ 1.408.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The question says 'class 2 (middle class)' which is ambiguous — it could mean 0-indexed class index 1 or 1-indexed class 2.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Probabilities [0.665, 0.245, 0.090]; predict class 1; CE loss = -log(0.245) ≈ 1.405",
+      "note": "All parts correct. Student computed loss as 1.408 vs key's 1.405 — rounding difference from intermediate values, not an error. Student's clarity complaint about 'class 2 (middle class)' indexing ambiguity is justified."
+    },
+    {
+      "file": "question_07_vectorization_complexity.md",
+      "studentAnswer": "B) The operation requires O(ndq) = O(64,000,000) scalar multiplications, and vectorization significantly improves performance by leveraging optimized linear algebra libraries.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) O(ndq) = O(64,000,000) multiplications; vectorization provides significant speedup via optimized BLAS/GPU libraries.",
+      "note": "Correct with sound explanation of vectorization benefits."
+    },
+    {
+      "file": "question_08_loss_interpretation.md",
+      "studentAnswer": "Part A: A > D > B > C. Part B: A≈95%, D≈50%, B≈25%, C≈4%. Part C: Uniform 4-class loss = -log(0.25) ≈ 1.386; B's loss of 1.39 is essentially equal to random guessing. Part D: Average loss of 3.22 indicates model assigns only ~4% probability to correct classes — much worse than random, model is actively predicting wrong classes confidently.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Ranking A>D>B>C; probabilities via exp(-loss); B≈random (1.386); 3.22 indicates catastrophically bad model 2.3× worse than random.",
+      "note": "All four parts correct with accurate calculations and reasoning."
+    },
+    {
+      "file": "question_09_gradient_analysis.md",
+      "studentAnswer": "Part A: ∂l/∂o_1=0.268, ∂l/∂o_2=-0.335, ∂l/∂o_3=0.067. Part B: decrease o_1, o_3; increase o_2. Part C: sum=0; holds because softmax outputs and one-hot labels both sum to 1. Part D: new logits [0.973, 2.034, 0.493].",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Gradients [0.268, -0.335, 0.067]; decrease o_1/o_3, increase o_2; sum=0 due to softmax+one-hot normalization; updated logits [0.973, 2.034, 0.493].",
+      "note": "All four parts exactly correct including gradient descent update calculations."
+    },
+    {
+      "file": "question_10_multilabel_multiclass.md",
+      "studentAnswer": "A: Multi-Class, softmax appropriate. B: Multi-Label, softmax NOT appropriate — use sigmoid per genre. C: Multi-Class, softmax appropriate. D: Multi-Label, softmax NOT appropriate — use per-class sigmoid.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: Multi-Class/softmax yes; B: Multi-Label/softmax no (sigmoid+BCE); C: Multi-Class/softmax yes; D: Multi-Label/softmax no (independent binary classifiers).",
+      "note": "All four scenarios correctly classified with correct alternative approaches."
+    },
+    {
+      "file": "question_11_numerical_stability.md",
+      "studentAnswer": "Part A: exp(1000) overflows to inf, inf/inf=NaN. Part B: log-sum-exp trick subtracts max c before exponentiating. Part C: [0.665, 0.245, 0.090]. Part D: exp(-c) cancels in numerator and denominator, so result is identical. Part E: same fix works — subtract max(-998), get shifted [-2,-1,0], valid results.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Parts A-E all correct: overflow via NaN, max-trick description, probabilities [0.665, 0.245, 0.090], algebraic cancellation proof, and negative logits handled identically.",
+      "note": "All five parts correct and complete."
+    },
+    {
+      "file": "question_12_loss_function_comparison.md",
+      "studentAnswer": "Comprehensive essay covering: (1) MLE/Gaussian/margin foundations; (2) gradient behavior for CE, MSE saturation, hinge sparsity; (3) CE convex landscape, MSE plateaus, hinge finite convergence; (4) CE preferred for calibration, hinge for SVMs; (5) CE=H(P)+KL(P||Q), MSE weak IT connection, hinge connects to PAC-Bayes.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Very comprehensive essay question estimated at 12 minutes. Less confident on detailed convergence landscape and KL divergence formulation.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Comprehensive analysis of CE (MLE/convex/gradient ŷ-y), MSE (Gaussian/saturation/poor), hinge (margin/sparse/non-probabilistic) across theoretical, gradient, convergence, practical, and information-theoretic dimensions.",
+      "note": "Student's answer covers all 5 required dimensions accurately. Minor imprecision: CE equals H(P,Q) not H(P)+KL(P||Q) — those are equivalent but student phrased as sum not the direct equivalence. Not penalised as the content is correct."
+    },
+    {
+      "file": "question_13_information_theory_integration.md",
+      "studentAnswer": "Part A: H(Y|X) is Bayes floor. Part B: I(X;Y)=H(Y)-H(Y|X); max-likelihood relates to I(X;Y). Part C: Kolmogorov complexity and MDL tie to overfitting; information bottleneck compresses X while preserving Y-information. Part D: Attention routes high-MI features; dropout/augmentation inject noise for robust representations. Student flags this is beyond chapter scope.",
+      "confidence": "low",
+      "clarity": 3,
+      "studentIssues": "Goes far beyond softmax regression chapter. Asks about PAC learning, Kolmogorov complexity, mutual information bounds, information bottleneck, attention mechanisms — none covered in this chapter.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "Deep essay on entropy as difficulty measure, conditional entropy as Bayes floor, I(X;Y) and feature learning, MDL/Kolmogorov complexity and overfitting, information bottleneck principle, and architectural implications for attention/residual/normalization.",
+      "note": "Student answered substantively and correctly on all core concepts but flagged — correctly — that this material is far outside a softmax regression chapter. The question requires knowledge of PAC learning, information bottleneck, and architectural design not covered in the source chapter. Clarity complaint is fully justified."
+    },
+    {
+      "file": "question_14_computational_scaling.md",
+      "studentAnswer": "Part A: 5B multiplications per example for naive softmax; 20GB weight matrix. Part B: hierarchical softmax with binary tree (~17 levels), O(log K) cost. Part C: low-rank factorization, INT8 quantization, product quantization; distillation for inference. Part D: data parallel + gradient accumulation; model sharding for inference.",
+      "confidence": "low",
+      "clarity": 4,
+      "studentIssues": "Extremely out of scope for softmax regression basics. Asks for production ML systems engineering (distributed training, 1M QPS serving, fault tolerance, cost estimation).",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "Detailed system design: complexity analysis (O(B×d×K)), hierarchical 4-level taxonomy with 70× speedup, low-rank/quantization/pruning/distillation, data-parallel training + microservices inference with cost estimates.",
+      "note": "Student answered Part A and B well but gave high-level answers for C and D lacking quantitative specifics. Most importantly, the question demands 18-minute senior systems engineering knowledge far beyond the stated chapter. The question is too_demanding for this course level."
+    },
+    {
+      "file": "question_15_softmax_implementation.md",
+      "studentAnswer": "Part A: subtract max with keepdims=True, exp, divide by sum (keepdims=True). Part B: 5 test cases including extreme values, batch processing, sum-to-1 check, and comparison with naive implementation showing NaN.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The file includes the full expected solution, making this look like an answer-key version rather than a student-facing question.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "stable_softmax: subtract max (keepdims=True), exp, normalize (keepdims=True); tests for extreme values, batch, non-negativity, sum=1, naive comparison.",
+      "note": "Implementation approach and test cases match the key exactly."
+    },
+    {
+      "file": "question_16_pytorch_debugging.md",
+      "studentAnswer": "Bug 1: softmax in forward pass with CrossEntropyLoss (double-applies softmax). Bug 2: CrossEntropyLoss receives probabilities not logits. Bug 3: torch.max returns tuple, need indices. Bug 4: predicted is tuple not tensor. Additional: no model.train(), no validation split. Part B: gradient norm monitor, classification_report, early stopping, torch.save, DataLoader, StepLR.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The question says 'at least 6 bugs' but the clearest ones are bugs 1, 3, and 4. Finding exactly 6 distinct bugs requires careful reading; some may be debatable.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Bugs: (1) softmax in forward with CrossEntropyLoss, (2) cascade mismatch, (3) torch.max tuple unpack, (4) accuracy comparison on tuple; additional: no val split, no batching, no LR scheduling, no gradient monitoring, no model saving.",
+      "note": "Student correctly identified all 4 explicitly labelled bugs and the main additional issues. Part B enhancements are all accurate and complete."
+    }
+  ]
+}

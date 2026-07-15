@@ -1,0 +1,116 @@
+{
+  "unit": "01-preliminaries--08-lookup-api--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) `dir()`. The `dir()` function returns a list of names (functions, classes, attributes) defined in a module or object. `help()` gives documentation rather than a raw list, `list()` converts iterables, and `inspect` is a module (not a built-in called `inspect()` directly in that sense).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) `dir()`",
+      "note": "Exact match with correct option and accurate justification for all distractors."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "True. Functions and attributes surrounded by double underscores (dunder methods like `__init__`, `__repr__`, etc.) are Python special/magic methods that are part of the language protocol rather than the public API of a module. When exploring a module for usable functions, you typically skip them first.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True",
+      "note": "Correct. Student also correctly references single-underscore convention implicitly by focusing on the public API point, though does not name single-underscore explicitly — that omission is not penalised as the question asked only about double-underscore."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "`help(torch.ones)`. The `help()` built-in prints the docstring and signature of any Python object, giving you parameter names, types, and usage examples.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "`help(torch.ones)`",
+      "note": "Exact match. Key file also lists Jupyter alternatives (`torch.ones?` / `torch.ones??`) as acceptable, but the primary answer is correct."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "B) `dir(torch.nn)`. `dir()` returns the complete list of all names defined in the given module or object. `help(torch.nn)` gives verbose documentation, `type(torch.nn)` only tells you it is a module, and `vars(torch.nn).__doc__` doesn't make sense for listing names.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) `dir(torch.nn)`",
+      "note": "Exact match with correct option and accurate analysis of all three distractors."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "1. `dir(torch.optim)` — lists all names inside `torch.optim`. 2. `help(torch.optim.Adam)` — prints the full docstring for Adam. 3. `help(torch.optim.SGD)` — prints the docstring for SGD.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. `dir(torch.optim)` 2. `help(torch.optim.Adam)` 3. `help(torch.optim.SGD)`",
+      "note": "All three commands match the key exactly."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Deep learning frameworks default to `float32` instead of NumPy's `float64` because of GPU throughput, reduced memory usage, and sufficient precision for gradient-based optimization. NumPy was built for general scientific computing (CPU, precision priority), while PyTorch/JAX/TensorFlow are GPU-accelerated ML frameworks prioritising speed and memory efficiency.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "float32 chosen for memory efficiency, GPU optimization, sufficient precision, and performance; reflects DL vs general scientific computing design philosophies.",
+      "note": "Student covers all four key points from the answer key (memory, GPU, sufficient precision, performance) and correctly contrasts the two ecosystems."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Run `help(torch.ones)` to reveal correct parameter names: `data_type` → `dtype` and `'gpu'` → `'cuda'`. Fixed call: `torch.ones(size=(2, 3), device='cuda', dtype=torch.float64)`. Also recommend `dir(torch)` to confirm `ones` exists.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Use `help(torch.ones)` to identify: `data_type` → `dtype`, `'gpu'` → `'cuda'`; corrected call uses positional or unpacked size with `device='cuda'`.",
+      "note": "Student correctly identifies both bugs and the diagnostic method. The student uses `size=(2,3)` as a keyword, while the key prefers positional `(2,3)` — both are valid calling styles; the key notes 'not standard' for keyword `size` but does not mark it wrong."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "Common names: normal, uniform, multinomial, poisson, seed/manual_seed. PyTorch is OO with classes and advanced tools; JAX uses explicit PRNG keys (functional); TensorFlow has stateless/stateful generation; MXNet is NumPy-style. This shows convergence on coverage but divergence on API style.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "The question asks about `dir(torch.distributions)` vs the others; student notes uncertainty about MXNet/JAX specifics from course material.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Common distributions (normal, uniform, gamma, etc.) across all; PyTorch OO/comprehensive, MXNet compact/functional, JAX PRNG-key-based, TF stateless+stateful; reflects different design philosophies.",
+      "note": "Student's characterisation of all four frameworks matches the key. Medium confidence and the self-flagged uncertainty about MXNet specifics are honest but the substantive content is accurate. Clarity complaint (3) is partially justified: the question relies on recalling specific `dir()` outputs that students cannot run without the exercise environment."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "Covers benefits (code quality, patterns, debugging), drawbacks (complexity, C extensions, time cost), a progressive learning strategy (dir/help → tests → Python source → debugger), industry alignment (code review culture, open source), and curriculum integration (algorithms, data structures, SE, testing).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Parts 3 and 4 feel more like opinion/reflection than course-specific knowledge assessment.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Benefits: code quality, algorithm understanding, debugging, design patterns. Drawbacks: complexity, time, rapid changes, missing context. Strategy: start small, use dir/help, progressive complexity. Industry: aligned on code review/open source, differs on time/focus. Curriculum: algorithms, data structures, SE, testing.",
+      "note": "Student hits all major points in all four sub-questions. The concern about parts 3-4 being opinion-based is fair (justified clarity complaint on 'too_demanding') but the student still answers them well."
+    },
+    {
+      "file": "question_10_synthesis.md",
+      "studentAnswer": "1. Use `dir()` on top-level modules/sub-modules to build a name tree, then `inspect.getdoc()` for signatures, then compare names/signatures/docstrings for candidate mappings. 2. Challenges: naming conventions, parameter order/name differences, behavioral divergence, missing equivalents, C-level internals not exposed. 3. Hybrid: automated scan for first-pass mapping, human experts validate and annotate edge cases, flag low-confidence mappings for review.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Question appears to cut off at point 3 (no sub-parts visible after 'Propose a hybrid approach'); question goes beyond basic lookup-api material.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Architecture: systematic dir() tree + inspect.signature per function + semantic matching + mapping DB. Challenges: param mismatches, defaults, missing functions, semantic diffs, version changes, OOP vs functional. Hybrid: Tier 1 automated (70%), Tier 2 expert-assisted (25%), Tier 3 manual (5%) with validation pipeline.",
+      "note": "Student's answer aligns well with all three sections of the key. The student's clarity complaint about the question going beyond basic material is justified (too_demanding)."
+    }
+  ]
+}

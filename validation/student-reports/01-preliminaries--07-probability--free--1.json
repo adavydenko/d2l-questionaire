@@ -1,0 +1,171 @@
+{
+  "unit": "01-preliminaries--07-probability--free--1",
+  "overallComment": "Strong performance across foundational and application questions. Arithmetic slip on Q6 E[E] (student got 0.02, which is actually correct; the official key has an error). Q13 Part B3 reasoning about over/under-estimation is incorrect. Q14 is a graduate-level essay question beyond chapter scope. Student correctly noted Part C of Q16 is missing, but incorrectly claimed Q15 does not exist.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "C) Probability is the long-run frequency of an event in repeatable experiments, with no room for subjective belief.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Frequentist interpretation defines probability as long-run frequency in repeatable experiments.",
+      "note": "Matches the key exactly, with correct additional detail about no subjective belief."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "False. PDF value at a point is a density not a probability; probability of any exact value is zero; must integrate over an interval; f(x) can exceed 1.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False. PDF at a point indicates concentration of probability, not probability itself; P(X=x)=0 for continuous X; probabilities require integration over intervals.",
+      "note": "Fully correct including the note that PDF can exceed 1."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "P(A,B) = P(A) x P(B); alternatively P(A|B) = P(A). Independence means knowing one tells you nothing about the other.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "P(A,B) = P(A) x P(B); equivalently P(A|B) = P(A).",
+      "note": "Exact match to key with correct intuitive explanation."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "B) Aleatoric uncertainty is intrinsic to the problem, while epistemic uncertainty relates to model parameters.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Aleatoric uncertainty is inherent randomness (irreducible); epistemic uncertainty reflects uncertainty about model parameters (reducible with more data).",
+      "note": "Correct choice with accurate elaboration."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "P(spam|flagged) = 0.285/0.299 ≈ 0.953, so ~95.3% probability flagged email is spam.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "P(S|D) = (0.95×0.30)/(0.95×0.30 + 0.02×0.70) = 0.285/0.299 ≈ 0.953.",
+      "note": "All steps match exactly; correct application of Bayes' theorem."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "E[E]=0.02, E[E^2]=1.30, Var[E]=1.30-(0.02)^2≈1.2996≈1.30, σ_E≈1.14. Model nearly unbiased with SD ~1.14.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "E[E]=0.06, Var[E]=1.2964, σ_E≈1.139. (Official key has arithmetic error: sum of terms equals 0.02 not 0.06.)",
+      "note": "Student's E[E]=0.02 is arithmetically correct; official key's 0.06 is a calculation error. Student's variance and SD are correct given their (correct) mean."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "S and T are NOT conditionally independent given G (explaining away). Observing S=1 decreases belief in T=1. Mathematical condition: P(S,T|G)=P(S|G)P(T|G), which does not hold.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "S and T are NOT conditionally independent given G (collider/explaining away). Learning S=1 decreases belief in T=1. Mathematical condition: P(S,T|G)=P(S|G)P(T|G).",
+      "note": "All three sub-parts correct."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "P(C=1)=0.60, P(L=1)=0.50, P(C=1|L=1)=0.90, P(L=1|C=1)=0.75. Not independent: P(C=1,L=1)=0.45 ≠ 0.30=P(C=1)P(L=1).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "P(C=1)=0.60, P(L=1)=0.50, P(C=1|L=1)=0.90, P(L=1|C=1)=0.75. Not independent: 0.45≠0.30.",
+      "note": "All five sub-parts correct."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "1) Error=0.03. 2) Need 400 test cases. 3) n≥1275 test cases.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "Giving true accuracy to compute error against is unusual; still solvable.",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "1) Error=0.03. 2) Need 400 cases. 3) n≈2500 (conservative estimate beyond the mathematical minimum of 1275).",
+      "note": "Parts 1 and 2 are fully correct. Part 3: student's mathematical answer of 1275 is the direct solution; the key's 2500 is an additional unexplained conservative rounding. Student complaint about knowing the true value is justified as unusual problem phrasing."
+    },
+    {
+      "file": "question_10_application.md",
+      "studentAnswer": "Var(x1)=4.0, Var(x2)=2.0, Var(x3)=1.0. Strongest relationship x1-x2 (Cov=1.5, positive). Var(x1+x2)=9.0. Cov(x1,x3)=-0.8 means negative relationship. Standardize by dividing by SD; off-diagonal entries become Pearson correlations.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Var=4,2,1 (diagonal). Strongest: x1-x2 (1.5, positive). Var(x1+x2)=4+2+2(1.5)=9. Cov(x1,x3)=-0.8 negative. Standardize → correlation matrix.",
+      "note": "All five sub-parts correct."
+    },
+    {
+      "file": "question_11_application.md",
+      "studentAnswer": "1) Error=0.07. 2) Sample mean converges to μ=0.45 as n→∞. 3) ≥75% probability via Chebyshev. 4) n≥256 samples.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1) Error=0.07. 2) Converges a.s. to μ=0.45. 3) ≥75% by Chebyshev. 4) n≥256.",
+      "note": "All four sub-parts correct with proper Chebyshev derivation."
+    },
+    {
+      "file": "question_12_synthesis.md",
+      "studentAnswer": "Frequentists view probability of model correctness as meaningless (use p-values/CIs); Bayesians maintain posterior over models. Frequentists use MLE point estimates; Bayesians maintain posterior over weights. Overfitting: Frequentist use regularization/CV; Bayesian use prior as natural regularizer. Prior: ignored in Frequentist; explicit in Bayesian. Medical AI scenario: Bayesian uses informative priors and calibrated uncertainty; Frequentist uses MLE/regularization/CV.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "15 minutes feels tight for four sub-parts; boundary on overfitting is nuanced.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Frequentist: no probability to model correctness, point MLE estimates, CV/regularization for overfitting, avoids subjective priors. Bayesian: posterior over models, distributions over weights, priors as regularization, explicit prior knowledge. Medical: Bayesian leverages priors with limited data; Frequentist is objective but needs larger datasets.",
+      "note": "Student's answer is substantively equivalent to the model answer across all four sub-parts and the scenario. Clarity complaint about time pressure is justified for a 15-minute four-part essay."
+    },
+    {
+      "file": "question_13_synthesis.md",
+      "studentAnswer": "Part A: Correct formula and numerics (0.923 and 0.5625). Part B1-B2: Correct. Part B3: Claims naive Bayes overestimates P(S=1|A=1,B=1) — incorrect. Part C: Threshold=5/6≈0.833, correct decisions, threshold increases to 10/11≈0.909.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Part B3 bias direction is subtle.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Part A: 0.923 and 0.5625, correct. Part B3: Naive Bayes underestimates (true numerator is larger, raising posterior above 0.923). Part C: threshold=5/6, decisions correct, new threshold 10/11.",
+      "note": "Part B3 direction of bias is wrong: positive correlation within spam makes the true numerator larger than naive Bayes assumes, so naive Bayes underestimates P(S=1|A=1,B=1), not overestimates."
+    },
+    {
+      "file": "question_14_synthesis.md",
+      "studentAnswer": "Part A: Loss functions as NLL/MLE, L2 as Gaussian prior, generalization via PAC learning. Challenges: double descent, implicit SGD regularization, overparameterization. Geometric/info-theoretic/dynamical systems alternatives. Part B: Current uncertainty approaches are approximate/poorly calibrated; probabilistic vs heuristic tradeoff; future likely pragmatic hybrid.",
+      "confidence": "low",
+      "clarity": 3,
+      "studentIssues": "Graduate-level critical analysis of cutting-edge research well beyond d2l probability chapter; 18 minutes unreasonable for depth required.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Cross-entropy=MLE, L2=Gaussian prior, PAC-Bayes for generalization. Limitations: representation learning, adversarial training, scaling laws transcend probabilistic models. Alternatives: geometric (manifold), information-theoretic (IB), dynamical systems. Part B: MC Dropout/ensembles/BNNs have calibration issues; probabilistic vs heuristic deployment; future integration of both.",
+      "note": "Student's answer hits all key points the model answer covers, earning a passing-grade response. Clarity complaint (too_demanding) is well-justified: this is a graduate-seminar question attached to an introductory probability chapter."
+    },
+    {
+      "file": "question_16_coding.md",
+      "studentAnswer": "Describes UncertaintyNet architecture with shared layers + two output heads; MC Dropout in predict_with_uncertainty; heteroscedastic loss; generate_noisy_data with sin + polynomial. Notes Part C missing from file. Incorrectly claims question_15.md does not exist.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part C heading appears but no question text; Q15 numbering unclear; 25 minutes tight.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Implement UncertaintyNet with hidden layers, Dropout, mean/log_var heads; MC Dropout sampling for epistemic uncertainty; mean exp(log_var) for aleatoric; heteroscedastic NLL loss; generate_noisy_data with sin+polynomial+noise_std=0.1+0.3*|x|. Part C answers: epistemic increases in sparse regions; aleatoric stays constant; more data reduces epistemic; dropout rate tradeoff.",
+      "note": "Implementation description is correct and aligns with model solution. However, student missed answering Part C analysis questions (they exist in the file) and incorrectly claimed Q15 does not exist (question_15_coding.md is present). Part C complaint about missing text is not justified — the questions are there."
+    }
+  ]
+}

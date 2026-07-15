@@ -1,0 +1,193 @@
+{
+  "unit": "01-preliminaries--02-ndarray--free--1",
+  "overallComment": "Strong overall performance. The student demonstrates solid command of foundational and application-level tensor concepts (Q1-Q11) with high confidence and clarity. Performance dips to medium/low confidence on synthesis and coding questions (Q13-Q17), where the student correctly flags that some questions exceed the scope of the ndarray preliminaries chapter. The main weaknesses are (1) a technically imprecise TensorFlow answer in Q12, (2) a recommendation in Q13 that diverges from the key's preferred approach, and (3) an incomplete/conceptual implementation in Q17.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) A tensor is a (possibly multidimensional) array of numerical values.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) A tensor is a (possibly multidimensional) array of numerical values.",
+      "note": "Exact match with key; explanation correctly distinguishes from incorrect options."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "arange(n), zeros(shape), ones(shape), randn (with shape args noted).",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "Item 4 leaves the shape argument blank; torch.randn() by itself would error.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. arange(n)  2. zeros(shape)  3. ones(shape)  4. randn (PyTorch) or equivalent",
+      "note": "All four answers match key. Student's complaint about item 4 omitting a shape argument is mildly justified: the blank asks for a function name only, but the phrasing is slightly ambiguous."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "False — reshape never changes the total number of elements; the total element count is invariant.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — reshape does not change total number of elements; only shape changes.",
+      "note": "Complete and accurate explanation matching the key."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "D) All of A, B, and C are correct.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "D) All of A, B, and C are correct — all three expressions select the first two slices along axis 0.",
+      "note": "Exact match with key; explanation of slice equivalence is correct."
+    },
+    {
+      "file": "question_05_foundational.md",
+      "studentAnswer": "B) (3, 1) and (1, 4) — broadcasts to (3, 4).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) (3, 1) and (1, 4) — dimension-1 entries broadcast to match.",
+      "note": "Exact match with key; reasoning about why other options fail is correct."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "A) Shape (2, 6), Values [[1,2,3,0,1,2],[4,5,6,3,4,5]].",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) Shape (2, 6), Values [[1,2,3,0,1,2],[4,5,6,3,4,5]].",
+      "note": "Step-by-step computation is correct and matches the key exactly."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "A: X=X+Y allocates new tensor each iteration; B: X+=Y and X.add_(Y); C: id() function.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: new tensor allocated per iteration; B: X+=Y or X.add_(Y); C: id() function.",
+      "note": "All parts match key. Student additionally mentions data_ptr(), which is a valid extra."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "A: reshape to (1,3,1,1); B: (images - means) / stds; C: vectorization vs Python loop overhead.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: (1,3,1,1); B: normalized_images = (images - means) / stds; C: C/CUDA-level vectorization, no loop overhead.",
+      "note": "All three parts fully match the key."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "Scenario 1: tensor(999.); Scenario 2: tensor(-888.); Scenario 3: tensor(1.) — .numpy() and from_numpy share memory, .copy() creates independent copy.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Scenario 1: 999.0 (shared memory); Scenario 2: -888.0 (shared memory); Scenario 3: 1.0 (explicit copy).",
+      "note": "All outputs and memory-sharing explanations match the key."
+    },
+    {
+      "file": "question_10_application.md",
+      "studentAnswer": "A: scores.mean(); B: scores.mean(dim=(0,2)); C: scores.mean(dim=(1,2)); D: subject_avgs.argmax().",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: scores.mean(); B: scores.mean(dim=(0,2)); C: scores.mean(dim=(1,2)); D: subject_averages.argmax().",
+      "note": "All four parts match the key exactly."
+    },
+    {
+      "file": "question_11_application.md",
+      "studentAnswer": "A: mask = temperature_data > 35; B: mask.sum(dim=1); C: mask.any(dim=0); D: mask.float().mean()*100.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: temperature_data > 35; B: .sum(dim=1); C: .any(dim=0); D: .float().mean()*100.",
+      "note": "All four parts match the key exactly."
+    },
+    {
+      "file": "question_12_application.md",
+      "studentAnswer": "PyTorch: mutable, X[0,0]=... works; JAX: immutable, raises TypeError; TF: EagerTensors immutable, needs tf.Variable. JAX fix: X.at[0,0].add(10). TF fix: x_var[0,0].assign(x_var[0,0]+10).",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Less certain about exact TF eager-mode behaviour.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "PyTorch: mutable; JAX: immutable (raises error), fix with .at[0,0].set(); TF: tf.Tensor immutable (raises error), fix with tf.Variable + tf.tensor_scatter_nd_update or assign.",
+      "note": "PyTorch and JAX parts are correct. TF Part B fix (x_var[0,0].assign()) is technically incorrect — slicing a tf.Variable returns an immutable EagerTensor, so element-wise .assign() is not available; correct approach uses tensor_scatter_nd_update or full variable .assign()."
+    },
+    {
+      "file": "question_13_synthesis.md",
+      "studentAnswer": "Patch size ~512x512 with overlap; normalization from global stats; compared 3 approaches; recommended Approach 2 for simplicity or Approach 3 if I/O bottleneck; pseudocode provided.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Open-ended question; answer draws on general CS knowledge not exclusively d2l material.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Streaming approach (Approach 3) is recommended for production; patch-based pseudocode with global normalization, overlap blending, and explicit memory cleanup.",
+      "note": "Student's analysis is solid and covers all required parts, but hedges recommendation toward Approach 2 (simpler) rather than clearly endorsing Approach 3 as the key does. Pseudocode is rougher than the key's."
+    },
+    {
+      "file": "question_14_synthesis.md",
+      "studentAnswer": "Comparison matrix covers mutability, memory, NumPy interop, edge deployment; bottlenecks per framework; hybrid approach; final recommendation: PyTorch + ONNX Runtime.",
+      "confidence": "low",
+      "clarity": 3,
+      "studentIssues": "Question goes well beyond the d2l ndarray chapter; answering from general background.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "TensorFlow + TFLite recommended for edge deployment; PyTorch for research; hybrid strategy using NumPy as interface.",
+      "note": "Student's recommendation (PyTorch + ONNX Runtime) is a defensible alternative explicitly acknowledged by the key ('Alternative for Research-Heavy Teams'). All analysis criteria covered. Student's concern about scope is justified — this question requires MLOps/systems knowledge far beyond ndarray basics."
+    },
+    {
+      "file": "question_15_synthesis.md",
+      "studentAnswer": "Broadcasting analysis for steps 2 and 3 with memory calculations; 3 optimization strategies (memory-efficient, chunked, kernel fusion/FlashAttention); complexity table; chunked approach recommended; scalability analysis.",
+      "confidence": "low",
+      "clarity": 3,
+      "studentIssues": "Question assumes FlashAttention/CUDA knowledge not in d2l ndarray chapter.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Step 2: batch dim 1→32 broadcast; Step 3: dims 1,2 broadcast to (8,1024); memory ~1GB for scores; strategies: chunked query approach, double-chunked, fused kernel; recommend Strategy 1 enhanced with adaptive chunking.",
+      "note": "Student's broadcasting analysis and memory estimates are correct. All three strategy types (memory-efficient, chunked, kernel fusion) identified. Student's concern about scope is justified — the question requires transformer and CUDA expertise not covered in preliminary ndarray material."
+    },
+    {
+      "file": "question_16_coding.md",
+      "studentAnswer": "Bug 1: dim=1 should be dim=0 for mean; Bug 2: same for std; Bug 3: broadcasting works after dim fix (not a separate runtime error); Bug 4: .copy() → .clone(). Corrected function and tests provided.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Bug 1: mean(dim=1) → mean(dim=0); Bug 2: std(dim=1) → std(dim=0); Bug 3: shape mismatch from bugs 1&2; Bug 4: .copy() → .clone(). Corrected function uses dim=0.",
+      "note": "All four bugs identified correctly with correct reasoning. Corrected function matches key. Tests are equivalent to key's test suite."
+    },
+    {
+      "file": "question_17_coding.md",
+      "studentAnswer": "Pre-normalize; yield (row_indices, col_indices, sims) in row chunks only (single loop); reconstruct matrix; top-k with heap; tests for correctness and memory.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Index arithmetic in top-k sketch is approximate; double-chunk approach not implemented.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Double-nested chunk loop (i, j), pre-normalized X_normalized, yield (row_indices, col_indices, similarities) per (i,j) block; top-k using min-heap with element-wise iteration; comprehensive tests.",
+      "note": "Student grasps the core approach (pre-normalization, chunked matmul, generator pattern, heap for top-k) but implements a single loop (chunked rows vs full X_norm) rather than the doubly-chunked approach, and the top-k index arithmetic is acknowledged as conceptual rather than working code."
+    }
+  ]
+}

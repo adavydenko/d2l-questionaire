@@ -1,0 +1,204 @@
+{
+  "unit": "05-builders--00-all--pro--19",
+  "overallComment": "Student demonstrates strong conceptual understanding across all topics. Answers are well-reasoned and mathematically grounded. Two index/overview files were answered as partial questions (init_param_questions.md and lazy_init_questions.md), which shows some confusion about file scope. The init_param_question_10 answer notes torch.svd deprecation, which is accurate but not required by the key. Lazy init answers are consistently correct. Model construction answers are concise and accurate.",
+  "questions": [
+    {
+      "file": "init_param_question_08.md",
+      "studentAnswer": "Strategy 1 (all weights = 0.01): symmetry failure, identical gradients, risk of vanishing gradients. Strategy 2 (Xavier normal): under-estimates scale for ReLU, moderate performance. Strategy 3 (He normal with ReLU): var(w) = 2/fan_in compensates for ReLU dead units; fastest convergence. He init is the clear winner.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Strategy 1: symmetry breaking failure, slow convergence. Strategy 2: suboptimal for ReLU. Strategy 3: best performance with factor-of-2 variance compensation for ReLU.",
+      "note": "Student covers all key elements: symmetry/gradient issues for S1, ReLU asymmetry for S2, He init math for S3. Also mentions compounding depth effects."
+    },
+    {
+      "file": "init_param_question_09.md",
+      "studentAnswer": "Conv+ReLU: He normal (kaiming_normal_, mode='fan_in'). Residual connections: reference to fixup init, scale last conv to 0 or use He. BN: gamma=1, beta=0. Final softmax classifier: Xavier normal or He normal, biases=0. Notes BN reduces sensitivity.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Conv+ReLU: He normal (mode='fan_out'). Residuals: zero-init or scale down last conv. BN: gamma=1, beta=0. Final classifier: Xavier normal, biases = -log(999) for 1000-class stability.",
+      "note": "Student uses mode='fan_in' instead of 'fan_out' for conv. Misses bias = -log(999) for final classifier with 1000 classes. Otherwise solid."
+    },
+    {
+      "file": "init_param_question_10.md",
+      "studentAnswer": "Implements orthogonal_init via torch.linalg.svd on random Gaussian matrix; apply_orthogonal_init iterates model.modules(), checks isinstance(m, nn.Linear), calls orthogonal_init on weight, zeros bias. Notes torch.svd is deprecated and linalg.svd is preferred.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The question includes the expected solution, giving away the answer. torch.svd deprecated.",
+      "result": "correct",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "orthogonal_init using SVD on random Gaussian; handle rows<cols via transpose; apply to all nn.Linear modules, zero biases.",
+      "note": "Student's concern that the question includes the expected solution is justified — the official file embeds the full solution in the question body."
+    },
+    {
+      "file": "init_param_questions.md",
+      "studentAnswer": "Describes file as an index listing 10 questions. Answers partial Q1 from the visible text: proper initialization prevents vanishing/exploding gradients, enables symmetry breaking, affects convergence.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "File is an overview/index, not a standalone question. Unclear if it should be answered.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "This is an overview/index file. The one complete standalone question it shows (Q1) has correct answer B: initialization affects gradient flow and convergence speed.",
+      "note": "Student correctly identifies the file as an index and answers the one visible question correctly (B). Missing context is genuine — this file is not a standalone exam question."
+    },
+    {
+      "file": "lazy_init_question_00.md",
+      "studentAnswer": "B. Before forward pass: UninitializedParameter, .shape raises RuntimeError. After forward pass with (4,20) input: Parameter, shape [64,20].",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B: Line A = UninitializedParameter, Line B raises RuntimeError, Line C = Parameter, Line D = torch.Size([64,20]).",
+      "note": "Exact match with key answer."
+    },
+    {
+      "file": "lazy_init_question_01.md",
+      "studentAnswer": "B. Lazy initialization is a method where network parameters are initialized only when the first forward pass occurs, allowing the framework to infer input shapes automatically.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B: parameters initialized only when the first forward pass occurs.",
+      "note": "Exact match."
+    },
+    {
+      "file": "lazy_init_question_02.md",
+      "studentAnswer": "False. Primary benefit is development convenience and architectural flexibility, not memory reduction. Memory usage during training is roughly the same.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False. Primary benefit is developmental convenience and flexibility, not memory reduction.",
+      "note": "Matches key reasoning exactly."
+    },
+    {
+      "file": "lazy_init_question_03.md",
+      "studentAnswer": "C. All parameters are initialized during the first call to forward(). Each lazy layer infers input size from the tensor it receives.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C: All parameters are initialized during the first call to forward().",
+      "note": "Exact match."
+    },
+    {
+      "file": "lazy_init_question_04.md",
+      "studentAnswer": "Two differences: (1) Keras lazy init is default, built into Layer.build(); PyTorch is opt-in via LazyLinear etc. (2) Keras uses build(input_shape) called automatically; PyTorch infers on first forward pass. Reasons: design philosophy (symbolic vs eager).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Key diff 1: Keras lazy by default (symbolic graphs); PyTorch eager by default, lazy opt-in. Key diff 2: Keras uses build(); PyTorch uses first forward pass. Design philosophy difference.",
+      "note": "Covers both required differences and reasoning."
+    },
+    {
+      "file": "lazy_init_question_05.md",
+      "studentAnswer": "Part A: Error serializing uninitialized parameters. Part B: Solution 1 = dummy forward pass; Solution 2 = replace LazyLinear with regular Linear. Part C: Recommends Solution 1 (dummy forward pass) when input size is known.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "Part A: RuntimeError serializing uninitialized params. Part B: (1) dummy forward pass, (2) wait for real data. Part C: key recommends Solution 2 (real data).",
+      "note": "Student's recommendation (Solution 1 = dummy pass) differs from key's recommendation (Solution 2 = real data), but both are defensible. Key's second solution is essentially the same as student's first. Minor labeling difference; substance is correct."
+    },
+    {
+      "file": "lazy_init_question_06.md",
+      "studentAnswer": "Covers dev/maintenance pros/cons, performance (first-pass overhead), deployment (serialization, TorchScript/ONNX export risks). Recommends explicit shapes for production, lazy for research/prototyping.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Analysis across development, performance, deployment. Recommendation: hybrid approach — lazy for prototyping, explicit for production.",
+      "note": "Substantively equivalent to key; student reaches same hybrid recommendation."
+    },
+    {
+      "file": "lazy_init_question_07.md",
+      "studentAnswer": "Analyzes variable-length sequences (helps, but positional embeddings need fixed max_length), gradient checkpointing (orthogonal, materialization caution), model parallelism (device placement tricky), TorchScript (must materialize first). Solution: dummy forward pass to force materialization, then assign devices.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Question is broad; advanced topics may exceed 3rd-year scope.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Variable lengths: synergy but position embedding conflict. Gradient checkpointing: major negative (unstable graph during materialization). Model parallelism: major negative (shapes unknown). Proposed solution: hybrid staged init.",
+      "note": "Student addresses all five required areas correctly. Clarity complaint about difficulty is somewhat justified for 3rd-year scope."
+    },
+    {
+      "file": "lazy_init_question_08.md",
+      "studentAnswer": "CustomLazyLinear: stores out_features and _initialized flag. On first forward(x), infers in_features = x.shape[-1], creates weight/bias as nn.Parameter, applies xavier_uniform_, sets _initialized = True. is_initialized() returns flag.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "CustomLazyLinear with deferred parameter creation in forward(); xavier_uniform_ for weights, bounded uniform for bias; _initialized flag; error handling for shape mismatch.",
+      "note": "Student describes all required elements correctly. Doesn't mention bias bounded-uniform init but covers core requirements."
+    },
+    {
+      "file": "lazy_init_questions.md",
+      "studentAnswer": "Index file for lazy_init set. Answers partial Q1 shown: B — lazy initialization is parameters initialized only on first forward pass.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "Index/overview file, not a standalone question; duplicates lazy_init_question_01.md.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "Overview/index file. Correct answer to Q1 visible in it: B.",
+      "note": "Same situation as init_param_questions.md — this is not a standalone exam question. Student's complaint is justified."
+    },
+    {
+      "file": "model_construction_question_01.md",
+      "studentAnswer": "Correct order from smallest to largest: Parameter -> Layer -> Module/Block -> Model. Does not select from answer choices because they were not visible.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "Answer choices not included in the file the student received.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "B: Tensor -> Layer -> Module -> Model.",
+      "note": "Student's conceptual ordering matches key (Tensor/Parameter is smallest), but couldn't select the exact option. Student's complaint about missing answer choices is justified."
+    },
+    {
+      "file": "model_construction_question_02.md",
+      "studentAnswer": "True. Inheriting from nn.Module gives parameter registration, autograd integration, device transfer, optimizer compatibility.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True. nn.Module provides parameter registration, automatic differentiation, device placement, state_dict, optimizer integration.",
+      "note": "Exact match with key."
+    },
+    {
+      "file": "model_construction_question_03.md",
+      "studentAnswer": "nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10).",
+      "note": "Exact match."
+    },
+    {
+      "file": "model_construction_question_04.md",
+      "studentAnswer": "Two issues: (1) weight and bias are plain tensors, not nn.Parameter — won't appear in model.parameters(), won't be updated by optimizer. (2) Minor: poor initialization scale. Fix: wrap in nn.Parameter.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Main issue: weight and bias are regular tensors not nn.Parameter — not registered, no gradient, won't move to device. Fix: wrap in nn.Parameter.",
+      "note": "Matches key exactly. Student correctly identifies the primary bug and all its consequences."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "unit": "01-preliminaries--05-calculus--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B. The formal definition of a derivative requires taking the limit as h approaches 0, not just evaluating the difference quotient at some nonzero h. Option A is just the difference quotient (no limit), C takes the limit as h goes to infinity which makes no sense, and D is a backward difference quotient without a limit.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) f'(x) = lim_{h->0} (f(x+h)-f(x))/h",
+      "note": "Correct answer with accurate explanation of all distractors. Note: the key says D is a backward difference 'without a limit', which is correct."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "1. d/dx[C] = 0, because a constant has no rate of change. 2. d/dx[x^n] = n*x^(n-1), the power rule. 3. d/dx[e^x] = e^x, the exponential function is its own derivative. 4. d/dx[ln x] = 1/x.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. 0  2. nx^(n-1)  3. e^x  4. 1/x",
+      "note": "All four derivative rules stated correctly with brief justification."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "True. When computing a partial derivative with respect to x, all other variables (including y) are treated as constants. This is literally the definition of a partial derivative -- you differentiate with respect to one variable while holding all others fixed. For example, if f(x,y) = x^2*y, then partial f/partial x = 2xy because y is held constant.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True — when computing a partial derivative w.r.t. x, all other variables are treated as constants.",
+      "note": "Correct with a valid example. Student's example uses f(x,y)=x^2*y giving 2xy, consistent with y held constant."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "B. The gradient of a scalar function f is a vector of all its partial derivatives: nabla f = [partial f/partial x1, partial f/partial x2, partial f/partial x3]^T. Option A incorrectly sums the partials into a scalar, C multiplies them, and D sums their absolute values -- none of those are the gradient.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) nabla f = [df/dx1, df/dx2, df/dx3]^T",
+      "note": "Correct answer with accurate reasoning about all distractors."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "Part A: Using the power rule and constant rule, f'(x) = 6x - 4. Part B: f'(1) = 6(1) - 4 = 2. The table confirms this -- as h shrinks from 0.1 to 0.001 the approximation approaches 2.0. Part C: The tangent line at x=1 has slope f'(1)=2 and passes through (1, f(1)) = (1, 3-4) = (1, -1). Using point-slope form: y - (-1) = 2(x - 1), so y = 2x - 3.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: f'(x)=6x-4; Part B: f'(1)=2; Part C: y=2x-3",
+      "note": "All three parts correct including the f(1)=3-4=-1 point and final tangent line equation."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Part A: Taking partial derivatives separately -- partial f/partial x1 = 6x1 (derivative of 3x1^2 treating x2 as constant), partial f/partial x2 = 5e^x2 (derivative of 5e^x2 treating x1 as constant). So nabla f = [6x1, 5e^x2]^T. Part B: At (1, 0): nabla f = [6*1, 5*e^0] = [6, 5]^T. Part C: The gradient points in the direction of steepest ascent of f. In optimization (e.g. gradient descent) we move in the negative gradient direction to decrease the loss as quickly as possible.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: nabla f = [6x1, 5e^x2]^T; Part B: [6, 5]^T; Part C: gradient points in direction of steepest increase; gradient descent moves in -nabla f direction.",
+      "note": "All three parts correct and well-explained."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Part A: By chain rule, dL/dw1 = (dL/da)*(da/dz)*(dz/dw1). dL/da = (a - y), da/dz = sigma(z)*(1 - sigma(z)) (sigmoid derivative), dz/dw1 = x1. So dL/dw1 = (a - y)*sigma(z)*(1-sigma(z))*x1. Part B: Compute z = 0.5*2 + (-0.3)*(-1) + 0.1 = 1.0 + 0.3 + 0.1 = 1.4. sigma(1.4) = 1/(1+e^-1.4) ≈ 0.8022. Then dL/dw1 = (0.8022 - 0.8)*0.8022*(1-0.8022)*2 ≈ 0.0022*0.8022*0.1978*2 ≈ 0.000699. This is close to the given answer of 0.000636 (small numerical differences may come from rounding in sigma).",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "My numerical computation gives approximately 0.0007, slightly off from the stated 0.000636. I may have made an arithmetic error; the approach is correct but I am not 100% sure on the exact floating-point arithmetic.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: dL/dw1 = (a-y)*sigma(z)*(1-sigma(z))*x1; Part B: ~0.000636",
+      "note": "The formula and z-computation are correct. The student's numerical result (~0.000699) is more accurate than the key's 0.000636 (which uses a rounded a=0.802). The true value is ~0.000693. This is a debatable_key situation for Part B — the student's arithmetic is actually closer to the true answer. No marks should be lost."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "Part A: nabla_x(Ax) = A^T. This is the standard matrix-vector gradient rule -- since Ax is a vector (not a scalar), strictly speaking the Jacobian is A, but if we interpret the gradient in the sense used in d2l.ai where we consider the gradient of a scalar formed by summing, then A^T. Part B: nabla_x(||x||^2) = 2x, because ||x||^2 = sum(xi^2) and d/dxi(xi^2) = 2xi. Part C: nabla_x(x^T A x) = (A + A^T)x. If A is symmetric this simplifies to 2Ax.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part A is slightly ambiguous -- Ax produces a vector, so technically nabla_x(Ax) should be the Jacobian matrix A (not A^T). The answer A^T makes sense only in the context of how d2l.ai defines things (e.g. if we consider gradient of a linear form). The question does not specify the convention being used, which could confuse students.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: A^T; Part B: 2x; Part C: (A + A^T)x",
+      "note": "All three answers match the key exactly. The student's concern about Part A is well-founded: Ax is a vector, so the 'gradient' A^T is only sensible under the d2l.ai convention of stacking partial-derivative rows. The ambiguity complaint is justified."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "1. Chain Rule Application: The multivariate chain rule lets us decompose dL/dW1 as (dL/dy)*(dy/dh)*(dh/dz1)*(dz1/dW1). Each factor corresponds to one layer's local gradient. Backprop is just systematically applying this from the output layer back to the input layer. 2. Gradient Flow: The gradient from L first flows through W2 (dL/dh = W2^T * (y-t)), then through the elementwise sigmoid (multiplied by sigma'(W1*x+b1) = h*(1-h)), then accumulated across the input x to give dL/dW1 = delta_h * x^T where delta_h is the backpropagated error. 3. Exact Gradients: Numerical differentiation requires O(n) forward passes (one per parameter) and introduces floating-point approximation errors that can mislead optimization, especially for very small or very large gradients. Analytical gradients via backprop cost only O(1) extra passes (one forward + one backward) and are exact. For a network with millions of parameters, numerical diff is simply infeasible. 4. Non-Differentiable Activations: If an activation is not differentiable everywhere (like ReLU at 0), the chain rule formally breaks down at those points. In practice subgradients or simply using the left or right derivative is used as a workaround, but truly non-differentiable activations like step functions have zero or undefined gradients almost everywhere, making gradient-based optimization impossible.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This is a broad essay question. I covered all four parts but my explanations are compressed; a full exam essay would need more depth on each point.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Chain rule enables layer-wise gradient decomposition; 2. Gradients flow backward: dL/dW1 = (W2^T*(y-t)) elementwise-times sigma'(*) * x^T; 3. Analytical exact vs O(n) numerical cost; 4. Non-differentiable activations require subgradients or smooth approximations.",
+      "note": "Covers all four required points correctly and accurately. Student's self-assessment about depth is fair but the answers are substantively correct. The student's concern about question breadth vs. 20-minute estimate is justified."
+    },
+    {
+      "file": "question_10_synthesis.md",
+      "studentAnswer": "1. Computational Complexity: Grid search over n parameters with k points each is O(k^n) -- exponential, completely infeasible for large n. Numerical differentiation needs O(n) forward passes per gradient step (one finite-difference per parameter), so O(n) per iteration. Analytical differentiation via backprop is O(1) extra passes per iteration (one forward + one backward), making it the only scalable option. 2. Accuracy and Convergence: Grid search may miss the minimum entirely unless the grid is fine enough. Numerical differentiation introduces approximation error from the finite step h -- too large h gives inaccurate gradients, too small h causes floating-point cancellation. Analytical gradients are exact (up to floating-point representation) and converge reliably. 3. Practical Limitations: Grid search fails when n > ~5 due to the curse of dimensionality. Numerical diff fails for very large models (millions of params) due to cost and precision. Analytical diff requires the function to be differentiable and requires deriving/implementing gradient formulas, which can be error-prone or impossible for non-smooth functions. 4. Real-world Applications: Grid search is still used for hyperparameter tuning over small discrete spaces (e.g. learning rate, batch size). Numerical diff is useful for gradient checking (verifying that analytical gradients are implemented correctly). Analytical diff is the standard in all practical deep learning via autograd libraries like PyTorch. 5. Integration with Calculus: Derivatives and the chain rule underpin backprop (Approach C). Without differentiability there is no gradient to follow. Numerical diff approximates the limit definition of a derivative; analytical diff applies chain rule rules symbolically. Gradients as vectors of partial derivatives are the object being computed and followed in Approaches B and C.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This is a very broad question that could easily take much longer than 25 minutes to answer thoroughly. The five sub-parts are reasonable but writing a complete critical analysis covering all of them in depth is quite demanding.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Compare grid search O(k^n), numerical diff O(n) per step, analytical diff O(1) per step; accuracy/convergence trade-offs; practical limitations; real-world use cases; connection to derivatives, chain rule, and gradients.",
+      "note": "Covers all five sub-parts accurately. Student's complaint about the question being too demanding for 25 minutes is justified given the five detailed sub-parts required."
+    }
+  ]
+}

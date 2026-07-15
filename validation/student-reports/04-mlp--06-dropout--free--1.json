@@ -1,0 +1,138 @@
+{
+  "unit": "04-mlp--06-dropout--free--1",
+  "overallComment": "Strong overall performance on foundational and application questions. The student demonstrates solid conceptual understanding of dropout mechanics, expected value preservation, and practical debugging scenarios. Weaker on synthesis questions where the student's Part B answer for Q9 essentially redescribes DropBlock (an existing technique), and Q10 was answered without sub-questions being visible to the student. The student's clarity complaints on Q10 are fully justified — the question file appears incomplete.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) To prevent overfitting by randomly setting some neurons to zero during training. Dropout randomly zeroes out activations during training, which forces the network not to rely too heavily on any single neuron, acting as a regularizer that reduces overfitting.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) To prevent overfitting by randomly setting some neurons to zero during training",
+      "note": "Exact match with key answer and explanation is correct."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "h' = { 0 with probability p; h/(1-p) otherwise }. The first blank is 0, the second blank is h/(1-p), the scaling factor is 1/(1-p) derived from preserving E[h']=h.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1: 0, 2: h/(1-p), 3: 1/(1-p); scaling preserves E[h']=h",
+      "note": "All three blanks correct with correct mathematical derivation."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "False. Dropout should only be applied during training, not during testing/inference. At test time the model uses all neurons and predictions are deterministic.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — dropout is disabled during testing/inference to ensure deterministic predictions",
+      "note": "Correct. Student could have mentioned the MC Dropout exception but it is not required."
+    },
+    {
+      "file": "question_04_application.md",
+      "studentAnswer": "B) dropout_1 = 0.2, dropout_2 = 0.5 (lower dropout closer to input).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The d2l.ai textbook example actually uses higher dropout on the first hidden layer (0.2 for layer 1, 0.5 for layer 2) which matches B, but some sources disagree on the direction. The question says 'based on best practices' which is somewhat vague.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) dropout_1 = 0.2, dropout_2 = 0.5 — lower dropout closer to input, higher in deeper layers",
+      "note": "Student's answer matches the key exactly. The student's concern about ambiguity is not fully warranted — the d2l.ai text directly uses these values and the key explains the rationale clearly."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "C) Dropout is incorrectly applied during validation; ensure it's only used during training. Fix: call model.eval() before validation.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Dropout is incorrectly applied during validation; fix by calling model.eval() for validation and model.train() to resume training",
+      "note": "Correct choice with correct root-cause analysis and fix."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "1. Co-adaptation: neurons learn to depend on specific other neurons rather than independent features. 2. Dropout breaks co-adaptation by randomly removing neurons so no neuron can rely on a partner. 3. Example: neuron A detects a partial loop, neuron B only fires to clean up A's false positives.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1: neurons become overly dependent on specific activation patterns; 2: dropout forces learning from various subsets; 3: e.g. eye-detector relying on nose-bridge detector",
+      "note": "All three parts answered correctly and substantively. Student's example is slightly different from the key's eye/nose example but equally valid."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "1. Expected dropped = 4*0.4=1.6. 2. Scaling factor = 1/0.6 ≈ 1.6667. 3. Output = [3.333, 0, 10.0, 13.333]. 4. E[h'_1] = 0.6*(2.0/0.6) = 2.0, verified.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1: 1.6, 2: 5/3≈1.667, 3: [3.33, 0, 10.0, 13.33], 4: E[h']=2.0 verified",
+      "note": "All four parts numerically correct and derivations sound."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "1. Combined L2+dropout best at 84% validation, smallest gap 5%. 2. Complementary: L2 constrains weights, dropout encourages redundant representations. 3. Evidence of diminishing returns: L2 alone +6pts, adding dropout +3pts; combined training accuracy dropped suggesting mild over-regularization.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question references 'the material mentions potential diminished returns' but student is reasoning from data rather than a specific quote.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1: combined approach 84% val, smallest gap (5%); 2: L2 constrains weights, dropout prevents co-adaptation, different mechanisms; 3: marginal gains shrink (L2: +6pts, dropout: +9pts, combined: +12pt vs 15pt sum)",
+      "note": "Student's analysis for part 3 differs slightly from key (key says limited evidence; student says mild evidence exists), but both conclusions are defensible from the data. Student's observation about training accuracy drop as a sign of over-regularization is a reasonable additional point."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "Part A: Standard dropout zeroes whole neurons; DropConnect zeroes individual weights for finer-grained masking; standard dropout simpler and preferred in practice. Part B: 'Spatial Consistency Dropout' / DropBlock — drop contiguous spatial regions in feature maps to prevent correlated features from leaking through.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part B describes DropBlock which already exists. Also uncertain whether DropConnect is covered in depth in d2l section 4.6.",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "Part A: standard dropout zeroes activations (neuron-level), DropConnect zeroes weights (connection-level); finer-grained gradients with DropConnect; standard dropout simpler and more practical. Part B: Adaptive Spatial Dropout — spatially-aware probabilities based on learned feature importance.",
+      "note": "Part A is correct and well-reasoned. Part B describes DropBlock (an existing published method) rather than a genuinely novel design, but the question's demand for 'novel' is subjective and the student's justification is technically sound. The key's own answer (Adaptive Spatial Dropout) is also not truly novel. Partial credit appropriate."
+    },
+    {
+      "file": "question_10_synthesis.md",
+      "studentAnswer": "The question file appears incomplete — no sub-questions visible. Student provided a general answer about MC Dropout: it approximates Bayesian posterior sampling, high variance signals uncertainty, useful for flagging cases for human review, but calibration is a concern.",
+      "confidence": "low",
+      "clarity": 1,
+      "studentIssues": "The question file is incomplete - it presents the scenario but provides no actual sub-questions to answer.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "1: MC Dropout approximates Bayesian inference via ensemble of sub-networks; 2: variance/entropy/confidence intervals from 100 predictions; 3: advantages: easy, practical; limits: not true Bayesian, calibration issues; 4: flag high-uncertainty cases for human specialist review",
+      "note": "Student's complaint is fully justified — the official file does contain sub-questions (4 numbered parts) that the student did not see, likely due to answer-key removal stripping the question content. Student addressed sub-question 1 and parts of 4 implicitly but missed 2 and 3 entirely. This is a question-preparation error."
+    },
+    {
+      "file": "question_11_coding.md",
+      "studentAnswer": "Bug 1: mask logic inverted (< should be >). Bug 2: no scaling, should divide by (1-p). Bug 3: hardcoded training=True, should use self.training. Bug 4: model.eval() has no effect. Corrected function: mask=(rand>p).float(); return mask*X/(1-p). Test: run many times, average, compare to original. PyTorch nn.Dropout avoids issues via built-in training flag and correct math.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Bug 1: mask < dropout_prob keeps with prob p (inverted); Bug 2: missing /（1-p) scaling; Bug 3: hardcoded training=True; Bug 4: model.eval() has no effect. Fix: mask=(rand>p).float(); return mask*X/(1-p); use self.training in forward.",
+      "note": "All four bugs correctly identified with correct descriptions and correct fix. nn.Dropout explanation is accurate."
+    },
+    {
+      "file": "question_12_coding.md",
+      "studentAnswer": "Part A: 100 different stochastic outputs in train mode vs one deterministic output in eval mode; mean of train outputs should approximate eval output. Variance is non-zero but cannot be computed analytically without running code. Part B: Scheduled dropout formula; update module.p each epoch; variance visualization via loop over rates.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part A asks to 'calculate the expected variance' but this is not analytically tractable without running the code.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: outputs_train has 100 different stochastic tensors, output_eval is deterministic; variance computed empirically. Part B: ScheduledDropout class with linear schedule; visualization loops over rates and plots variance.",
+      "note": "Student's conceptual analysis of Part A is correct. The complaint about variance calculation is justified — the key also only provides code to compute it empirically, not an analytic formula. Part B implementation is described correctly and matches the key's approach."
+    }
+  ]
+}

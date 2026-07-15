@@ -1,0 +1,182 @@
+{
+  "unit": "01-preliminaries--07-probability--pro--1",
+  "overallComment": "Student demonstrates strong command of all core probability topics: Bayes theorem, conditional independence, expectation/variance, sequential belief updating, and PyTorch debugging. All numerical answers are correct. The student correctly identified a real error in Q11 (table sums to 1.31, not 1.0). Legitimate concerns raised about Q11's broken table, Q12/Q13 scope creep beyond the chapter, Q14 Part C underspecification, and Q16's questionable bug count.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "C) Probability represents theoretical quantities (0 to 1) inherent to data-generating processes, while statistics are empirical quantities computed from observed data.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C — theoretical (probability) vs empirical (statistics) distinction.",
+      "note": "Exact match with key, including the correct framing from D2L."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "True. Bayesian treats probability as subjective degree of belief applicable to one-time events; frequentist requires repeatable trials.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True — Bayesian can handle non-repeatable events; frequentist requires repeated identical trials.",
+      "note": "Answer and explanation are substantively identical to the key."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "P(Contains 'free' | Spam) = 0.12 / 0.25 = 0.48. Interpretation: 48% of spam emails contain 'free', much higher than the 15% overall rate.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "P(Contains 'free' | Spam) = 0.12 / 0.25 = 0.48.",
+      "note": "Correct formula, correct arithmetic, correct interpretation."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "B) P(X=x, Y=y) = P(X=x) × P(Y=y) for all x, y.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — joint probability equals product of marginals.",
+      "note": "Exact match with key including correct dismissal of other options."
+    },
+    {
+      "file": "question_05_foundational.md",
+      "studentAnswer": "E[X] = 0.1×0.2 + 0.3×0.3 + 0.6×0.4 + 0.9×0.1 = 0.44.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "E[X] = 0.44.",
+      "note": "Correct formula and arithmetic; interpretation matches key."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Part A: P(D=1) ≈ 0.001997. Part B: P(H=1|D=1) ≈ 75%. Part C: Low base rate means single positive is not conclusive; follow-up testing essential.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "P(D=1) ≈ 0.001997; P(H=1|D=1) ≈ 75%; low base rate means single positive test is insufficient for diagnosis.",
+      "note": "All three parts match the key precisely including base-rate-fallacy framing."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Marginals correct. P(Y=1|X=1)=0.60, P(Y=1|X=0)=0.70. X and Y NOT independent. Expected 300 high-quality detected images.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "All marginals correct; P(Y=1|X=1)=0.60, P(Y=1|X=0)=0.70; not independent; 300 expected images.",
+      "note": "All four parts match the key exactly."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "E[X]=0.825, E[X²]=0.68225, Var[X]=0.001625, SD≈0.0403. Model Y preferred for lower variance (0.001 vs 0.001625).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "E[X]=0.825, Var[X]=0.001625, SD≈0.0403; Model Y preferred for lower variance and better SLA compliance.",
+      "note": "Perfect match across all three parts."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "W and L are conditionally independent given S (verified for both S=0 and S=1). Naive Bayes valid here. P(S=1|W=1,L=1)≈0.837.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "W⊥L|S verified for both values; Naive Bayes discussion accurate; P(S=1|W=1,L=1)=0.837.",
+      "note": "All four parts correct and match the key including the subtlety that independence holds so the two approaches agree."
+    },
+    {
+      "file": "question_10_application.md",
+      "studentAnswer": "PPV≈8.7%. P(all 3 diseased)≈(0.087)^3≈0.00066. To reach 50% PPV: need specificity ~99.81% or target higher-prevalence subpopulation. Ethical discussion of false positive rate impact.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "PPV≈8.69%; P(all three)≈0.000657; specificity must reach ~99.81% or use risk stratification; balanced ethical discussion of false positives and false negatives.",
+      "note": "All four parts match the key precisely."
+    },
+    {
+      "file": "question_11_application.md",
+      "studentAnswer": "Student correctly computed all sub-parts matching the key (P(X=0.8)=0.49, P(Z=6GB)=0.49, P(X=0.9|Z=8GB)≈0.468, mode=(0.7,10,4GB), P(Z>4GB|X≥0.8)≈0.888) but also correctly flagged that the table sums to 1.31 not 1.0.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "The joint probability table sums to approximately 1.31, not 1.0 — the probabilities are inconsistent.",
+      "result": "correct",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "P(X=0.8)=0.49, P(Z=6GB)=0.49, P(X=0.9|Z=8GB)≈0.468, mode=(X=0.7,Y=10min,Z=4GB), P(Z>4GB|X≥0.8)=0.8875.",
+      "note": "Table genuinely sums to 1.31; key falsely claims sum=1.00. Student's numbers all match key despite real table error."
+    },
+    {
+      "file": "question_12_synthesis.md",
+      "studentAnswer": "Aleatoric: sensor noise, weather, occlusions. Epistemic: limited rainy data, no snow data. Reduction strategies for each. MC Dropout / ensembles for framework. Ethical concerns about 65% snow accuracy deployment.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Question requires knowledge of Bayesian deep learning (MC Dropout, ensembles) beyond the d2l probability chapter scope.",
+      "result": "correct",
+      "diagnosis": "too_demanding",
+      "keyAnswer": "Aleatoric = irreducible data noise; epistemic = reducible knowledge gaps. Strategies: more data, transfer learning, ensembles/BNNs. Ethical concerns: safety, liability, fairness.",
+      "note": "Student's answer substantively matches key. Justified complaint: question requires ML system design knowledge beyond probability chapter."
+    },
+    {
+      "file": "question_13_synthesis.md",
+      "studentAnswer": "E[Portfolio]=$50k, Var≈182.2 ($k)². Diversification benefit explained. Optimization formulated as QP. Production challenges and tail risk (CVaR) addressed.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Requires Markowitz portfolio variance formula beyond standard d2l probability chapter.",
+      "result": "correct",
+      "diagnosis": "too_demanding",
+      "keyAnswer": "E[Portfolio]=$50k, Var=182.21 ($k)²; diversification from negative A-C correlation; QP optimization; CVaR for tail risk.",
+      "note": "All numerical results and conceptual answers match the key. Justified complaint: Markowitz covariance formula is beyond d2l probability chapter scope."
+    },
+    {
+      "file": "question_14_synthesis.md",
+      "studentAnswer": "Sequential Bayes: P(F|T1+)≈0.2687, P(F|T1+,T2+)≈0.796, P(F|all+)≈0.9936. Sequential testing strategy described. Part C: correlated tests reduce discriminative power; exact recalculation not possible without full joint distribution.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part C asks for recalculation with correlation 0.4 but doesn't provide full joint conditional distribution — only the correlation coefficient is given.",
+      "result": "correct",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "P(F|all three+)≈0.993; sequential strategy stops at each threshold; correlated tests (ρ=0.4) reduce discriminative power, approximate posterior ~0.991.",
+      "note": "Student's Part A exactly matches key (0.9936). Part C justified complaint: key uses an approximate 'correction factor' method rather than specifying the full joint distribution; correlation alone is insufficient for exact computation."
+    },
+    {
+      "file": "question_15_coding.md",
+      "studentAnswer": "Part A: torch.rand(n,m)<0.5 with cumulative mean. Part B: simulate disease status and test results, compute empirical PPV vs Bayesian. Part C bugs: BUG1=replacement=True; BUG2=correction=0; BUG3=values*distribution_probs.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: cumsum of Bernoulli draws / toss_counts. Part B: simulate population, compare empirical vs theoretical PPV. Part C: BUG1 replacement=True, BUG2 unbiased=False, BUG3 multiplication not addition.",
+      "note": "All three bugs identified correctly with proper fixes. Implementation approaches match key."
+    },
+    {
+      "file": "question_16_coding.md",
+      "studentAnswer": "Identified critical bugs: BUG3 (+=failures not =failures), BUG4 (alpha/(alpha+beta) not alpha/beta), BUG6 ([-window_size:] not [:window_size]). Raised valid concern that BUG1, BUG9 are not real bugs.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question says 9 bugs but BUG1 (>0.5 on 0/1 float values works correctly), BUG9 (ylim 0-1 for probability is reasonable), and BUG2 (sample vs population variance is defensible for large n) are arguable.",
+      "result": "correct",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "9 bugs total: BUG1=>0.5 threshold; BUG2=unbiased variance; BUG3=+= failures; BUG4=alpha/(alpha+beta); BUG5=sample_sizes tracking; BUG6=[-window:]; BUG7=sample_sizes tracking; BUG8=length mismatch; BUG9=fixed ylim.",
+      "note": "Student correctly identified all critical bugs. Justified complaint: BUG1 is not a real bug for 0/1 Bernoulli floats; BUG9 (ylim 0-1 for probabilities) is defensible; question's 35-min estimate is unrealistic."
+    }
+  ]
+}

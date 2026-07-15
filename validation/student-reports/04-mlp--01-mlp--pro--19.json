@@ -1,0 +1,94 @@
+{
+  "unit": "04-mlp--01-mlp--pro--19",
+  "overallComment": "Strong performance across all question types. The student demonstrates solid conceptual grasp of transfer learning, activation functions, UAT, gradient flow, and PyTorch implementation. Minor gaps include omitting ELU/Swish from the activation comparison study and providing less rigorously mathematical sub-hypotheses in Q23. Synthesis essays are well-organized and show genuine integration of ideas rather than rote recall.",
+  "questions": [
+    {
+      "file": "question_19_application.md",
+      "studentAnswer": "Freeze Hidden1 and Hidden2, fine-tune Hidden3 + new output layer; replace 1000-class output with 128->5 + Softmax; prevent overfitting with L2 weight decay, Dropout, data augmentation, early stopping, differential LRs (1e-4 for fine-tuned, 1e-3 for new head).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Phase 1 freeze all backbone (Hidden1-3), train new output; Phase 2 gradually unfreeze Hidden3 then optionally Hidden2; add Dropout 0.3-0.5; use differential learning rates; data augmentation; early stopping.",
+      "note": "Student correctly identifies freezing strategy and overfitting prevention. Differs slightly by freezing only Hidden1-2 from the start (vs. key's freeze all then unfreeze), but this is a defensible transfer learning variant."
+    },
+    {
+      "file": "question_20_application.md",
+      "studentAnswer": "Compares ReLU, Leaky ReLU, Tanh, Sigmoid. Methodology: fixed architecture, Adam, same LR, early stopping, 5 seeds. Expected: ReLU/Leaky faster convergence, Tanh competitive due to centered outputs, Sigmoid worst due to vanishing gradients.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Compare ReLU, Leaky ReLU, ELU, Swish, Tanh. Expected ranking: Swish > ELU > Leaky ReLU > ReLU > Tanh. Rigorous methodology with t-tests, Bonferroni correction, 5 runs, gradient analysis per layer.",
+      "note": "Student omits ELU and Swish, which are key modern candidates the key expects. Statistical rigor (t-tests, Bonferroni) also missing. Core methodology is sound but incomplete activation set is a notable gap."
+    },
+    {
+      "file": "question_21_synthesis.md",
+      "studentAnswer": "Essay synthesizes UAT (existence guarantee, requires nonlinearity), activation function role (sigmoid/tanh vanish, ReLU gradient=1 for positive inputs, dying neurons, Leaky ReLU fix), gradient-based optimization constraints (non-convex landscape, He/Xavier init, Adam). Three elements interact: UAT justifies depth; activations determine gradient flow; optimizer navigates loss landscape.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question asks for 500-700 words which is somewhat long for an exam setting.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Essay must cover: UAT requires nonlinearity; sigmoid vanishing gradients prevent accessing UAT capacity; ReLU enables gradient flow enabling depth; cascading failures; He/Xavier init; modern practices (BatchNorm, Adam, residual connections).",
+      "note": "Comprehensive, well-structured essay meeting Good-to-Excellent threshold. Covers all key concepts with specific mathematical examples. Clarity complaint about length is mildly justified for exam context."
+    },
+    {
+      "file": "question_22_synthesis.md",
+      "studentAnswer": "Traditional MLP: stable, cheap, debuggable, but manual search needed. Adaptive MLP: dynamic pruning needs NAS (expensive, non-differentiable); learnable activations per neuron unstable; per-layer adaptive LR already exists (Adam). Hybrid: fixed architecture + cheap pre-search phase; fixed but layer-varied activations (ReLU early, GELU later); Adam for LR adaptation.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Learnable activation per neuron references KAN-like ideas not in d2l MLP chapter.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Traditional: grounded in UAT, stable, reproducible but manual tuning needed. Adaptive: dynamic allocation, meta-learning, batch inconsistency, convergence uncertainty. Hybrid 'Staged Adaptive': Stage1 fixed training, Stage2 activation adaptation via Gumbel softmax, Stage3 structured pruning, Stage4 final fine-tune.",
+      "note": "Student's hybrid differs from key's staged approach but is theoretically sound and well-justified. Correctly flags feasibility challenges. Referencing KAN is appropriate broader knowledge, not a flaw."
+    },
+    {
+      "file": "question_23_synthesis.md",
+      "studentAnswer": "H1: 1-2 layers for low-dim smooth tasks. H2: optimal depth ~O(log d) for high-dim structured inputs. H3: parameters < N/10. Experiment: synthetic functions of known depth, vary d in {5,10,50,200}, N in {500,5000,50000}, depth {1,2,3,5,7}. Theoretical frameworks: circuit complexity, VC dimension. Confounders: width, activation, optimizer.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The hypothesis itself is somewhat speculative and may be testing whether the student can design a study whose result could be negative. The question is fair but quite open-ended.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "H1: Optimal_Depth = alpha*log2(input_dim)+beta. H2: power-law with complexity index. H3: Optimal_Depth = min(theta*log(dataset_size), Max_Depth). H4: parameter efficiency. Phase 1 synthetic (factorial 4x4x4x8 design, 10 seeds), Phase 2 real-world across 5 domains. Frameworks: information-theoretic, statistical learning theory, optimization landscape.",
+      "note": "Sub-hypotheses lack the specific mathematical formulas the key expects. Experimental design less systematic (no factorial spec, fewer seeds). Confounding factor analysis is adequate but less exhaustive. Student's open-ended complaint is somewhat justified."
+    },
+    {
+      "file": "question_24_synthesis.md",
+      "studentAnswer": "Evolution: Hinton 2006 used layer-wise pretraining to sidestep vanishing gradients; ReLU ~2010-2012 solved gradient flow directly. Recurring: vanishing/exploding gradients reappear; overfitting vs capacity. Modern: MLP-Mixer (MLPs along spatial+channel dims), ResMLP. Future: hybrid architectures, KAN-like activations, NAS, theory of loss landscapes. Unsolved: double descent/generalization of overparameterized networks.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This question leans heavily on knowledge beyond the MLP chapter (Transformers, MLP-Mixer, KAN), which a 3rd-year student reading d2l chapter 4.1 might not have.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Evolution: activation function evolution, architecture depth understanding, optimization-architecture co-evolution. Recurring: gradient flow vs expressiveness; capacity vs generalization; compute vs performance. Modern: MLP-Mixer (token+channel mixing), ResMLP (residual for deep MLPs), Meta-learning MLPs. Future: adaptive architectures, bio-inspired activations, quantum-enhanced MLPs, energy-efficient MLPs. Gaps: optimization landscape, generalization theory, optimal architecture theory, continual learning.",
+      "note": "Student covers all 5 required components well. Missing quantum computing angle and continual learning gap, but overall analysis is strong. Clarity complaint about requiring out-of-chapter knowledge is justified."
+    },
+    {
+      "file": "question_25_coding.md",
+      "studentAnswer": "CustomReLU: torch.clamp(x, min=0). CustomLeakyReLU: torch.where(x>0, x, 0.01*x). Derivatives via closed-form or autograd. Gradient flow analyzer: stack N activations, record grad.norm() at each layer via register_hook or Jacobian. Plot: linspace(-3,3), compute y and grad, plot both. Advisor: recommend ReLU for deep classification, Tanh for shallow centered targets, Sigmoid for output probability.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "CustomActivation base class with forward() and derivative(). CustomReLU: torch.clamp(x,min=0), derivative=(x>0).float(). CustomSigmoid, CustomTanh, CustomLeakyReLU. plot_activations_and_derivatives(). analyze_gradient_flow() simulating chain rule across layers. compare_gradient_flows() with visualization. activation_function_advisor() with keyword matching.",
+      "note": "Student demonstrates correct understanding of all required implementations. Code sketch matches key's approach. Written exam format precludes full runnable code; conceptual coverage is complete and correct."
+    },
+    {
+      "file": "question_26_coding.md",
+      "studentAnswer": "FlexibleMLP with nn.ModuleList (not nn.Sequential), He init via kaiming_normal_, support multiple activations per layer, Dropout. Training loop: train_epoch/val_epoch, ReduceLROnPlateau, gradient norm monitoring, early stopping with patience=5. Compare ReLU/Tanh/GELU on sklearn digits with 3 seeds, plot learning curves. Notes nn.ModuleList satisfies the 'no nn.Sequential' requirement.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The requirement to 'show statistical significance' is vague -- with 3 seeds it's hard to do a proper significance test. The 'no nn.Sequential' requirement is a bit odd since nn.ModuleList is effectively the same pattern.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "FlexibleMLP with nn.ModuleList, He/Xavier init based on activation type, multiple activations per layer, dropout, optional BatchNorm. MLPTrainer with Adam, ReduceLROnPlateau, gradient norm tracking, early stopping, best model saving. Compare 5 activation configs on digits dataset with visualization of loss/accuracy/gradient curves.",
+      "note": "Student's design matches key's FlexibleMLP pattern. Missing GELU in key (uses leaky_relu and mixed), but GELU is a valid substitute. Complaint about 'statistical significance' vagueness is justified with only 3 seeds."
+    }
+  ]
+}

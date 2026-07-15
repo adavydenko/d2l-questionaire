@@ -1,0 +1,116 @@
+{
+  "unit": "04-mlp--02-mlp-implementation--pro--1",
+  "overallComment": "Strong performance on foundational and application questions. Synthesis and multi-part scenario questions were answered competently but with less depth than the official key. The student appropriately flagged questions that extend beyond the chapter's scope. Question 10 debugging was very strong.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) MLPs concatenate multiple layers with nonlinear activations between them. The whole point of an MLP over a linear model is that stacking linear layers with nonlinear activations (like ReLU) allows the network to learn non-linear decision boundaries, which a single linear model cannot do regardless of how many parameters it has.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) MLPs concatenate multiple layers with nonlinear activations between them.",
+      "note": "Correct choice with accurate and well-articulated reasoning."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "False. In the d2l chapter, weight matrices are initialized with random normal values (mean=0, std=0.01), but bias vectors are initialized to zeros, not random values.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — weights use normal(0, 0.01) but biases are initialized to zeros.",
+      "note": "Exactly matches the key's distinction between weight and bias initialization."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "1. 784, 2. 256, 3. 10, 4. ReLU, 5. 0.01",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "784, 256, 10, ReLU, 0.01 — all five specs match the chapter implementation.",
+      "note": "All five values are correct."
+    },
+    {
+      "file": "question_04_application.md",
+      "studentAnswer": "Goal 1 (understand mechanics): from-scratch is better. Goal 2 (maximum production efficiency): high-level API is better. Goal 3 (custom activation functions): either works, but from-scratch is more straightforward.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Goal 1: from-scratch; Goal 2: high-level APIs; Goal 3: from-scratch (though modern frameworks also support custom activations).",
+      "note": "All three goal assignments match the key, with appropriate advantages and disadvantages noted."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "A) Reduce hidden layer size from 256 to 64 units. Correctly explains why B (instability), C (more batches = slower), D (no nonlinearity) are wrong.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) Reduce hidden layer size from 256 to 64 units — reduces parameters and compute with acceptable accuracy loss.",
+      "note": "Correct choice with accurate analysis of all distractors, including the subtle C explanation."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "1. (32, 784). 2. H_pre (32,256), H (32,256), O (32,10). 3. X_flat = reshape; H = ReLU(X_flat@W1+b1); O = H@W2+b2. 4. Without ReLU the two layers collapse to a single linear transformation.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Reshaped X: (32,784); Z1=(32,256); H=(32,256); Z2=(32,10); without ReLU network reduces to single linear layer.",
+      "note": "All four sub-questions answered correctly with correct shapes and mathematical insight."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "1. Rapid prototyping: PyTorch (or Keras/TF). 2. Production: TF/TorchScript. 3. Research with custom gradients: JAX. 4. Educational: PyTorch.",
+      "confidence": "low",
+      "clarity": 4,
+      "studentIssues": "The question asks about JAX/Flax and MXNet which were not part of the MLP implementation chapter. Hard to give confident answers about Flax or MXNet specifics.",
+      "result": "correct",
+      "diagnosis": "missing_context",
+      "keyAnswer": "1. PyTorch (LazyLinear); 2. TensorFlow (deployment ecosystem); 3. JAX (grad/jit/vmap); 4. PyTorch or from-scratch.",
+      "note": "Answers align with key; student's uncertainty about JAX/MXNet is justified as those frameworks were outside chapter scope."
+    },
+    {
+      "file": "question_08_synthesis.md",
+      "studentAnswer": "Covers configurable output layer, deeper/wider hidden layers, high-level APIs for production, modular design, ReLU vs alternatives, future-proofing for higher resolution/multi-label/integration.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The 400-600 word essay requirement is demanding for an exam. The question extends well beyond the specific MLP implementation chapter.",
+      "result": "partial",
+      "diagnosis": "too_demanding",
+      "keyAnswer": "Addresses adaptive input (LazyLinear/CNN), modular hidden layers (2048→512→128), dynamic output, quantization/pruning for mobile, high-level APIs for production, transfer-learning-ready modular design.",
+      "note": "Hits all four required dimensions but lacks depth on quantization, pruning, dropout/batch-norm, and CNN feature extractors mentioned in the key. Essay scope goes beyond the chapter."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "Part A: diagnoses all 4 issues with two root causes each. Part B: switch to API, add LR scheduler, increase capacity, move to GPU with no_grad. Part C: accuracy-latency conflict, LR-convergence conflict. Part D: held-out validation set, k-fold CV.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Scenario specifics (45 min/epoch, RTX 3080) go beyond chapter content. 25-minute multi-part question with 20 sub-points is very demanding.",
+      "result": "partial",
+      "diagnosis": "too_demanding",
+      "keyAnswer": "Part A: two root causes per issue (BLAS/autograd, memory pooling, LR/init, inference mode/model size); Part B: prioritized strategy with API switch, LR schedule, arch optimization, quantization; Part C: accuracy-speed, batch-memory, complexity-maintainability; Part D: holdout, 5-fold CV, profiling, A/B tests, real-world simulation.",
+      "note": "Correct direction for all four parts but thinner than the key; missing quantization, TorchScript compilation, gradient accumulation, and detailed profiling strategy."
+    },
+    {
+      "file": "question_10_coding.md",
+      "studentAnswer": "Bug 1: missing nn.Parameter (no gradients). Bug 2: missing flatten/reshape. Bug 3: missing ReLU. Bug 4: wrong std (0.1 vs 0.01) and wrong bias init (randn vs zeros).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "Code comments pre-label Bug 1/2/3 but ask to find 4 bugs — Bug 4 is ambiguous between std and bias as separate issues.",
+      "result": "correct",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "Bug 1: not wrapped in nn.Parameter (no gradient tracking); Bug 2: missing x.view() reshape; Bug 3: missing ReLU; Bug 4: biases initialized with randn*0.1 instead of zeros (and std should be 0.01 not 0.1).",
+      "note": "All four bugs correctly identified; the student's complaint that pre-labeling Bug 1-3 in comments makes Bug 4 ambiguous is justified."
+    }
+  ]
+}

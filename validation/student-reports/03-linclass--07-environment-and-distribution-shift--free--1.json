@@ -1,0 +1,204 @@
+{
+  "unit": "03-linclass--07-environment-and-distribution-shift--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_easy.md",
+      "studentAnswer": "B) When the training and test data come from different distributions. Distribution shift is specifically about the mismatch between the distribution the model was trained on and the distribution it encounters at test/deployment time.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) When the training and test data come from different distributions",
+      "note": "Exact match with full correct reasoning."
+    },
+    {
+      "file": "question_02_easy.md",
+      "studentAnswer": "The three main types are: covariate shift, label shift, and concept shift. Covariate shift is when P(x) changes but P(y|x) stays fixed; label shift is when P(y) changes but P(x|y) stays fixed; concept shift is when the relationship P(y|x) itself changes.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Covariate, Label, Concept",
+      "note": "All three types named with correct characterizations."
+    },
+    {
+      "file": "question_03_easy.md",
+      "studentAnswer": "False. Empirical risk is computed over a finite training sample, whereas true risk is the expectation over the full (usually unknown) underlying distribution. Empirical risk is an estimate (approximation) of true risk, not equal to it.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False",
+      "note": "Correct with thorough explanation matching the key."
+    },
+    {
+      "file": "question_04_easy.md",
+      "studentAnswer": "B) The conditional distribution P(y|x). In covariate shift, the input marginal P(x) changes between training and test, but the labeling function — the probability of a label given the input — stays the same.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) The conditional distribution P(y|x)",
+      "note": "Exact match with correct explanation."
+    },
+    {
+      "file": "question_05_easy.md",
+      "studentAnswer": "True. Label shift assumes that the mapping from class to observable features, P(x|y), is stable across domains. Only the prior distribution over labels P(y) shifts between source and target.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True",
+      "note": "Correct with proper explanation."
+    },
+    {
+      "file": "question_06_easy.md",
+      "studentAnswer": "A) The sentiment classifier where words like 'sick' and 'wicked' changed meaning over time. This is concept shift because P(y|x) itself has changed — the same word now maps to a different sentiment — not just a shift in which inputs appear or how often classes occur.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) Sentiment classifier trained in 2005 where slang terms shifted meaning from negative to positive",
+      "note": "Exact match with correct concept shift reasoning."
+    },
+    {
+      "file": "question_07_easy.md",
+      "studentAnswer": "beta_i = p(x_i) / q(x_i), i.e., the target distribution density divided by the source (training) distribution density. This reweights training examples so that points that look like target-domain data are emphasized.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The blanks are presented as two separate fraction fields, which is clear enough, but a student who has not seen the exact notation might wonder whether to write p_test/p_train or some other form.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "p(x_i) / q(x_i)",
+      "note": "Correct formula and correct interpretation. Clarity complaint is borderline but the fill-in-the-blank format is standard."
+    },
+    {
+      "file": "question_08_easy.md",
+      "studentAnswer": "B) Online Learning. Online learning processes one example at a time in sequence: predict, receive label, update — then move on to the next sample. This contrasts with batch learning which trains on the whole dataset at once.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Online Learning",
+      "note": "Exact match with correct process description."
+    },
+    {
+      "file": "question_09_medium.md",
+      "studentAnswer": "1. Covariate shift: healthy controls don't represent real healthy clinical population, P(x) differs. 2. Model learns to distinguish 'sick older men' from 'healthy young students', picking up spurious demographic biomarkers. 3. Sample age/sex-matched controls from a clinical setting or collect diverse controls.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Covariate shift (P(x) changes between training and deployment). 2. Model learned demographic differences not disease markers. 3. Use age-matched controls from clinical population.",
+      "note": "All three sub-parts correctly addressed and match the key."
+    },
+    {
+      "file": "question_10_medium.md",
+      "studentAnswer": "Step 1: Create combined dataset labeling source as class 0 and target as class 1. Step 2: Train logistic regression. Step 3: Get p(source|x_i) and p(target|x_i). Step 4: Compute beta_i = p(target|x_i)/p(source|x_i), optionally scaled by 500/1000. Step 5: Use weighted empirical risk minimization; clip extreme weights.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Create binary dataset, train logistic regression, compute weights as exp(h(x_i)), use weighted ERM with optional clipping.",
+      "note": "Conceptually equivalent: p(target|x)/p(source|x) is proportional to exp(h(x)) from logistic regression. Correct approach."
+    },
+    {
+      "file": "question_11_medium.md",
+      "studentAnswer": "Scenario A: covariate shift — P(x) changes (IR vs daytime photos), P(y|x) unchanged. Use importance weighting or domain adaptation. Scenario B: label shift — P(y) changes (50/50 to 80/20), P(x|y) unchanged. Use confusion-matrix method to estimate target label distribution and reweight.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Scenario A: Covariate Shift (P(x) changes, P(y|x) stays). Scenario B: Label Shift (P(y) changes, P(x|y) stays).",
+      "note": "Both scenarios correctly identified with correct distributions and correction approaches."
+    },
+    {
+      "file": "question_12_medium.md",
+      "studentAnswer": "1. Set up C * p(y) = mu(y_hat) correctly. 2. Solves approximately: p(y=0)~0.56, p(y=1)~0.24, p(y=2)~0.20. 3. Importance weights: class 0 ~1.70, class 1 ~0.73, class 2 ~0.59.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The orientation of the confusion matrix (rows = predicted vs rows = true) affects how you set up the linear system; the question specifies rows = predicted, which is the correct setup for the label shift correction formula, but it is easy to confuse the two conventions. My numeric inversion is approximate.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "C*p(y)=mu; p(y)≈[0.571, 0.314, 0.114]; weights β≈[1.73, 0.95, 0.34]",
+      "note": "Linear system setup is correct. Numerical values are notably off (p(y=1) 0.24 vs 0.314; p(y=2) 0.20 vs 0.114), leading to wrong importance weights. Framework correct, computation inaccurate."
+    },
+    {
+      "file": "question_13_medium.md",
+      "studentAnswer": "1. Spurious correlation + covariate shift: model learned texture shortcut. 2. Texture was perfectly correlated with 'roadside' label in training but not in real world. 3. Validation: test on real-world data early, ablations with texture randomised, domain-gap analysis. 4. Solutions: domain randomisation of textures; collect and include real-world data.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Extreme covariate shift + spurious feature learning (texture shortcut). Validate on real data, adversarial validation. Solutions: domain randomisation, real data integration.",
+      "note": "All four sub-parts correctly and thoroughly addressed."
+    },
+    {
+      "file": "question_14_medium.md",
+      "studentAnswer": "1. E-commerce: online learning. 2. Medical imaging: batch learning. 3. Stock trading: online learning. 4. Spam filter: online learning (or sliding-window retraining).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Online. 2. Batch. 3. Online. 4. Online (hybrid preferred by key).",
+      "note": "All four scenarios match the key's recommendations with solid justifications."
+    },
+    {
+      "file": "question_15_medium.md",
+      "studentAnswer": "1. Runaway feedback loop — model predictions influence data collection. 2. Model deployment changes P(x); data is no longer i.i.d. from natural crime distribution. 3. Over-policing disadvantaged neighbourhoods, compounding biases, fairness, civil liberties, obscuring root causes. 4. Counterfactual fairness constraints, random patrol allocation to break loop, causal modelling.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Runaway feedback loop; induces distribution shift via deployment effect; ethical concerns: bias, fairness, self-fulfilling prophecy; mitigation: randomised deployment, monitoring, external validation.",
+      "note": "All four sub-parts correctly and thoroughly answered."
+    },
+    {
+      "file": "question_16_medium.md",
+      "studentAnswer": "1. Concept shift / nonstationary distribution (spammers adapt). 2. Monitor rolling accuracy/precision/recall, feature distribution KL divergence, alert on >2-3% accuracy drop. 3. Sliding-window/time-weighted retraining, fresh labels from user feedback. 4. Evaluate on freshly labelled holdout from current period, monitor for drift signals.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Nonstationary distribution / concept drift. Monitor with rolling accuracy, KL-divergence. Adapt via incremental/online retraining. Validate with temporal cross-validation and A/B testing.",
+      "note": "All four sub-parts correctly addressed and consistent with key."
+    },
+    {
+      "file": "question_17_medium.md",
+      "studentAnswer": "1. Division by zero / infinite weight — target region has zero probability under training distribution. 2. Reweighting cannot cover out-of-support regions; no signal for model to learn from. 3. Assumptions: absolute continuity (support of p inside support of q), bounded finite-variance weights, estimable density ratio. 4. Clip weights at maximum B, collect targeted data from underrepresented regions, regularised importance weight estimators.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "beta becomes infinite (div by zero); violates common support; assumptions: common support, bounded ratios, accurate density estimation; solutions: weight clipping, smoothing, support detection, alternative domain adaptation.",
+      "note": "All four sub-parts correctly and thoroughly answered."
+    },
+    {
+      "file": "question_18_medium.md",
+      "studentAnswer": "1. Email: X causes Y, covariate shift. 2. Plant disease: Y causes X (disease causes leaf appearance), label shift. 3. Customer purchase: X causes Y, covariate shift. 4. Speech emotion: Y causes X (emotion causes audio), label shift (or possibly concept shift).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The causal direction question is somewhat ambiguous for these scenarios — for plant disease and speech emotion, one could argue either direction. The question asks to 'identify the causal direction' but does not give enough domain context to be definitive. Also, it is not entirely clear what 'appropriate shift type' means in terms of correction if the causal chain is ambiguous.",
+      "result": "correct",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "1. Email: X→Y, covariate shift. 2. Plant disease: Y→X, label shift. 3. Customer: X→Y, covariate shift. 4. Speech: Y→X, label shift.",
+      "note": "Student answers match the key perfectly, but the causal ambiguity complaint for scenarios 2 and 4 is justified — both directions are defensible without more domain context."
+    }
+  ]
+}

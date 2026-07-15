@@ -1,0 +1,171 @@
+{
+  "unit": "02-linreg--05-linear-regression-concise--free--1",
+  "overallComment": "Strong performance across all difficulty levels. The student demonstrates solid understanding of PyTorch high-level APIs, loss functions, optimizers, and training dynamics. The main gap is a consistent conflation of nn.Linear (explicit dimensions) with nn.LazyLinear (lazy/deferred initialization), which is the d2l-specific pattern used in the concise implementation. Synthesis/essay questions are handled well with substantive multi-point analysis. The student's self-assessed confidence aligns closely with actual performance.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) High-level APIs automatically handle gradient computation, parameter initialization, and common operations. The main benefit is that they abstract away boilerplate like manually zeroing gradients, managing parameter tensors, and picking sensible defaults for initialization - letting you focus on model design rather than plumbing.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) High-level APIs automatically handle gradient computation, parameter initialization, and common operations.",
+      "note": "Correct choice with accurate and thorough elaboration matching the key's explanation."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "Mean/Squared/Error (MSE). In PyTorch it is nn.MSELoss(), and in TensorFlow/Keras it is tf.keras.losses.MeanSquaredError().",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The fill-in-the-blank format is slightly awkward because the blank slots imply three separate words but MSE is a three-word phrase; the PyTorch class name is MeanSquaredError or MSELoss depending on the API level. Minor ambiguity about which exact API name to write.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Mean / Squared / Error (MSE); PyTorch: nn.MSELoss(); TensorFlow: tf.keras.losses.MeanSquaredError()",
+      "note": "All three fill-in parts and both framework class names match the key exactly. Clarity complaint is justified: the blank-slot format is slightly awkward given the three-word phrase."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "True. The d2l concise implementation initializes the weight tensor using a normal distribution with mean 0 and std 0.01 (via nn.init.normal_), and the bias is initialized to 0. This matches standard practice for linear layers in PyTorch.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True. Weights: Normal(mean=0, std=0.01); Bias: 0.",
+      "note": "Correct True/False with accurate explanation of the initialization parameters."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "C) Stochastic Gradient Descent (SGD). The d2l concise linear regression example uses torch.optim.SGD with a specified learning rate (typically 0.03) as the optimizer.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Stochastic Gradient Descent (SGD), torch.optim.SGD with lr=0.03.",
+      "note": "Correct choice with accurate detail about learning rate value."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "1. Single linear layer (nn.Linear), no hidden layers or activation. 2. Input dim=2, output dim=1. 3. PyTorch's nn.Linear requires explicit input/output dims; Keras/TensorFlow support lazy initialization where input dim is inferred from the first batch.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Single fully connected layer using nn.LazyLinear(1); input dimension inferred automatically at runtime via lazy initialization; output dimension is 1.",
+      "note": "Student described nn.Linear with hardcoded input_dim=2, but the d2l concise implementation uses nn.LazyLinear(1). Student correctly described lazy init as a concept but incorrectly attributed it only to Keras/TF, not to PyTorch's LazyLinear."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "C) Loss function implementations vary in naming but serve the same mathematical purpose. For example MSELoss in PyTorch vs MeanSquaredError in Keras vs similar in MXNet/JAX - they all compute the same mean squared error but have different class or function names.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Loss function implementations vary in naming but serve the same mathematical purpose.",
+      "note": "Correct choice with valid reasoning about naming differences across frameworks."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Two issues: lr=10.0 is far too high causing divergence; only 1 epoch is insufficient. Fix: lr=0.03 and max_epochs=3.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Issues: lr=10.0 causes overshooting/divergence; max_epochs=1 is insufficient. Fix: lr=0.03, max_epochs=3.",
+      "note": "Both issues correctly identified with correct fixes matching the key's suggested values."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "1. Weight errors: [0.01, -0.02], Bias error: -0.03. 2. Excellent estimation (errors ~0.5-0.7% relative). 3. Access via model.net.weight.data and model.net.bias.data.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Weight errors: [0.01, -0.02]; Bias error: -0.03; excellent estimation; access via self.net.weight.data and self.net.bias.data.",
+      "note": "Arithmetic, interpretation, and PyTorch parameter access method all match the key exactly."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "1. Change nn.Linear(2, 1) to nn.Linear(4, 1). 2. Feature normalization, handle missing values, log-transform target. 3. RMSE, R-squared, residual plots on held-out set. 4. Linearity assumption fails; no feature interactions; outliers skew weights; tree/NN models likely better.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Use nn.LazyLinear(1) for 4 features (auto-inferred); preprocessing: standardize features, handle missing values, outlier detection; evaluation: MAE, RMSE, R-squared, cross-validation, residual analysis; limitations: linearity assumption, missing interactions, sensitivity to outliers, static model.",
+      "note": "Student used nn.Linear(4,1) instead of nn.LazyLinear(1) consistent with the same error as Q5. All other parts (preprocessing, evaluation, limitations) are substantively correct and match the key well."
+    },
+    {
+      "file": "question_10_application.md",
+      "studentAnswer": "Scenario A: Huber (data entry errors are outliers). Scenario B: Huber (luxury properties are extreme outliers). Scenario C: MSE (calibrated sensors have Gaussian noise, no outliers).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Scenario A: Huber (data entry errors create outliers); Scenario B: Huber (luxury properties are legitimate but extreme outliers); Scenario C: MSE (calibrated sensors have normally distributed noise).",
+      "note": "All three scenarios correctly identified with matching justifications."
+    },
+    {
+      "file": "question_11_synthesis_analysis.md",
+      "studentAnswer": "1. PyTorch eager (explicit dims) vs Keras/Keras lazy init; MXNet lazy; JAX functional explicit params. 2. PyTorch named params, TF get_weights(), MXNet Block.params, JAX explicit dicts. 3. PyTorch imperative, TF1 declarative, TF2/Keras eager, JAX functional. 4. Field converged toward eager execution; PyTorch will remain most influential for debugging ease; JAX gaining for scalability.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question assumes familiarity with all four frameworks equally. I have solid PyTorch knowledge and reasonable TF/Keras knowledge but MXNet and JAX exposure from d2l is limited.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Lazy vs eager init; direct attribute vs method vs functional state access; imperative vs declarative vs hybrid training; prediction: JAX-style functional or hybrid approach will be most influential.",
+      "note": "All four required dimensions covered with accurate detail. Student predicts PyTorch dominance while key predicts JAX/hybrid - both are defensible opinions for an essay question. Student's clarity complaint about unequal framework familiarity is justified as a mild scope issue."
+    },
+    {
+      "file": "question_12_synthesis_analysis.md",
+      "studentAnswer": "1. lr=0.001 too small (slow); lr=0.1 overshoots (oscillation); lr=1.0 exceeds stability bound (diverge); lr=0.03 sweet spot (converge). 2. Convergence condition: lr < 2/lambda_max of Hessian. 3. ReduceLROnPlateau or Adam for adaptive rates. 4. PyTorch lr_scheduler.ReduceLROnPlateau or TF ReduceLROnPlateau callback.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Part 2 asks to 'derive theoretical conditions' which is more of a math proof than what was covered in the concise API section; this feels like it goes slightly beyond the scope of section 3.5.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Scenario analysis per gradient descent theory; convergence: 0 < lr < 2/lambda_max; adaptive strategy with patience/decay; PyTorch ReduceLROnPlateau or similar scheduler.",
+      "note": "All four parts correct. Student's clarity complaint that theoretical derivation goes beyond scope of the concise API section is justified - question 12 is categorized Hard and demands convex optimization theory."
+    },
+    {
+      "file": "question_13_synthesis_analysis.md",
+      "studentAnswer": "1. Spectrum: JAX (low) -> PyTorch -> TF/Keras -> scikit-learn (high). 2. Low-level: max control, more code; high-level: fast prototype, less debuggable. 3. Beginners: Keras; researchers: PyTorch/JAX; production: TF/Keras. 4. Multi-level API: high-level Sequential, mid-level configurable, low-level functional. 5. Build low-level first, wrap with high-level APIs.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question is quite broad and essay-like with 5 sub-parts; it would benefit from a word limit. Also references MXNet as one of four frameworks but MXNet is largely deprecated now.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Spectrum: JAX < PyTorch < Keras/Lightning < AutoML; trade-offs table; persona matching (researchers/engineers/application devs/domain experts); multi-level architecture (Core -> Blocks -> Standard models -> Domain APIs -> AutoML); build low-level first, wrap upward.",
+      "note": "All five sub-points covered with appropriate depth. Student's complaint about MXNet deprecation is justified and reflects a genuine issue with the question's framing."
+    },
+    {
+      "file": "question_14_coding.md",
+      "studentAnswer": "Issues: (1) lr not saved (missing save_hyperparameters); (2) reduction='sum' should be 'mean'; (3) Adam should be SGD; (4) nn.Linear(2,1) should use lazy init / accept num_inputs; (5) parameter evaluation lines incomplete - need model.net.weight.data and model.net.bias.data.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Issues A-G: hardcoded Linear vs LazyLinear; missing save_hyperparameters; reduction='sum' vs 'mean'; Adam vs SGD; lr not used; missing get_w_b method; incomplete evaluation code.",
+      "note": "Student identified all major issues. The LazyLinear fix is mentioned though framed as flexibility rather than the d2l-standard approach; save_hyperparameters, reduction, optimizer, and parameter access all correctly flagged."
+    },
+    {
+      "file": "question_15_coding.md",
+      "studentAnswer": "Design outline: nn.Linear(num_inputs, output_dim=3) for multi-target; L1 penalty via sum(p.abs().sum() for p in net.parameters()) * l1_lambda added to MSE loss; ReduceLROnPlateau with patience/factor; metrics_history list tracking RMSE per target and L1 penalty. Notes challenge of hooking scheduler into d2l.Trainer. MultiTargetSyntheticData generates y with shape (n, 3).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question expects MultiTargetSyntheticData from scratch; not clear how deeply it must be implemented. Hooking ReduceLROnPlateau into d2l.Trainer is non-trivial and may require subclassing Trainer.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Full AdvancedLinearRegression class with LazyLinear(output_dim), F.mse_loss + L1 penalty loop, on_train_epoch_end hook for scheduler, defaultdict metrics tracking, get_training_metrics() method, plus MultiTargetSyntheticData DataModule with proper matmul for multi-output y.",
+      "note": "Student correctly described all four feature designs but provided only a design outline, not working code. Key provides a complete implementation. Student's note about d2l.Trainer integration complexity is accurate and justified."
+    }
+  ]
+}

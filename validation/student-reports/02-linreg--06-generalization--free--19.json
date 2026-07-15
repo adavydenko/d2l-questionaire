@@ -1,0 +1,83 @@
+{
+  "unit": "02-linreg--06-generalization--free--19",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_10_coding.md",
+      "studentAnswer": "Filled all five TODO sections: forward loop with torch.pow(x,i), standard train loop (zero_grad/forward/loss/backward/step), evaluate_model returning loss.item(), k_fold_cv inner block instantiating model then calling train/evaluate, and print loop picking best_degree via min on mean_error.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Implement polynomial features with torch.pow, standard PyTorch train loop, MSE evaluation, k-fold CV inner loop, and print/select best degree by min mean_error.",
+      "note": "All five sections match the official key exactly in logic; the student's print loop iterates over results.items() rather than the ordered degrees list but produces the same best_degree outcome."
+    },
+    {
+      "file": "question_10_synthesis.md",
+      "studentAnswer": "Classical VC/PAC theory predicts growing train-to-test gap for high-capacity models. Zhang et al. (2017) show deep nets memorize random labels yet generalize on real data. Three reconciling explanations: (a) implicit SGD regularization toward flat minima, (b) double-descent phenomenon, (c) inductive biases from architecture constraining effective hypothesis space. Practical implication: always hold out a test/validation set; model selection by validation performance.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question asks for 400-500 words which I've approximated in a condensed essay format. My knowledge of the double-descent phenomenon is decent but not deep enough to be fully confident in the nuances.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Classical VC theory predicts poor generalization for high-capacity models; modern deep nets contradict this. Three explanations: implicit SGD regularization, architectural inductive biases, low-dimensional data structure. Implication: rely on held-out evaluation, not training error.",
+      "note": "Student covers all three required explanation types. The official key lists 'low-dimensional data structure' as the third explanation; the student substitutes the double-descent phenomenon, which is a valid but different reconciliation. Still substantively satisfactory. Complaint about word count is valid but does not affect correctness."
+    },
+    {
+      "file": "question_11_coding.md",
+      "studentAnswer": "Identified five issues: (1) batch_size=500 equals full dataset, (2) excessively large network for 500 samples, (3) no weight decay on optimizer, (4) 5000 epochs without early stopping, (5) no in-loop validation monitoring. Noted the random-noise target exaggerates overfitting. Described expected diverging loss curves.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "At least 4 of 6 issues: excessive model complexity, large batch size, no regularization, excessive epochs, no validation monitoring, no LR scheduling.",
+      "note": "Student correctly identifies Issues 1-5 from the key (batch size, model complexity, no weight decay counted as no regularization, excessive epochs, no validation monitoring). Correctly explains why each causes overfitting and describes expected loss divergence."
+    },
+    {
+      "file": "question_11_synthesis.md",
+      "studentAnswer": "Part 1: (a) larger n shrinks gap via LLN / O(1/sqrt(n)) bounds; (b) higher degree widens gap via higher capacity/variance; (c) weight decay shrinks gap by constraining effective capacity. Part 2: B most overfit, C best, A possibly underfit; deploy C. Part 3: true distribution P unknown; finite test set has sampling variance; test-set decisions introduce selection bias.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question is well-structured but Part 1 asks to 'explain underlying mechanisms' which can get deep into statistical learning theory I only partially know.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part 1: n increase reduces gap (LLN); complexity increase raises gap (higher capacity/variance); regularization reduces gap. Part 2: B most overfit, C best (lowest test error), deploy C. Part 3: P unknown, expectation over infinite population, must estimate from held-out data.",
+      "note": "All three parts align well with the model answer. The student's Part 3 adds the selection-bias angle (not explicitly in the key) which is a valid and sophisticated observation."
+    },
+    {
+      "file": "question_12_foundational.md",
+      "studentAnswer": "B - contaminated the test set by using it for model selection; should use a separate validation set.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) The problem is test set contamination; use a separate validation set for model selection and hyperparameter tuning.",
+      "note": "Exact match with correct answer and explanation."
+    },
+    {
+      "file": "question_12_synthesis.md",
+      "studentAnswer": "Part 1: IID violation (train=California, deploy=global), dataset representativeness failure, test-set contamination risk. Part 2: diversify data (geographic diversity > volume), per-region validation sets, stratified CV, confidence-threshold fallback, staged rollout. Part 3: complexity vs. generalization, data cost vs. performance, development time vs. robustness, California vs. global optimization. Part 4: 6-month roadmap with audit/collect, retrain, pilot phases.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "This is very long and involves domain knowledge beyond pure generalization theory (autonomous vehicles, data collection logistics). The 4-part structure is clear but the time estimate of 15 minutes feels unrealistic for the depth of analysis expected. The question is fair conceptually but borderline too broad for an exam setting.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part 1: IID violation, domain/covariate shift, complexity-diversity mismatch. Part 2: targeted data collection, domain adaptation, cross-domain validation, safety fallbacks, staged rollout. Part 3: four trade-offs analyzed. Part 4: 6-month roadmap.",
+      "note": "Student's Part 1 misses the explicit covariate/label/concept-drift taxonomy from the key but identifies the same root causes. Parts 2-4 are substantively complete. Complaint about time estimate and breadth is justified; the question is genuinely demanding for 15 minutes."
+    },
+    {
+      "file": "question_15_foundational.md",
+      "studentAnswer": "B - To select the best model architecture and hyperparameters.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) To select the best model architecture and hyperparameters.",
+      "note": "Exact match with correct answer and clear explanation."
+    }
+  ]
+}

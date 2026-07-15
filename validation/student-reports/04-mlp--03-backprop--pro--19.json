@@ -1,0 +1,94 @@
+{
+  "unit": "04-mlp--03-backprop--pro--19",
+  "overallComment": "Student demonstrates solid understanding of backpropagation fundamentals and correctly answers all three foundational questions. Synthesis questions are handled with reasonable depth, though the student correctly self-flags that synthesis_q03 through synthesis_q05 go well beyond the chapter scope into distributed systems, novel optimizer design, and multi-modal medical AI architecture. Answers on synthesis questions are substantively correct but often miss specific details from the official key (e.g., memory-reduction percentages, specific algorithm names like AMCGF). Student's self-awareness about confidence and out-of-scope material is commendable.",
+  "questions": [
+    {
+      "file": "foundational_q06.md",
+      "studentAnswer": "NODES represent mathematical operations or functions, EDGES represent the flow of data between operations.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "nodes (or vertices) for operations, edges for data flow between operations",
+      "note": "Exact match with the key. Student provides accurate supplementary explanation."
+    },
+    {
+      "file": "foundational_q07.md",
+      "studentAnswer": "True. Chain rule enables backprop by breaking complex derivatives into local gradients at each node that are multiplied backward layer by layer.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True — chain rule decomposes complex derivatives into simpler partial derivatives computed locally at each layer",
+      "note": "Answer correctly identifies the key mechanism and matches the official explanation."
+    },
+    {
+      "file": "foundational_q08.md",
+      "studentAnswer": "B — L2 regularization adds a penalty term (lambda/2 * sum of squared weights) causing weight decay. A=dropout, C=LR scheduling, D=normalization.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — Adding a penalty term based on the sum of squared weights to the loss function",
+      "note": "Correct selection with accurate elimination of all distractors."
+    },
+    {
+      "file": "synthesis_q01.md",
+      "studentAnswer": "Part A: skip connections require storing both path activations, memory peaks at end of forward pass and decreases during backward pass. Part B: gradient checkpointing saves only checkpoint activations (sqrt savings, ~33% extra compute); mixed precision halves memory; activation compression 2-4x but risks gradient noise. Part C: combine checkpointing + mixed precision to bring 5.2GB under 4GB, avoid compression due to accuracy risk.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Cannot reliably compute precise memory figures; question may be underspecified about which techniques are off limits.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Part A: skip connections extend activation retention; memory peaks at forward pass end and during backward pass when both activations and gradients coexist. Part B: checkpointing 50-80% reduction/25-30% overhead; mixed precision 40-50%/negligible; compression 60-75%/15-25% overhead. Part C: hybrid of all three with checkpointing primary.",
+      "note": "Student correctly identifies all three strategies and hybrid approach but misses specific percentages from the key and incorrectly states checkpointing gives 'sqrt' savings (key says 50-80%). Student's Part C recommendation aligns with key's primary/secondary strategy but the official key also recommends tertiary activation compression for deepest layers, which student rejects. The claim that skip connections 'roughly double' memory overhead is an overstatement."
+    },
+    {
+      "file": "synthesis_q02.md",
+      "studentAnswer": "Ranks: (1) initialization as prerequisite, (2) residual connections as principal fix, (3) layer-wise adaptive rates (LAMB), (4) gradient clipping lowest priority since problem is vanishing not exploding.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "LAMB and LSUV not covered in the d2l backprop chapter; answer based on general knowledge.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Ranked: (1) Residual connections (primary, highest impact), (2) Advanced initialization (high cost-benefit), (3) Layer-wise adaptive rates (tertiary), (4) Gradient clipping (last resort, counterproductive for vanishing).",
+      "note": "Student swaps the ranking of residual connections and initialization versus the official key, putting initialization first and residual connections second. The key is clear that residual connections rank first. Content analysis of all four approaches is largely correct."
+    },
+    {
+      "file": "synthesis_q03.md",
+      "studentAnswer": "Proposes 'Sparse Momentum SGD with Gradient Quantization' using 8-bit quantization and top-k sparsity (10%) with short-memory momentum (beta=0.7). Addresses memory, energy, and convergence constraints for AUV scenario.",
+      "confidence": "low",
+      "clarity": 4,
+      "studentIssues": "Goes beyond d2l backprop chapter content; no rigorous convergence proof; open-ended design question.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "AMCGF: SNR-based gradient filtering + adaptive layer-wise learning rates + memory-efficient EMA momentum; formal pseudocode with convergence analysis and failure modes.",
+      "note": "The question asks to design a novel algorithm, which is inherently open-ended. Student's design addresses all three required components (specification, constraint satisfaction, theoretical justification) but lacks the SNR-based filtering mechanism that is the core innovation in the key. The student's self-flag about being beyond chapter scope is justified — this is a 'Create' Bloom's level question well outside standard backprop curriculum."
+    },
+    {
+      "file": "synthesis_q04.md",
+      "studentAnswer": "AllReduce: ~350GB/step at 12.5GB/s is prohibitively slow; Async PS: similar volume but asynchrony hides latency, stale gradients risk divergence; Local SGD (K=4): 4x communication reduction, better scalability; Gradient compression: 100-1000x reduction, minimal convergence impact with error compensation.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Distributed training specifics not in d2l backprop chapter; bandwidth calculations are approximations; question feels like a systems ML course question.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "AllReduce: 687.5GB/step, bottleneck 55x over bandwidth; Async PS: ~700GB/node but asynchronous; Local SGD K=10 is most practical (10x reduction); gradient compression 20x feasible; recommend Local SGD + compression hybrid.",
+      "note": "Student's analysis is directionally correct for all four strategies but misses specific quantitative details from the key (e.g., 687.5GB calculation, 55x bandwidth over-subscription factor, recommended K=10 for Local SGD vs student's K=4). Student complaint about scope is justified — distributed backprop analysis is well outside a backprop fundamentals chapter."
+    },
+    {
+      "file": "synthesis_q05.md",
+      "studentAnswer": "Proposes modality-specific encoders (1D CNN+Transformer for ECG, 1D CNN for BP, 2D CNN+mel-spec for audio, MLP for metadata) + cross-modal attention fusion + 3 output heads. Uses GradNorm for multi-objective weighting, EWC for continual learning, Grad-CAM for interpretability, INT8 quantization for deployment.",
+      "confidence": "low",
+      "clarity": 3,
+      "studentIssues": "Goes far beyond d2l backprop chapter; EWC/GradNorm/Grad-CAM not in course material; 20-minute time estimate unrealistic for this design scope.",
+      "result": "partial",
+      "diagnosis": "too_demanding",
+      "keyAnswer": "HMEDN: modality branches (Conv1D+GRU+Attention for ECG; Conv1D+LSTM for BP; mel-spec+Conv2D for audio; MLP for metadata) + attention fusion + 3 heads + EWC + modal dropout + dynamic scalarization loss + phased training + quantization.",
+      "note": "Student's architecture closely mirrors the official key in most structural choices (separate encoders, attention fusion, 3 output heads, EWC, modal dropout, quantization, phased training). The main gap is less specificity on backprop flow details and the multi-objective loss formulation. Student's complaint about the question being too demanding and outside scope is fully justified for a backprop chapter exam."
+    }
+  ]
+}

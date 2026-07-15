@@ -1,0 +1,204 @@
+{
+  "unit": "05-builders--00-all--pro--37",
+  "overallComment": "Student demonstrated solid understanding of PyTorch model construction and parameter management. Strongest on foundational and application-level questions; weaker on multi-bug debugging (missed missing pooling in Q7) and on questions where the file itself contained the reference solution. Several compilation-document files (model_construction_questions.md, parameters_questions.md) were meta-answered rather than fully engaged with. The student's clarity complaints about missing answer options in multiple-choice questions are consistently justified — the exam sheets appear to have had options stripped.",
+  "questions": [
+    {
+      "file": "model_construction_question_06.md",
+      "studentAnswer": "Implemented AdaptiveDropout as nn.Module; __init__ stores threshold, high/low rate; forward checks self.training, computes x.std(), picks rate, calls F.dropout with training=True; eval returns x unchanged.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Class AdaptiveDropout(nn.Module) with low_dropout, high_dropout, std_threshold; forward checks self.training, computes torch.std(x), applies high_dropout if std < threshold else low_dropout via F.dropout.",
+      "note": "Student's answer matches the official solution closely in all key details."
+    },
+    {
+      "file": "model_construction_question_07.md",
+      "studentAnswer": "Identified two issues: (1) ReLU/BN ordering in both conv blocks; (2) stated first block as Conv->BN->Pool->ReLU which should be Conv->BN->ReLU->Pool. Did NOT identify the missing MaxPool2d after second conv block.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Whether BN-before-ReLU vs BN-after-ReLU is strictly a 'bug' is debatable.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Two bugs: (1) ReLU ordering — should be Conv->BN->ReLU->Pool in both blocks; (2) missing MaxPool2d after second conv block.",
+      "note": "Student correctly found the ordering bug but missed the second bug: no MaxPool2d after the second convolutional block."
+    },
+    {
+      "file": "model_construction_question_08.md",
+      "studentAnswer": "Recommends Approach C (single Linear with 3*embed_dim, split/reshape) for computational efficiency, memory, and industry alignment; correctly critiques Approach A (sequential not suitable) and B (scales poorly with O(num_heads) layers).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Approach C recommended: most computationally efficient (single matmul), lowest memory, gradient flow, industry standard; Approach A not suitable for parallel head computation; Approach B higher overhead.",
+      "note": "Student's analysis and recommendation match the official key on all key points."
+    },
+    {
+      "file": "model_construction_question_09.md",
+      "studentAnswer": "Covers all four constraints conceptually: AdaptiveAvgPool2d for variable sizes; inplace ReLU and gradient checkpointing for memory; torch.utils.checkpoint.checkpoint() for gradient checkpointing; model parallelism via .to(device) or DDP. No code provided.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Very broad question covering four advanced topics in 18 minutes.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Full architecture with MemoryEfficientConvBlock (use_checkpoint flag, inplace ReLU), AdaptiveFeatureExtractor (ModuleList, dynamic layer selection), MemoryOptimizedCNN (AdaptiveAvgPool2d head, mixed precision, DDP); code examples for each constraint.",
+      "note": "Student covers all four constraints correctly in principle but provides no code and omits several key design details (explicit tensor deletion, dynamic layer count based on input size). The student's clarity complaint about question breadth is justified."
+    },
+    {
+      "file": "model_construction_question_10.md",
+      "studentAnswer": "Student describes the implementation approach (ModuleList, BN, Dropout, residual connections, Xavier/He init, count_parameters, __repr__) but does not write actual code, noting the complete reference solution is already embedded in the file.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "File already contains the complete reference solution, unusual for an exam question.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "Full DynamicMLP implementation: ModuleList for layers/batch_norms/dropouts, _initialize_weights with kaiming/xavier, forward with skip connections and Identity no-ops, count_parameters via sum(p.numel()), __repr__ showing config.",
+      "note": "Student described the correct architecture but did not write the actual code. The file does contain the complete solution embedded, making this question unanswerable as a blind coding exercise."
+    },
+    {
+      "file": "model_construction_questions.md",
+      "studentAnswer": "Answered Q1 (hierarchy) as: tensor < Parameter < Layer < Block < Network.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "Compilation file, only Q1 shown, question options cut off.",
+      "result": "incorrect",
+      "diagnosis": "student_error",
+      "keyAnswer": "B) Neuron → Layer → Module → Model.",
+      "note": "Student's hierarchy (tensor < Parameter < Layer < Block < Network) does not match the official answer (Neuron → Layer → Module → Model). The student's complaint about the file being a cut-off compilation is justified, but the answer given is also wrong on the merits."
+    },
+    {
+      "file": "parameters_question_00.md",
+      "studentAnswer": "sd has two keys sharing the same storage; in-place mutation of model.embedding.weight corrupts both sd entries. Also claims named_parameters() deduplicates and yields the shared param only once, giving a lower count.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "No answer choices shown in file.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "B: sd has two keys ('embedding.weight', 'decoder.weight') sharing storage via detach(); in-place mutation corrupts both. A is wrong (not independent copies); C is wrong (state_dict does NOT deduplicate); D is wrong (assignment is valid).",
+      "note": "Student correctly identified the shared storage and corruption risk (option B content), but incorrectly added that named_parameters() deduplicates — the key explicitly says state_dict does NOT deduplicate. The student's complaint about missing answer options is justified."
+    },
+    {
+      "file": "parameters_question_01.md",
+      "studentAnswer": "model.parameters() returns raw parameter tensors only; model.named_parameters() returns (name, tensor) tuples with dot-separated names.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "No answer options shown — answered as short answer instead of MC.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B: parameters() returns parameter tensors only; named_parameters() returns tuples of (name, parameter).",
+      "note": "Correct. Student's complaint about missing answer options is justified — the question is labeled MC but options were stripped."
+    },
+    {
+      "file": "parameters_question_02.md",
+      "studentAnswer": "Before backpropagation, .grad is None. Correctly notes model.parameters()[0] is invalid (generator, not subscriptable); needs next(iter(...)).grad. After backward(), .grad holds the gradient tensor.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "model.parameters()[0] is not valid Python; no MC options shown.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "D: None — gradients are not allocated until loss.backward() is first called.",
+      "note": "Correct, and the student's observation about the invalid indexing is accurate and insightful. The complaint about missing MC options is justified."
+    },
+    {
+      "file": "parameters_question_03.md",
+      "studentAnswer": "state_dict() returns OrderedDict of param names to tensor values including buffers; used for save/load. parameters() returns only trainable parameter tensors, used for optimizers. Gives correct code examples for both.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "state_dict() returns dict mapping layer names to values, used for checkpointing. parameters() returns iterator over live parameter tensors, used for optimizer registration. Use cases: torch.save/load_state_dict vs SGD(model.parameters()).",
+      "note": "Student's answer matches the key fully."
+    },
+    {
+      "file": "parameters_question_04.md",
+      "studentAnswer": "decoder.weight = nn.Parameter(encoder.weight.T) creates a copy, not true sharing. True sharing uses F.linear(hidden, encoder.weight) in forward. Gradients accumulate into encoder.weight from both paths as grad_enc + grad_dec.T.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "True weight tying vs. transposed weight tying are implemented differently.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Correct approach: reference encoder.weight directly in forward via F.linear(encoded, encoder.weight.t(), decoder_bias). Assignment nn.Parameter(encoder.weight.t()) creates an independent copy and breaks gradient sharing. Gradients: grad_enc + grad_dec.t() accumulate on encoder.weight.",
+      "note": "Student correctly identified that F.linear is the correct approach and that assignment creates a copy. Matches the individual file key (which contradicts the simpler compilation answer). The student's implementation note is debatable given the two versions of the key."
+    },
+    {
+      "file": "parameters_question_05.md",
+      "studentAnswer": "Freeze all params with requires_grad=False, then re-enable for model.fc. Verify with named_parameters() check and count of requires_grad=True parameters.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Freeze all via model.parameters() loop, replace final layer (new layers have requires_grad=True by default), verify with named_parameters() loop printing trainable params and counts.",
+      "note": "Student's answer matches the key exactly in approach."
+    },
+    {
+      "file": "parameters_question_06.md",
+      "studentAnswer": "PyTorch: OOP, .grad on tensor, direct reference sharing. TensorFlow: tf.Variable, GradientTape, explicit sharing management. JAX: functional, pytrees passed explicitly, jax.grad() transformation. Discusses debugging and composability implications.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "TF and JAX may not be covered in d2l.ai; low confidence on JAX.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "PyTorch: direct OOP access, .grad attribute, reference sharing. TensorFlow: model.layers[i].weights / GradientTape, explicit sharing. JAX: parameter dictionaries, complete separation from model, jax.grad() functional transform. Implications for debugging, sharing, gradient computation.",
+      "note": "Student's answer matches the key on all three frameworks."
+    },
+    {
+      "file": "parameters_question_07.md",
+      "studentAnswer": "Uses (W + W.T)/2 symmetrization via register_parametrization; stores original unconstrained weight; gradients flow through parametrization. Claims memory 'roughly doubles'.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Not confident about exact API; may be more advanced than typical d2l.ai.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Symmetric class using X.triu() + X.triu(1).transpose(-1,-2) with right_inverse method; register_parametrization(layer, 'weight', Symmetric()); storage: original unconstrained in parametrizations.weight.original; memory: no additional overhead (computed property, not stored).",
+      "note": "Student used a valid symmetrization formula but different from the key (triu-based). More importantly, student incorrectly said memory 'roughly doubles' — the key states no additional memory overhead since constraint is enforced through computation."
+    },
+    {
+      "file": "parameters_question_08.md",
+      "studentAnswer": "Shared backbone with ModuleDict of task heads; freeze_layer method via requires_grad; adapters for partial sharing; optimizer management for frozen/non-frozen params; memory proportional to sharing ratio.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "Question is very broad; 'adaptive parameter sharing' is not well-defined.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "AdaptiveMultiTaskModel with sharing_config dict, _setup_parameter_groups categorizing frozen/fully_shared/task_specific, get_optimizer_groups for different LRs, update_sharing_pattern for dynamic reconfiguration. Computational: O(n) reconfiguration; Memory: no duplication for shared params, gradient storage scales with non-frozen count.",
+      "note": "Student captured the main design idea but the answer is much less structured than the key and lacks the optimizer group management and dynamic reconfiguration specifics. The student's clarity complaint about question vagueness is justified."
+    },
+    {
+      "file": "parameters_question_09.md",
+      "studentAnswer": "Covers initialization (Xavier/He), training (gradient accumulation, zero_grad), gradient checkpointing (torch.utils.checkpoint), checkpointing to disk (state_dict), deployment (eval mode, quantization, pruning, TorchScript/ONNX). Mentions mixed precision, ZeRO-style sharding for billion-param models.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "30-minute question covers expert-level distributed training beyond a typical 3rd-year course.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Full code: initialize_large_model with kaiming/xavier by layer type, ParameterManager with setup_gradient_checkpointing/accumulate_gradients/memory_efficient_backward, SmartCheckpointer with validation, DeploymentOptimizer with TorchScript/quantize_dynamic/pruning. Strategy: ZeRO, mixed precision, gradient accumulation, incremental checkpointing, ONNX export.",
+      "note": "Student covered all major lifecycle phases conceptually and mentioned correct techniques, but provided no code examples. The student's complaint about the question's excessive scope is justified."
+    },
+    {
+      "file": "parameters_questions.md",
+      "studentAnswer": "Treated as a compilation index; answered Q1 (parameters() vs named_parameters()) as: parameters() yields raw tensors; named_parameters() yields (name, tensor) pairs.",
+      "confidence": "medium",
+      "clarity": 2,
+      "studentIssues": "Compilation file showing only start of Q1; unclear whether to answer Q1 only or all questions which duplicate other files.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B: parameters() returns parameter tensors only; named_parameters() returns (name, parameter) tuples (same as parameters_question_01.md).",
+      "note": "The one question the student engaged with was answered correctly. The complaint about the file being a cut-off compilation is justified — the file is a multi-question document, not a standalone question."
+    },
+    {
+      "file": "read_write_question_01.md",
+      "studentAnswer": "torch.save() is used to save tensors/objects to disk; torch.load() to reload; uses pickle serialization.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "Labeled MC but no options shown — answered as short answer.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) torch.save() — uses Python's pickle protocol to serialize tensors, models, and other objects.",
+      "note": "Correct. The student's complaint about missing answer options is justified — the file shows options were present but the question was presented without them."
+    }
+  ]
+}

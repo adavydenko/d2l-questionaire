@@ -1,0 +1,204 @@
+{
+  "unit": "05-builders--00-all--pro--1",
+  "overallComment": "Strong performance overall. The student demonstrates solid conceptual understanding of PyTorch nn.Module mechanics, parameter management, initialization strategies, and debugging. The main miss was on question 00 where the student answered 'only forward()' but the official key requires both __init__() and forward(). Question 09 (open-ended design) was answered at a good level but with less technical precision than the rubric's top band requires, and the student's concern about the ambiguous '1x1, 3x3, 5x5' scale notation in an attention context is justified. The student's note on question 04 about missing answer choices in their exam sheet is also a valid missing-context observation.",
+  "questions": [
+    {
+      "file": "custom_layer_question_00.md",
+      "studentAnswer": "The minimum set of methods beyond calling super().__init__() is just the forward() method.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "incorrect",
+      "diagnosis": "student_error",
+      "keyAnswer": "C — both __init__() and forward() must be defined; without __init__ calling super().__init__(), the internal _parameters/_modules/_buffers dicts are never created, causing AttributeError.",
+      "note": "The question asks 'beyond calling super().__init__()' which implies __init__ is already present. The student read this as meaning only forward() is extra work, but the official key (C) explicitly requires both methods to be defined. The student's interpretation is understandable but wrong: the key treats __init__() as a required method in its own right, not just a vehicle for the super() call."
+    },
+    {
+      "file": "custom_layer_question_01.md",
+      "studentAnswer": "Layers with parameters contain learnable tensors (nn.Parameter objects) updated by gradient descent; parameter-free layers apply fixed transformations with no trainable state.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — layers with parameters contain trainable weights updated during backpropagation; layers without parameters perform fixed transformations without learnable components.",
+      "note": "Matches key B precisely."
+    },
+    {
+      "file": "custom_layer_question_02.md",
+      "studentAnswer": "False. Inheriting from nn.Module is not optional; it is a functional requirement providing parameter registration, __call__ mechanism, device management, state_dict, train/eval mode, and gradient support.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — nn.Module inheritance is a functional requirement, not a convention; it provides parameter registration, training/evaluation modes, device management, hook system, state dict, and gradient management.",
+      "note": "Fully correct; covers all the key points from the official explanation."
+    },
+    {
+      "file": "custom_layer_question_03.md",
+      "studentAnswer": "forward() defines how input tensors are transformed into output tensors; it is invoked by __call__ and is where mathematical operations are specified.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — the forward() method defines forward propagation logic that transforms input tensors to output tensors.",
+      "note": "Matches key B exactly."
+    },
+    {
+      "file": "custom_layer_question_04.md",
+      "studentAnswer": "nn.Parameter wrapping for each of Q, K, V weight matrices and bias vectors; alternatively three nn.Linear sub-modules. Identifies the core requirement correctly.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The question says 'which of the following implementations' but no answer choices (A/B/C/D) are shown in the file.",
+      "result": "correct",
+      "diagnosis": "missing_context",
+      "keyAnswer": "B — use nn.Parameter(torch.randn(...)) for each of Q, K, V, and bias; plain tensors (A), incorrect register_parameter usage (C), and unregistered bias (D) are all wrong.",
+      "note": "Student's substantive reasoning identifies option B correctly even without seeing the choices. The missing-context complaint is valid: the exam sheet apparently omitted the answer options."
+    },
+    {
+      "file": "custom_layer_question_05.md",
+      "studentAnswer": "The main issue is return output.detach() which breaks the computational graph, preventing gradients from flowing back to self.weight and self.bias.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C — return output.detach() breaks gradient flow; parameters receive no gradients and cannot be updated.",
+      "note": "Correct identification of option C with accurate reasoning."
+    },
+    {
+      "file": "custom_layer_question_06.md",
+      "studentAnswer": "Use existing PyTorch layers (nn.Linear, nn.Dropout) where possible and implement only the custom activation (learnable alpha) as a separate nn.Module.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C — use existing PyTorch layers where possible and implement only the custom activation as a separate module.",
+      "note": "Correctly describes option C and the rationale."
+    },
+    {
+      "file": "custom_layer_question_07.md",
+      "studentAnswer": "self.weight is a plain torch.Tensor, not nn.Parameter, so model.to('cuda') does not move it; fix by wrapping with nn.Parameter.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — weight is not registered as a parameter, so it stays on CPU when the model is moved to GPU; fix by using nn.Parameter.",
+      "note": "Matches key B exactly."
+    },
+    {
+      "file": "custom_layer_question_08.md",
+      "studentAnswer": "Approach 1 (Monolithic) is verbose but correct; Approach 2 (Modular) is best for research and production; Approach 3 (Functional) is fundamentally broken because weights are recreated each forward pass.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Open-ended; reference answer recommends Approach 2 for research and production, Approach 1 for educational purposes; Approach 3 is broken due to non-persistent parameters.",
+      "note": "Student correctly diagnoses all three approaches and gives the same recommendations as the key. Minor deviation: student says Approach 1 for educational and also notes Approach 2 is cleaner — aligns with the key."
+    },
+    {
+      "file": "custom_layer_question_09.md",
+      "studentAnswer": "Describes shared Q/K projections, scale-specific V projections (3 of them), learnable temperature scalars per scale, self/cross-attention via optional context arg, residual + LayerNorm; suggests windowed attention masks for 1x1/3x3/5x5 scales; addresses memory and gradient challenges.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "The meaning of '1x1, 3x3, 5x5 scales' in an attention context is ambiguous — these are convolutional filter sizes, not standard attention terminology.",
+      "result": "partial",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "Open-ended (rubric of 20 pts); reference uses nn.ModuleDict for V projections, nn.ParameterDict for temperatures, depthwise conv1d to implement multi-scale in the value space, shared Q/K, self/cross-attention, residual+LayerNorm on query.",
+      "note": "Student covers all 5 functional requirements and addresses efficiency and gradient challenges; loses points on tensor shape detail, conv implementation, and justification depth vs. the rubric's top band. Ambiguity complaint about 1x1/3x3/5x5 in an attention setting is justified."
+    },
+    {
+      "file": "custom_layer_questions.md",
+      "studentAnswer": "Layers with parameters contain learnable tensors (nn.Parameter objects) updated by gradient descent; parameter-free layers apply fixed transformations.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "This file appears to be a combined sheet; only the first question is shown.",
+      "result": "correct",
+      "diagnosis": "missing_context",
+      "keyAnswer": "B — same as custom_layer_question_01.md (this file is the combined question sheet whose first question is Q1).",
+      "note": "Student correctly answered the only visible question. The missing-context note about only seeing Q1 is valid."
+    },
+    {
+      "file": "init_param_question_01.md",
+      "studentAnswer": "Proper initialization is crucial because it affects gradient flow and convergence; too-large weights cause exploding gradients, too-small cause vanishing gradients, and identical initialization causes symmetry failure.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — proper initialization affects gradient flow and convergence speed; poor init leads to vanishing/exploding gradients and symmetry issues.",
+      "note": "Matches key B with correct elaboration."
+    },
+    {
+      "file": "init_param_question_02.md",
+      "studentAnswer": "Kaiming uniform initialization with U(-sqrt(k), sqrt(k)) where k = 1/fan_in; biases also kaiming_uniform_ by default.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Some uncertainty about Kaiming vs. another scheme.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C — uniform distribution U(-√(1/fan_in), √(1/fan_in)); PyTorch internally uses kaiming_uniform_ with mode='fan_in' which yields this formula.",
+      "note": "Student's formula matches C exactly; calling it 'Kaiming uniform' is technically accurate (PyTorch's source uses kaiming_uniform_). Bias default is also correct."
+    },
+    {
+      "file": "init_param_question_03.md",
+      "studentAnswer": "True. Activation function choice affects which initialization is appropriate; ReLU needs He init, tanh/sigmoid need Xavier init.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A (True) — activation function properties directly affect the recommended initialization strategy.",
+      "note": "Correct with accurate technical reasoning."
+    },
+    {
+      "file": "init_param_question_04.md",
+      "studentAnswer": "He (Kaiming) initialization is most appropriate for deep CNN with ReLU activations because it compensates for ReLU zeroing negative values.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C — He normal initialization; accounts for ReLU's asymmetry by using 2/fan_in for variance.",
+      "note": "Matches key C exactly."
+    },
+    {
+      "file": "init_param_question_05.md",
+      "studentAnswer": "torch.nn.init.xavier_normal_(linear_layer.weight) and torch.nn.init.zeros_(linear_layer.bias).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "nn.init.xavier_normal_(linear_layer.weight) and nn.init.constant_(linear_layer.bias, 0); zeros_() is a functionally equivalent alternative.",
+      "note": "Student used zeros_() instead of constant_(..., 0); both produce identical results. Fully correct."
+    },
+    {
+      "file": "init_param_question_06.md",
+      "studentAnswer": "std = sqrt(2/128) = sqrt(0.015625) = 0.125; output size 64 is not used with mode='fan_in'.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A — std = √(2/fan_in) = √(2/128) ≈ 0.125.",
+      "note": "Correct calculation and correct reasoning about fan_in vs fan_out."
+    },
+    {
+      "file": "init_param_question_07.md",
+      "studentAnswer": "Use torch.no_grad() context, iterate model.named_parameters(), filter by 'weight' in name, add torch.randn_like(param) * 0.01 in-place.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Use torch.no_grad(), model.named_parameters(), filter 'weight' in name, param.add_(torch.randn_like(param) * 0.01).",
+      "note": "Student's code matches the official answer exactly."
+    }
+  ]
+}

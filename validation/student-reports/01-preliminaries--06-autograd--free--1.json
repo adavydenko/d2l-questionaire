@@ -1,0 +1,171 @@
+{
+  "unit": "01-preliminaries--06-autograd--free--1",
+  "overallComment": "Strong performance across foundational and application questions; high conceptual accuracy on core autograd mechanics, gradient accumulation, detachment, and dynamic control flow. Minor gap in Q6 Part C (MXNet detail slightly off but correctly characterized). Synthesis and coding questions answered at an impressive depth. The student's flag on Q15 being too demanding is well-founded.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) To calculate derivatives for optimization algorithms in deep networks. Autograd computes gradients of a loss function with respect to model parameters, which are then used by optimizers like SGD or Adam to update weights during training.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) To calculate derivatives for optimization algorithms in deep networks.",
+      "note": "Exact match to key; explanation correctly adds chain-rule / backprop context."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "1. chain; 2. forward (primal); 3. reverse (backward/adjoint). Automatic differentiation applies the chain rule to each elementary op in the computation graph, storing both primal values and accumulated gradients, and the two main modes are reverse mode (backpropagation) and forward mode.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. chain; 2. forward (primal); 3. reverse.",
+      "note": "All three blanks match the key exactly; explanation is accurate."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "The first part is TRUE: the chain rule is indeed the mathematical foundation of backpropagation/autograd. The second part is FALSE: when computing the gradient of a scalar function with respect to a vector input of length n, the result is a gradient vector also of length n (same shape as the input), not a scalar. So the full statement is false because of the second clause.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The question combines two claims into one true/false, which is slightly awkward — it forces you to address both parts in your explanation.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — chain rule is correct, but gradient of scalar w.r.t. vector is a vector of same shape as input, not a scalar.",
+      "note": "Correct verdict and reasoning. Clarity complaint is justified: compound true/false with two sub-claims is genuinely ambiguous about what a one-word answer should be."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "B) The graph is rebuilt on every forward pass, so control flow (loops, conditionals) in Python naturally affects which gradients are computed. Because PyTorch traces operations dynamically at runtime, Python if/while statements naturally determine the graph structure, unlike static-graph frameworks where the graph is fixed at compile time.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) The graph is rebuilt on every forward pass, so control flow in Python naturally affects which gradients are computed.",
+      "note": "Exact match with correct key; explanation correctly contrasts with static-graph approach."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "Part A: y = 2 * x.dot(x) (or equivalently 2 * (x * x).sum()), then y.backward(), and the gradient is x.grad. Part B: The expected gradient is 4x, so for x = [0,1,2,3] we get x.grad = tensor([0., 4., 8., 12.]). Part C: PyTorch accumulates gradients by adding to x.grad on each backward call; if you don't zero it out before recomputing, the new gradient gets added to the old one, giving a wrong (doubled, tripled, etc.) result. You call x.grad.zero_() (or optimizer.zero_grad() in a training loop) to reset the accumulator to zero before each new backward pass.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: y=2*torch.dot(x,x); y.backward(); x.grad. Part B: [0,4,8,12] = 4x. Part C: PyTorch accumulates gradients; call x.grad.zero_() to reset.",
+      "note": "All three parts fully correct; math derivation and accumulation explanation accurate."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Part A: y.backward() fails because y is a vector (non-scalar), and PyTorch's backward() requires a scalar output by default. Part B: Approach 1 — y.backward(torch.ones_like(y)); Approach 2 — y.sum().backward(); both give 2x. Part C: MXNet's autograd works similarly to PyTorch but uses a context manager (autograd.record()); JAX takes a different approach entirely — you define a scalar-valued function and use jax.grad() or jax.jacobian() which returns a function.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Part C asks about MXNet specifically — the d2l book covers MXNet but I only have solid PyTorch knowledge; my MXNet detail may be slightly off.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: y is non-scalar; backward() needs scalar. Part B: y.backward(torch.ones_like(y)) or y.sum().backward() — both give 2x. Part C: MXNet auto-sums (backward() works directly); JAX requires scalar function and uses grad().",
+      "note": "Parts A and B are fully correct. Part C is slightly imprecise on MXNet (student says 'context manager' which is correct but misses that MXNet auto-reduces — still substantially correct). Student concern is justified but the answer is close enough to key to count as correct."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Part A: u = y.detach(); z = u * x; z.sum().backward(). x.grad will be u (the detached values of y = x*x treated as constants). Part B: Detaching y creates a new tensor u that shares data but is not connected to the graph — gradients cannot flow back through y=x*x. Part C: u = tf.stop_gradient(y); z = u * x; tape.gradient(tf.reduce_sum(z), x). Part D: Target networks in DQN, stop-gradient in BYOL, or only wanting gradients through part of the model.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: u=y.detach(); z=u*x; z.sum().backward() gives x.grad=u=x*x. Part B: u has requires_grad=False, severs graph. Part C: tf.stop_gradient(y). Part D: Auxiliary computations, target networks, isolating gradient flows.",
+      "note": "All parts correct; detach mechanics and TF analog correctly explained."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "Part A: Modern autograd handles arbitrary Python control flow — the while loop and if/else are standard Python and the graph is built dynamically. Part B: With a=1.0, ~9 iterations (sequence 2→4→8→16→32→64→128→256→512→1024). Part C: a=torch.tensor(1.0, requires_grad=True); c=f(a); c.backward(); gradient dc/da equals c/a. Part D: RNNs processing variable-length sequences, tree-structured models, or models with data-dependent branching require dynamic graphs.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part C's claim about the mathematical relationship (gradient equals c/a) relies on recognizing f is linear in a, which requires careful reasoning — the question could clarify whether students are expected to derive this symbolically.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Dynamic graph built per call; control flow works natively. Part B: 9 iterations (2^10=1024>1000). Part C: code using f(a).backward(); gradient equals d/a. Part D: Variable-length sequences, adaptive algorithms, RL episodes.",
+      "note": "All parts correct. Student's clarity complaint on Part C is justified — the question does not state whether symbolic derivation of c/a is expected."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "Part A: PyTorch — x.requires_grad_(True); y.backward(torch.ones_like(y)); x.grad. JAX — grad(lambda x: (x*x).sum())(x). Part B: PyTorch is imperative/OOP with mutable state; JAX is functional with immutable data and composable transforms. Part C: 1. Research/debugging — PyTorch; 2. High-performance computing — JAX; 3. Production dynamic control flow — PyTorch.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part A's JAX section is somewhat open-ended about what 'the gradient' means for a vector-to-vector function (Jacobian vs. VJP); students without JAX exposure would struggle here.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: PyTorch — requires_grad_(True), y.backward(torch.ones_like(y)). JAX — grad(lambda x: (x*x).sum())(x). Part B: PyTorch imperative/mutable vs JAX functional/immutable/composable. Part C: PyTorch for research, JAX for high-perf, PyTorch for production dynamic.",
+      "note": "All parts match key. Student's clarity concern on JAX Part A is justified — the question is ambiguous about which gradient representation is expected."
+    },
+    {
+      "file": "question_10_application.md",
+      "studentAnswer": "Part A: Static frameworks require fixed graph topology, making variable lengths hard without padding/masking. Part B: Dynamic autograd builds graph per input naturally handling variable lengths and control flow. Part C pseudocode: variable-length loops with requires_grad; auxiliary head uses .detach() to block gradients; use torch.no_grad() for inference and optimizer.zero_grad() before each pass. Part D: Memory challenge — gradient checkpointing; Compute — FlashAttention or chunked processing.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Fixed structure, padding overhead, awkward masking. Part B: Adaptive graphs, natural control flow. Part C: Variable-length loops, .detach() for aux loss, zero_grad. Part D: Gradient checkpointing for memory; bucketing for compute.",
+      "note": "Comprehensive answer covering all key points; mentions FlashAttention as a compute mitigation which is a valid addition beyond the key."
+    },
+    {
+      "file": "question_11_synthesis.md",
+      "studentAnswer": "Part A: PyTorch eager — advantages: intuitive debugging, natural control flow; disadvantages: graph recreation overhead, harder global optimizations. JAX functional — advantages: composable transforms, compiler optimizations; disadvantages: steep learning curve, no in-place mutation. Part B hybrid: imperative-looking API, reverse-mode AD on traced graph, dynamic control flow via tracing, optional gradient checkpointing. Part C: cache invalidation issues, correctness risk from incorrect caching, moderate learning curve. Part D: Transformer with dynamic sequence masking using jit compilation caching.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "This is very open-ended and essay-like — there is no single correct answer, which makes it a good synthesis question but also means students might not know how much depth is expected in 15-20 minutes.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: PyTorch — developer experience + dynamic flexibility vs perf overhead + memory; JAX — JIT+vmap vs learning curve + dynamic limitations. Part B: Hybrid API with dual-mode, smart compilation, adaptive memory. Part C: Complexity, debugging difficulty, learning curve. Part D: Adaptive transformer with checkpoint-aware hybrid execution.",
+      "note": "All required trade-offs covered and design choices defensible. Student's clarity issue is justified — no rubric is provided for an open-ended design question."
+    },
+    {
+      "file": "question_12_synthesis.md",
+      "studentAnswer": "Part A: Autograd vs numerical (finite diff, O(n) passes, rounding) vs symbolic (expression swell); autograd is machine-precision exact; fails at non-differentiable points, unstable ops, or missing backward impls. Part B: ReLU uses subgradient convention; discrete needs Gumbel-Softmax/REINFORCE; constraints need penalty/Lagrange/projected gradient; Hessian needs O(n^2) or Hessian-vector products. Part C: ReLU experiment near kink, numerical vs autograd Jacobian. Part D: Disagree — math insight still needed for loss design, convergence proofs, discrete structures.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part D is a philosophical prompt that goes well beyond the autograd chapter content — it's more of a research opinion question, which feels out of place in a preliminary-course exam.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Autograd vs numerical (approximation, O(n)) vs symbolic (expression swell); exact within FP; fails at non-smooth, NaN-inducing ops, or .item() breaking graph. Part B: ReLU subgradient; discrete needs relaxations; constrained needs penalty/projection; Hessian is O(n^2) but HVP is practical. Part C: Design gradient-accuracy experiment near non-smooth boundary. Part D: Disagree — math needed for theory, architecture design, safety.",
+      "note": "All points substantively correct. Student's complaint on Part D being out of scope for a preliminary chapter is justified."
+    },
+    {
+      "file": "question_13_synthesis.md",
+      "studentAnswer": "Part A: Autograd democratized DL by removing manual gradient derivation; bottlenecks are activation memory O(depth*batch) and Hessian O(n^2); dynamic graphs allow print/pdb debugging vs static graph opacity; research shifted to rapid empirical experimentation. Part B: PyTorch eager flexible but less optimized vs TF1 static harder to debug but deployable; JAX gains composability/purity/XLA but loses in-place mutation and OOP style. Part C: Activation memory mitigated by checkpointing; Hessian needs HVP approach; non-differentiable ops need smooth approximations or subgradients. Part D: Tensor node with data/grad/backward closure; topological sort for backward; checkpointing trades compute for memory; test with numerical Jacobian checks.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "This question is extremely long with four multi-part sections totalling 25 minutes — it covers almost the entirety of the topic and overlaps heavily with Q11 and Q12. For a single exam item it feels more like a take-home essay.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Democratization by removing manual derivation; O(L*B) activation memory, O(n^2) Hessian, subgradient issues; dynamic graphs allow print/pdb; empirical research culture shift. Part B: PyTorch eager vs TF1 static deployment; JAX gains composability/XLA vs gives up mutation/OOP. Part C: Checkpointing for memory; HVP for Hessian; handle argmax/floor via STE or soft approx. Part D: Tensor+grad+backward closure, topo sort, checkpointing, test via gradcheck.",
+      "note": "All key points covered accurately. Student's complaint that Q13 is too long and overlaps Q11/Q12 is justified."
+    },
+    {
+      "file": "question_14_coding_basic.md",
+      "studentAnswer": "Part A: __add__ creates result with backward_fn setting self.grad+=grad and other.grad+=grad; __mul__ creates result with backward_fn setting self.grad+=other.data*grad and other.grad+=self.data*grad; backward() does topological sort and calls each node's _backward_fn. Part B: y=(x+2)*(x+3) at x=1 gives gradient 7; verified in PyTorch. Part C: Bug is gradient accumulation without zeroing — iterations give 24, 36; fix: x.grad.zero_() before each iteration. Part D: y.backward() raises RuntimeError; fix 1: y.sum().backward(); fix 2: y.backward(torch.ones_like(y)).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: __add__ backward: self.grad+=grad, other.grad+=grad; __mul__ backward: self.grad+=other.data*grad, other.grad+=self.data*grad; backward() with topo sort. Part B: gradient=7 at x=1. Part C: gradient accumulation bug; fix with x.grad.zero_(). Part D: RuntimeError for non-scalar; fix with .sum().backward() or .backward(torch.ones_like(y)).",
+      "note": "Minor: student says 'iterations give 24, 36' (iterations 1 and 2) but skips that iteration 0 starts at 24 (the initial backward already ran once giving 12, then iteration 0 adds 12 more = 24). Key shows same pattern. Negligible discrepancy."
+    },
+    {
+      "file": "question_15_coding_advanced.md",
+      "studentAnswer": "Part A: checkpoint(layer, x) for each layer; measure torch.cuda.memory_allocated() before/after. Part B: forward() quantizes weights, saves input/weight/bias; backward() uses straight-through (original unquantized weight). Part C: Gumbel noise = -log(-log(U)); y_soft=softmax((logits+g)/temp); hard mode uses straight-through with one_hot. Part D: Use HVP via grad(grad.sum(), params) instead of scalar loop; also need retain_graph=True.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "This question expects knowledge of gradient checkpointing internals, quantization-aware training, Gumbel-Softmax, and second-order optimization all in one question with a 25-30 minute estimate — it covers far more than the d2l autograd chapter alone and likely requires prior exposure to these advanced topics.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: checkpoint(layer, x) per layer; compare cuda memory or psutil RSS. Part B: quantize weight to bits, save tensors, STE backward uses original weight for grad_input/grad_weight. Part C: Gumbel noise=-log(-log(U+eps)); softmax((logits+g)/temp); hard mode via scatter + STE detach trick. Part D: Use HVP (efficient_hessian_vector_product) instead of numel() loop.",
+      "note": "Student's implementation descriptions are all substantively correct; the quantization forward slightly simplifies the scale formula but the STE backward is exactly right. Clarity complaint is fully justified — Q15 covers four advanced topics well beyond the chapter scope."
+    }
+  ]
+}

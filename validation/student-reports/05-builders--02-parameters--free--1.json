@@ -1,0 +1,116 @@
+{
+  "unit": "05-builders--02-parameters--free--1",
+  "overallComment": "Strong performance across all question types. Foundational and application questions answered with high accuracy. The synthesis essay (Q11) is comprehensive and well-structured. Main weakness is Q12 where the student describes intent rather than implementing actual code.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) A parameter class instance containing values, gradients, and metadata. When you do `net[2].weight` in PyTorch you get an `nn.Parameter` object, which wraps a tensor and additionally stores the gradient (`.grad`) and is registered with the module so the optimizer can find it. It is not just a raw tensor.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — parameter class instance (e.g., torch.nn.parameter.Parameter) containing values, gradients, and metadata; access the raw tensor via .data.",
+      "note": "Exact match including rationale for all incorrect options."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "False. Before any forward pass and backpropagation, `.grad` is None for all parameters. PyTorch only allocates and fills the gradient tensor once `loss.backward()` has been called at least once. Immediately after `__init__`, accessing `param.grad` returns None.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — .grad is None before any backward pass; gradients are only populated after loss.backward() is called.",
+      "note": "Correct answer with accurate mechanistic explanation."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "1. PyTorch: `net[2].weight.data` — `.data` gives the underlying tensor without autograd tracking. 2. MXNet: `net[1].bias.data()` — in Gluon `.data()` is a method call that retrieves the NDArray. 3. PyTorch: `[(name, param.shape) for name, param in net.named_parameters()]` — `named_parameters()` is the iterator that yields (name, Parameter) pairs.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. data  2. data  3. named_parameters — all three blanks filled correctly.",
+      "note": "All three blanks correct with accurate explanations."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "C) Parameters are represented by the same tensor instance, so changes to one affect all tied instances. Tied (shared) parameters in PyTorch mean two layers literally reference the same `nn.Parameter` object in memory. There is no copying — it is the same object, so any in-place modification or gradient accumulation affects the single underlying tensor.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C — parameters are represented by the same tensor instance; changes to one immediately affect all tied instances.",
+      "note": "Exact match including gradient accumulation implication."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "I would use `named_parameters()` to iterate over all trainable parameters and check `.grad`. For each parameter I would compute `param.grad.norm().item()` if `.grad` is not None, otherwise print 'None'. To detect whether parameters are actually changing I would clone all parameter tensors before the optimizer step (`{name: param.data.clone() for name, param in net.named_parameters()}`), then after the step compute the norm of the difference. A gradient norm of zero (or None) points to a dead/disconnected layer, and a parameter change norm of zero after the optimizer step confirms it is not being updated. This matches the sample solution approach — I would essentially write that same pair of helper functions.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Use named_parameters() to check .grad norms; clone parameter data before optimizer step and compare after to detect non-updating layers.",
+      "note": "Describes the exact same two-function approach (check_gradients + save/compare_parameters) as the sample solution."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Implementation approach: create the shared layer once as `shared = nn.Linear(50, 50)`, then assign it to two positions in the network. Example: `nn.Sequential(nn.Linear(100, 50), nn.ReLU(), shared, nn.ReLU(), nn.Linear(50, 50), nn.ReLU(), shared, nn.ReLU(), nn.Linear(50, 10))`. To verify tying: `assert net[2].weight is net[6].weight`. Parameter count: projection (100*50+50=5050) + shared layer (50*50+50=2550) + independent hidden (50*50+50=2550) + output (50*10+10=510) = 10660 total, because the shared layer is only counted once. During backprop the gradients from both uses of the shared layer are accumulated (summed) into the single `.grad` tensor of that `nn.Parameter`, which means the effective gradient update combines signal from both forward passes through the shared weights.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The architecture description lists 5 layers in a specific order but calls layer positions 'first shared', 'independent', 'second shared' which could be interpreted differently about ordering. I may have the independent layer in the wrong slot.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Create shared = nn.Linear(50,50); use it twice in forward(); verify with `is`; total 10,660 params (shared counted once); gradients accumulated from both uses.",
+      "note": "Parameter count 10,660 matches exactly; sharing mechanism and gradient accumulation correctly described. The student's Sequential example places the independent layer between the two shared uses, matching the official architecture."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "I would write a function that uses `isinstance` checks to detect the framework, then dispatches to framework-specific extraction logic. For PyTorch: `model.named_parameters()` gives name and shape. For MXNet Gluon: `model.collect_params()` returns a ParameterDict that can be iterated. For TensorFlow/Keras: `model.trainable_variables` gives a list of `tf.Variable` objects with `.name` and `.shape`. The function would accumulate `{name: shape}` and sum `param.numel()` (PyTorch) or `np.prod(var.shape)` (TF/MXNet) for total count, returning a dict like `{'framework': ..., 'params': [...], 'total': ...}`.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question asks for a 'framework-agnostic' function but doesn't specify how version differences or edge cases (e.g., non-trainable variables in TF) should be handled. My MXNet knowledge is weaker than PyTorch and TF.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Duck-typing detection (hasattr); PyTorch: named_parameters()+numel(); MXNet: collect_params().items(); TF: trainable_variables with np.prod(shape); standardized output dict.",
+      "note": "Student mentions isinstance but the official key uses hasattr duck-typing — both are valid detection strategies. All three framework APIs are correct."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "1. Feature importance from input layer: examine the L2 norm of each input neuron's weight column in `feature_embedding.weight` (shape 128x50). The column norm for input feature i tells you how strongly that feature projects into the embedding space — `importance = model.feature_embedding.weight.data.norm(dim=0)`. 2. Tracking parameter changes: before each epoch snapshot all parameters with `.data.clone()`, then after the epoch compute the Frobenius norm of differences per layer to detect instability or vanishing updates. 3. Extracting representations: run a forward pass with hooks (`register_forward_hook`) on each linear layer to capture intermediate activations and analyze their statistics (mean, variance). 4. For regulatory interpretability I would produce a report linking top input features (by weight norm) to their business meaning, and show layer-by-layer parameter stability over training epochs.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question is quite open-ended and mixes parameter-management concepts (the chapter topic) with model interpretability/XAI, which is a broader field. It's not entirely clear how deep to go on XAI vs. sticking purely to parameter access tools from the chapter.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Feature importance via mean absolute weight (dim=0) from feature_embedding.weight; track parameter norms per epoch; extract activations via register_forward_hook; compile regulatory report.",
+      "note": "Student uses L2 column norm vs. official mean-absolute-weight; both are defensible feature importance proxies. All 4 tasks addressed with valid PyTorch parameter access methods. Clarity complaint about open-endedness is justified."
+    },
+    {
+      "file": "question_11_synthesis_analysis.md",
+      "studentAnswer": "Comprehensive comparative essay covering all 4 dimensions: (1) design philosophy for PyTorch/MXNet/JAX/TF with eager vs. functional motivation; (2) parameter access patterns with pseudocode per framework; (3) weight tying mechanism and pitfalls; (4) one advantage and one disadvantage per framework.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question is well-written but asks for 600-900 words of structured essay, which is a lot for an exam setting (18 minutes). My JAX knowledge is based on general CS background rather than direct d2l.ai chapter content — the chapter may not cover JAX in depth, so my JAX details might not align exactly with what was taught.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Structured analysis of design philosophy, access/modification patterns, weight tying, and developer trade-offs for PyTorch, MXNet, JAX, TF — grounded in chapter parameter management concepts.",
+      "note": "Student's JAX and TF detail aligns closely with the model answer. The 18-minute time estimate concern is justified for a free-response exam context."
+    },
+    {
+      "file": "question_12_coding_exercise.md",
+      "studentAnswer": "Part A — parameter report function: iterate `model.named_parameters()`, record each parameter's name, shape, `requires_grad`, and `param.numel()`. Sum total count. Return a dict or print a formatted table. Part B — AdaptiveSharedLayer: define the class with an `__init__` that accepts a `shared_linear` argument (an existing `nn.Linear`) plus a list of independent `nn.Linear` layers. Store the shared layer as `self.shared`. In `forward`, apply each sub-layer in the configured order, reusing `self.shared` where specified. Part C — advanced management: add a `register_forward_hook` to capture activations per call. Track gradient norms in a `register_backward_hook`. For dynamic parameter creation use `nn.ParameterDict`. Lifecycle management: implement `freeze()` by setting `requires_grad=False` on all params, and `unfreeze()` to restore. I would test tying by asserting `id(layer1.weight) == id(layer2.weight)` and checking that a single optimizer step updates the shared weight once but accumulates both gradients.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "The question is quite vague — Parts A, B, C are described in very high-level terms without concrete method signatures, input/output specifications, or test cases. 'Advanced parameter management' in Part C covers several distinct sub-topics (dynamic creation, gradient analysis, lifecycle management) without clear scoping, making it hard to know how much to implement in 12 minutes. The question feels more like a project spec than an exam question.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Implement analyze_model_parameters() function (Part A), AdaptiveSharedLayer class with sharing_strategy param (Part B), and AdvancedParameterManager with hooks and dynamic param addition (Part C) — all as working Python code.",
+      "note": "Student describes design intent accurately but provides no actual code. The question explicitly requires implementation. Clarity complaint about vague specs is justified."
+    }
+  ]
+}

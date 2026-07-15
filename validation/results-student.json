@@ -1,0 +1,2019 @@
+{
+ "totals": {
+  "n": 813,
+  "correct": 703,
+  "partial": 102,
+  "incorrect": 6
+ },
+ "units": [
+  {
+   "unit": "01-preliminaries--02-ndarray--free--1",
+   "slug": "01-preliminaries--02-ndarray",
+   "variant": "free",
+   "n": 17,
+   "correct": 13,
+   "partial": 3,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_02_foundational.md",
+     "kind": "unclear_wording",
+     "note": "Item 4 blank asks for function name only; omitting shape args makes 'randn' look incomplete."
+    },
+    {
+     "file": "question_14_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Requires MLOps/edge-deployment knowledge far outside the ndarray preliminaries chapter scope."
+    },
+    {
+     "file": "question_15_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Requires transformer internals and CUDA kernel knowledge not covered in ndarray preliminaries."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--02-ndarray--pro--1",
+   "slug": "01-preliminaries--02-ndarray",
+   "variant": "pro",
+   "n": 8,
+   "correct": 8,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.8,
+   "flagged": [
+    {
+     "file": "question_06_application.md",
+     "kind": "ambiguous_question",
+     "note": "Question implies (3,) directly broadcasts over (3,224,224), but right-alignment requires explicit reshape to (3,1,1)."
+    },
+    {
+     "file": "question_08_application.md",
+     "kind": "missing_context",
+     "note": "Parts 3-4 ask about JAX and TensorFlow, which are outside the d2l ndarray chapter scope."
+    },
+    {
+     "file": "question_09_application.md",
+     "kind": "ambiguous_question",
+     "note": "Phrasing 'identify which will work' implies some fail, but all three scenarios are valid broadcasts."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--03-pandas--free--1",
+   "slug": "01-preliminaries--03-pandas",
+   "variant": "free",
+   "n": 10,
+   "correct": 9,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_08_hard.md",
+     "kind": "too_demanding",
+     "note": "Open-ended essay with 4 sub-points; multiple valid topic choices make consistent grading difficult."
+    },
+    {
+     "file": "question_10_coding.md",
+     "kind": "ambiguous_question",
+     "note": "Part B shape depends on whether dummy_na fix (Mistake 1) is accepted, creating an unacknowledged dependency between parts."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--03-pandas--pro--1",
+   "slug": "01-preliminaries--03-pandas",
+   "variant": "pro",
+   "n": 14,
+   "correct": 11,
+   "partial": 3,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_08_medium_application.md",
+     "kind": "debatable_key",
+     "note": "Dataset C: key says deletion/dummy_na=False; student chose dummy_na=True, a defensible alternative."
+    },
+    {
+     "file": "question_11_hard_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Requires Kalman filters and real-time sensor fusion far beyond the pandas tutorial scope."
+    },
+    {
+     "file": "question_12_hard_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Requires MLOps tooling knowledge (Feast, dbt, model registries) well beyond tutorial material."
+    },
+    {
+     "file": "question_13_coding_medium.md",
+     "kind": "unclear_wording",
+     "note": "Key labels Error 1/2 in counter-intuitive order; student finds same bugs but in different sequence."
+    },
+    {
+     "file": "question_14_coding_hard.md",
+     "kind": "too_demanding",
+     "note": "Full production class with reverse encoding in 12 min is unreasonable for a tutorial-level exam."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--04-linear-algebra--free--1",
+   "slug": "01-preliminaries--04-linear-algebra",
+   "variant": "free",
+   "n": 11,
+   "correct": 11,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 5.3,
+   "flagged": [
+    {
+     "file": "question_04_application_medium.md",
+     "kind": "debatable_key",
+     "note": "Student computed 6,422,528 (32\u00d7784\u00d7256) which is arithmetically correct; official key states 6,291,456, an error."
+    },
+    {
+     "file": "question_05_application_medium.md",
+     "kind": "ambiguous_question",
+     "note": "Sub-task 1 phrasing 'average daily temperature' genuinely admits both (5,) scalar-per-city and (5,30) per-day readings."
+    },
+    {
+     "file": "question_11_coding_hard.md",
+     "kind": "missing_context",
+     "note": "multi_head_attention signature omits W_Q/W_K/W_V/W_O weight matrices; key itself acknowledges the projection is absent."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--04-linear-algebra--pro--1",
+   "slug": "01-preliminaries--04-linear-algebra",
+   "variant": "pro",
+   "n": 17,
+   "correct": 13,
+   "partial": 3,
+   "incorrect": 0,
+   "avgClarity": 4.7,
+   "flagged": [
+    {
+     "file": "question_13_architecture_design.md",
+     "kind": "ambiguous_question",
+     "note": "Question says '3 hidden layers' but asks for W1\u2013W4; it is unclear whether W4 is a hidden or output layer."
+    },
+    {
+     "file": "question_14_transformation_analysis.md",
+     "kind": "too_demanding",
+     "note": "Six sub-parts spanning geometry, eigenvalues, gradient flow, and regularization exceeds chapter-exercise scope."
+    },
+    {
+     "file": "question_15_numerical_stability.md",
+     "kind": "too_demanding",
+     "note": "Five sub-parts including SVD-level conditioning and matrix factorization design; 18-min estimate is insufficient."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--05-calculus--free--1",
+   "slug": "01-preliminaries--05-calculus",
+   "variant": "free",
+   "n": 10,
+   "correct": 10,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_07_application.md",
+     "kind": "debatable_key",
+     "note": "Key rounds sigma(1.4) to 0.802 giving 0.000636; true value is ~0.000693, closer to student's 0.000699."
+    },
+    {
+     "file": "question_08_application.md",
+     "kind": "unclear_wording",
+     "note": "Part A asks gradient of vector Ax; A^T is only correct under d2l.ai scalar-sum convention, not stated."
+    },
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Four-part deep essay with 20-minute estimate is tight for thorough coverage of backprop analysis."
+    },
+    {
+     "file": "question_10_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Five-part critical analysis essay with 25-minute limit is unrealistic for comprehensive answers."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--05-calculus--pro--1",
+   "slug": "01-preliminaries--05-calculus",
+   "variant": "pro",
+   "n": 15,
+   "correct": 15,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_10.md",
+     "kind": "ambiguous_question",
+     "note": "Question mixes 1/n average loss formula with single-sample scenario; n=1 vs mean convention is genuinely unclear."
+    },
+    {
+     "file": "question_14.md",
+     "kind": "too_demanding",
+     "note": "Requires focal loss, adaptive clipping schedules, and OneCycleLR \u2014 concepts well beyond the d2l.ai calculus chapter."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--06-autograd--free--1",
+   "slug": "01-preliminaries--06-autograd",
+   "variant": "free",
+   "n": 15,
+   "correct": 15,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.5,
+   "flagged": [
+    {
+     "file": "question_03_foundational.md",
+     "kind": "ambiguous_question",
+     "note": "Compound true/false with two sub-claims; unclear whether a single T/F word or split explanation is expected."
+    },
+    {
+     "file": "question_08_application.md",
+     "kind": "unclear_wording",
+     "note": "Part C does not state whether students should derive the c/a relationship symbolically or just recognize it."
+    },
+    {
+     "file": "question_09_application.md",
+     "kind": "unclear_wording",
+     "note": "Part A JAX section ambiguous: gradient of vector-to-vector function is not defined (Jacobian vs VJP)."
+    },
+    {
+     "file": "question_11_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Open-ended design essay with no rubric or depth guidance; hard to scope within 15-20 minutes."
+    },
+    {
+     "file": "question_12_synthesis.md",
+     "kind": "ambiguous_question",
+     "note": "Part D is a research-opinion prompt far outside the autograd chapter's preliminary scope."
+    },
+    {
+     "file": "question_13_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Four multi-part sections totalling 25 minutes; heavily overlaps Q11 and Q12 content."
+    },
+    {
+     "file": "question_15_coding_advanced.md",
+     "kind": "too_demanding",
+     "note": "Covers gradient checkpointing, QAT, Gumbel-Softmax, and second-order optimization \u2014 well beyond chapter scope."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--06-autograd--pro--1",
+   "slug": "01-preliminaries--06-autograd",
+   "variant": "pro",
+   "n": 12,
+   "correct": 10,
+   "partial": 2,
+   "incorrect": 0,
+   "avgClarity": 4.5,
+   "flagged": [
+    {
+     "file": "question_10_synthesis_autograd_tradeoffs.md",
+     "kind": "too_demanding",
+     "note": "Essay demands forward-mode AD and gradient checkpointing depth beyond the d2l autograd chapter scope."
+    },
+    {
+     "file": "question_11_synthesis_framework_integration.md",
+     "kind": "too_demanding",
+     "note": "Multi-framework integration design requires JAX/TF internals and DLPack knowledge well beyond the chapter."
+    },
+    {
+     "file": "question_12_coding_practical_implementation.md",
+     "kind": "too_demanding",
+     "note": "Part C (gradient checkpointing, mixed precision) is beyond the d2l autograd chapter scope."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--07-probability--free--1",
+   "slug": "01-preliminaries--07-probability",
+   "variant": "free",
+   "n": 15,
+   "correct": 12,
+   "partial": 3,
+   "incorrect": 0,
+   "avgClarity": 4.7,
+   "flagged": [
+    {
+     "file": "question_06_application.md",
+     "kind": "debatable_key",
+     "note": "Official E[E]=0.06 is an arithmetic error; correct sum of terms is 0.02, matching student."
+    },
+    {
+     "file": "question_09_application.md",
+     "kind": "debatable_key",
+     "note": "Key's 2500 for part 3 is an unexplained conservative rounding; student's mathematical answer of 1275 is correct."
+    },
+    {
+     "file": "question_09_application.md",
+     "kind": "unclear_wording",
+     "note": "Providing the true accuracy to compute error against is unusual; student's complaint is justified."
+    },
+    {
+     "file": "question_12_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Four-part essay in 15 minutes is tight; student complaint about depth/time is justified."
+    },
+    {
+     "file": "question_14_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Graduate-seminar critical analysis of cutting-edge DL research is beyond an intro probability chapter."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--07-probability--pro--1",
+   "slug": "01-preliminaries--07-probability",
+   "variant": "pro",
+   "n": 16,
+   "correct": 16,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 5,
+   "flagged": [
+    {
+     "file": "question_11_application.md",
+     "kind": "debatable_key",
+     "note": "Joint probability table sums to 1.31 not 1.0; key falsely asserts sum=1.00."
+    },
+    {
+     "file": "question_12_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Requires MC Dropout and Bayesian deep learning beyond d2l probability chapter scope."
+    },
+    {
+     "file": "question_13_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Requires Markowitz covariance portfolio formula beyond d2l probability chapter scope."
+    },
+    {
+     "file": "question_14_synthesis.md",
+     "kind": "ambiguous_question",
+     "note": "Part C provides only correlation 0.4, insufficient for exact joint distribution recalculation."
+    },
+    {
+     "file": "question_16_coding.md",
+     "kind": "debatable_key",
+     "note": "BUG1 (>0.5 on 0/1 floats) and BUG9 (ylim 0-1 for probability) are not genuine bugs."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--08-lookup-api--free--1",
+   "slug": "01-preliminaries--08-lookup-api",
+   "variant": "free",
+   "n": 10,
+   "correct": 10,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.6,
+   "flagged": [
+    {
+     "file": "question_08_application.md",
+     "kind": "missing_context",
+     "note": "Expects recall of specific dir() outputs across 4 frameworks without a live Python environment."
+    },
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Parts 3-4 are broad opinion/reflection essays misaligned with a lookup-api unit scope."
+    },
+    {
+     "file": "question_10_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Framework migration tool design question far exceeds basic API-lookup learning objectives."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--08-lookup-api--pro--1",
+   "slug": "01-preliminaries--08-lookup-api",
+   "variant": "pro",
+   "n": 14,
+   "correct": 13,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.6,
+   "flagged": [
+    {
+     "file": "question_03_foundational.md",
+     "kind": "unclear_wording",
+     "note": "Fill-in-blank underscores are valid Python chars; placeholder format mildly ambiguous."
+    },
+    {
+     "file": "question_08_application.md",
+     "kind": "ambiguous_question",
+     "note": "Question does not restrict to built-in tools for goal C, unlike Q10, creating scope ambiguity."
+    },
+    {
+     "file": "question_10_application.md",
+     "kind": "missing_context",
+     "note": "JAX default dtype (float64 vs float32) cannot be confirmed without a live Python session."
+    },
+    {
+     "file": "question_12_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Full essay strategy design goes well beyond brief chapter section on lookup-api."
+    },
+    {
+     "file": "question_13_synthesis.md",
+     "kind": "ambiguous_question",
+     "note": "Chapter barely covers documentation philosophy; cross-framework synthesis requires external knowledge."
+    },
+    {
+     "file": "question_14_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Speculative quantum-classical tool design is open-ended with no chapter grounding."
+    }
+   ]
+  },
+  {
+   "unit": "02-linreg--01-linear-regression--free--1",
+   "slug": "02-linreg--01-linear-regression",
+   "variant": "free",
+   "n": 14,
+   "correct": 13,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_06_application.md",
+     "kind": "debatable_key",
+     "note": "Key ranks pure SGD above full batch; student reversed them \u2014 both orderings are defensible depending on context."
+    },
+    {
+     "file": "question_11_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Three-part synthesis with 12-min limit; parts A/B/C overlap heavily, justified complaint."
+    }
+   ]
+  },
+  {
+   "unit": "02-linreg--01-linear-regression--pro--1",
+   "slug": "02-linreg--01-linear-regression",
+   "variant": "pro",
+   "n": 18,
+   "correct": 18,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.8,
+   "flagged": [
+    {
+     "file": "question_04_squared_error_loss.md",
+     "kind": "ambiguous_question",
+     "note": "Both B and C are valid squared-error formulas; 1/2 factor is convention, not definition."
+    },
+    {
+     "file": "question_02_linear_model_equation.md",
+     "kind": "unclear_wording",
+     "note": "Key lists three equivalent forms, so blanks admit multiple valid answers without clear guidance."
+    },
+    {
+     "file": "question_17_business_application.md",
+     "kind": "too_demanding",
+     "note": "Four broad essay sub-tasks in 8 minutes; tests general ML knowledge beyond d2l chapter scope."
+    }
+   ]
+  },
+  {
+   "unit": "02-linreg--01-linear-regression--pro--19",
+   "slug": "02-linreg--01-linear-regression",
+   "variant": "pro",
+   "n": 11,
+   "correct": 9,
+   "partial": 2,
+   "incorrect": 0,
+   "avgClarity": 4.4,
+   "flagged": [
+    {
+     "file": "question_19_coefficient_interpretation.md",
+     "kind": "unclear_wording",
+     "note": "Back-converting standardized coefficients to raw units requires multi-step arithmetic; student complaint is mildly justified."
+    },
+    {
+     "file": "question_21_evaluation_metrics.md",
+     "kind": "unclear_wording",
+     "note": "Weighted MSE listed as option with 'custom weights' label but question does not specify how to define those weights."
+    },
+    {
+     "file": "question_22_neural_network_foundation.md",
+     "kind": "too_demanding",
+     "note": "Part C asks about dropout and batch normalization connections, which are not covered in the d2l linear regression chapter."
+    },
+    {
+     "file": "question_23_optimization_tradeoffs.md",
+     "kind": "too_demanding",
+     "note": "Formal O-notation convergence rates and Robbins-Monro conditions go beyond the d2l linear regression chapter scope."
+    },
+    {
+     "file": "question_24_ml_system_design.md",
+     "kind": "too_demanding",
+     "note": "Full production MLOps system design (Kafka, Kubernetes, feature stores) is far beyond a foundational linear regression chapter."
+    },
+    {
+     "file": "question_25_theoretical_analysis.md",
+     "kind": "too_demanding",
+     "note": "Durbin-Watson and Breusch-Pagan tests and Gauss-Markov theorem details are statistics-course material, not d2l chapter content."
+    },
+    {
+     "file": "question_26_mathematical_foundations.md",
+     "kind": "too_demanding",
+     "note": "Bayesian prior derivations, sampling distributions of estimators, and condition number analysis go well beyond the chapter."
+    },
+    {
+     "file": "question_28_debugging_code.md",
+     "kind": "ambiguous_question",
+     "note": "Bugs are pre-labeled as '# Bug 1:', '# Bug 2:' in the code comments, undermining the debugging exercise."
+    },
+    {
+     "file": "question_29_advanced_optimization.md",
+     "kind": "too_demanding",
+     "note": "25-minute full ML framework implementation with production-ready code is excessive for a single exam question."
+    }
+   ]
+  },
+  {
+   "unit": "02-linreg--05-linear-regression-concise--free--1",
+   "slug": "02-linreg--05-linear-regression-concise",
+   "variant": "free",
+   "n": 15,
+   "correct": 12,
+   "partial": 3,
+   "incorrect": 0,
+   "avgClarity": 4.7,
+   "flagged": [
+    {
+     "file": "question_02_foundational.md",
+     "kind": "unclear_wording",
+     "note": "Fill-in-the-blank slots are awkward for a three-word phrase; ambiguous which API class name to write."
+    },
+    {
+     "file": "question_05_application.md",
+     "kind": "ambiguous_question",
+     "note": "Question asks about 'the implementation' without clarifying whether LazyLinear (d2l code) or standard nn.Linear is expected."
+    },
+    {
+     "file": "question_09_application.md",
+     "kind": "ambiguous_question",
+     "note": "No explicit hint to use LazyLinear; student's nn.Linear(4,1) answer is natural and functionally correct."
+    },
+    {
+     "file": "question_11_synthesis_analysis.md",
+     "kind": "too_demanding",
+     "note": "Requires equal familiarity with all four frameworks; MXNet is largely deprecated, making balanced comparison unrealistic."
+    },
+    {
+     "file": "question_12_synthesis_analysis.md",
+     "kind": "too_demanding",
+     "note": "Theoretical convergence derivation (spectral analysis of Hessian) goes beyond scope of concise API section."
+    },
+    {
+     "file": "question_13_synthesis_analysis.md",
+     "kind": "too_demanding",
+     "note": "Five sub-parts with MXNet comparison; broad essay scope without word limit; MXNet deprecation makes comparison outdated."
+    },
+    {
+     "file": "question_15_coding.md",
+     "kind": "too_demanding",
+     "note": "Requires full working code for four advanced features plus a custom DataModule; 25-30 min for an exam question is excessive."
+    }
+   ]
+  },
+  {
+   "unit": "02-linreg--05-linear-regression-concise--pro--1",
+   "slug": "02-linreg--05-linear-regression-concise",
+   "variant": "pro",
+   "n": 10,
+   "correct": 8,
+   "partial": 2,
+   "incorrect": 0,
+   "avgClarity": 4.7,
+   "flagged": [
+    {
+     "file": "question_06_application.md",
+     "kind": "unclear_wording",
+     "note": "Framework ranking for distributed training is subjective; student complaint about question breadth is partly justified."
+    },
+    {
+     "file": "question_08_synthesis.md",
+     "kind": "too_demanding",
+     "note": "8-point Part A demands full system design far beyond the d2l concise linear regression chapter scope."
+    },
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "too_demanding",
+     "note": "25-minute paper-review essay with straw-man claims exceeds chapter scope; student complaint is justified."
+    }
+   ]
+  },
+  {
+   "unit": "02-linreg--06-generalization--free--1",
+   "slug": "02-linreg--06-generalization",
+   "variant": "free",
+   "n": 18,
+   "correct": 15,
+   "partial": 3,
+   "incorrect": 0,
+   "avgClarity": 4.8,
+   "flagged": [
+    {
+     "file": "question_07_application - 2.md",
+     "kind": "unclear_wording",
+     "note": "Asking to rank Scenario D (50k+linear, likely underfitting) on an overfitting scale is genuinely ambiguous."
+    },
+    {
+     "file": "question_08_synthesis.md",
+     "kind": "debatable_key",
+     "note": "Approach 3 recommendation is defensible given the 'robust performance estimates' constraint; key prefers Approach 1."
+    },
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "unclear_wording",
+     "note": "Part 3 scaling factor underspecified; student says 2x, key says 3-4x but acknowledges no exact rule."
+    }
+   ]
+  },
+  {
+   "unit": "02-linreg--06-generalization--free--19",
+   "slug": "02-linreg--06-generalization",
+   "variant": "free",
+   "n": 7,
+   "correct": 7,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_12_synthesis.md",
+     "kind": "too_demanding",
+     "note": "4-part AV case study with trade-off analysis and roadmap genuinely exceeds a 15-minute exam slot."
+    }
+   ]
+  },
+  {
+   "unit": "02-linreg--06-generalization--pro--1",
+   "slug": "02-linreg--06-generalization",
+   "variant": "pro",
+   "n": 18,
+   "correct": 15,
+   "partial": 2,
+   "incorrect": 1,
+   "avgClarity": 4.7,
+   "flagged": [
+    {
+     "file": "question_05_application.md",
+     "kind": "debatable_key",
+     "note": "Both B and C are factually correct; the key's preference for C over B is arguable since B is also an accurate overall assessment."
+    },
+    {
+     "file": "question_08_application_kfold_cv.md",
+     "kind": "missing_context",
+     "note": "Student believed file was incomplete; actual file has all three sub-questions. Student's improvised answer was nonetheless substantively correct."
+    },
+    {
+     "file": "question_08_application.md",
+     "kind": "debatable_key",
+     "note": "Key ranks weight decay above early stopping; student reversed them. Both orderings are defensible depending on context."
+    },
+    {
+     "file": "question_09_application_dataset_size_impact.md",
+     "kind": "missing_context",
+     "note": "Student believed file was incomplete; actual file has three sub-questions. Student's improvised answer partially incorrect on Scenario A."
+    }
+   ]
+  },
+  {
+   "unit": "02-linreg--06-generalization--pro--19",
+   "slug": "02-linreg--06-generalization",
+   "variant": "pro",
+   "n": 7,
+   "correct": 4,
+   "partial": 3,
+   "incorrect": 0,
+   "avgClarity": 5,
+   "flagged": [
+    {
+     "file": "question_12_synthesis_complexity_tradeoffs.md",
+     "kind": "too_demanding",
+     "note": "15-minute estimate for three fully justified real-world analyses is unrealistically tight."
+    },
+    {
+     "file": "question_13_synthesis_regularization_evaluation.md",
+     "kind": "debatable_key",
+     "note": "Ranking B (dropout+early stopping) above A (more data) is pragmatically defensible; key's A>B prioritizes theory."
+    },
+    {
+     "file": "question_14_synthesis_theory_vs_practice.md",
+     "kind": "too_demanding",
+     "note": "Requires domain adaptation and causal inference knowledge beyond d2l.ai generalization chapter scope."
+    }
+   ]
+  },
+  {
+   "unit": "02-linreg--07-weight-decay--free--1",
+   "slug": "02-linreg--07-weight-decay",
+   "variant": "free",
+   "n": 10,
+   "correct": 6,
+   "partial": 4,
+   "incorrect": 0,
+   "avgClarity": 3.5,
+   "flagged": [
+    {
+     "file": "question_02_foundational.md",
+     "kind": "unclear_wording",
+     "note": "Question title says 'L2 norm' but asks for \u2016w\u2016\u00b2 (squared norm); option D is the actual L2 norm."
+    },
+    {
+     "file": "question_08_application.md",
+     "kind": "missing_context",
+     "note": "Student's exam copy lacked the three explicit sub-questions (Parts A/B/C); answer is understandably incomplete."
+    },
+    {
+     "file": "question_09_application.md",
+     "kind": "missing_context",
+     "note": "Student's exam copy lacked the three explicit sub-questions (Parts A/B/C); answer is understandably incomplete."
+    },
+    {
+     "file": "question_10_application.md",
+     "kind": "missing_context",
+     "note": "Student's exam copy lacked the three explicit sub-questions (Parts A/B/C); answer is understandably incomplete."
+    },
+    {
+     "file": "question_17_synthesis.md",
+     "kind": "ambiguous_question",
+     "note": "Embedded 'Sample Complete Answer' in question body is ambiguous about what student should produce."
+    },
+    {
+     "file": "question_17_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Research-level DPN design problem is far beyond d2l section 02-07 weight-decay scope."
+    }
+   ]
+  },
+  {
+   "unit": "02-linreg--07-weight-decay--pro--1",
+   "slug": "02-linreg--07-weight-decay",
+   "variant": "pro",
+   "n": 14,
+   "correct": 12,
+   "partial": 2,
+   "incorrect": 0,
+   "avgClarity": 4.8,
+   "flagged": [
+    {
+     "file": "question_10_synthesis.md",
+     "kind": "too_demanding",
+     "note": "5 sub-parts with domain-shift and medical AI design; well beyond weight decay chapter scope for 15 minutes."
+    },
+    {
+     "file": "question_11_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Requires NTK theory, lottery ticket hypothesis, and PAC-Bayes; far beyond d2l chapter 3.7 material."
+    },
+    {
+     "file": "question_12_synthesis.md",
+     "kind": "ambiguous_question",
+     "note": "Company A's 23% false positive rate is primarily a class-imbalance/threshold issue, not directly a weight decay issue."
+    },
+    {
+     "file": "question_14_coding.md",
+     "kind": "too_demanding",
+     "note": "Full runnable adaptive optimizer + monitor + training loop in 15 minutes is homework-scale, not exam-scale."
+    }
+   ]
+  },
+  {
+   "unit": "03-linclass--01-softmax-regression--free--1",
+   "slug": "03-linclass--01-softmax-regression",
+   "variant": "free",
+   "n": 14,
+   "correct": 14,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_03_foundational.md",
+     "kind": "ambiguous_question",
+     "note": "Two blanks in the formula overlap in meaning; the third blank describes the same term as the second."
+    },
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Part A requires formal convexity proof (Hessian PSD analysis) beyond d2l Chapter 4.1 coverage."
+    }
+   ]
+  },
+  {
+   "unit": "03-linclass--01-softmax-regression--pro--1",
+   "slug": "03-linclass--01-softmax-regression",
+   "variant": "pro",
+   "n": 16,
+   "correct": 14,
+   "partial": 2,
+   "incorrect": 0,
+   "avgClarity": 4.6,
+   "flagged": [
+    {
+     "file": "question_02_one_hot_encoding.md",
+     "kind": "ambiguous_question",
+     "note": "Question does not specify category ordering; any consistent encoding is valid per key itself."
+    },
+    {
+     "file": "question_06_softmax_calculations.md",
+     "kind": "ambiguous_question",
+     "note": "'Class 2 (middle class)' mixes 1-indexed and positional language; indexing convention is unclear."
+    },
+    {
+     "file": "question_13_information_theory_integration.md",
+     "kind": "missing_context",
+     "note": "Requires PAC learning, Kolmogorov complexity, information bottleneck \u2014 far beyond softmax regression chapter scope."
+    },
+    {
+     "file": "question_14_computational_scaling.md",
+     "kind": "too_demanding",
+     "note": "Asks for senior systems engineering (1M QPS serving, cost estimation) in 18 min; well beyond chapter scope."
+    }
+   ]
+  },
+  {
+   "unit": "03-linclass--05-softmax-regression-concise--free--1",
+   "slug": "03-linclass--05-softmax-regression-concise",
+   "variant": "free",
+   "n": 15,
+   "correct": 12,
+   "partial": 3,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_03.md",
+     "kind": "missing_context",
+     "note": "Exact textbook bound [-90,90] is hard to recall; student's concern about precision is justified for a fill-in-blank."
+    },
+    {
+     "file": "question_12.md",
+     "kind": "ambiguous_question",
+     "note": "Part D asks LogSumExp benefits 'beyond numerical stability' without specifying expected scope; multiple valid interpretations."
+    },
+    {
+     "file": "question_13.md",
+     "kind": "too_demanding",
+     "note": "Requires enterprise NLP system design across 15 languages; far exceeds the chapter's concise softmax scope."
+    }
+   ]
+  },
+  {
+   "unit": "03-linclass--05-softmax-regression-concise--pro--1",
+   "slug": "03-linclass--05-softmax-regression-concise",
+   "variant": "pro",
+   "n": 16,
+   "correct": 16,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.6,
+   "flagged": [
+    {
+     "file": "question_03_foundational.md",
+     "kind": "ambiguous_question",
+     "note": "Answer key visibly embedded in question file, making it self-spoiling fill-in-the-blank."
+    },
+    {
+     "file": "question_06_application.md",
+     "kind": "debatable_key",
+     "note": "BFLOAT16 hardware support is limited on real mobile chips; INT8 is more common in practice."
+    },
+    {
+     "file": "question_12_synthesis.md",
+     "kind": "too_demanding",
+     "note": "300-400 word essay with 5 sub-points and future-trends speculation exceeds typical exam scope."
+    },
+    {
+     "file": "question_13_synthesis.md",
+     "kind": "too_demanding",
+     "note": "API design with backward compatibility is a software-engineering exercise beyond d2l section content."
+    },
+    {
+     "file": "question_14_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Requires industry systems knowledge (two-tower, TensorRT, sampled softmax) far beyond the section."
+    },
+    {
+     "file": "question_16_coding.md",
+     "kind": "too_demanding",
+     "note": "Part C (hierarchical/sampled softmax for 50k classes) goes well beyond the concise-implementation section."
+    }
+   ]
+  },
+  {
+   "unit": "03-linclass--06-generalization-classification--free--1",
+   "slug": "03-linclass--06-generalization-classification",
+   "variant": "free",
+   "n": 16,
+   "correct": 15,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_08_application.md",
+     "kind": "ambiguous_question",
+     "note": "Question says 'any feature' for depth-1 trees; VC dimension in d dimensions vs 1D is genuinely ambiguous."
+    },
+    {
+     "file": "question_14_coding.md",
+     "kind": "too_demanding",
+     "note": "Full PyTorch CIFAR-10 implementation in 25 minutes is very tight; description-only answer accepted."
+    },
+    {
+     "file": "question_11_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Open-ended 5-part MLOps design in 15 minutes; expected depth is unclear for an exam setting."
+    }
+   ]
+  },
+  {
+   "unit": "03-linclass--06-generalization-classification--pro--1",
+   "slug": "03-linclass--06-generalization-classification",
+   "variant": "pro",
+   "n": 18,
+   "correct": 17,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.8,
+   "flagged": [
+    {
+     "file": "question_09_application.md",
+     "kind": "ambiguous_question",
+     "note": "Part C says '4 different models' but means 4 samples for one model; ambiguity made the student's answer only partially correct."
+    }
+   ]
+  },
+  {
+   "unit": "03-linclass--06-generalization-classification--pro--19",
+   "slug": "03-linclass--06-generalization-classification",
+   "variant": "pro",
+   "n": 2,
+   "correct": 2,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 5,
+   "flagged": []
+  },
+  {
+   "unit": "03-linclass--07-environment-and-distribution-shift--free--1",
+   "slug": "03-linclass--07-environment-and-distribution-shift",
+   "variant": "free",
+   "n": 18,
+   "correct": 17,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.8,
+   "flagged": [
+    {
+     "file": "question_12_medium.md",
+     "kind": "ambiguous_question",
+     "note": "Confusion matrix orientation convention not stated; numerical inversion required but no calculator provided."
+    },
+    {
+     "file": "question_18_medium.md",
+     "kind": "ambiguous_question",
+     "note": "Causal direction for plant disease and speech emotion is genuinely debatable without additional domain context."
+    }
+   ]
+  },
+  {
+   "unit": "03-linclass--07-environment-and-distribution-shift--free--19",
+   "slug": "03-linclass--07-environment-and-distribution-shift",
+   "variant": "free",
+   "n": 7,
+   "correct": 6,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.7,
+   "flagged": [
+    {
+     "file": "question_21_hard.md",
+     "kind": "missing_context",
+     "note": "Meta-learning (MAML) not covered in d2l chapter 3.7; question requires advanced ML knowledge beyond course scope."
+    },
+    {
+     "file": "question_22_hard.md",
+     "kind": "missing_context",
+     "note": "Causal inference, do-calculus, IV methods not in d2l chapter 3.7; question requires causal ML knowledge beyond course scope."
+    },
+    {
+     "file": "question_23_hard.md",
+     "kind": "too_demanding",
+     "note": "CUSUM, Chow test, PELT from econometrics/time-series literature not covered in d2l distribution shift chapter."
+    }
+   ]
+  },
+  {
+   "unit": "03-linclass--07-environment-and-distribution-shift--pro--1",
+   "slug": "03-linclass--07-environment-and-distribution-shift",
+   "variant": "pro",
+   "n": 7,
+   "correct": 6,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.4,
+   "flagged": [
+    {
+     "file": "question_05.md",
+     "kind": "ambiguous_question",
+     "note": "Answer options were stripped from the exam sheet, forcing student to reconstruct choices without seeing them."
+    },
+    {
+     "file": "question_10.md",
+     "kind": "debatable_key",
+     "note": "Official key answer [0.25,0.39,0.36] is numerically wrong; student's [0.375,0.25,0.375] correctly solves the row-stochastic system."
+    },
+    {
+     "file": "question_20.md",
+     "kind": "too_demanding",
+     "note": "25-minute open-ended research-design question is unusually broad for a single exam item."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--01-mlp--free--1",
+   "slug": "04-mlp--01-mlp",
+   "variant": "free",
+   "n": 18,
+   "correct": 17,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.8,
+   "flagged": [
+    {
+     "file": "question_02_foundational.md",
+     "kind": "ambiguous_question",
+     "note": "Word bank contains both 'linear' and 'affine'; key requires 'affine' twice but the distinction is not enforced by the options."
+    },
+    {
+     "file": "question_12_application.md",
+     "kind": "ambiguous_question",
+     "note": "Question 'assume 50% active' is ambiguous: effective multiplier 0.5 vs gradient=1 per active path yield different numbers."
+    },
+    {
+     "file": "question_17_synthesis.md",
+     "kind": "too_demanding",
+     "note": "500-700 word essay in an exam context is excessive for a single question; student concern is justified."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--01-mlp--free--19",
+   "slug": "04-mlp--01-mlp",
+   "variant": "free",
+   "n": 3,
+   "correct": 2,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.3,
+   "flagged": [
+    {
+     "file": "question_19_coding.md",
+     "kind": "unclear_wording",
+     "note": "Task 3 asks to 'fix bugs in test code' but the test code has no actual bugs; complaint is justified."
+    },
+    {
+     "file": "question_21_coding.md",
+     "kind": "missing_context",
+     "note": "50% speedup target is environment-dependent; hardware, batch size, and GPU availability unspecified."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--01-mlp--pro--1",
+   "slug": "04-mlp--01-mlp",
+   "variant": "pro",
+   "n": 18,
+   "correct": 18,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_03_foundational.md",
+     "kind": "ambiguous_question",
+     "note": "Monotonicity claim is per-feature; multi-feature linear models can be non-monotonic globally."
+    },
+    {
+     "file": "question_14_application.md",
+     "kind": "ambiguous_question",
+     "note": "Option B uses only ~62k of ~100k budget, making the fixed-budget framing misleading."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--01-mlp--pro--19",
+   "slug": "04-mlp--01-mlp",
+   "variant": "pro",
+   "n": 8,
+   "correct": 6,
+   "partial": 2,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_21_synthesis.md",
+     "kind": "too_demanding",
+     "note": "500-700 word essay is unusually long for a 15-min exam question; student complaint justified."
+    },
+    {
+     "file": "question_23_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Open-ended research design question; predicting a 'mathematical relationship' may invite a null result by design."
+    },
+    {
+     "file": "question_24_synthesis.md",
+     "kind": "missing_context",
+     "note": "Requires knowledge of MLP-Mixer, KAN, Transformers not covered in d2l chapter 4.1."
+    },
+    {
+     "file": "question_26_coding.md",
+     "kind": "ambiguous_question",
+     "note": "'Show statistical significance' is vague; 3 seeds is insufficient for a proper significance test."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--02-mlp-implementation--free--1",
+   "slug": "04-mlp--02-mlp-implementation",
+   "variant": "free",
+   "n": 10,
+   "correct": 9,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_02_foundational.md",
+     "kind": "debatable_key",
+     "note": "Key requires `max`; `torch.maximum` is the modern PyTorch API for element-wise max and is functionally identical for ReLU."
+    },
+    {
+     "file": "question_04_application.md",
+     "kind": "ambiguous_question",
+     "note": "Asks for alternative 'more efficient' than 512, but 512 is already 2^9 and optimal; premise is self-contradictory."
+    },
+    {
+     "file": "question_08_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Requires knowledge of CNNs, mobile deployment, and ResNets not yet introduced at this chapter."
+    },
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Part C's computational-complexity-class framing (NP-hard, NAS) is loosely connected to chapter content."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--02-mlp-implementation--pro--1",
+   "slug": "04-mlp--02-mlp-implementation",
+   "variant": "pro",
+   "n": 10,
+   "correct": 8,
+   "partial": 2,
+   "incorrect": 0,
+   "avgClarity": 4.7,
+   "flagged": [
+    {
+     "file": "question_07_application.md",
+     "kind": "missing_context",
+     "note": "JAX/Flax and MXNet not covered in the MLP implementation chapter; student lacked study material."
+    },
+    {
+     "file": "question_08_synthesis.md",
+     "kind": "too_demanding",
+     "note": "400-600 word essay in exam extends well beyond chapter scope into CNNs and deployment systems."
+    },
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "too_demanding",
+     "note": "25-minute multi-part scenario with hardware specifics (RTX 3080) exceeds chapter scope."
+    },
+    {
+     "file": "question_10_coding.md",
+     "kind": "ambiguous_question",
+     "note": "Code comments pre-label Bug 1/2/3, making identification of Bug 4 ambiguous between std and bias."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--03-backprop--free--1",
+   "slug": "04-mlp--03-backprop",
+   "variant": "free",
+   "n": 10,
+   "correct": 10,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.7,
+   "flagged": [
+    {
+     "file": "question_08_hard.md",
+     "kind": "too_demanding",
+     "note": "4 research-level sub-parts in 20 min; question also contains garbled shared-weight notation (W\u209c\u02b0\u1d43\u02b3\u1d49\u1d48\u1d48\u1d49\u1d52\u1d49)."
+    },
+    {
+     "file": "question_09_hard.md",
+     "kind": "too_demanding",
+     "note": "5 sub-parts including future AD predictions in 25 min; exceeds reasonable course-exam scope."
+    },
+    {
+     "file": "question_10_coding.md",
+     "kind": "missing_context",
+     "note": "Expected solution is embedded in the same file students receive, undermining exam validity."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--03-backprop--pro--1",
+   "slug": "04-mlp--03-backprop",
+   "variant": "pro",
+   "n": 18,
+   "correct": 15,
+   "partial": 3,
+   "incorrect": 0,
+   "avgClarity": 4.6,
+   "flagged": [
+    {
+     "file": "application_q02.md",
+     "kind": "missing_context",
+     "note": "W_output values never provided; hidden-layer gradients cannot be computed numerically. Complaint justified."
+    },
+    {
+     "file": "application_q04.md",
+     "kind": "unclear_wording",
+     "note": "Batch size not stated; key also silently assumes batch_size=1. Minor but valid gap."
+    },
+    {
+     "file": "application_q07.md",
+     "kind": "too_demanding",
+     "note": "4-minute time estimate for full Adam matrix arithmetic is tight; bias correction nuance for v easily missed."
+    },
+    {
+     "file": "coding_q02.md",
+     "kind": "ambiguous_question",
+     "note": "Whether to normalize dW/db by batch_size depends on loss reduction mode, not specified explicitly."
+    },
+    {
+     "file": "coding_q03.md",
+     "kind": "too_demanding",
+     "note": "Hard open-ended design requiring PyTorch-specific API knowledge beyond core backprop theory scope."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--03-backprop--pro--19",
+   "slug": "04-mlp--03-backprop",
+   "variant": "pro",
+   "n": 8,
+   "correct": 3,
+   "partial": 5,
+   "incorrect": 0,
+   "avgClarity": 4.3,
+   "flagged": [
+    {
+     "file": "synthesis_q03.md",
+     "kind": "missing_context",
+     "note": "Design-a-novel-algorithm question goes far beyond backprop chapter; no unique correct answer exists."
+    },
+    {
+     "file": "synthesis_q04.md",
+     "kind": "missing_context",
+     "note": "Distributed training communication analysis requires systems ML knowledge outside backprop chapter scope."
+    },
+    {
+     "file": "synthesis_q05.md",
+     "kind": "too_demanding",
+     "note": "Full medical AI architecture design (EWC, GradNorm, quantization) unreasonable for a backprop chapter exam in 20 min."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--04-numerical-stability-and-init--free--1",
+   "slug": "04-mlp--04-numerical-stability-and-init",
+   "variant": "free",
+   "n": 9,
+   "correct": 6,
+   "partial": 3,
+   "incorrect": 0,
+   "avgClarity": 4.7,
+   "flagged": [
+    {
+     "file": "question_06_application.md",
+     "kind": "too_demanding",
+     "note": "15 points across 3 networks in 7 min; student complaint about insufficient depth per sub-point is justified."
+    },
+    {
+     "file": "question_07_application.md",
+     "kind": "missing_context",
+     "note": "CNN-specific case study in an MLP/init chapter; BN and CNN dynamics not covered in the d2l section."
+    },
+    {
+     "file": "question_08_synthesis.md",
+     "kind": "too_demanding",
+     "note": "25-point design + mathematical proof in 15 min is excessive for the section scope."
+    },
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "too_demanding",
+     "note": "25-point graduate-level peer review in 20 min; mathematical counter-experiment proof unreasonably demanding."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--04-numerical-stability-and-init--pro--1",
+   "slug": "04-mlp--04-numerical-stability-and-init",
+   "variant": "pro",
+   "n": 10,
+   "correct": 10,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.8,
+   "flagged": [
+    {
+     "file": "question_07_matrix_gradient_propagation.md",
+     "kind": "unclear_wording",
+     "note": "Matrices labeled 'Jacobians' but are pre-defined constants; ambiguous whether activation derivatives are included."
+    },
+    {
+     "file": "question_09_critical_analysis.md",
+     "kind": "too_demanding",
+     "note": "Five deep sub-questions in a 25-30 min window is unreasonably broad for timed exam conditions."
+    },
+    {
+     "file": "question_10_coding_exercise.md",
+     "kind": "too_demanding",
+     "note": "Three coding sub-parts (fix, monitor, compare) within 30-40 min is an unrealistic scope."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--05-generalization-deep--free--1",
+   "slug": "04-mlp--05-generalization-deep",
+   "variant": "free",
+   "n": 11,
+   "correct": 10,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 5,
+   "flagged": [
+    {
+     "file": "question_06_medium.md",
+     "kind": "debatable_key",
+     "note": "Key says classical theory best at 900-1500 neurons (peak), student says 50-800; both are arguable but key is standard."
+    },
+    {
+     "file": "question_10_hard.md",
+     "kind": "too_demanding",
+     "note": "800-1000 word essay graded in exam context; depth criterion is hard to assess for open-ended synthesis."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--05-generalization-deep--pro--1",
+   "slug": "04-mlp--05-generalization-deep",
+   "variant": "pro",
+   "n": 10,
+   "correct": 8,
+   "partial": 2,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_05_application.md",
+     "kind": "debatable_key",
+     "note": "Key recommends patience=3-5; student used 20, which is defensible since validation data is reported every 10 epochs."
+    },
+    {
+     "file": "question_07_application.md",
+     "kind": "debatable_key",
+     "note": "Dropout for Scenario A and L1 for Scenario C are defensible; key prefers weight decay and dropout respectively."
+    },
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Question requires continual learning, active learning, and deployment design well beyond the chapter's scope."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--06-dropout--free--1",
+   "slug": "04-mlp--06-dropout",
+   "variant": "free",
+   "n": 12,
+   "correct": 10,
+   "partial": 2,
+   "incorrect": 0,
+   "avgClarity": 4.4,
+   "flagged": [
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "debatable_key",
+     "note": "Part B demands a 'novel' variant but the key's own answer and student's answer both describe existing published techniques."
+    },
+    {
+     "file": "question_10_synthesis.md",
+     "kind": "missing_context",
+     "note": "Sub-questions (4 parts) were stripped with the answer key; student could not answer what they could not see."
+    },
+    {
+     "file": "question_12_coding.md",
+     "kind": "unclear_wording",
+     "note": "Task 2 asks to 'calculate expected variance' but this requires running code; no analytic answer exists."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--06-dropout--pro--1",
+   "slug": "04-mlp--06-dropout",
+   "variant": "pro",
+   "n": 14,
+   "correct": 13,
+   "partial": 0,
+   "incorrect": 1,
+   "avgClarity": 4.7,
+   "flagged": [
+    {
+     "file": "question_06_application_architecture_config.md",
+     "kind": "debatable_key",
+     "note": "Student chose C (FC-only dropout); official key is B. Embedding/LSTM dropout is genuinely optional in practice."
+    },
+    {
+     "file": "question_11_synthesis_theoretical_analysis.md",
+     "kind": "too_demanding",
+     "note": "Full Tikhonov equivalence derivation and Part D depth exceed d2l dropout chapter coverage."
+    },
+    {
+     "file": "question_12_synthesis_design_decision.md",
+     "kind": "too_demanding",
+     "note": "ViT architecture specifics and adaptive/learnable dropout not covered in d2l dropout chapter."
+    },
+    {
+     "file": "question_14_coding_practical_analysis.md",
+     "kind": "unclear_wording",
+     "note": "Question underspecifies required statistics, plots, and overfitting detection criterion for AdaptiveDropout."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--07-kaggle-house-price--free--1",
+   "slug": "04-mlp--07-kaggle-house-price",
+   "variant": "free",
+   "n": 12,
+   "correct": 11,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.8,
+   "flagged": [
+    {
+     "file": "question_13_coding.md",
+     "kind": "too_demanding",
+     "note": "Full class implementation in exam (40-45 min); reference solution has a real bug that misleads students."
+    }
+   ]
+  },
+  {
+   "unit": "04-mlp--07-kaggle-house-price--pro--1",
+   "slug": "04-mlp--07-kaggle-house-price",
+   "variant": "pro",
+   "n": 15,
+   "correct": 13,
+   "partial": 2,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_07_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Requires MLOps/production-system design knowledge explicitly outside the d2l MLP chapter scope."
+    },
+    {
+     "file": "question_10_coding_medium.md",
+     "kind": "ambiguous_question",
+     "note": "Primary structural bug (concatenate before preprocessing) is easy to miss; question framing suggests debugging not redesign."
+    },
+    {
+     "file": "question_12_coding_hard.md",
+     "kind": "ambiguous_question",
+     "note": "Asymmetric loss formulation (squared vs absolute error) is not specified; multiple defensible implementations exist."
+    },
+    {
+     "file": "question_13_coding_hard.md",
+     "kind": "too_demanding",
+     "note": "Full 6-method class implementation in 25 minutes is unrealistic for an exam setting without running code."
+    },
+    {
+     "file": "question_15_application.md",
+     "kind": "too_demanding",
+     "note": "12 sub-answers across 3 scenarios in 12 minutes; scope far exceeds chapter content on domain adaptation."
+    }
+   ]
+  },
+  {
+   "unit": "05-builders--00-all--pro--1",
+   "slug": "05-builders--00-all",
+   "variant": "pro",
+   "n": 18,
+   "correct": 16,
+   "partial": 1,
+   "incorrect": 1,
+   "avgClarity": 4.5,
+   "flagged": [
+    {
+     "file": "custom_layer_question_04.md",
+     "kind": "missing_context",
+     "note": "Exam sheet apparently omitted answer choices A-D; student inferred correctly but lacked full context."
+    },
+    {
+     "file": "custom_layer_question_09.md",
+     "kind": "ambiguous_question",
+     "note": "\"1x1, 3x3, 5x5 scales\" is convolutional notation, ambiguous in an attention-layer design context."
+    },
+    {
+     "file": "custom_layer_questions.md",
+     "kind": "missing_context",
+     "note": "Combined sheet; only Question 1 was visible to the student, rest of questions not shown."
+    }
+   ]
+  },
+  {
+   "unit": "05-builders--00-all--pro--19",
+   "slug": "05-builders--00-all",
+   "variant": "pro",
+   "n": 17,
+   "correct": 13,
+   "partial": 4,
+   "incorrect": 0,
+   "avgClarity": 4.6,
+   "flagged": [
+    {
+     "file": "init_param_question_10.md",
+     "kind": "ambiguous_question",
+     "note": "Official solution is fully embedded in the question body, making it not a genuine exam question."
+    },
+    {
+     "file": "init_param_questions.md",
+     "kind": "missing_context",
+     "note": "Overview/index file, not a standalone question; no clear task for student."
+    },
+    {
+     "file": "lazy_init_question_05.md",
+     "kind": "debatable_key",
+     "note": "Key prefers real-data forward pass; student prefers dummy pass \u2014 both equally valid."
+    },
+    {
+     "file": "lazy_init_questions.md",
+     "kind": "missing_context",
+     "note": "Overview/index file, not a standalone question."
+    },
+    {
+     "file": "model_construction_question_01.md",
+     "kind": "missing_context",
+     "note": "Student's copy lacked answer choices; student answered conceptually correctly but couldn't select option."
+    }
+   ]
+  },
+  {
+   "unit": "05-builders--00-all--pro--37",
+   "slug": "05-builders--00-all",
+   "variant": "pro",
+   "n": 18,
+   "correct": 10,
+   "partial": 7,
+   "incorrect": 1,
+   "avgClarity": 4.1,
+   "flagged": [
+    {
+     "file": "model_construction_question_09.md",
+     "kind": "too_demanding",
+     "note": "Four advanced constraints (dynamic sizes, peak memory, checkpointing, multi-GPU) in 18 min is excessive for one exam question."
+    },
+    {
+     "file": "model_construction_question_10.md",
+     "kind": "missing_context",
+     "note": "Complete reference solution embedded in the exam file, making it unanswerable as a blind coding exercise."
+    },
+    {
+     "file": "model_construction_questions.md",
+     "kind": "unclear_wording",
+     "note": "Multi-question compilation file with question body cut off; unclear which question(s) the student should answer."
+    },
+    {
+     "file": "parameters_question_00.md",
+     "kind": "unclear_wording",
+     "note": "Answer options A\u2013D stripped from the exam sheet; student answered without being able to select the labeled option."
+    },
+    {
+     "file": "parameters_question_01.md",
+     "kind": "unclear_wording",
+     "note": "Labeled Multiple Choice but options were absent in the student's exam sheet."
+    },
+    {
+     "file": "parameters_question_02.md",
+     "kind": "unclear_wording",
+     "note": "Options absent on exam sheet; question also uses invalid Python (model.parameters()[0]) without noting the error."
+    },
+    {
+     "file": "parameters_question_08.md",
+     "kind": "ambiguous_question",
+     "note": "'Adaptive parameter sharing' and 'dynamic control over sharing patterns' are not defined; reads more like a research design prompt."
+    },
+    {
+     "file": "parameters_question_09.md",
+     "kind": "too_demanding",
+     "note": "30-minute question requiring expert-level distributed training knowledge (ZeRO, FSDP) beyond 3rd-year course scope."
+    },
+    {
+     "file": "parameters_questions.md",
+     "kind": "unclear_wording",
+     "note": "Multi-question compilation document; ambiguous whether student answers Q1 only or all questions (duplicating other files)."
+    },
+    {
+     "file": "read_write_question_01.md",
+     "kind": "unclear_wording",
+     "note": "Labeled Multiple Choice but answer options A\u2013D were absent in student's exam sheet."
+    }
+   ]
+  },
+  {
+   "unit": "05-builders--00-all--pro--55",
+   "slug": "05-builders--00-all",
+   "variant": "pro",
+   "n": 18,
+   "correct": 13,
+   "partial": 4,
+   "incorrect": 1,
+   "avgClarity": 4.6,
+   "flagged": [
+    {
+     "file": "read_write_question_01.md",
+     "kind": "unclear_wording",
+     "note": "MC question presented without answer options; student answered as free-response."
+    },
+    {
+     "file": "read_write_question_06.md",
+     "kind": "unclear_wording",
+     "note": "Select-all-that-apply question missing option list; student could not identify option F (RNG states)."
+    },
+    {
+     "file": "read_write_question_08.md",
+     "kind": "too_demanding",
+     "note": "Cross-framework PyTorch-to-TF exchange goes beyond the d2l read/write chapter scope."
+    },
+    {
+     "file": "read_write_question_09.md",
+     "kind": "too_demanding",
+     "note": "Production LLM I/O optimization is advanced MLOps, well beyond intro DL chapter level."
+    },
+    {
+     "file": "read_write_questions.md",
+     "kind": "ambiguous_question",
+     "note": "Index/summary file included as a gradeable question; no actual question to answer."
+    },
+    {
+     "file": "use_gpu_question_07.md",
+     "kind": "debatable_key",
+     "note": "Batch size vs gradient accumulation ranking for memory savings is genuinely debatable."
+    },
+    {
+     "file": "use_gpu_question_01.md",
+     "kind": "unclear_wording",
+     "note": "MC question presented without answer options."
+    },
+    {
+     "file": "use_gpu_question_02.md",
+     "kind": "unclear_wording",
+     "note": "MC question presented without answer options."
+    },
+    {
+     "file": "use_gpu_question_03.md",
+     "kind": "unclear_wording",
+     "note": "MC question presented without answer options."
+    },
+    {
+     "file": "use_gpu_question_04.md",
+     "kind": "unclear_wording",
+     "note": "MC question presented without answer options."
+    },
+    {
+     "file": "use_gpu_question_06.md",
+     "kind": "unclear_wording",
+     "note": "MC question presented without answer options; student missed async pipeline parallelism option."
+    }
+   ]
+  },
+  {
+   "unit": "05-builders--00-all--pro--73",
+   "slug": "05-builders--00-all",
+   "variant": "pro",
+   "n": 5,
+   "correct": 2,
+   "partial": 3,
+   "incorrect": 0,
+   "avgClarity": 4.4,
+   "flagged": [
+    {
+     "file": "use_gpu_question_09.md",
+     "kind": "missing_context",
+     "note": "Question doesn't state Adam optimizer is used, making optimizer-state memory analysis slightly under-specified."
+    },
+    {
+     "file": "use_gpu_question_10.md",
+     "kind": "debatable_key",
+     "note": "Student's tensor parallelism hybrid is equally valid as key's pipeline parallelism hybrid for 10B model."
+    },
+    {
+     "file": "use_gpu_question_10.md",
+     "kind": "too_demanding",
+     "note": "Full three-strategy production-scale analysis in 15 minutes is very demanding; interconnect unspecified."
+    },
+    {
+     "file": "use_gpu_questions.md",
+     "kind": "missing_context",
+     "note": "Compilation meta-document inadvertently assigned as standalone exam item; student cannot answer uniquely."
+    }
+   ]
+  },
+  {
+   "unit": "05-builders--01-model-construction--free--1",
+   "slug": "05-builders--01-model-construction",
+   "variant": "free",
+   "n": 11,
+   "correct": 8,
+   "partial": 3,
+   "incorrect": 0,
+   "avgClarity": 4.6,
+   "flagged": [
+    {
+     "file": "question_06_application.md",
+     "kind": "ambiguous_question",
+     "note": "Many open-ended blanks with no unique correct answer; key explicitly lists multiple valid alternatives."
+    },
+    {
+     "file": "question_07_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Cross-framework essay plus unified-abstraction design exceeds d2l chapter 05-01 scope; 15-min estimate unrealistic."
+    },
+    {
+     "file": "question_10_coding_implementation.md",
+     "kind": "ambiguous_question",
+     "note": "LazyLinear requirement is misleading for a conv-based ResNet; parameter-sharing requirement vague in this context."
+    }
+   ]
+  },
+  {
+   "unit": "05-builders--02-parameters--free--1",
+   "slug": "05-builders--02-parameters",
+   "variant": "free",
+   "n": 10,
+   "correct": 9,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.5,
+   "flagged": [
+    {
+     "file": "question_09_application.md",
+     "kind": "unclear_wording",
+     "note": "Open-ended question mixes parameter-management tools with XAI without clear scoping or depth requirements."
+    },
+    {
+     "file": "question_11_synthesis_analysis.md",
+     "kind": "too_demanding",
+     "note": "600-900 word structured essay with 4 full dimensions in 18 minutes is excessive for an exam setting."
+    },
+    {
+     "file": "question_12_coding_exercise.md",
+     "kind": "too_demanding",
+     "note": "Three-part progressive coding exercise covering hooks, dynamic params, and lifecycle management in 25 minutes is project-scale."
+    }
+   ]
+  },
+  {
+   "unit": "05-builders--03-init-param--free--1",
+   "slug": "05-builders--03-init-param",
+   "variant": "free",
+   "n": 10,
+   "correct": 10,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.7,
+   "flagged": [
+    {
+     "file": "question_02_foundational.md",
+     "kind": "unclear_wording",
+     "note": "Student's uncertainty about MXNet/Jax defaults is justified; key's specific values not covered in the init-param section."
+    },
+    {
+     "file": "question_03_foundational.md",
+     "kind": "ambiguous_question",
+     "note": "Blank 2 ('constant value') is genuinely ambiguous; key itself says 'constant (or specific value like 1)'."
+    },
+    {
+     "file": "question_08_synthesis.md",
+     "kind": "too_demanding",
+     "note": "Requires batch-norm, residual, and attention knowledge beyond the init-param chapter scope."
+    },
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "too_demanding",
+     "note": "CNN-RNN-Attention hybrid design exceeds d2l init-param chapter; 12-minute estimate insufficient."
+    },
+    {
+     "file": "question_10_coding.md",
+     "kind": "too_demanding",
+     "note": "Task 4 asks to 'run both methods and compare' \u2014 impractical in an exam without a runtime environment."
+    }
+   ]
+  },
+  {
+   "unit": "05-builders--04-lazy-init--free--1",
+   "slug": "05-builders--04-lazy-init",
+   "variant": "free",
+   "n": 9,
+   "correct": 7,
+   "partial": 2,
+   "incorrect": 0,
+   "avgClarity": 4.2,
+   "flagged": [
+    {
+     "file": "question_03_foundational.md",
+     "kind": "unclear_wording",
+     "note": "Question text exposes its own answers, making it a self-graded worksheet rather than a valid exam item."
+    },
+    {
+     "file": "question_04_application.md",
+     "kind": "unclear_wording",
+     "note": "'Write code' requirement is ambiguous in scope for a 5-point question; pseudo-code vs syntax level not specified."
+    },
+    {
+     "file": "question_06_application.md",
+     "kind": "ambiguous_question",
+     "note": "'Different resolutions without redefining the network' is misleading; FC weights differ per resolution so one checkpoint cannot serve all sizes."
+    },
+    {
+     "file": "question_07_application.md",
+     "kind": "unclear_wording",
+     "note": "LSTM scenario is a poor fit for lazy initialization; embedding vocab size is known at definition time, not inferred lazily."
+    },
+    {
+     "file": "question_08_synthesis.md",
+     "kind": "too_demanding",
+     "note": "800-1200 word essay on a narrow chapter topic is disproportionate for a timed exam; student answer is substantively correct but abbreviated."
+    },
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "missing_context",
+     "note": "Requires FSDP/DeepSpeed distributed-systems knowledge that the d2l lazy-init chapter does not cover."
+    }
+   ]
+  },
+  {
+   "unit": "05-builders--05-custom-layer--free--1",
+   "slug": "05-builders--05-custom-layer",
+   "variant": "free",
+   "n": 9,
+   "correct": 9,
+   "partial": 0,
+   "incorrect": 0,
+   "avgClarity": 4.8,
+   "flagged": [
+    {
+     "file": "question_07_medium.md",
+     "kind": "missing_context",
+     "note": "Requires TensorFlow knowledge not covered in the d2l custom-layer section; student answered correctly despite this gap."
+    },
+    {
+     "file": "question_08_hard.md",
+     "kind": "ambiguous_question",
+     "note": "Variable-input requirement conflicts with fixed nn.Parameter size; temperature learnable vs fixed is unspecified."
+    },
+    {
+     "file": "question_09_hard.md",
+     "kind": "too_demanding",
+     "note": "Open-ended 5-dimension essay with no uniquely correct answer; 20-25 min scope is high for an exam question."
+    }
+   ]
+  },
+  {
+   "unit": "05-builders--06-read-write--free--1",
+   "slug": "05-builders--06-read-write",
+   "variant": "free",
+   "n": 10,
+   "correct": 8,
+   "partial": 2,
+   "incorrect": 0,
+   "avgClarity": 4.6,
+   "flagged": [
+    {
+     "file": "question_02_foundational_easy.md",
+     "kind": "ambiguous_question",
+     "note": "Does not specify recommended approach; torch.save(model,...) technically saves both architecture and params."
+    },
+    {
+     "file": "question_03_foundational_easy.md",
+     "kind": "unclear_wording",
+     "note": "Blank template has 5 slots but the answer has 4 tokens; mismatch is confusing."
+    },
+    {
+     "file": "question_09_synthesis_hard.md",
+     "kind": "missing_context",
+     "note": "Asks for chapter examples from JAX and MXNet but the assigned section barely covers those frameworks."
+    },
+    {
+     "file": "question_10_coding_exercise.md",
+     "kind": "ambiguous_question",
+     "note": "Bug 2 labels torch.save(model,...) as a bug; it works \u2014 it is a best-practice violation, not an error."
+    }
+   ]
+  },
+  {
+   "unit": "05-builders--07-use-gpu--free--1",
+   "slug": "05-builders--07-use-gpu",
+   "variant": "free",
+   "n": 12,
+   "correct": 11,
+   "partial": 0,
+   "incorrect": 1,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "question_02_foundational.md",
+     "kind": "ambiguous_question",
+     "note": "Student was unsure about JAX/TF defaults; the question wording could imply partial truth about TF2 eager mode."
+    },
+    {
+     "file": "question_09_synthesis.md",
+     "kind": "unclear_wording",
+     "note": "Asking for an 'architecture diagram in text' is inherently vague for a written exam."
+    },
+    {
+     "file": "question_10_synthesis.md",
+     "kind": "unclear_wording",
+     "note": "GIL and data transfer principles link is loosely explained in course; connection is not obvious."
+    },
+    {
+     "file": "question_11_coding.md",
+     "kind": "unclear_wording",
+     "note": "Boundary between 'bugs' (Task 1) and 'performance issues' (Task 2) is blurred in the given code."
+    }
+   ]
+  },
+  {
+   "unit": "01-preliminaries--01-index--pro--1",
+   "slug": "01-preliminaries--01-index",
+   "variant": "pro",
+   "n": 15,
+   "correct": 14,
+   "partial": 1,
+   "incorrect": 0,
+   "avgClarity": 4.9,
+   "flagged": [
+    {
+     "file": "foundational_03_calculus_concepts.md",
+     "kind": "missing_context",
+     "note": "Official answer key printed in the question sheet, making this a transparency problem rather than a real test."
+    },
+    {
+     "file": "foundational_05_automatic_differentiation.md",
+     "kind": "unclear_wording",
+     "note": "Correct answer hinges on recognising a rhetorical phrase; literal reading of 'forget calculus' is arguably false."
+    },
+    {
+     "file": "application_11_documentation_api.md",
+     "kind": "debatable_key",
+     "note": "Key ranks tutorials above API reference; putting API reference first is equally defensible for proficient developers."
+    },
+    {
+     "file": "synthesis_13_framework_analysis.md",
+     "kind": "ambiguous_question",
+     "note": "Abstract Framework X/Y labels are ungrounded; students may map them to different real frameworks, skewing analysis."
+    }
+   ]
+  }
+ ]
+}

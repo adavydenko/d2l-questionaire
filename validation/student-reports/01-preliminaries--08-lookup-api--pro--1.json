@@ -1,0 +1,160 @@
+{
+  "unit": "01-preliminaries--08-lookup-api--pro--1",
+  "overallComment": "No overall comment provided by student.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) `dir()`. The `dir()` function returns a list of names in a module's namespace, including all callable functions, classes, and attributes. `help()` gives documentation for a specific item, not a listing.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) `dir()`",
+      "note": "Exact match; explanation correctly distinguishes dir() from help()."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "True. Names surrounded by double underscores (dunder methods like `__init__`, `__repr__`, etc.) are Python's special/magic attributes and methods used internally by the interpreter. When doing general API exploration to find useful functions, you filter these out and focus on the non-dunder names.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True — dunder methods are special Python objects that can be ignored for general API exploration.",
+      "note": "Correct; student also mentions single-underscore convention which aligns with key explanation."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "1. `function_name?` (append a single question mark). 2. `function_name??` (append two question marks).",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The blanks use underscores as placeholders which is a bit visually confusing since underscores are valid Python characters, but the intent is clear once you read it carefully.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. `function_name?`  2. `function_name??`",
+      "note": "Exact match. Clarity complaint is mildly justified — the fill-in-the-blank format using underscores is slightly ambiguous but intent is clear."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "B) `torch.ones()`. This function creates a tensor filled entirely with the value 1. `torch.zeros()` fills with 0, `torch.empty()` allocates uninitialized memory, and `torch.full()` fills with an arbitrary value you specify.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) `torch.ones()`",
+      "note": "Correct with accurate explanation of all distractors."
+    },
+    {
+      "file": "question_05_foundational.md",
+      "studentAnswer": "C) Detailed documentation including parameters, return values, and examples. `help()` shows the full docstring of a function, which typically covers the function's purpose, all parameters with their types and defaults, what the function returns, and sometimes usage examples.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Detailed documentation including parameters, return values, and examples.",
+      "note": "Exact match with correct explanation."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Step 1 - filter dir(tf) for 'one' in name. Step 2 - help(tf.ones) or tf.ones? in Jupyter. Step 3 - run tf.ones((3,4)) and check result.shape and result.dtype.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Step 1: dir(tf); Step 2: help(tf.ones); Step 3: result = tf.ones([3,4]), print and inspect.",
+      "note": "Student's answer covers all required steps and provides valid, executable commands. Minor phrasing difference (tuple vs list for shape) is inconsequential."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "1. help(dist.Bernoulli) or dist.Bernoulli?. 2. [name for name in dir(dist) if not name.startswith('_')]. 3. help(prob_dist.sample) or dist.Bernoulli.sample?. 4. dist.Bernoulli?? (double question mark).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. help(dist.Bernoulli); 2. dir(dist); 3. help(prob_dist.sample); 4. dist.Bernoulli??",
+      "note": "All four parts correct. Student's list-comprehension filter for non-private names is a valid and arguably better approach than plain dir(dist)."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "Goal A: dir(jax.numpy) — most efficient for discovering names. Goal B: help(jax.numpy.ones) or jax.numpy.ones? — most efficient for parameter understanding. Goal C: external documentation (Option 1) or tutorials (Option 5).",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question says 'using only API exploration techniques from the chapter' for Q10 but not for Q8, yet Q8 asks for 'most efficient' without that restriction — so it's slightly ambiguous whether external resources are in scope for goal C.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Goal A: dir(jax.numpy); Goal B: help() or ?; Goal C: external documentation websites.",
+      "note": "All three goals match the key's recommended options. Clarity complaint is justified — the question does not restrict to built-in tools for Q8 while Q10 does, creating a mild ambiguity."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "a) help(torch.ones). b) dtype=torch.float64, device='cuda', requires_grad=True. c) torch.ones((128,64), dtype=torch.float64, device='cuda', requires_grad=True). d) check t.dtype, t.device, t.requires_grad.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "a) help(torch.ones); b) dtype=torch.float64, device='cuda', requires_grad=True; c) torch.ones(3,4,...); d) print dtype/device/requires_grad.",
+      "note": "Fully correct. Student used a 128x64 shape (different from the key's 3x4 example) but the question did not specify a required shape, so this is fine."
+    },
+    {
+      "file": "question_10_application.md",
+      "studentAnswer": "1. help(torch.ones), help(tf.ones), help(jax.numpy.ones). 2. PyTorch *size varargs/float32; TF shape keyword/tf.float32; JAX shape keyword/float (float32). 3. Create same-shape tensors with each and compare.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question asks us to fill a table 'using only API exploration techniques from the chapter' — in an actual exam without a live Python environment this is hard to answer precisely for TF and JAX parameter names from memory alone. Some details (like JAX's exact default dtype) may be off.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "help() on each framework; table: PyTorch size/dtype/float32, TF shape/dtype/tf.float32, JAX shape/dtype/float64.",
+      "note": "Student commands and approach are correct. Key states JAX defaults to float64, but student says 'float32' — a factual error. However, without a live Python session this is practically unanswerable from chapter text alone; missing_context applies."
+    },
+    {
+      "file": "question_11_application.md",
+      "studentAnswer": "1. help(torch.ones). 2. Errors: shape= invalid (use positional or size=), dtype='float32' should be torch.float32, cuda=True invalid (use device='cuda'). 3. torch.ones(3, 4, dtype=torch.float32, device='cuda'). 4. Always run help() before calling unfamiliar functions.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. help(torch.ones); 2. shape→positional/size, dtype string→torch.float32, cuda=True→device='cuda'; 3. corrected code; 4. always check help() first.",
+      "note": "All four parts fully correct, matching the official key's identified errors and corrected code."
+    },
+    {
+      "file": "question_12_synthesis.md",
+      "studentAnswer": "Addressed each team member type's needs using dir()/help() workflows; analyzed trade-offs between built-in vs external docs; proposed shared wiki/notebook for team knowledge sharing; outlined hybrid use of built-in tools for development and external resources for learning.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "This question is quite broad and essay-length — it's more of an open-ended management/design question than a technical one tied to the specific chapter content. The 2-6 sentence guideline for short-answer doesn't really fit here.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Comprehensive team strategy: role-specific techniques, trade-off analysis (built-in vs external), systematic dir()→help()→test workflow, team documentation protocol, challenge mitigation.",
+      "note": "Student covers all five required dimensions (team-specific strategies, trade-offs, systematic approach, workflows, challenges). Less structured than the sample but substantively complete. Clarity complaint about essay scope is justified given the question's breadth."
+    },
+    {
+      "file": "question_13_synthesis.md",
+      "studentAnswer": "Evaluated A (workflow disruption, inconsistency), B (strong, workflow-integrated, maintenance cost), C (innovative but risky due to AI hallucination). Recommended refined B with lightweight C elements: comprehensive help() docstrings with categorized dir(). Noted PyTorch/TF/JAX all invest in built-in docs validating Approach B.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The chapter section (08-lookup-api) is fairly brief and the d2l book doesn't go deep into comparing documentation philosophies, so I'm partly extrapolating from general knowledge.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Recommend Approach B (comprehensive built-in) with selective elements from C; analyze A's fragmentation weaknesses, B's workflow alignment, C's complexity risks; synthesize improved approach with tiered help() and enhanced dir().",
+      "note": "Student's recommendation aligns with the official sample (B + selective C). Critique of each approach is thorough. Student's complaint about limited chapter material is justified — the question asks to synthesize from chapter content that is minimal on documentation philosophy."
+    },
+    {
+      "file": "question_14_synthesis.md",
+      "studentAnswer": "Analyzed which principles transfer (dir/help/Jupyter shortcuts) and which fail (hardware constraints, quantum/classical distinction). Designed qdir(), qhelp(), and a Jupyter magic %%qinspect. Proposed role-tagged documentation methodology. Evaluated trade-offs of richer tooling (complexity vs. expressiveness). Noted backward compatibility.",
+      "confidence": "low",
+      "clarity": 3,
+      "studentIssues": "This is a highly speculative creative/design question about non-existent technology. Confidence is low because there are no 'correct' answers to verify against, and the question is quite long and multi-part. The '2026' framing is gimmicky.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Analyze current principles, design qdir()/qhelp()/quantum Jupyter extensions, new interdisciplinary methodology, evaluate trade-offs, provide hypothetical usage examples.",
+      "note": "Student hits all five required tasks. The specific tool designs differ from the sample (%%qinspect vs qq/qqq) but the question is open-ended — no single correct answer. Student's complaint that the question is too demanding and speculative is justified given the open-ended innovation framing."
+    }
+  ]
+}

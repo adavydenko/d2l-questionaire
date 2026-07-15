@@ -1,0 +1,204 @@
+{
+  "unit": "02-linreg--01-linear-regression--pro--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_definition_linear_regression.md",
+      "studentAnswer": "B) A problem that predicts continuous numerical values (e.g., house prices, temperature). Linear regression is a supervised learning method for predicting a continuous output — it models the relationship between input features and a real-valued target, not discrete labels or unsupervised tasks.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) A problem that predicts continuous numerical values (e.g., house prices, temperature).",
+      "note": "Exactly matches the key; explanation is accurate and complete."
+    },
+    {
+      "file": "question_02_linear_model_equation.md",
+      "studentAnswer": "ŷ = w^T * x + b, where w^T is the transpose of the weight vector (filled in the first blank) and b is the bias/intercept term (filled in the second blank). In scalar notation for one feature this is ŷ = w*x + b; in vector form the dot product w^T x replaces the single weight.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The blanks are labeled 'component 1' and 'component 2' without clarifying whether the answer should be in scalar or vector form, which is slightly ambiguous.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "ŷ = w^T * x + b (alternatives: w·x + b or ⟨w,x⟩ + b).",
+      "note": "Student's clarity complaint is partially valid — the question doesn't specify scalar vs vector form — but the key explicitly lists alternatives; complaint is borderline justified."
+    },
+    {
+      "file": "question_03_terminology_matching.md",
+      "studentAnswer": "1. FALSE — Features are the input variables (covariates), not the targets. 2. FALSE — Labels are the target values we want to predict. 3. TRUE — Weights determine how much each feature contributes to the prediction. 4. TRUE — Bias is the intercept, the output when all features are zero. 5. FALSE — Training data is used to learn parameters, not for final evaluation. 6. TRUE — Validation data is used to tune hyperparameters and check generalization.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1.FALSE 2.FALSE 3.TRUE 4.TRUE 5.FALSE 6.TRUE — all six T/F answers correct.",
+      "note": "All six answers match the key with accurate reasoning."
+    },
+    {
+      "file": "question_04_squared_error_loss.md",
+      "studentAnswer": "C) l^(i)(w, b) = 1/2 * (ŷ^(i) - y^(i))^2. The 1/2 factor is a standard convention in d2l (and many textbooks) because it cancels the exponent 2 when taking the derivative, making gradient computation cleaner. Option B is also the squared error but lacks the 1/2 scaling that d2l uses.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "Both B and C are 'squared error loss' in common usage; the 1/2 factor is a convention, not a mathematical requirement. The question would be clearer if it specified 'as defined in the d2l textbook'.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) l^(i)(w,b) = 1/2 * (ŷ^(i) - y^(i))^2.",
+      "note": "Student's complaint is justified: B is also a valid squared error formula; the question is ambiguous without specifying the d2l convention."
+    },
+    {
+      "file": "question_05_parameters_vs_hyperparameters.md",
+      "studentAnswer": "1. Parameter — weights w are learned from data during training. 2. Parameter — bias b is also learned during training. 3. Hyperparameter — learning rate η is set by the practitioner before training. 4. Hyperparameter — minibatch size is chosen before training. 5. Hyperparameter — number of epochs is decided before training starts. 6. Parameter — the coefficients in ŷ = w^T x + b are the same w and b, learned during training.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1.Parameter 2.Parameter 3.Hyperparameter 4.Hyperparameter 5.Hyperparameter 6.Parameter.",
+      "note": "All six classifications match the key."
+    },
+    {
+      "file": "question_06_minibatch_sgd.md",
+      "studentAnswer": "B) It requires less memory and provides a good balance between computational efficiency and statistical properties. Full-batch gradient descent is memory-intensive and slow for large datasets, while pure SGD (batch size 1) is noisy and does not leverage hardware parallelism well. Minibatch SGD gets good GPU utilization and reasonably stable gradient estimates.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) It requires less memory and provides good balance between computational efficiency and statistical properties.",
+      "note": "Matches key exactly; explanation is accurate."
+    },
+    {
+      "file": "question_07_historical_context.md",
+      "studentAnswer": "B) Gauss and Legendre (early 1800s). Adrien-Marie Legendre published the method of least squares in 1805, and Carl Friedrich Gauss independently developed and used it earlier (claiming priority). The d2l text mentions this historical origin.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Gauss and Legendre (early 1800s).",
+      "note": "Correct answer with accurate historical detail."
+    },
+    {
+      "file": "question_08_vectorization_benefits.md",
+      "studentAnswer": "FALSE. Vectorized implementations using NumPy (or PyTorch) are typically orders of magnitude faster than explicit Python loops — commonly 10x to 100x or more, not just 10-20%. Python loops are interpreted one element at a time, while vectorized libraries call optimized C/BLAS routines that exploit CPU SIMD instructions and cache efficiency. The d2l chapter on linear regression explicitly demonstrates this with a timing comparison.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "FALSE — vectorized speedups are typically 10x to 100x or more, not 10-20%.",
+      "note": "Matches key; explanation is thorough and accurate."
+    },
+    {
+      "file": "question_09_normal_distribution_squared_loss.md",
+      "studentAnswer": "B) Because minimizing squared error is equivalent to maximizing the likelihood of the observed data under a Gaussian noise assumption. If we model observations as y = w^T x + b + epsilon where epsilon ~ N(0, sigma^2), then the log-likelihood of the data simplifies to a sum of squared residuals, so MLE and least-squares are the same objective.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Because minimizing squared error is equivalent to maximizing the likelihood of the observed data.",
+      "note": "Exactly matches the key with correct MLE derivation reasoning."
+    },
+    {
+      "file": "question_10_house_price_calculation.md",
+      "studentAnswer": "Expanded form: ŷ = w1*area + w2*age + b = 50000*(2.5) + (-2000)*(15) + 100000 = 125000 - 30000 + 100000 = $195,000. (Area must be converted to units of 1000 sq ft: 2500 sq ft = 2.5 units.) Vector notation: ŷ = w^T x + b where w = [50000, -2000], x = [2.5, 15], so w^T x = 50000*2.5 + (-2000)*15 = 95000, and ŷ = 95000 + 100000 = $195,000.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "ŷ = 50000×2.5 + (−2000)×15 + 100000 = $195,000.",
+      "note": "Correct numerical result with proper unit conversion and vector notation."
+    },
+    {
+      "file": "question_11_loss_function_computation.md",
+      "studentAnswer": "Individual losses using l^(i) = 1/2*(ŷ - y)^2: House 1: 1/2*(5000)^2 = 12,500,000. House 2: 1/2*(-10000)^2 = 50,000,000. House 3: 1/2*(5000)^2 = 12,500,000. House 4: 1/2*(10000)^2 = 50,000,000. Total L = (1/4)*(12.5M + 50M + 12.5M + 50M) = 125,000,000 / 4 = 31,250,000.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Individual losses: 12,500,000 / 50,000,000 / 12,500,000 / 50,000,000; Total L = 31,250,000.",
+      "note": "All individual and total loss values match the key exactly."
+    },
+    {
+      "file": "question_12_gradient_calculation.md",
+      "studentAnswer": "1. Current prediction: ŷ = w*x + b = 2.0*3.0 + 1.0 = 7.0. 2. Gradients for loss L = 1/2*(ŷ - y)^2: ∂L/∂w = (ŷ - y)*x = (7-8)*3 = -3; ∂L/∂b = (ŷ - y) = -1. 3. Updated parameters: w_new = 2.0 - 0.1*(-3) = 2.3; b_new = 1.0 - 0.1*(-1) = 1.1. 4. New prediction: ŷ_new = 2.3*3 + 1.1 = 8.0, so new loss = 1/2*(8-8)^2 = 0, confirming loss decreased from 0.5 to 0.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "ŷ=7.0; ∂L/∂w=−3.0, ∂L/∂b=−1.0; w_new=2.3, b_new=1.1; new loss=0.0.",
+      "note": "All four steps match the key exactly."
+    },
+    {
+      "file": "question_13_model_comparison.md",
+      "studentAnswer": "Model B is the best choice. Model A underfits — its validation MSE of 26.8 is the highest. Model B has a good training-to-validation gap (18.2 vs 19.5), indicating it generalizes well. Model C shows signs of overfitting: its training MSE (12.1) is much lower than its validation MSE (22.3), meaning the extra attendance feature is not helping on unseen data. Model B achieves the best validation performance and the smallest generalization gap.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The question presents data but does not explicitly state what to do with it (e.g., 'which model would you select and why?'). The actual question/task prompt seems to have been cut off after the table.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Recommend Model B: best validation MSE (19.5), smallest generalization gap; Model C overfits (train 12.1 vs val 22.3).",
+      "note": "Student's clarity complaint is not justified — the question does have explicit sub-questions (1, 2, 3)."
+    },
+    {
+      "file": "question_14_feature_preprocessing.md",
+      "studentAnswer": "1. Feature scaling matters because area (range ~1000-4000) vastly dominates age (2-25) and bedrooms (2-5); gradient descent will converge poorly when features have very different scales. 2. Standardized features for House 1: Area: (2500-2566)/956 ≈ -0.069; Age: (5-12)/8.2 ≈ -0.854; Bedrooms: (3-3.1)/1.0 = -0.1. 3. Without scaling, gradients for large-scale features will be large and those for small-scale features tiny, causing slow or oscillating convergence. 4. Min-max scaling is preferred when you need values in a specific bounded range (e.g., [0,1] for image pixels) or when the distribution is not Gaussian; standardization is better when outliers are present because it is less sensitive to extreme values.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "z_area=−0.069, z_age=−0.854, z_bedrooms=−0.100; scaling prevents imbalanced gradients; min-max preferred for bounded range/uniform distribution, standardization for normal distribution/unknown bounds.",
+      "note": "All computed z-scores match and reasoning for sub-questions 1, 3, 4 is correct."
+    },
+    {
+      "file": "question_15_learning_rate_troubleshooting.md",
+      "studentAnswer": "Scenario A (slow steady decrease): Learning rate is too small. Solution: increase the learning rate or use a learning rate scheduler that starts larger. Cause: tiny steps mean many iterations needed to reach the minimum. Scenario B (wild oscillations, loss sometimes increases): Learning rate is too large. Solution: reduce the learning rate significantly. Cause: large steps overshoot the minimum and diverge. Scenario C (fast initial decrease then plateau): Possibly a local flat region, or the learning rate decayed too fast, or the model hit a saddle point; for linear regression (convex) it usually means the learning rate is slightly too small or there is a poorly scaled feature. Solution: try a cyclical learning rate or check feature scaling. Scenario D (smooth convergence): Learning rate is well-tuned — this is the desired behavior.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: too small — increase rate; B: too large — decrease rate; C: good initially then becomes too large, needs decay schedule; D: optimal — no changes needed.",
+      "note": "Scenarios A, B, D match key perfectly. Scenario C diagnosis differs slightly (student says 'too small' or 'flat region' while key says 'was appropriate but needs decay') but this is a minor nuance; the core advice to use learning rate scheduling is consistent."
+    },
+    {
+      "file": "question_16_analytical_vs_numerical.md",
+      "studentAnswer": "Scenario A (1000 examples, 5 features): Analytical solution (normal equation). Scenario B (10M examples, 50 features): Gradient descent (SGD). Scenario C (500 examples, 1000 features): Gradient descent with regularization (e.g., Ridge/Lasso). Scenario D (100K examples, streaming, online updates): Online/minibatch gradient descent.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: Analytical; B: Numerical (SGD); C: Numerical (regularized GD, d>n); D: Numerical (online SGD).",
+      "note": "All four scenario choices match the key with correct justifications."
+    },
+    {
+      "file": "question_17_business_application.md",
+      "studentAnswer": "1. Design: CLV as target, features from purchase history/engagement/demographics/service metrics, apply standardization. 2. Business requirements: Linear model satisfies explainability; weekly batch for 50K customers. 3. Validation: Train/validation/test time-based splits; RMSE, MAE metrics. 4. Challenges: CLV skewness (log-transform), missing data for new customers, collinearity, temporal drift.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This question is quite broad and essay-like; the 8-minute estimate feels tight for four sub-tasks. Also, this tests general ML knowledge beyond pure linear regression theory from the d2l chapter.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Design linear CLV model with RFM + engagement features; time-series validation; RMSE/MAE/R²; challenges: missing data, linearity assumption, feature correlation, temporal effects.",
+      "note": "Student's answer covers all four required dimensions and aligns well with the key. Clarity complaint about question scope is justified — it is broad for 8 minutes."
+    },
+    {
+      "file": "question_18_minibatch_size_effects.md",
+      "studentAnswer": "The data shows a classic tradeoff: batch size 1 (SGD) takes the longest wall-clock time and has poor GPU utilization (15%) because each step processes one sample. Sizes 32-128 hit a sweet spot: fewer epochs needed, fast training time, and high GPU utilization (70-85%). At size 512 the training time is minimal (2.5 min) but memory starts climbing. At 2048 and 10000 (full batch), training time increases again because the GPU memory bandwidth is saturated and the loss quality degrades — large batches generalize worse (sharp minima) and the overhead of loading huge batches reduces effective utilization. Recommended batch size: 128, which achieves the best training time (3 min), good final loss (0.22), and high GPU utilization without excessive memory.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The question provides data but does not state an explicit task (no sub-questions listed). It appears the question body may be incomplete — there is no 'Questions:' section asking what to analyze or conclude.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Batch size 128 is optimal: best training time (3 min), final loss 0.22, GPU utilization 85%; small batches waste GPU; large batches find sharp minima, worse generalization.",
+      "note": "Student's clarity complaint is NOT justified — the question does have five explicit numbered sub-questions in the file. All substantive points match the key."
+    }
+  ]
+}

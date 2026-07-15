@@ -1,0 +1,204 @@
+{
+  "unit": "05-builders--00-all--pro--55",
+  "overallComment": "Student demonstrates strong command of PyTorch read/write and GPU fundamentals. Most conceptual and code-analysis answers are accurate. Key gaps: missed RNG state in checkpoint requirements (Q6 read_write), confused gradient accumulation vs. batch size in memory ranking (Q7 use_gpu), and chose explicit .to() transfers instead of pipeline parallelism for multi-GPU forward pass (Q6 use_gpu). Hard open-ended questions (Q8, Q9 read_write) are answered well at a high level despite their breadth.",
+  "questions": [
+    {
+      "file": "read_write_question_01.md",
+      "studentAnswer": "The PyTorch function used to save a tensor (or any Python/PyTorch object) to disk is `torch.save()`. You call it as `torch.save(tensor, 'filename.pt')`. Under the hood it uses Python's pickle protocol.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "No answer options are provided for this multiple-choice question, so it effectively functions as a free-response item.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) torch.save()",
+      "note": "Student correctly identified torch.save() and the pickle mechanism. Complaint about missing options is justified — the student saw the question without the answer choices."
+    },
+    {
+      "file": "read_write_question_02.md",
+      "studentAnswer": "The completed code is: `loaded_tensor = torch.load('tensor.pt')`. So the blank function is `load` and the blank argument is `'tensor.pt'`.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "torch.load('tensor.pt')",
+      "note": "Exact match with the key answer."
+    },
+    {
+      "file": "read_write_question_03.md",
+      "studentAnswer": "True. When you use `torch.save(model, 'model.pt')`, PyTorch pickles the entire model object, which includes both the architecture and the trained parameters. This approach is less portable than saving only the state_dict.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True",
+      "note": "Correct answer with accurate additional context about the state_dict preference."
+    },
+    {
+      "file": "read_write_question_04.md",
+      "studentAnswer": "The problem is that `torch.save(model, 'my_model.pt')` pickles the entire model including a reference to `MyModel`. When loading in a different script, the class must be defined and importable. Best practice is to save only the state dict and reconstruct the architecture separately.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Issues: class dependency on MyModel, no device handling, missing error handling, not using state_dict approach.",
+      "note": "Student identified the primary issues. Missed device compatibility and error handling explicitly but the core diagnosis and fix are correct."
+    },
+    {
+      "file": "read_write_question_05.md",
+      "studentAnswer": "Function moves tensor to device, saves with torch.save, wraps in try/except returning True/False. Missing: os.makedirs for directory creation.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Save tensor to device, create directories with os.makedirs, call torch.save, catch Exception and return True/False.",
+      "note": "Correct structure and logic but omitted the os.makedirs directory-creation step, which is an explicit requirement in the key."
+    },
+    {
+      "file": "read_write_question_06.md",
+      "studentAnswer": "Should include: model state_dict, optimizer state_dict, current epoch, current loss or metric, learning rate scheduler state_dict. Mentions omitting optimizer state as most common mistake.",
+      "confidence": "high",
+      "clarity": 3,
+      "studentIssues": "Labeled as multiple choice but no options are provided, making it a free-response question.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "A, B, C, E, F — model state_dict, optimizer state_dict, epoch, LR scheduler state, RNG states. D (loss history) is not essential.",
+      "note": "Student included D (loss history) which the key explicitly excludes, and omitted F (RNG states) which the key requires for reproducibility."
+    },
+    {
+      "file": "read_write_question_07.md",
+      "studentAnswer": "For numpy->torch: use torch.from_numpy(data).to(device). For torch->numpy: cpu().detach().numpy(). Need to handle grad and GPU tensors before .numpy().",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "if torch: isinstance check, torch.from_numpy().to(device) or data.to(device); if numpy: data.cpu().numpy() or return as-is; raise TypeError/ValueError for invalid inputs.",
+      "note": "Student correctly covered both conversion directions and key pitfalls. Did not mention the 'already-correct-type' passthrough cases or error raising, but the core logic is right."
+    },
+    {
+      "file": "read_write_question_08.md",
+      "studentAnswer": "Design ModelVersionRegistry class with save(model, version, metadata) storing state_dict plus schema, load with migration fallback, migration dict keyed by version pairs, ONNX for cross-framework exchange, explicit name-mapping tables for PyTorch/TF naming differences.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Very open-ended. Cross-framework exchange goes beyond the d2l read/write chapter into advanced MLOps.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "ModelVersionManager class with version_registry, migration_rules, save_versioned_model, load_versioned_model with auto-migration; CrossFrameworkConverter with parameter name mapping and shape transposition.",
+      "note": "Student's design matches the key's structure in all essential respects. ONNX approach is reasonable. Complaint about question scope is justified (too_demanding for chapter level)."
+    },
+    {
+      "file": "read_write_question_09.md",
+      "studentAnswer": "Async I/O + keep last N checkpoints + sharded saving for training; memory-mapped files + FP16 quantization for inference; sharded distribution + S3 with prefetching for multi-machine; FP16 + compression (zstd) for disk efficiency.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Very broad question appropriate for advanced ML systems rather than standard intro DL course.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Chunked saving with compression, parallel loading with ThreadPoolExecutor, FP16 precision, async I/O, lazy loading, hardware-aware SSD/HDD strategy, differential compression for network transfer.",
+      "note": "Student covered all major themes. Complaint about question scope is justified (too_demanding for chapter level)."
+    },
+    {
+      "file": "read_write_questions.md",
+      "studentAnswer": "This file is a summary/overview document containing all 9 read-write questions. Not itself a question to answer.",
+      "confidence": "high",
+      "clarity": 2,
+      "studentIssues": "This file is an index/overview document, not an exam question. It is unclear why it is included.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "N/A — this is a summary/index file, not a gradeable question.",
+      "note": "Student correctly identified this as a non-question file. Complaint is justified (ambiguous_question — should not have been included in the answer list)."
+    },
+    {
+      "file": "use_gpu_question_00.md",
+      "studentAnswer": "RuntimeError is thrown because model parameters are on GPU but input tensor x is on CPU by default. Fix: x = torch.randn(32, 512).to(device).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — RuntimeError because x is on CPU while model is on GPU; fix is x = x.to(device).",
+      "note": "Exact match with key answer B."
+    },
+    {
+      "file": "use_gpu_question_01.md",
+      "studentAnswer": "GPUs preferred because they have thousands of simpler cores for parallel floating-point matrix operations; CPUs have fewer but more powerful cores suited for sequential tasks.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "No answer options provided for this multiple-choice question.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — GPUs have more cores optimized for parallel processing of simple operations.",
+      "note": "Correct. Clarity complaint about missing options is justified."
+    },
+    {
+      "file": "use_gpu_question_02.md",
+      "studentAnswer": "Tensor created without specifying device goes to CPU by default. Default device is CPU unless torch.set_default_device() or a device argument is used.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "No answer options provided for this multiple-choice question.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — Tensor is allocated to CPU memory by default.",
+      "note": "Correct. Clarity complaint about missing options is justified."
+    },
+    {
+      "file": "use_gpu_question_03.md",
+      "studentAnswer": "Primary limitation is that GPU VRAM is much smaller in capacity (8-80 GB) compared to system RAM, and overflow causes CUDA OOM errors rather than graceful slowdown.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "No answer options provided for this multiple-choice question.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — GPU memory capacity is typically much smaller than system RAM.",
+      "note": "Correct. Clarity complaint about missing options is justified."
+    },
+    {
+      "file": "use_gpu_question_04.md",
+      "studentAnswer": "Most likely outcome is a RuntimeError because model is on GPU but x is a CPU tensor. Fix: x = x.to(device) or x = x.cuda().",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "No answer options given despite being labeled multiple choice.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — RuntimeError; move x to GPU with x.cuda() or x.to(device).",
+      "note": "Correct. Clarity complaint about missing options is justified."
+    },
+    {
+      "file": "use_gpu_question_05.md",
+      "studentAnswer": "Three steps: (1) load model and weights with load_state_dict, (2) move model to GPU with .to('cuda'), (3) set model.eval(). Pitfall: forgetting model.eval() causes dropout to remain active.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Three steps: (1) move model to GPU with model.to('cuda'), (2) set model.eval(), (3) transfer input data to GPU. Pitfall: device mismatch on input or leaving model in training mode.",
+      "note": "Student's step 3 (transfer input) is missing from their answer — they listed loading weights as a step instead. The key's three steps are: move model to GPU, set eval mode, transfer input data."
+    },
+    {
+      "file": "use_gpu_question_06.md",
+      "studentAnswer": "Most efficient approach: use pipeline parallelism or model parallelism with explicit .to() calls at device boundaries in forward(). Minimize cross-device transfers by keeping related layers on same GPU.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "No answer options provided for this multiple-choice question.",
+      "result": "incorrect",
+      "diagnosis": "student_error",
+      "keyAnswer": "C — Implement pipeline parallelism with asynchronous transfers and overlapped computation.",
+      "note": "Student mentioned pipeline parallelism but described option B (explicit .to() per tensor) as the mechanism. The key's answer is C: async pipeline parallelism with overlapped computation, not synchronous .to() calls."
+    },
+    {
+      "file": "use_gpu_question_07.md",
+      "studentAnswer": "Ranking most-to-least savings: gradient checkpointing > mixed precision > reducing batch size > gradient accumulation. Noted uncertainty about the ranking.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "No answer options or ranking scale provided. Ranking is genuinely debatable.",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "B — 3, 2, 1, 4: gradient checkpointing > mixed precision > gradient accumulation > reducing batch size.",
+      "note": "Student's ranking is 3, 2, 4, 1 — swapping gradient accumulation and reducing batch size. The key claims gradient accumulation saves more memory than batch size reduction, which is debatable; the student's note that batch size reduction has direct proportional savings is defensible."
+    }
+  ]
+}

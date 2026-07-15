@@ -1,0 +1,204 @@
+{
+  "unit": "03-linclass--06-generalization-classification--pro--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) Generalization learns general patterns that work on unseen data, while memorization learns specific input-output mappings from training data. Generalization is the goal of ML - the model should perform well on new examples it hasn't seen, not just perfectly recall its training examples.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Generalization learns general patterns that work on unseen data, while memorization learns specific input-output mappings from training data.",
+      "note": "Correct answer selected with accurate explanation matching the key."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "B) Population error is a theoretical concept while empirical error is what we can actually compute from data. The population error ε(f) is the true expected error over the full data distribution, which we can never observe directly. The empirical error εD(f) is what we compute from our finite test set, and it serves as an estimator for the population error.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Population error is a theoretical concept while empirical error is what we can actually compute from data.",
+      "note": "Correct answer with accurate mathematical explanation matching the key."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "True. By the CLT, the empirical error εD(f) - which is an average of i.i.d. Bernoulli random variables - converges to a normal distribution centered on the population error ε(f). The standard deviation of this estimate is σ/√n where σ is the standard deviation of each indicator variable, so it decreases at rate O(1/√n) as n grows.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True. CLT guarantees empirical error is approximately normally distributed around population error with standard deviation σ/√n.",
+      "note": "Correct with accurate mathematical reasoning and reference to Bernoulli random variables."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "A test set consists of examples that were **never used** during the training process, and its primary purpose is to assess a model's **generalization** error as an estimate of how the model will perform on **new unseen data**.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "never used / generalization / new unseen data",
+      "note": "All three blanks filled correctly, matching the official key exactly."
+    },
+    {
+      "file": "question_05_foundational.md",
+      "studentAnswer": "B) The maximum number of data points for which the model class can assign any arbitrary binary labeling. VC dimension measures the largest set of points that a model class can 'shatter' - meaning for any possible labeling of those points (all 2^n possible assignments), there exists some model in the class that correctly classifies them all.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) The maximum number of data points for which the model class can assign any arbitrary binary labeling.",
+      "note": "Correct with accurate definition of shattering."
+    },
+    {
+      "file": "question_06_foundational.md",
+      "studentAnswer": "In this analogy, the population error ε(f) corresponds to the true average height of the entire population - an unobservable ground truth that we want to know. The individual test examples in dataset D correspond to the sampled individuals we actually measure. The empirical error εD(f) (the fraction of misclassified test examples) corresponds to the sample average height - our computed estimate. Just as the sample average approaches the true population mean as we measure more people, our empirical error approaches the true population error as our test set grows larger.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Population error ε(f) = true average height; test examples = sampled individuals; empirical error εD(f) = sample average height.",
+      "note": "All three analogy components correctly identified with clear explanation."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Part A: εD(f) = (number of incorrect predictions) / (total examples) = 47/250 = 0.188. So the empirical error is approximately 18.8%. Part B: The empirical error (0.188) is lower than the population error (0.20). This suggests that this particular test set was somewhat 'easier' than the overall data distribution, or by random chance the classifier happened to perform a bit better than average on these specific 250 examples. It doesn't mean the classifier is better than it truly is - it's just sampling variability.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: εD(f) = 47/250 = 0.188 = 18.8%. Part B: Empirical error is lower; suggests sampling variation or easier test set.",
+      "note": "Both parts correct with accurate calculation and interpretation."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "Part A: Using Hoeffding's inequality: P(ε(f) - εD(f) > t) ≤ exp(-2nt²). With n=1600 and t=0.03: exp(-2 × 1600 × 0.0009) = exp(-2.88) ≈ 0.056, so roughly 5.6% probability. Part B: For two-sided 95% confidence within ±δ, we need 2·exp(-2nδ²) ≤ 0.05, so exp(-2·1600·δ²) ≤ 0.025. Taking logs: -3200δ² ≤ ln(0.025) ≈ -3.689, giving δ² ≥ 0.001153, so δ ≥ 0.034. The researcher can claim ε(f) is within approximately ±0.034 of the empirical error. Part C: With n=3200, the bound scales with 1/√n, so δ would decrease by factor 1/√2, giving δ ≈ 0.034/√2 ≈ 0.024. Doubling the test set size reduces the bound by about 30%.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question is slightly ambiguous on whether it wants one-sided or two-sided bounds for Part B. I assumed two-sided (which is more natural for 'within ±δ'), but Hoeffding's as stated is one-sided. My calculation used 2·exp(-2nδ²) = 0.05 for the two-sided version.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: exp(-2.88) ≈ 0.056 (5.6%). Part B: δ ≈ 0.034 (two-sided). Part C: δ ≈ 0.024 with n=3200.",
+      "note": "All three parts match the official key exactly. The student's two-sided assumption for Part B is the correct interpretation used in the key."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "Part A: We need σ/√n ≤ 0.01. With σ ≤ 0.5 (worst case for Bernoulli): 0.5/√n ≤ 0.01 → √n ≥ 50 → n ≥ 2500. So at least 2500 test examples are needed. Part B: For 95% confidence, we need the interval ±2·(σ/√n) ≤ ±0.005, so 2·(0.5/√n) ≤ 0.005 → 1/√n ≤ 0.005 → √n ≥ 200 → n ≥ 40000. Wait, let me redo: 2σ/√n ≤ 0.005, half-width is 0.005, so σ/√n ≤ 0.0025 → 0.5/√n ≤ 0.0025 → √n ≥ 200 → n ≥ 40000. Actually the ±0.005 means half-width = 0.005, so 2·(0.5/√n) = 0.005 gives √n = 200, n = 40000. Part C: This approach would NOT work correctly. The errors are in estimating a single model's population error. Having 4 separate test sets of 2500 each and averaging their error estimates is equivalent to one test of 10000 examples IF the model being evaluated is the same across all. But if the colleague means training 4 different models and averaging, that changes what's being estimated. The statistical benefit only comes from having more i.i.d. test points for the same fixed model.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part C is somewhat ambiguous - it says '4 different models' but the question is about estimating one model's error. If they mean 4 separate samples of 2500 for the same model, averaging gives equivalent precision to n=10000. If they mean 4 genuinely different models, that's a different question about ensemble accuracy.",
+      "result": "partial",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "Part A: n ≥ 2500. Part B: n ≥ 40000. Part C: Does NOT work — averaging different model errors doesn't improve individual estimation precision.",
+      "note": "Parts A and B are fully correct. Part C answer is partially correct but student's interpretation differs from key; question wording is genuinely ambiguous."
+    },
+    {
+      "file": "question_10_application.md",
+      "studentAnswer": "B) Scenario B. Scenario B shows training accuracy of 99.8% but validation/test accuracy of 67% and 65% respectively. This massive gap (over 30 percentage points) between training and generalization performance is the hallmark of overfitting - the model has memorized the training data extremely well but fails to generalize. The other scenarios show small, reasonable train-validation-test gaps consistent with good generalization.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Scenario B — massive 34.8% training-test gap with near-perfect training accuracy indicates clear overfitting.",
+      "note": "Correct answer with accurate identification of the overfitting indicators."
+    },
+    {
+      "file": "question_11_application.md",
+      "studentAnswer": "1. Team A's strengths: provides rigorous mathematical guarantees on generalization with known confidence levels, is principled, and the bounds hold regardless of data distribution. Limitations: VC dimension bounds are often extremely loose and impractical for real models; the approach is largely limited to simpler model classes; it can be overly conservative and lead to underfitting by discouraging complex models. 2. Team B differs philosophically by asking 'what does the data tell us' rather than 'what is the worst case.' Instead of universal guarantees, they accept instance-specific estimates from CLT-based confidence intervals. Practical advantages: works with any model class (including deep nets), produces tighter and more realistic uncertainty estimates, and directly measures what we care about. 3. Team C's approach works in practice because large neural networks benefit from implicit regularization from SGD (which biases toward 'simpler' solutions), strong architectural inductive biases (e.g., locality in CNNs), early stopping, and data augmentation. These factors reduce the effective complexity far below what the raw VC dimension suggests. Classical VC theory also gives worst-case bounds that may not be tight for real data distributions, which tend to have exploitable structure.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Team A: rigorous but loose bounds, limited to simple classes. Team B: empirical/CLT-based, works with any class, tighter estimates. Team C: implicit regularization from SGD, inductive biases, classical theory too pessimistic.",
+      "note": "All three parts answered correctly with appropriate depth and matching the key's key points."
+    },
+    {
+      "file": "question_12_application.md",
+      "studentAnswer": "1. At least three violations: (a) Steps 6-7: After the first test set evaluation, they tried 3 more architectures and evaluated them on the test set - the test set was used to select between models, contaminating it. (b) Steps 9-10: They modified preprocessing/feature engineering and re-evaluated all models on the test set again - the test set was used for iterative development decisions, not just final evaluation. (c) Implicit issue in step 5: If they used the test set as a decision point to continue iterating (because 92% 'seemed low'), the test set is influencing their development decisions. 2. These violations cause false discovery because by evaluating many models/configurations on the test set and selecting the best, you are implicitly optimizing for that specific test set. The reported 96% accuracy is the maximum of several tries, not a genuine estimate of generalization performance. Each extra test-set peek inflates the chance of finding a spuriously good-looking result by pure chance. 3. A corrected protocol: Never touch the test set until fully done developing. All architecture and hyperparameter choices should be made using only the validation set (steps 1-4 are fine). After committing to one final model, evaluate once on the test set and report that result regardless of what it is. If it seems unsatisfactory, collect new data or start over - do not continue iterating.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Violations: steps 6-7 (test set for model selection), steps 8-10 (test set feedback for preprocessing), step 11 (multiple evaluations). False discovery via selection bias and information leakage. Fix: validation-only development, single test evaluation.",
+      "note": "All three violations correctly identified (student's violation (c) maps to the key's violation about decision-making based on test performance). Explanation and corrected protocol are accurate."
+    },
+    {
+      "file": "question_13_application.md",
+      "studentAnswer": "1. Approximate number of test set evaluations: 47 architectures evaluated on test set (to 'verify progress') + hyperparameter grid search evaluations on test set (could easily be 50-200 combinations) + 12 baseline comparisons on test set. A rough estimate: 47 + ~100 (hyperparameter combos) + 12 = ~160+ evaluations, possibly much more. 2. The 'statistically significant improvement' claim is problematic because statistical significance tests assume a single pre-specified comparison. When you try 47 architectures, hundreds of hyperparameter combinations, and then perform a significance test only on the best result, the effective Type I error rate is drastically inflated. With ~160 comparisons, you'd expect many to look significant by chance alone even if the model is no better than baseline. No correction for multiple testing was applied. 3. If the true generalization error of the model is 93.5%, the reported 95.8% can be explained by selection bias: by evaluating many models/hyperparameter settings on the test set and picking the best-performing one, the researchers implicitly selected for the configuration that happened to have favorable random fluctuations on that specific test set. The test set is finite, so lucky random variation can inflate apparent performance by 2-3%. The final reported number reflects both model quality and this selection artifact.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "~97+ test set evaluations (47 + hyperparameter combos + 12 baselines + progress checks). Significance claim invalid due to multiple testing. 95.8% inflated by selection bias on finite test set.",
+      "note": "Student's count (~160) is slightly higher than key's (~97) but both are reasonable approximations given ambiguity of hyperparameter grid size; all three parts substantively correct."
+    },
+    {
+      "file": "question_14_application.md",
+      "studentAnswer": "Part A: The VC dimension of linear classifiers (halfplanes) in 2D is 3. We can shatter any 3 points in general position (not collinear) - for all 8 labelings, a line exists that separates positive from negative. However, we cannot always shatter 4 points: specifically, if the 4 points are in 'convex position' (form a convex quadrilateral), the XOR-like labeling (alternate corners labeled 1 and 0) cannot be achieved by any single line. Part B: Axis-aligned rectangles in 2D have VC dimension 4. You can shatter 4 points placed at the top, bottom, left, and right extremes of a cross pattern by adjusting the rectangle boundaries. Five points cannot always be shattered because for any 5-point set, at least one non-corner point will always fall inside the minimal bounding rectangle of the others. Part C: For polynomial classifiers with all monomials up to degree d in 2D, the number of features (monomials) is C(d+2, 2) = (d+2)(d+1)/2. The VC dimension of a linear classifier in this lifted feature space is approximately equal to the number of parameters, so VC dim ≈ C(d+2, 2). In general, the VC dimension of a linear classifier in m-dimensional space is m+1 (or m for hyperplanes through origin), so VC dim ≈ (d+1)(d+2)/2.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part B I'm less certain about - I recall VC dim of axis-aligned rectangles being 4 but the argument for why 5 can't be shattered is something I'd need to think through more carefully. Part C the exact formula depends on whether we include a bias term.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: VC dim = 3 (can shatter 3 non-collinear, convex quad cannot be shattered). Part B: VC dim = 4. Part C: VC dim ≈ number of polynomial features = C(n+d, d).",
+      "note": "All parts are correct. Student's argument for Part B is slightly imprecise but reaches correct conclusion. Part C formula is equivalent to the key's."
+    },
+    {
+      "file": "question_15_synthesis.md",
+      "studentAnswer": "The Deep Learning Paradox arises from the gap between classical theoretical predictions and empirical reality. Classical statistical learning theory (VC theory, PAC bounds) predicts generalization error scales roughly as O(sqrt(VC_dim / n)). Since deep neural networks can have VC dimension exponential in the number of parameters (potentially billions), classical bounds predict catastrophic generalization failure. Yet in practice, modern deep networks with hundreds of millions of parameters routinely generalize well on image classification, NLP, and other tasks, often improving as models get larger.\n\nThree key explanations help resolve this paradox. First, implicit regularization from SGD: stochastic gradient descent does not merely minimize training loss - it biases the optimization toward 'flatter' or 'simpler' solutions in a way not captured by VC analysis. The noise in gradient estimates and the geometry of the loss landscape mean the optimization naturally finds solutions that generalize, even without explicit regularization. Second, inductive biases from architecture: convolutional networks assume spatial locality and translation invariance, transformers model long-range dependencies in structured ways - these architectural choices encode strong priors about the data structure that effectively reduce the model's expressive capacity on distributions we actually care about, even though the worst-case VC dimension remains enormous. Third, the data distributions we use in practice have exploitable structure (not adversarial), and real tasks may live in a much lower-dimensional subspace of the input space. Classical VC theory is worst-case and distribution-free; real data rarely hits those worst cases.\n\nThis paradox suggests that classical generalization theory, while mathematically rigorous, is often too pessimistic to guide practical ML decisions. VC bounds are useful for understanding fundamental limits and comparing simple model classes, but they fail as quantitative tools for deep learning. The field needs new theoretical frameworks - such as PAC-Bayes bounds, NTK (neural tangent kernel) theory, and interpolation regime analysis - that can explain why over-parameterized models generalize rather than just predicting that they won't. Empirical validation remains essential because theory alone cannot currently tell us whether a particular deep model will generalize.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question asks for 500-700 words as an essay, which I've addressed more concisely in 3-4 paragraphs. The core ideas are covered but a full exam answer would expand more.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Paradox: VC bounds predict catastrophic failure but deep nets generalize. Explanations: implicit regularization (SGD), inductive biases (architecture), data scale/structure, VC overestimates complexity. Implication: classical theory too pessimistic; need new frameworks.",
+      "note": "Covers all three required sections with substantive content matching the key. Slightly below word count per student's own note but all key concepts present."
+    },
+    {
+      "file": "question_16_synthesis.md",
+      "studentAnswer": "Classical statistical learning theory and modern empirical approaches differ fundamentally in both their mathematical basis and philosophy. Classical theory (VC dimension, PAC bounds, uniform convergence) seeks distribution-free worst-case guarantees: given a model class of complexity d and n samples, the generalization gap is bounded with high probability regardless of the data distribution. The strength is rigor; the weakness is that bounds are often so loose they are practically useless - a VC bound for a neural network with millions of parameters might say the error could be off by hundreds of percent. Modern empirical approaches instead apply the Central Limit Theorem: given n i.i.d. test examples, the empirical error is within roughly 2*(0.5/sqrt(n)) of the true error with 95% confidence. This is instance-specific (applies to a fixed trained model on a fixed distribution) but gives actionable, tight estimates.\n\nIn practice, classical theory is most useful for model class comparison (e.g., understanding why linear models generalize differently than high-degree polynomials), for safety-critical settings where rigorous guarantees matter, and for theoretical research. Empirical approaches are indispensable for modern deep learning where VC bounds are vacuous, for hyperparameter tuning, and for making deployment decisions. For example, if deploying a cancer diagnosis model, CLT-based confidence intervals on a large held-out test set give much more meaningful guidance than a VC bound.\n\nA productive synthesis might use classical theory to guide architectural choices and understand scaling laws, while relying on empirical evaluation with rigorous multiple-testing controls for final performance assessment. New theoretical tools like PAC-Bayes bounds (which condition on the specific learned model rather than the worst-case over all models) and data-dependent complexity measures offer a bridge - they retain theoretical grounding while yielding tighter, more realistic bounds that better match empirical observations.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This is a 400-600 word essay question that I've answered more concisely. A full exam response would expand each section.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Classical: worst-case distribution-free guarantees (VC/PAC), rigorous but loose. Empirical: CLT-based instance-specific estimates, actionable but no universal guarantees. Each excels in different settings; synthesis via PAC-Bayes and data-dependent complexity measures.",
+      "note": "All three required sections addressed with correct content. Slightly compressed per student's note but well within acceptable range for the word limit."
+    },
+    {
+      "file": "question_17_synthesis.md",
+      "studentAnswer": "A sound evaluation protocol for a deep learning research lab would have four phases. Phase 1 (Data partitioning): Split data into train (70%), validation (20%), and test (10%). The test set should be locked in a separate location with logged access, never touched until the final evaluation step. For time-series or domain-shift problems, splits should respect temporal or domain boundaries to reflect real deployment. Phase 2 (Development): All architecture search, hyperparameter tuning, and ablation studies use only the validation set. Track the number of validation evaluations and be aware that with k independent evaluations, the false positive rate grows as 1-(0.95)^k. Limit evaluations to a pre-specified budget or use techniques like cross-validation to get more robust estimates with fewer 'looks' at held-out data. Phase 3 (Final evaluation): Each submitted model gets exactly one test set evaluation. Report the result regardless of whether it is satisfying. If unsatisfied, the project must restart with fresh data - not re-evaluate on the test set. Statistically, report the empirical accuracy with a 95% confidence interval: ±1.96*(0.5/sqrt(n)). For a test set of 10,000 examples, this gives ±1% precision. Phase 4 (Quality assurance): Require a research log documenting every validation and test evaluation with timestamps. Pre-register the experimental protocol (including maximum number of validation evaluations) before accessing the test set. Reviewers should audit the log. The statistical justification: CLT guarantees that a single test evaluation on n i.i.d. examples gives an unbiased estimate of population error with standard deviation at most 0.5/sqrt(n). The key is 'single evaluation' - multiple evaluations on the same test set introduce selection bias that CLT does not account for.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question asks for 600-800 words structured as a formal technical proposal. My answer covers the key ideas but would need significant expansion in a real exam setting.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Protocol: data partitioning (70/20/10 with test quarantine), validation-only development with multiple-testing awareness, single final test evaluation with CI reporting, QA via logging and pre-registration.",
+      "note": "All four required deliverables (protocol design, statistical justification, practical implementation, QA) addressed correctly."
+    },
+    {
+      "file": "question_18_synthesis.md",
+      "studentAnswer": "Major methodological flaws in this paper: (1) Test set contamination via hyperparameter search (step 6): Evaluating 'each hyperparameter combination on test set' directly to guide optimization means the test set was used hundreds of times for development decisions. The 89.2% figure is the maximum of a large search over the test set distribution, not a genuine generalization estimate. (2) Multiple testing without correction: 73 architectures were tried. Any statistical significance test applied only to the best-performing one ignores that the p-value was effectively chosen from 73 comparisons. The p=0.03 result would not survive even a simple Bonferroni correction for 73 tests (required p < 0.05/73 ≈ 0.00068). (3) Improper data splitting (step 1): Randomly splitting the existing ImageNet validation set into new validation/test sets introduces dependency - images in the two subsets come from the same pool that has already been seen during community development of architectures for ImageNet. The 'test' set is not truly independent of any implicit knowledge researchers have about the validation set distribution. (4) Test set switching (step 10): After extensive development and selection on one test set, suddenly switching to the original ImageNet test set and reporting 91.1% looks like result shopping - trying different evaluation sets until finding a number suitable for the headline claim. (5) Unsubstantiated human-level claim: No human performance baseline is measured; 91.1% is presented as 'human-level' without evidence. Reliability assessment: The results are highly unreliable. The true generalization performance is likely 3-5% below the reported figure. The significance claim is almost certainly a false positive. The 91.1% figure combines selection bias from 73 architecture trials, hyperparameter search over the test set, and switching evaluation sets. Proposed improvements: Use the standard ImageNet test set without modification, commit to a single final evaluation, apply Bonferroni or FDR correction for the 73-architecture comparison, measure actual human performance on the same test set, and pre-register the evaluation protocol before accessing test data.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "Question asks for 500-700 words; my answer is somewhat compressed but covers all major flaws. A real exam submission would elaborate more on each flaw.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Flaws: improper data splitting, massive test set contamination via hyperparameter search, invalid significance claim (multiple testing), test set switching, unsubstantiated human-level claim. Results highly unreliable, likely 3-5% overestimated. Fix: fresh test set, single evaluation, Bonferroni correction, human baseline, pre-registration.",
+      "note": "All 5 major flaws from the key identified. Reliability assessment and improvement proposals match key. Slight compression but substantively complete."
+    }
+  ]
+}

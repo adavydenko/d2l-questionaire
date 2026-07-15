@@ -1,0 +1,1826 @@
+{
+ "totals": {
+  "PASS": 612,
+  "FIX": 158,
+  "REJECT": 52
+ },
+ "topics": [
+  {
+   "topic": "01-preliminaries--02-ndarray",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/01-preliminaries--02-ndarray.md",
+   "counts": {
+    "PASS": 19,
+    "FIX": 9,
+    "REJECT": 1
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 10,
+     "FIX": 6,
+     "REJECT": 1
+    },
+    "pro": {
+     "PASS": 9,
+     "FIX": 3,
+     "REJECT": 0
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_12_application.md",
+     "issue": "Part B TensorFlow code (line 74: X[0, 0].assign(X[0, 0] + 10)) is invalid. TensorFlow does not support direct element-wise assignment on Variables through indexing. Indexing a Variable returns a Tenso"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+     "issue": "Questions 2 and 3 use awkward placeholder notation `_________((shape))` with double parentheses, which is confusing since the actual syntax uses single parenthe"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+     "issue": "The explanation states that `:2` in option B is 'less common in practice' compared to `0:2` in option A, but this is inaccurate. These are semantically identica"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+     "issue": "Part B lists 'Slice assignment: X[:] = X + Y' as a memory-efficient in-place alternative. However, this is incorrect. X = X + Y still creates a new tensor for t"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_14_synthesis.md",
+     "issue": "Part D makes specific quantitative claims about performance (2-3x faster, 75% smaller, <10ms vs >15ms) without noting these are hardware-dependent estimates. Th"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_16_coding.md",
+     "issue": "In Part C (test function), lines 139-145 attempt to compare the corrected batch normalization with PyTorch's BatchNorm1d in eval mode. However, BatchNorm1d in e"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_17_coding.md",
+     "issue": "In Part D (test function), line 226, the reference implementation at lines 220-223 does not handle the epsilon for numerical stability the same way as the main "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_10_synthesis.md",
+     "issue": "The sample answer provided is 120+ lines long, which is excellent for grading but may be overwhelming in terms of expected answer length. Students may be unsure"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_11_synthesis.md",
+     "issue": "This complex design problem significantly exceeds the scope of Chapter 2 (NDArray/Preliminaries). It assumes deep knowledge of multiple ML frameworks (PyTorch, "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_12_coding.md",
+     "issue": "The code at line 268-270 wraps gradients in a list only if it's not already a list, but then passes it to `efficient_batch_update()` which always expects a list"
+    }
+   ],
+   "topIssues": [
+    "TensorFlow code invalid: indexing returns Tensor not Variable, .assign() fails (question_12_application free)",
+    "In-place operation explanation misleading: X[:]=X+Y creates intermediate tensors, not truly in-place (question_07_application free)",
+    "Batch norm test compares incompatible baselines: batch statistics vs eval-mode running statistics (question_16_coding free)",
+    "Python slicing convention reversed: explanation incorrectly claims :2 less common than 0:2 (question_04_foundational free)",
+    "Synthesis question scope exceeds chapter material: requires advanced framework knowledge beyond preliminaries (question_11_synthesis pro)"
+   ],
+   "freeVsPro": "Free set is more comprehensive (17 questions) with deeper application-level scenarios and better progression to synthesis; Pro set is condensed (12 questions) with valuable multi-framework integration patterns but significant topical overlap on basics with Free."
+  },
+  {
+   "topic": "01-preliminaries--03-pandas",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/01-preliminaries--03-pandas.md",
+   "counts": {
+    "PASS": 21,
+    "FIX": 2,
+    "REJECT": 1
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 10,
+     "FIX": 0,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 11,
+     "FIX": 2,
+     "REJECT": 1
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/pro/question_14_coding_hard.md",
+     "issue": "The predicted output X tensor contains factually incorrect numerical values. Specifically, the Age column means are wrong: Row 1 shows Age=26.75 but should be 29.33 (mean of [25, 35, 28]). Row 4 shows"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/pro/question_09_medium_application.md",
+     "issue": "The expected output table (lines 82-89) is factually incorrect. The table shows both Subject_nan and Previous_Grade_nan columns, but the input data has no missi"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/pro/question_13_coding_medium.md",
+     "issue": "In the corrected code (line 99 area), the comment says 'index 2, not 3' but this is actually correct. However, the overall flow assumes targets contains no miss"
+    }
+   ],
+   "topIssues": [
+    "Incorrect predicted output values in pro q14_coding_hard (Age=26.75 vs correct 29.33; Salary=66600 vs correct 65000)",
+    "Factually wrong expected output table in pro q09_medium_application showing non-existent Subject_nan column",
+    "Missing value handling assumptions not explicitly documented in pro q13_coding_medium and free q10_coding",
+    "Semantic issues with mean imputation timing in free q07_medium and pro q05_medium_application",
+    "Reviewer claims about data quality and fillna() behavior successfully refuted during adversarial verification"
+   ],
+   "freeVsPro": "Pro set is significantly stronger with broader cognitive taxonomy (foundational\u2192application\u2192synthesis) and production-focused advanced questions addressing MLOps and preprocessing trade-offs, while free set covers fundamentals thoroughly but plateaus at practical problem-solving without enterprise considerations."
+  },
+  {
+   "topic": "01-preliminaries--04-linear-algebra",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/01-preliminaries--04-linear-algebra.md",
+   "counts": {
+    "PASS": 18,
+    "FIX": 8,
+    "REJECT": 3
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 8,
+     "FIX": 3,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 10,
+     "FIX": 5,
+     "REJECT": 3
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/pro/question_07_matrix_vector.md",
+     "issue": "The marked correct answer initially states y = [4, 6, 8], but the correct answer is y = [-4, 6, 10]. While a correction is provided below, having the wrong answer in the 'Correct Answer' section is a "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/pro/question_17_predict_output.md",
+     "issue": "Operation 10 predicted output is incorrect. Given A=[[2.0, 1.0], [0.0, 3.0]] and x=[1.0, 2.0], computing A * x.unsqueeze(1) should broadcast x.unsqueeze(1)=[[1.0], [2.0]] to [[1.0, 1.0], [2.0, 2.0]], "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/pro/question_18_implement_module.md",
+     "issue": "Line 264 uses deprecated torch.symeig which was removed in PyTorch 1.13+. Should use torch.linalg.eigh instead: 'eigenvalues = torch.linalg.eigh(torch.mm(self.weight, self.weight.t()))[0]'"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/free/question_05_application_medium.md",
+     "issue": "Part 5 asks for 'correlation' but the code computes covariance. The formula (centered_temps @ centered_temps.T) / 29 produces an unnormalized covariance matrix."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/free/question_08_synthesis_hard.md",
+     "issue": "Computational complexity calculations in section 2 contain arithmetic errors. Line 105 states O(500 \u00d7 1000\u00b2) + O(500\u00b3) when it should be O(1000 \u00d7 500\u00b2) + O(500\u00b3"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/free/question_09_synthesis_hard.md",
+     "issue": "Computational complexity calculations contain significant arithmetic errors. Line 105 states 'O(n*d^2) = O(10^10)' but with n=100,000 and d=10,000, this should "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/pro/question_04_symmetric_matrix.md",
+     "issue": "LaTeX escaping error in matrix notation. Lines 15, 17, 19, 21 contain triple backslashes (\\\\\\) for matrix row separation, which should be double backslashes (\\\\"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/pro/question_05_tensor_order.md",
+     "issue": "Declared question type is 'Multiple Choice with Multiple Answers' but the actual format presents four mutually exclusive matching options (1-A/2-B/3-C/4-D forma"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/pro/question_08_vector_norms.md",
+     "issue": "In Part b, the L\u2082 norm is stated as '\u2248 13.78' but the calculation shows \u221a194 \u2248 13.93. The correct value is approximately 13.928, not 13.78."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/pro/question_15_numerical_stability.md",
+     "issue": "Part d states '12 parameters instead of 9, but with better structure' when factorizing W = UV^T with U \u2208 R^(3\u00d72) and V \u2208 R^(3\u00d72). However, this factorization ac"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/pro/question_16_debug_code.md",
+     "issue": "Bug line number reference in part (a) is off: 'Bug 1 (Line 17)' should be 'Bug 1 (Line 34)' because the function definition starts at line 16, making the torch."
+    }
+   ],
+   "topIssues": [
+    "Deprecated API: torch.symeig removed in PyTorch 1.13+ (pro/Q18)",
+    "Critical math errors: Correlation incorrectly labeled as covariance without normalization (free/Q5)",
+    "Incorrect answer keys: matrix-vector product [-4,6,10] vs [4,6,8], broadcast output wrong (pro/Q7, pro/Q17)",
+    "Major arithmetic errors: Complexity analysis O(10^13) miscalculated as O(10^10) (free/Q9, pro/Q8)",
+    "Contradictory claims: Parameter reduction factorization actually increases parameters 9\u219212 (pro/Q15)"
+   ],
+   "freeVsPro": "Pro set excels at foundational scaffolding with careful notation and concept progression (Q1-5), while free set provides stronger applied depth with real-world scenarios (PCA, large-scale regression, attention mechanisms). Pro has more formatting/metadata issues; free has more conceptual mislabeling issues."
+  },
+  {
+   "topic": "01-preliminaries--05-calculus",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/01-preliminaries--05-calculus.md",
+   "counts": {
+    "PASS": 21,
+    "FIX": 3,
+    "REJECT": 3
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 8,
+     "FIX": 1,
+     "REJECT": 3
+    },
+    "pro": {
+     "PASS": 13,
+     "FIX": 2,
+     "REJECT": 0
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_07_application.md",
+     "issue": "Part B marked answer is -0.245, but the detailed explanation calculates 0.000636. The calculation shown does not support the answer key. The note at line 57 acknowledges the discrepancy but leaves it "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_11_coding.md",
+     "issue": "The expected output is mathematically incorrect. For w=[0.5, -0.3, 0.1], x=[2.0, -1.0], y=0.8: prediction = 1.4, error = 0.6, so gradients should be [1.2, -0.6, 0.6], not [-0.768, 0.384, 0.384]. The a"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_12_coding.md",
+     "issue": "Line 235 in visualize_results() references `loss_history` which is not in scope. The function receives parameters (model, x_train, y_train, x_test, y_test) but loss_history is defined in train_model()"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_05_application.md",
+     "issue": "Question references 'from the chapter example' and 'shown in the chapter' without sufficient context. While chapter references are normal, the specific function"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_03.md",
+     "issue": "LaTeX formula on line 26 contains unwanted escape sequences: `{x}\\_{i}` appears instead of properly formatted `x_i`. This may render incorrectly in some viewers"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_11.md",
+     "issue": "Lines 82-102 contain multiple false starts, self-corrections, and uncertain recalculations in the explanation section. While mathematically correct by the end, "
+    }
+   ],
+   "topIssues": [
+    "Free Q7: Answer key mismatch (-0.245 vs. calculated 0.000636) with unresolved discrepancy",
+    "Free Q11: Expected output mathematically incorrect; code produces [1.2, -0.6, 0.6] not [-0.768, 0.384, 0.384]",
+    "Free Q12: NameError at runtime; loss_history not passed to visualize_results() function",
+    "Free Q5: Vague chapter references lack explicit context; students cannot verify example alignment",
+    "Free Q12: Chain rule implementation incomplete; compares gradients from different loss functions"
+   ],
+   "freeVsPro": "Free set (12Q, 8 PASS / 1 FIX / 3 REJECT) covers foundational and basic applications but suffers from three critical defects in coding and answer keys. Pro set (15Q, 13 PASS / 2 FIX / 0 REJECT) maintains all core coverage while adding five advanced topics (loss comparison, gradient descent, optimization strategies, ResNet analysis, numerical methods), providing superior breadth and depth for deep-learning pedagogy."
+  },
+  {
+   "topic": "01-preliminaries--06-autograd",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/01-preliminaries--06-autograd.md",
+   "counts": {
+    "PASS": 9,
+    "FIX": 15,
+    "REJECT": 3
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 9,
+     "FIX": 4,
+     "REJECT": 2
+    },
+    "pro": {
+     "PASS": 0,
+     "FIX": 11,
+     "REJECT": 1
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_02_foundational.md",
+     "issue": "The question tests specific historical dates (1964, 1980, late 1980s) that are unlikely to be emphasized in the d2l.ai autograd chapter. This question depends on the chapter containing a detailed hist"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_15_coding_advanced.md",
+     "issue": "Part B: The backward() method in QuantizedLinear has incorrect gradient computations. Line 274: 'grad_input = grad_output.mm(weight)' is dimensionally wrong for general batch sizes. The correct formul"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_11_synthesis_framework_integration.md",
+     "issue": "Multiple code blocks have syntax errors and undefined references: (1) convert_tensor function (lines 63-82): `converted_tensor` is referenced on line 81 but never assigned in all branches (missing eli"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_04_foundational.md",
+     "issue": "The question tests recall of which specific frameworks are covered in the chapter rather than understanding autograd principles. This shifts the question from t"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_10_application.md",
+     "issue": "Part C pseudocode mixes single-sample and batch processing without clear distinction. The training loop processes individual samples but applies criterion() on "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_13_synthesis.md",
+     "issue": "Question 13 asks students to conduct an 'impact analysis' and make '2030 predictions' about quantum computing, neuromorphic hardware, and emerging domains. This"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_14_coding_basic.md",
+     "issue": "Part D shows code in a try-except block that 'will FAIL', but the accompanying explanation comment says it will fail with 'grad can be implicitly created only f"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_01_foundational_autograd_definition.md",
+     "issue": "Footer contains LLM artifact: '*MiniMax Agent - Educational Content Creator*' should be removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_02_foundational_computational_graph.md",
+     "issue": "Footer contains LLM artifact: '*MiniMax Agent - Educational Content Creator*' should be removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_03_foundational_basic_steps.md",
+     "issue": "Footer contains LLM artifact: '*MiniMax Agent - Educational Content Creator*' should be removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_04_foundational_framework_differences.md",
+     "issue": "Footer contains LLM artifact: '*MiniMax Agent - Educational Content Creator*' should be removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_05_application_gradient_calculation.md",
+     "issue": "Footer contains LLM artifact: '*MiniMax Agent - Educational Content Creator*' should be removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_06_application_non_scalar_gradients.md",
+     "issue": "Contains LLM artifact footer '*MiniMax Agent - Educational Content Creator*' that should be removed"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_07_application_detaching_computation.md",
+     "issue": "Contains LLM artifact footer '*MiniMax Agent - Educational Content Creator*' that should be removed"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_08_application_dynamic_control_flow.md",
+     "issue": "Contains LLM artifact footer '*MiniMax Agent - Educational Content Creator*' that should be removed"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_09_application_gradient_debugging.md",
+     "issue": "Contains LLM artifact footer '*MiniMax Agent - Educational Content Creator*' that should be removed"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_10_synthesis_autograd_tradeoffs.md",
+     "issue": "Contains LLM artifact footer '*MiniMax Agent - Educational Content Creator*' that should be removed"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_12_coding_practical_implementation.md",
+     "issue": "Line 300 contains LLM artifact footer: '*MiniMax Agent - Educational Content Creator*' which should be removed."
+    }
+   ],
+   "topIssues": [
+    "LLM artifact footers ('*MiniMax Agent - Educational Content Creator*') present in 11 pro-tier questions must be removed",
+    "Pro Q11 and Free Q15 have critical code validity errors requiring rejection or complete rewrite (undefined variables, missing methods, invalid tensor operations)",
+    "Free Q2 and Pro Q11 self-containment violations: questions test knowledge outside chapter scope (historical dates, cross-framework integration complexity)",
+    "Free Q4 and Q13 shift focus from autograd principles to framework enumeration and business forecasting instead of testing conceptual mastery",
+    "Free Q10 has code validity issue: passing Python list to PyTorch loss function that expects stacked tensor; Pro Q6 lacks clarity on multi-framework answer expectations"
+   ],
+   "freeVsPro": "Free set (60% PASS) provides broader practical coverage with 15 questions including valuable debugging and industry analysis, while Pro set (0% PASS, 92% FIX) excels in theoretical depth but is marred by pervasive LLM artifact footers. Combined, both sets provide comprehensive mastery of autograd concepts."
+  },
+  {
+   "topic": "01-preliminaries--07-probability",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/01-preliminaries--07-probability.md",
+   "counts": {
+    "PASS": 26,
+    "FIX": 3,
+    "REJECT": 3
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 13,
+     "FIX": 1,
+     "REJECT": 2
+    },
+    "pro": {
+     "PASS": 13,
+     "FIX": 2,
+     "REJECT": 1
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_15_coding.md",
+     "issue": "Syntax errors in the model solution code prevent it from running. Line 283 has a trailing backslash continuation character before a blank line: 'print(f\"  \u26a0\ufe0f  Base rate fallacy: Even with positive tes"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_16_coding.md",
+     "issue": "Lines 434-437 in the example usage section contain corrupted string escaping. The code mixes literal newlines with escaped quotes in the middle of a Python string literal, making it syntactically inva"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/pro/question_06_application.md",
+     "issue": "Critical arithmetic error in Part A. The calculation shows P(D=1) = 0.00199700 (which is ~0.002 or 0.2%) but the answer header incorrectly labels this as '0.011485 or 1.1485%'. This is off by a factor"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_13_synthesis.md",
+     "issue": "Question requires expertise in sensor fusion, Kalman filtering, particle filtering, and autonomous vehicle system design that extends significantly beyond d2l.a"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/pro/question_13_synthesis.md",
+     "issue": "The opening states 'The D2L.ai chapter mentions that expectation and variance calculations connect to Markowitz portfolio theory' without verifying this is actu"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/pro/question_16_coding.md",
+     "issue": "Estimated time of 15 minutes appears underestimated for an 11-point problem involving debugging multiple classes, analyzing convergence patterns, and implementi"
+    }
+   ],
+   "topIssues": [
+    "Critical arithmetic error in pro/question_06 (P(D=1) calculation off by 5.75x, propagating to final answer)",
+    "Syntax errors in free/question_15 model solution (line 283 trailing backslash, line 288 malformed escape sequences)",
+    "Corrupted string escaping in free/question_16 example code (lines 434-437 with embedded literal \\n and escaped quotes)",
+    "Self-containment violation in free/question_13 (requires sensor fusion/Kalman filtering beyond Chapter 7 scope)",
+    "Markdown formatting errors with literal \\n escape sequences in free questions 13 and 16"
+   ],
+   "freeVsPro": "The pro set is stronger overall with deeper theoretical rigor, explicit probability-statistics distinctions, and better linkage to real-world ML systems. However, the free set has 2 critical code defects while pro/question_06 contains a critical arithmetic error affecting answer validity."
+  },
+  {
+   "topic": "01-preliminaries--08-lookup-api",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/01-preliminaries--08-lookup-api.md",
+   "counts": {
+    "PASS": 18,
+    "FIX": 7,
+    "REJECT": 3
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 8,
+     "FIX": 3,
+     "REJECT": 1
+    },
+    "pro": {
+     "PASS": 10,
+     "FIX": 4,
+     "REJECT": 2
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_06_application.md",
+     "issue": "The explanation states that NumPy (line 17, labeled incorrectly as 'MXNet') has a default of float32, but NumPy actually defaults to float64. This is a fundamental factual error that undermines the en"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_09_application.md",
+     "issue": "The final function call in part (c) is incorrect: torch.ones(3, 4, dtype=torch.int32, device=device, requires_grad=True) will fail. PyTorch does not allow requires_grad=True for integer tensors; this "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_15_coding.md",
+     "issue": "In explore_random_functions() at line 130, the code calls torch.random.uniform(0.0, 1.0, (2, 3)), but this function does not exist in PyTorch. PyTorch does not have torch.random.uniform() in its stand"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_04_foundational.md",
+     "issue": "The question tests recall of what frameworks the chapter demonstrates (trivia about the text) rather than understanding of the lookup API concept itself. Studen"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_08_application.md",
+     "issue": "Line 12 lists 'dir(np.random) (MXNet)' but 'np' is NumPy, not MXNet. This is the same framework confusion as Question 6. The question asks about comparing frame"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_10_synthesis.md",
+     "issue": "Line 40: 'signature = help(function)' is not valid Python\u2014help() prints to stdout and returns None. This should be labeled as pseudocode or replaced with inspec"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_04_foundational.md",
+     "issue": "The example code uses invalid Python syntax. The lines 'tensor([1., 1., 1., 1.]) = torch.ones(4)' and 'tensor([[1., 1., 1.], [1., 1., 1.]]) = torch.ones(2, 3)' "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_06_application.md",
+     "issue": "Reference to 'Chapter 2.7 Documentation' may not align with the actual d2l.ai book structure. The d2l book does not have a standard 'Chapter 2.7' for documentat"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_07_application.md",
+     "issue": "Reference to 'Chapter 2.7 Documentation' may not align with the actual d2l.ai book structure."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_08_application.md",
+     "issue": "Reference to 'Chapter 2.7 Documentation' may not align with the actual d2l.ai book structure."
+    }
+   ],
+   "topIssues": [
+    "Framework identification errors: NumPy code mislabeled as MXNet in multiple questions (Free Q6, Q8)",
+    "Invalid PyTorch code in sample solutions: torch.ones() with incompatible parameters (Pro Q9), torch.random.uniform() does not exist (Pro Q15), invalid tensor assignment syntax (Pro Q4)",
+    "NumPy dtype default error: Questions claim float32 default when NumPy actually defaults to float64 (Free Q6)",
+    "Pedagogical misalignment: Questions test chapter trivia rather than API exploration skills (Free Q4)",
+    "Documentation inconsistencies: Chapter 2.7 references do not align with d2l.ai book structure (Pro Q6, Q7, Q8)"
+   ],
+   "freeVsPro": "Pro set is stronger overall with better practical scaffolding and Jupyter integration; Free set offers unique pedagogical depth on *why* exploration matters but lacks cross-framework coverage and team-level considerations present in Pro. A merged curriculum should combine Free's conceptual rigor with Pro's application progressions."
+  },
+  {
+   "topic": "02-linreg--01-linear-regression",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/02-linreg--01-linear-regression.md",
+   "counts": {
+    "PASS": 39,
+    "FIX": 4,
+    "REJECT": 0
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 11,
+     "FIX": 3,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 28,
+     "FIX": 1,
+     "REJECT": 0
+    }
+   },
+   "rejects": [],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
+     "issue": "Question type listed as 'Multiple Choice' but the question uses 'Select all that apply' format, which is a variant of multiple choice. The metadata should be mo"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+     "issue": "Question type is declared as 'Scenario-based Multiple Choice' but the actual question format is a ranking/free-response exercise (rank options from most to leas"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_11_synthesis.md",
+     "issue": "Question type declared as 'Design Problem' in metadata but labeled 'Synthesis & Analysis' in title. The content is primarily analysis/explanation rather than de"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_29_advanced_optimization.md",
+     "issue": "Line 139 initializes `self.stopped_epoch = 0` (an integer), but line 156 sets it to `True` (a boolean). This type inconsistency is used on line 400 where `early"
+    }
+   ],
+   "topIssues": [
+    "Metadata precision: Question type labels in 3 free questions do not match actual question formats (Select All That Apply vs. Multiple Choice, Ranking vs. Multiple Choice, etc.)",
+    "Code style issues: Redundant scheduler logic and type inconsistency in 2 pro implementation examples",
+    "Coverage gaps in free set: Missing statistics/inference, probabilistic foundations, production systems, advanced theory, and robust methods that are present in pro set",
+    "Comprehensive quality overall: 91% pass rate (39/43) with only minor metadata and code style issues; no critical content defects"
+   ],
+   "freeVsPro": "The pro set (29 questions) substantially outperforms the free set (14 questions), offering comprehensive coverage of theoretical depth, production systems, and advanced optimization that the free set lacks. While the free set provides solid foundational coverage, the pro set bridges classical statistics and deep learning, making it essential for complete curriculum understanding."
+  },
+  {
+   "topic": "02-linreg--05-linear-regression-concise",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/02-linreg--05-linear-regression-concise.md",
+   "counts": {
+    "PASS": 18,
+    "FIX": 4,
+    "REJECT": 3
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 12,
+     "FIX": 2,
+     "REJECT": 1
+    },
+    "pro": {
+     "PASS": 6,
+     "FIX": 2,
+     "REJECT": 2
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_14_coding.md",
+     "issue": "LazyLinear parameters are not allocated until the first forward pass. Calling .normal_() and .fill_() on unallocated parameters (lines 75-76 in corrected code) will cause an AttributeError at runtime."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/pro/question_06_application.md",
+     "issue": "All three code snippets (PyTorch lines 21-26, TensorFlow lines 31-38, JAX lines 43-49) have a fatal bug: the learning rate parameter `lr` is passed to `__init__` but never stored as `self.lr`. The `co"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/pro/question_10_coding.md",
+     "issue": "Lines 130-132 in Part A's expected answer attempt to initialize a `nn.LazyLinear` layer before any forward pass. LazyLinear doesn't create weights until the first forward pass (when input dimensions a"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_02_foundational.md",
+     "issue": "The fill-in-the-blank format with three consecutive blanks (__________ __________ __________) for 'Mean Squared Error' is ambiguous. It's unclear whether studen"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_05_application.md",
+     "issue": "The answer states 'Input dimension can vary (typically 2 features in the example)' without clearly specifying which example or context. For students studying th"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/pro/question_05_application.md",
+     "issue": "In Part B, the explanation for why humidity predictions are less accurate is imprecise. The statement 'MSE loss gives equal weight to both, but larger values do"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/pro/question_08_synthesis.md",
+     "issue": "Line 89 uses `X.fillna(method='ffill', limit=3)` which is deprecated in pandas 2.0+. The `method` parameter format is outdated. This will generate deprecation w"
+    }
+   ],
+   "topIssues": [
+    "LazyLinear initialization crashes before first forward pass (free Q14, pro Q10)",
+    "Missing self.lr attribute in configure_optimizers() causes AttributeError (pro Q6)",
+    "Deprecated pandas fillna API in synthesis question (pro Q8)",
+    "Ambiguous fill-in-the-blank format reduces answer clarity (free Q2)",
+    "Loss function weight vs. scale explanation confused (pro Q5)"
+   ],
+   "freeVsPro": "Free set (15 questions) is broader and more comprehensive with systematic progression from foundational to synthesis and coding, while pro set (10 questions) is more curated and focused on advanced theoretical analysis. Free excels in learning breadth and debugging practice; pro excels in deep analytical depth."
+  },
+  {
+   "topic": "02-linreg--06-generalization",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/02-linreg--06-generalization.md",
+   "counts": {
+    "PASS": 44,
+    "FIX": 4,
+    "REJECT": 1
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 20,
+     "FIX": 1,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 24,
+     "FIX": 3,
+     "REJECT": 1
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_09_application.md",
+     "issue": "The answer proposes an 80-20 train-test split with a separate 2,000-sample hold-out test set, but the problem statement explicitly states 'Limited data: Cannot afford a separate test set.' The recomme"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_10_synthesis.md",
+     "issue": "The question requests a 400-500 word essay, but the model answer is provided as bullet-point framework/rubric rather than a complete prose essay. Students follo"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_11_synthesis.md",
+     "issue": "The answer references generic 'd2l.ai concepts' and 'generalization principles' without naming specific chapters or sections where students should have learned "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_12_synthesis_complexity_tradeoffs.md",
+     "issue": "For Application 1, the answer recommends 'Regularized linear models' for 200 features + 50K samples. While Elastic Net is sound, the answer does not address tha"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_13_coding.md",
+     "issue": "Task 2B (L2 Regularization) trains for 500 epochs, while Task 2A (Early Stopping) trains up to 2000 epochs, and the buggy baseline trains 2000 epochs. Comparing"
+    }
+   ],
+   "topIssues": [
+    "Pro Q09_application: Answer violates explicit constraint (proposes separate test set when problem forbids it) \u2014 REJECT",
+    "Pro Q13_coding: Epoch count mismatch (500 vs 2000) conflates regularization with training duration; unclear template input shapes",
+    "Free Q10_synthesis: Model answer provided as rubric/outline, not requested 400-500 word prose essay",
+    "Pro Q11_synthesis & Q12_complexity: Missing d2l.ai chapter references; inconsistent formatting and incomplete feature selection guidance",
+    "Coding templates lack clear student implementation boundaries and input specification clarity"
+   ],
+   "freeVsPro": "Pro set significantly stronger: extends Free concepts through focused supplementary files and production-oriented synthesis questions (temporal validation, domain adaptation, healthcare/autonomy scenarios). Free set solid on foundations and practical coding but lacks theoretical depth for real-world generalization challenges."
+  },
+  {
+   "topic": "02-linreg--07-weight-decay",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/02-linreg--07-weight-decay.md",
+   "counts": {
+    "PASS": 31,
+    "FIX": 3,
+    "REJECT": 0
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 20,
+     "FIX": 0,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 11,
+     "FIX": 3,
+     "REJECT": 0
+    }
+   },
+   "rejects": [],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/pro/question_10_synthesis.md",
+     "issue": "Typo on line 198: 'objectuves' should be 'objectives'"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/pro/question_12_synthesis.md",
+     "issue": "Question assumes extensive knowledge of advanced ML techniques not covered in d2l.ai Chapter 3.7: focal loss, adversarial training, spectral normalization, know"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/pro/question_14_coding.md",
+     "issue": "While adaptive weight decay is chapter-relevant, the complete implementation requires knowledge of: custom optimizer wrappers, checkpoint/state management, earl"
+    }
+   ],
+   "topIssues": [
+    "Pro Q12: Out-of-scope synthesis question mixing weight decay with 8+ advanced ML techniques not in Chapter 3.7 (focal loss, adversarial training, etc.)",
+    "Pro Q12: Unrealistic time allocation: 39 points in 18 minutes requires only 27 seconds per complex analysis point",
+    "Pro Q14: Plateau detection threshold hardcoded at 0.001, doesn't scale across datasets with different loss magnitude ranges",
+    "Pro Q14: Complete implementation requires production ML engineering knowledge beyond weight decay chapter scope",
+    "Pro Q10: Typo in code ('objectuves' instead of 'objectives') on line 198"
+   ],
+   "freeVsPro": "Free set excels at practical skill-building and breadth (20/20 PASS rate, 4 coding exercises, 8 application scenarios), while pro set emphasizes synthesis and theory but has scope and implementation issues (11/14 PASS rate, requiring advanced ML knowledge beyond Chapter 3.7 and production engineering beyond pedagogy). Free is stronger for foundational mastery; pro is stronger for research preparation despite defects."
+  },
+  {
+   "topic": "03-linclass--01-softmax-regression",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/03-linclass--01-softmax-regression.md",
+   "counts": {
+    "PASS": 28,
+    "FIX": 1,
+    "REJECT": 1
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 13,
+     "FIX": 0,
+     "REJECT": 1
+    },
+    "pro": {
+     "PASS": 15,
+     "FIX": 1,
+     "REJECT": 0
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_12_coding.md",
+     "issue": "Lines 176 and 184 contain trailing backslashes that create syntax errors. Specifically: `print(...)\\ ` uses backslash as line continuation inside a function call, which is invalid Python syntax."
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/pro/question_03_softmax_properties.md",
+     "issue": "Line 43 uses non-standard mathematical notation (\u1d69 phi symbol) instead of conventional notation (n, k) for denoting number of classes. This inconsistency with s"
+    }
+   ],
+   "topIssues": [
+    "Syntax errors in free question_12_coding.md: trailing backslashes on lines 176/184 and malformed code block after line 187 make code unparseable",
+    "Non-standard mathematical notation (phi symbol \u1d69) in pro question_03 instead of conventional n/k notation for class count",
+    "Underestimated time allocation (15 min) for 480-line pro question_16 solution; realistic estimate is 30-45 minutes",
+    "Ambiguous bug count specification in pro question_16: states 6+ bugs but explicitly details only 4 in problem statement",
+    "Copy-paste artifacts from line-wrapped source materials in free coding question suggest document conversion issues"
+   ],
+   "freeVsPro": "Pro tier significantly stronger: delivers deeper theoretical foundations (information theory, loss comparisons, learning theory), systematic advanced progression, and rigorous question types (essays, design problems); free tier emphasizes practical applications but lacks theoretical depth and computational/optimization complexity coverage critical at scale."
+  },
+  {
+   "topic": "03-linclass--05-softmax-regression-concise",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/03-linclass--05-softmax-regression-concise.md",
+   "counts": {
+    "PASS": 27,
+    "FIX": 4,
+    "REJECT": 0
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 14,
+     "FIX": 1,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 13,
+     "FIX": 3,
+     "REJECT": 0
+    }
+   },
+   "rejects": [],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/free/question_09.md",
+     "issue": "Part B mentions `from_logits=True` parameter for `F.cross_entropy`, but this parameter does not exist in PyTorch's cross_entropy function. This is a TensorFlow/"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/pro/question_05_foundational.md",
+     "issue": "Line 42 shows incorrect TensorFlow API: tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True) is for integer (sparse) labels, not one-hot encoded labe"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/pro/question_06_application.md",
+     "issue": "References 'Exercise 1' and 'the material's discussion of number formats' without specifics. For a student who studied the chapter, they should know if BFLOAT16"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/pro/question_16_coding.md",
+     "issue": "Hierarchical Softmax implementations (both PyTorch lines 205-232 and TensorFlow lines 235-250) are incomplete. Critical methods _traverse_tree() and a complete "
+    }
+   ],
+   "topIssues": [
+    "PyTorch API reference error: F.cross_entropy from_logits parameter does not exist (free Q9)",
+    "TensorFlow loss function mismatch: SparseCategoricalCrossentropy used for one-hot labels instead of CategoricalCrossentropy (pro Q5)",
+    "Self-containment violation: question references textbook material without providing reasoning basis, making it a recall test rather than reasoning test (pro Q6)",
+    "Incomplete code implementation: Hierarchical Softmax with non-functional _compute_path_loss() stub and undefined _traverse_tree() method (pro Q16)",
+    "Scope mismatch in Part C: asks students to modify existing classes but provides full re-implementation instead, blurring expected answer boundaries (pro Q16)"
+   ],
+   "freeVsPro": "Free set (93% pass rate) covers foundational concepts with minimal defects; Pro set (81% pass rate) demands integration of multiple professional constraints (scalability, precision trade-offs, production deployment) but carries higher complexity and 3 fixable issues requiring framework API and scope clarifications."
+  },
+  {
+   "topic": "03-linclass--06-generalization-classification",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/03-linclass--06-generalization-classification.md",
+   "counts": {
+    "PASS": 33,
+    "FIX": 2,
+    "REJECT": 1
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 14,
+     "FIX": 1,
+     "REJECT": 1
+    },
+    "pro": {
+     "PASS": 19,
+     "FIX": 1,
+     "REJECT": 0
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_03_foundational.md",
+     "issue": "Multiple Choice question lists two correct answers ('C or D'), but MCQ format requires exactly one defensible correct option. Graders and students cannot determine which answer to select. Asymptotic v"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_11_synthesis.md",
+     "issue": "Type declared as 'Design Problem' but filename is 'question_11_synthesis.md' and learning objective mentions 'Design solutions...' which aligns with synthesis. "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/pro/question_09_application.md",
+     "issue": "Part A explicitly asks students to recall a specific numerical value from the textbook ('According to the text, approximately how many test examples are needed."
+    }
+   ],
+   "topIssues": [
+    "Multiple correct answers without proper MCQ format (free/q03 REJECT)",
+    "Textbook recall instead of conceptual application in pro/q09",
+    "Type metadata mismatch in free/q11 (Design vs Synthesis)",
+    "Terminology precision: FWER mislabeled as false discovery rate in pro/q20",
+    "Substantial coverage gaps in free tier on confidence intervals, sample size planning, and advanced statistical testing"
+   ],
+   "freeVsPro": "Pro tier substantially stronger: 20 comprehensive questions with structured progression, grading rubrics, and advanced coding exercises (confidence intervals, multiple testing correction). Free tier has solid fundamentals but lacks depth in practical statistical methodology, sample size planning, and systematic theory-to-practice progression."
+  },
+  {
+   "topic": "03-linclass--07-environment-and-distribution-shift",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/03-linclass--07-environment-and-distribution-shift.md",
+   "counts": {
+    "PASS": 21,
+    "FIX": 10,
+    "REJECT": 1
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 21,
+     "FIX": 3,
+     "REJECT": 1
+    },
+    "pro": {
+     "PASS": 0,
+     "FIX": 7,
+     "REJECT": 0
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_06_easy.md",
+     "issue": "The marked answer (B - soft drink naming) is not an example of concept shift. Concept shift refers to when P(y|x) changes or when the definition/boundary of the label itself changes in the statistical"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_12_medium.md",
+     "issue": "The confusion matrix in the question (lines 16-20) has awkward line breaks where 'Predicted' is split vertically as 'P', 'r', 'e', 'd' on separate lines. This r"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_23_hard.md",
+     "issue": "Line 42: HiddenMarkovModel(n_states=3) is not a standard library class. There is no import statement and this class does not exist in PyTorch, scikit-learn, or "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_25_coding.md",
+     "issue": "Line 130-131: The comment states 'rows=predictions, columns=true labels' but sklearn.metrics.confusion_matrix(y_true, y_pred) actually returns rows indexed by y"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_01.md",
+     "issue": "Contains LLM artifact footer '*Author: MiniMax Agent*' which should be removed"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_05.md",
+     "issue": "Contains LLM artifact footer '*Author: MiniMax Agent*' which should be removed"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_10.md",
+     "issue": "Contains LLM artifact footer '*Author: MiniMax Agent*' which should be removed"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_15.md",
+     "issue": "Contains LLM artifact footer '*Author: MiniMax Agent*' which should be removed"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_20.md",
+     "issue": "Contains LLM artifact footer '*Author: MiniMax Agent*' which should be removed"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_23.md",
+     "issue": "LLM artifact in footer: 'Author: MiniMax Agent' should be removed or replaced with appropriate attribution"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_25.md",
+     "issue": "LLM artifact in footer: 'Author: MiniMax Agent' should be removed or replaced with appropriate attribution"
+    }
+   ],
+   "topIssues": [
+    "Concept shift definition mismatch (Q6): soft drink naming marked as concept shift but is linguistic artifact, not statistical shift",
+    "Non-functional code in Q23: undefined classes (HiddenMarkovModel, CUSUM, BaiPerronTest, ChowTest) and missing imports prevent execution",
+    "LLM artifact footers: 7 pro questions contain '*Author: MiniMax Agent*' requiring removal for professionalism",
+    "Weight calculation documentation issue in pro Q23: confusion about density ratio weighting formula (refuted during verification; formula is correct)",
+    "Confusion matrix formatting: Q12 has vertically split 'Predicted' label; Q25 has reversed comment on row/column dimensions"
+   ],
+   "freeVsPro": "Free set is significantly stronger with 25 questions covering foundational through advanced topics (meta-learning, causal inference, temporal shift, fairness) with comprehensive coding implementations. Pro set has only 7 curated questions with substantial overlap and missing coverage of hard theory, adversarial dynamics, temporal handling, and ethical implications\u2014suitable only as supplementary assessment."
+  },
+  {
+   "topic": "04-mlp--01-mlp",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/04-mlp--01-mlp.md",
+   "counts": {
+    "PASS": 40,
+    "FIX": 6,
+    "REJECT": 1
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 17,
+     "FIX": 3,
+     "REJECT": 1
+    },
+    "pro": {
+     "PASS": 23,
+     "FIX": 3,
+     "REJECT": 0
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_21_coding.md",
+     "issue": "The _setup_quantization() method (lines 171-172) calls torch.quantization.prepare() but never performs the quantization conversion step. The code prepares the model for quantization but leaves it inco"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_02_foundational.md",
+     "issue": "Grammatical inconsistency in the correct answer. The word 'affine' should be preceded by 'an' (not 'a') in both instances since it begins with a vowel sound. Cu"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_15_synthesis.md",
+     "issue": "The sample answer appears to be approximately 350-400 words, potentially falling short of the stated requirement to write 400-600 words. This could mislead stud"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_18_synthesis.md",
+     "issue": "Line 238 references method `self.full_ensemble_predict(sensor_data)` which is not defined in the AutonomousVehiclePerceptionEnsemble class. This incomplete stub"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_14_application.md",
+     "issue": "The question text contains unprofessional meta-commentary: 'Wait, let me recalculate for the budget constraint...' This conversational phrasing is inappropriate"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_18_application.md",
+     "issue": "The claim that Architecture B 'would likely perform better for complex image patterns' is presented with more certainty than empirically justified. For fully-co"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_25_coding.md",
+     "issue": "Difficulty level labeled 'Basic to Medium (Coding)' but the full implementation scope (custom classes, plotting, gradient analyzer, advisor function) is more ap"
+    }
+   ],
+   "topIssues": [
+    "Incomplete quantization implementation breaks expected answer (Free Q21 - critical)",
+    "Missing method definition causes runtime AttributeError (Free Q18 - major)",
+    "Grammatical article inconsistency with 'affine' terminology (Free Q2 - minor)",
+    "Unprofessional meta-commentary in exam questions (Pro Q14 - minor)",
+    "Overstated depth superiority claims for FCNs on raw images (Pro Q18 - minor)"
+   ],
+   "freeVsPro": "Pro set significantly stronger with 26 questions (vs 21 free), superior structural progression, advanced synthesis topics (transfer learning, research methodology, future predictions), and expertise-level integration of theory with novel applications. Free set excellently serves foundational mastery and practical coding skills but lacks research-oriented and domain-specific advanced coverage."
+  },
+  {
+   "topic": "04-mlp--02-mlp-implementation",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/04-mlp--02-mlp-implementation.md",
+   "counts": {
+    "PASS": 16,
+    "FIX": 2,
+    "REJECT": 2
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 8,
+     "FIX": 0,
+     "REJECT": 2
+    },
+    "pro": {
+     "PASS": 8,
+     "FIX": 2,
+     "REJECT": 0
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/free/question_05_application.md",
+     "issue": "The corrected code in the answer uses `self.num_inputs` in the forward method (line 63: `X = X.reshape((-1, self.num_inputs))`) but this attribute is never initialized in the __init__ method. The code"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/free/question_10_coding.md",
+     "issue": "The expected output (line 191) shows total parameters as 669,450, but the manual calculation in the test code (lines 173-177) yields: (784*512 + 512) + (512*256 + 256) + (256*10 + 10) = 401,920 + 131,"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/pro/question_07_application.md",
+     "issue": "The question references 'patterns observed from the chapter' but doesn't specify which chapter sections demonstrate each framework's use. Students should know f"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/pro/question_10_coding.md",
+     "issue": "Bug 4 is inconsistently labeled. The buggy code comments say 'Bug 4: Incorrect dataset setup', but the answer key explanation is titled 'Bug 4: Missing Model Re"
+    }
+   ],
+   "topIssues": [
+    "Critical: self.num_inputs undefined in forward method (Free Q5) causes AttributeError at runtime",
+    "Critical: Parameter count mismatch (669,450 vs 535,818) in Free Q10 test will fail assertions",
+    "Major: Bug 4 mislabeled in Pro Q10\u2014code comment says 'dataset setup' but answer key says 'optimizer registration' and then admits it isn't a bug",
+    "Ambiguous input format in Free Q5 reshaping error\u2014question doesn't clarify if inputs are pre-flattened per d2l.ai convention",
+    "Vague chapter references in Pro Q7 and Free Q4 test recall over conceptual understanding"
+   ],
+   "freeVsPro": "Pro set provides better foundational scaffolding with explicit recall questions and scenario-based formats; Free set excels in theoretical depth with gradient flow analysis and comprehensive coding exercises. The sets complement each other: Pro for structured learning progression, Free for deep technical mastery."
+  },
+  {
+   "topic": "04-mlp--03-backprop",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/04-mlp--03-backprop.md",
+   "counts": {
+    "PASS": 27,
+    "FIX": 6,
+    "REJECT": 3
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 8,
+     "FIX": 1,
+     "REJECT": 1
+    },
+    "pro": {
+     "PASS": 19,
+     "FIX": 5,
+     "REJECT": 2
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/free/question_08_hard.md",
+     "issue": "Line 46 contains corrupted mathematical notation: '\u2211\u2096\u208d\u2c7c\u2090\u2080\u209a\u2090\u209a\u209a\u209d\u208d\u2091\u2085\u2092\u2099\u2090\u208d\u2097\u2090\u209b\u2082\u2099' is unreadable garbage, making the gradient formula for skip connections unintelligible."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/application_q07.md",
+     "issue": "Step 4 (Parameter update) contains computational errors. The final values for m_hat / (\u221av_hat + \u03b5) are inconsistent with the bias-corrected values from Steps 1-3. For example, element [0,0] should be "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/coding_q03.md",
+     "issue": "Line 192 uses invalid context manager fallback: `torch.cuda.amp.autocast() if torch.cuda.is_available() else torch.no_grad()` mixes incompatible context managers. torch.no_grad() does not replicate au"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/free/question_10_coding.md",
+     "issue": "Lines 262-283 (gradient_check function): The function attempts to modify a flattened parameter view expecting changes to propagate, but PyTorch views may not wo"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/application_q01.md",
+     "issue": "The explanation states the linear transformation as 'z = W^T * a_prev + b', but the provided code uses 'np.dot(a_prev, W) + b' without transpose. While both con"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/application_q10.md",
+     "issue": "The backward pass implementation is incomplete and potentially incorrect. The gradient computation for dx lacks the proper chain rule application through the no"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/synthesis_q01.md",
+     "issue": "Mixed precision training speedup claim is overstated. Stating '10-20% speedup on modern GPUs with Tensor Cores' is misleading. Mixed precision training on V100 "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/synthesis_q03.md",
+     "issue": "Memory overhead comparison is incorrect. The text states '2x memory overhead compared to SGD, but 33% reduction vs. storing full gradient history.' This is cont"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/synthesis_q05.md",
+     "issue": "Line 155: The `MultiObjectiveLoss.compute_loss()` method references `self.model` for computing the speed penalty, but `self.model` is never initialized in `__in"
+    }
+   ],
+   "topIssues": [
+    "Corrupted mathematical notation in skip connections gradient formula makes question unintelligible and unrecoverable",
+    "Adam optimizer walkthrough contains critical computational errors in bias-corrected gradient calculations (Step 4)",
+    "Invalid Python syntax in context manager (autocast/no_grad mismatch) and unconditioned configuration parameters prevent code execution",
+    "Missing cache initialization for gradient checking targets causes runtime KeyError",
+    "Contradictory and factually incorrect memory overhead comparisons in synthesis question"
+   ],
+   "freeVsPro": "Free tier (10 questions) concentrates on medium/hard content without foundational scaffolding, limiting accessibility. Pro tier (26 questions) provides comprehensive cognitive progression from foundational basics through application, coding, and synthesis, with deep integration of backpropagation into realistic engineering constraints (medical diagnostics, autonomous systems, distributed training), delivering substantially superior pedagogical coverage."
+  },
+  {
+   "topic": "04-mlp--04-numerical-stability-and-init",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/04-mlp--04-numerical-stability-and-init.md",
+   "counts": {
+    "PASS": 17,
+    "FIX": 3,
+    "REJECT": 0
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 8,
+     "FIX": 2,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 9,
+     "FIX": 1,
+     "REJECT": 0
+    }
+   },
+   "rejects": [],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_08_synthesis.md",
+     "issue": "Line 169 theorem statement claims to maintain 'E[||\u2207W^(l)||\u00b2] \u2248 constant across layers' but the proof derivation at lines 193-197 shows gradient variance decrea"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_10_coding.md",
+     "issue": "In `run_training_experiment` function (lines 224-242), the gradient analysis sequence is broken. Line 226 calls `analyze_gradients()` which computes gradients i"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/pro/question_08_comprehensive_strategy.md",
+     "issue": "Task 2 (Bias Initialization section) mentions 'For the final layer, small positive bias (0.01) can help with initial softmax stability' but the implementation c"
+    }
+   ],
+   "topIssues": [
+    "Theorem-proof inconsistency in Free Q8: theorem claims constant gradients but derivation shows smooth decay with depth",
+    "Broken gradient analysis flow in Free Q10: optimizer.zero_grad() discards analyzed gradients before training step",
+    "Explanation-code mismatch in Pro Q8: bias initialization documentation (0.01) contradicts zeros implementation",
+    "Minor notation clarity issue in Free Q3: factor-of-2 placement in Xavier formula could be more transparent",
+    "One refuted clarity concern in Pro Q4: Alternative Distributions section is mathematically sound but could benefit from explicit variance relationship statement"
+   ],
+   "freeVsPro": "Pro tier provides superior theoretical depth through eigenvalue analysis and research evaluation skills, while free tier excels at foundational progression; both sets have strong practical overlap but pro bridges theory-practice gap more effectively for advanced learners."
+  },
+  {
+   "topic": "04-mlp--05-generalization-deep",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/04-mlp--05-generalization-deep.md",
+   "counts": {
+    "PASS": 21,
+    "FIX": 1,
+    "REJECT": 0
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 12,
+     "FIX": 0,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 9,
+     "FIX": 1,
+     "REJECT": 0
+    }
+   },
+   "rejects": [],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/pro/question_10_coding.md",
+     "issue": "Part C experiments setup (lines 145-151) references 'dropout_rate' in the experiments dict, but the train_with_regularization function signature does not accept"
+    }
+   ],
+   "topIssues": [
+    "Pro Q10 code has unrunnable experiments\u2014dropout_rate parameter missing from function signature",
+    "Free Q10 and Q11 use inconsistent metadata formatting (non-standard labels, unattributed quotes)",
+    "Free Q12 provides complete answers before experiments, reducing discovery-based learning impact",
+    "Pro set coverage of Neural Tangent Kernel theory absent from free set",
+    "Minor pedagogical design inconsistencies in learning progression and answer key placement"
+   ],
+   "freeVsPro": "The Pro set excels with superior scaffolding (four-level taxonomy), modern theory (NTK connections), and real-world deployment scenarios, while the Free set focuses on deep theoretical synthesis and extended medical applications. Overall, Pro is stronger for practical relevance; Free is stronger for comprehensive theory engagement."
+  },
+  {
+   "topic": "04-mlp--06-dropout",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/04-mlp--06-dropout.md",
+   "counts": {
+    "PASS": 21,
+    "FIX": 5,
+    "REJECT": 0
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 8,
+     "FIX": 4,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 13,
+     "FIX": 1,
+     "REJECT": 0
+    }
+   },
+   "rejects": [],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/free/question_04_application.md",
+     "issue": "The explanation claims 'A common choice is to set a lower dropout probability closer to the input layer' but then acknowledges 'The example in the material uses"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/free/question_05_application.md",
+     "issue": "The explanation contains a logical contradiction. It states that 'Large train-validation gap suggests the network is still overfitting despite dropout' and 'The"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/free/question_09_synthesis.md",
+     "issue": "The pseudocode for the adaptive spatial dropout function (line 70) lacks bounds checking. The expression 'spatial_dropout_prob = base_prob * (1 - adaptation_rat"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/free/question_12_coding.md",
+     "issue": "In the scheduled dropout test (line 169), drop rate is measured using `(output == 0).sum()` on floating-point tensors. This is unreliable because: (1) floating-"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/pro/question_13_coding_pytorch_implementation.md",
+     "issue": "Part B's bug identification is confusing. The answer labels Bug 1 as 'Incorrect mask generation' but then explains the line is actually CORRECT. The original bu"
+    }
+   ],
+   "topIssues": [
+    "Explanation contradicts itself on dropout strategy; claims material states lower-dropout-near-input principle but material example uses equal dropout rates",
+    "Diagnosis frames excessive regularization as insufficient; logic is backwards when underfitting symptoms show dropout too aggressive",
+    "Drop rate measurement using floating-point == comparison is unreliable; cannot distinguish dropout-induced zeros from ReLU-activation zeros",
+    "Bug identification labels correct code as buggy then explains it's correct, creating pedagogical contradiction and unnecessary confusion",
+    "Pseudocode lacks bounds checking; adaptive dropout probability formula could produce invalid values outside [0,1] range"
+   ],
+   "freeVsPro": "Free set excels at practical debugging fundamentals (12 questions, 66.7% pass); Pro set provides advanced theory and architecture depth (14 questions, 92.9% pass). Both sets complement each other for a balanced curriculum."
+  },
+  {
+   "topic": "04-mlp--07-kaggle-house-price",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/04-mlp--07-kaggle-house-price.md",
+   "counts": {
+    "PASS": 22,
+    "FIX": 5,
+    "REJECT": 1
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 11,
+     "FIX": 1,
+     "REJECT": 1
+    },
+    "pro": {
+     "PASS": 11,
+     "FIX": 4,
+     "REJECT": 0
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/free/question_07_application.md",
+     "issue": "Part A numerical answer is wrong. Calculation: (12.1+12.3+11.9+12.2+12.0)/5 = 12.1, then e^12.1 \u2248 181,269, not $174,894. The given answer appears to be off by approximately 3.6%, or equivalently e^12."
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/free/question_13_coding.md",
+     "issue": "In the 'Expected Solution' section at line 328-329, the cross_validate method's summary statistics calculation has the same bug as Question 12. The loop iterate"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_03_foundational.md",
+     "issue": "Question tests recall of specific implementation details from the chapter (5 folds, 10 epochs) rather than testing conceptual understanding of cross-validation "
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_04_application.md",
+     "issue": "In step 2 (Feature Standardization), the statement 'Set any remaining NaN values to 0' is awkward because NaN values should ideally be handled before standardiz"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_05_application.md",
+     "issue": "Option B (10-fold cross-validation) could be defensible. The explanation rejects it on the grounds that '120 examples per validation fold may be too small for r"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_10_coding_medium.md",
+     "issue": "The explanation of Bug 4 states 'Function processes data but doesn't split back' but the buggy code does return three separate arrays (train/test). The actual i"
+    }
+   ],
+   "topIssues": [
+    "Critical math error in Free Q7: Final ensemble answer is $174,894 but should be ~$181,269 (e^12.1)",
+    "Pro Q3 tests chapter trivia (5 folds, 10 epochs) rather than conceptual understanding of cross-validation",
+    "Pro Q5 answer uniqueness undermined: Option B (10-fold CV) is defensible but dismissed on subjective grounds",
+    "Pro Q4 preprocessing steps unclear: NaN handling listed within standardization section violates logical ML pipeline order",
+    "Pro Q10 bug explanation conflates issues: Root cause is feature column mismatch, not missing data split"
+   ],
+   "freeVsPro": "Free tier prioritizes foundational rigor and cross-validation mechanics (11/13 pass, 1 critical reject); Pro tier emphasizes production-readiness and real-world application (11/15 pass, 4 need refinement but no critical flaws). Pro provides better career preparation; Free better for conceptual mastery."
+  },
+  {
+   "topic": "05-builders--00-all",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/05-builders--00-all.md",
+   "counts": {
+    "PASS": 20,
+    "FIX": 41,
+    "REJECT": 11
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 0,
+     "FIX": 0,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 20,
+     "FIX": 41,
+     "REJECT": 11
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_00.md",
+     "issue": "File contains only a chapter overview and question distribution table. Missing all required sections: question text, answer options, correct answer, and explanation. This is not a valid question file."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_09.md",
+     "issue": "Tensor dimension mismatch in attention computation (line 107). Q is reshaped to (batch_size, seq_len, num_heads, d_k) but K is (batch_size, key_seq_len, num_heads, d_k). The matmul operation Q @ K.tra"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/init_param_question_10.md",
+     "issue": "Line 3 contains LLM artifact 'Author: MiniMax Agent' which should be replaced with actual author information or removed. Also, lines 144-160 contain a 'Summary' section with generic boilerplate text a"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_00.md",
+     "issue": "File contains only header/metadata information (course information and section title) but no actual question content. Missing question text, answer, explanation, and learning objectives beyond the gen"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_00.md",
+     "issue": "This file contains only a question distribution overview header, not an actual exam question. No question content, answer, or explanation to validate."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_04.md",
+     "issue": "The provided code does NOT implement true parameter sharing. The line `decoder.weight = nn.Parameter(encoder.weight.t())` creates a new Parameter object with a copy of the transposed values, not a sha"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_09.md",
+     "issue": "Line 56 in the gradient checkpointing setup is broken. The code `module = torch.utils.checkpoint.checkpoint(module)` assigns the result to a local loop variable, which has no effect on the actual mode"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_10.md",
+     "issue": "Difficulty Level is set to 'Coding Exercise' instead of an actual difficulty level (e.g., 'Hard', 'Advanced'). Additionally, the file ends with a dangling section header '## APPLICATION QUESTIONS (Med"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/read_write_question_08.md",
+     "issue": "Missing 'import numpy as np' at the top of the code. Line 116 references 'np.ndarray' but numpy is never imported, causing a NameError at runtime."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_00.md",
+     "issue": "This file is a template/header with section descriptions but contains no actual question. It only lists question distribution and headers without any complete question-answer-explanation content."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_10.md",
+     "issue": "Question file ends abruptly with '## CODING EXERCISE' header (line 52) but contains no actual coding exercise content. The metadata declares a Case Study Analysis question, but the file structure is i"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_01.md",
+     "issue": "Author field contains 'MiniMax Agent', which is an LLM artifact and should not appear in a course question document."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_02.md",
+     "issue": "Author field contains 'MiniMax Agent', which is an LLM artifact and should not appear in a course question document."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_03.md",
+     "issue": "Author field contains 'MiniMax Agent', which is an LLM artifact and should not appear in a course question document."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_04.md",
+     "issue": "Author field contains 'MiniMax Agent', which is an LLM artifact and should not appear in a course question document."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_10.md",
+     "issue": "LLM artifact: \"MiniMax Agent\" appears as author on line 3. This is a telltale artifact of code-generation systems and should be replaced with an actual author n"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/init_param_question_01.md",
+     "issue": "LLM artifact: \"MiniMax Agent\" appears as author on line 3. This is a telltale artifact of code-generation systems and should be replaced with an actual author n"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/init_param_question_02.md",
+     "issue": "LLM artifact: \"MiniMax Agent\" appears as author on line 3. This is a telltale artifact of code-generation systems and should be replaced with an actual author n"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/init_param_question_03.md",
+     "issue": "LLM artifact: \"MiniMax Agent\" appears as author on line 3. This is a telltale artifact of code-generation systems and should be replaced with an actual author n"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/init_param_question_04.md",
+     "issue": "LLM artifact: \"MiniMax Agent\" appears as author on line 3. This is a telltale artifact of code-generation systems and should be replaced with an actual author n"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_01.md",
+     "issue": "Line 3 contains LLM artifact 'Author: MiniMax Agent' which should be replaced with actual author information or removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_02.md",
+     "issue": "Line 3 contains LLM artifact 'Author: MiniMax Agent' which should be replaced with actual author information or removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_03.md",
+     "issue": "Line 3 contains LLM artifact 'Author: MiniMax Agent' which should be replaced with actual author information or removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_04.md",
+     "issue": "Line 3 contains 'Author: MiniMax Agent' which is an LLM artifact and should be removed or replaced with actual author attribution."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_05.md",
+     "issue": "Line 3 contains 'Author: MiniMax Agent' which is an LLM artifact."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_06.md",
+     "issue": "Line 3 contains 'Author: MiniMax Agent' which is an LLM artifact."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_07.md",
+     "issue": "Line 3 contains 'Author: MiniMax Agent' which is an LLM artifact."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_question_01.md",
+     "issue": "Contains LLM artifact 'Author: MiniMax Agent' which should be replaced with actual author attribution or removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_question_02.md",
+     "issue": "Contains LLM artifact 'Author: MiniMax Agent' which should be replaced with actual author attribution or removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_question_03.md",
+     "issue": "Contains LLM artifact 'Author: MiniMax Agent' which should be replaced with actual author attribution or removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_question_04.md",
+     "issue": "Contains LLM artifact 'Author: MiniMax Agent' which should be replaced with actual author attribution or removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_question_05.md",
+     "issue": "Contains LLM artifact 'Author: MiniMax Agent' which should be replaced with actual author attribution or removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_question_06.md",
+     "issue": "Author field contains LLM artifact 'MiniMax Agent' instead of a real name or blank"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_question_07.md",
+     "issue": "Author field contains LLM artifact 'MiniMax Agent'"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_question_09.md",
+     "issue": "Line 129: Using torch.cuda.amp.autocast() as a context manager inside the forward() method is unconventional and suggests misunderstanding of when autocast shou"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/model_construction_question_10.md",
+     "issue": "The _get_activation() method creates new activation module instances on every forward pass instead of pre-constructing them during __init__. This is inefficient"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_01.md",
+     "issue": "Author field lists 'MiniMax Agent', which is an LLM artifact that should not appear in production materials."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_02.md",
+     "issue": "Author field lists 'MiniMax Agent', which is an LLM artifact."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_03.md",
+     "issue": "Author field lists 'MiniMax Agent', which is an LLM artifact."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/parameters_question_05.md",
+     "issue": "Author field contains 'MiniMax Agent' which appears to be an LLM-generated artifact. Should be replaced with an actual author name or removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/read_write_question_01.md",
+     "issue": "Author field displays 'MiniMax Agent', an LLM artifact."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/read_write_question_02.md",
+     "issue": "Author field displays 'MiniMax Agent', an LLM artifact."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/read_write_question_03.md",
+     "issue": "File ends with dangling section header '## APPLICATION QUESTIONS (Medium)' with only '#' beneath it\u2014indicates incomplete content or formatting corruption."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/read_write_question_04.md",
+     "issue": "File ends with a trailing '#' character, indicating incomplete formatting or corruption."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_01.md",
+     "issue": "Author attribution 'MiniMax Agent' is an LLM artifact that should be removed or replaced with actual author name."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_02.md",
+     "issue": "Author attribution 'MiniMax Agent' is an LLM artifact that should be removed or replaced with actual author name."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_03.md",
+     "issue": "Author attribution 'MiniMax Agent' is an LLM artifact that should be removed or replaced with actual author name."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_04.md",
+     "issue": "Author attribution 'MiniMax Agent' is an LLM artifact that should be removed or replaced with actual author name."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_05.md",
+     "issue": "Author field contains 'MiniMax Agent', an LLM artifact that should be replaced with a real name or removed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_06.md",
+     "issue": "Author field contains 'MiniMax Agent', an LLM artifact."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_07.md",
+     "issue": "Author field contains 'MiniMax Agent', an LLM artifact."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_08.md",
+     "issue": "Author field contains 'MiniMax Agent', an LLM artifact."
+    }
+   ],
+   "topIssues": [
+    "LLM artifact 'MiniMax Agent' author attribution appearing in 35+ files (systematic replacement needed)",
+    "Critical tensor dimension mismatches and shape mismatches in PyTorch code (custom_layer_question_09, model_construction_question_09)",
+    "Incomplete question files that are template/header files with no actual question content (custom_layer_question_00, lazy_init_question_00, parameters_question_00, use_gpu_question_00)",
+    "Broken code implementations failing to achieve claimed functionality (parameter sharing, gradient checkpointing, missing imports)",
+    "Orphaned/dangling section headers and incomplete markdown from template copy-paste artifacts"
+   ],
+   "freeVsPro": "Only pro-tier questions present (72 total); no free-tier comparison applicable. Free tier has 0 questions in this topic validation set."
+  },
+  {
+   "topic": "05-builders--01-model-construction",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/05-builders--01-model-construction.md",
+   "counts": {
+    "PASS": 9,
+    "FIX": 2,
+    "REJECT": 0
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 9,
+     "FIX": 2,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 0,
+     "FIX": 0,
+     "REJECT": 0
+    }
+   },
+   "rejects": [],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/01-model-construction/questions/free/question_03_application.md",
+     "issue": "Question presents a traditional multiple-choice format with single-select options (A, B, C, D), but marks both A and B as correct answers. This creates ambiguit"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/01-model-construction/questions/free/question_06_application.md",
+     "issue": "The while loop at line 86 lacks iteration safety. While the division-by-2 strategy will eventually converge mathematically, there's no explicit safeguard (e.g.,"
+    }
+   ],
+   "topIssues": [
+    "Multiple-choice question with both A and B marked correct violates standard MCQ convention",
+    "While loop lacks max_iterations safeguard for edge case protection",
+    "Metadata mismatch between question type and answer format",
+    "Missing pedagogical clarity on loop convergence behavior",
+    "Code lacks defensive iteration safety for production robustness"
+   ],
+   "freeVsPro": "Only free variant present in this topic (11 questions total); no pro variant exists, so direct free-vs-pro comparison is not applicable."
+  },
+  {
+   "topic": "05-builders--02-parameters",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/05-builders--02-parameters.md",
+   "counts": {
+    "PASS": 6,
+    "FIX": 1,
+    "REJECT": 5
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 6,
+     "FIX": 1,
+     "REJECT": 5
+    },
+    "pro": {
+     "PASS": 0,
+     "FIX": 0,
+     "REJECT": 0
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/02-parameters/questions/free/question_06_application.md",
+     "issue": "The SimpleSharedNet implementation does not match the stated requirements. The problem specifies: first hidden layer 100\u219250, second hidden 50\u219230, third hidden 30\u219250 (shared with first). But the soluti"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/02-parameters/questions/free/question_08_application.md",
+     "issue": "The question asks to 'reduce memory usage by implementing parameter sharing where possible,' but the provided solution does not achieve any actual memory reduction. The code creates separate shared_25"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/02-parameters/questions/free/question_10_synthesis_analysis.md",
+     "issue": "The EdgeParameterStorage._compute_tensor_hash() method (lines 108-109) produces hash collisions. It computes a hash based only on tensor shape and the sum of the first 5 elements: 'f\"{tensor.shape}_{t"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/02-parameters/questions/free/question_11_synthesis_analysis.md",
+     "issue": "File is labeled as a 'Question' but contains a complete model answer (312 lines). Question should ask students to analyze something; this section tells them how to analyze. The structure should have a"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/02-parameters/questions/free/question_12_coding_exercise.md",
+     "issue": "Part B, line 245: `output = torch.mm(x, weight.t()) + bias` uses torch.mm which only supports 2D matrices. The docstring does not restrict x to 2D, and the test function (line 589) passes batched 2D i"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/02-parameters/questions/free/question_07_application.md",
+     "issue": "Line 126 contains escaped quotes in the docstring (\\\"Pretty print...) which are unnecessarily escaped in a regular string. Should use plain quotes or triple-quo"
+    }
+   ],
+   "topIssues": [
+    "Network architecture mismatch between problem statement and solution implementation (Q06)",
+    "Parameter sharing claims without actual memory optimization (Q08)",
+    "Hash collision vulnerability in tensor content-based sharing (Q10)",
+    "Undefined method calls and dimension constraint violations (Q12)",
+    "Framework analysis exceeds chapter scope and includes speculative predictions (Q11)"
+   ],
+   "freeVsPro": "Only free variant present in this topic; no pro-vs-free comparison applicable. Free variant: 6 PASS, 1 FIX, 5 REJECT."
+  },
+  {
+   "topic": "05-builders--03-init-param",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/05-builders--03-init-param.md",
+   "counts": {
+    "PASS": 9,
+    "FIX": 1,
+    "REJECT": 0
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 9,
+     "FIX": 1,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 0,
+     "FIX": 0,
+     "REJECT": 0
+    }
+   },
+   "rejects": [],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/03-init-param/questions/free/question_09_synthesis.md",
+     "issue": "The CNN initialization formula description states '\u03c3 = sqrt(2 / (fan_in * kernel_size))' in section 1, but the implementation code on line 99 uses 'std = math.s"
+    }
+   ],
+   "topIssues": [
+    "Formula-code inconsistency in CNN initialization (line 37 description vs line 99 implementation)",
+    "Generator syntax error unpacking named_modules tuple (line 132)",
+    "Missing kernel_size consideration clarification in formula notation"
+   ],
+   "freeVsPro": "Only free variant present; pro-variant comparison not applicable."
+  },
+  {
+   "topic": "05-builders--04-lazy-init",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/05-builders--04-lazy-init.md",
+   "counts": {
+    "PASS": 7,
+    "FIX": 1,
+    "REJECT": 2
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 7,
+     "FIX": 1,
+     "REJECT": 2
+    },
+    "pro": {
+     "PASS": 0,
+     "FIX": 0,
+     "REJECT": 0
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/free/question_04_application.md",
+     "issue": "The JAX/Flax implementation is not idiomatic and may not work correctly. Creating a plain list in setup (self.layers = [...]) does not properly register layer parameters in Flax's module system. Layer"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/free/question_10_coding.md",
+     "issue": "The expected solution code in Part A and Part B contains literal `\\n` escape sequences embedded within the code blocks instead of actual newlines. For example, line 121 shows: 'self.num_batches_tracke"
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/free/question_09_synthesis.md",
+     "issue": "Multiple critical methods in the expected answer pseudocode are left as empty stubs with only `pass` statements (_expand_initialization at line 113, _trigger_me"
+    }
+   ],
+   "topIssues": [
+    "Critical: question_10_coding.md expected solution contains literal \\n escape sequences instead of actual newlines, breaking Python syntax",
+    "Critical: question_04_application.md JAX/Flax implementation uses non-idiomatic list storage without @nn.compact decorator, may fail during initialization",
+    "Major: question_09_synthesis.md expected answer has incomplete method stubs (_expand_initialization, _trigger_memory_optimization, _resolve_shape_conflicts) with only pass statements",
+    "Minor: question_02_foundational.md TensorFlow/Keras framework note on implicit shape inference is misleading about batch dimension vs input shape inference",
+    "Minor: question_05_application.md wording imprecision on state_dict behavior with uninitialized lazy layers"
+   ],
+   "freeVsPro": "Only free variant present (10 questions); pro variant has 0 questions. No cross-set comparison applicable."
+  },
+  {
+   "topic": "05-builders--05-custom-layer",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/05-builders--05-custom-layer.md",
+   "counts": {
+    "PASS": 8,
+    "FIX": 1,
+    "REJECT": 1
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 8,
+     "FIX": 1,
+     "REJECT": 1
+    },
+    "pro": {
+     "PASS": 0,
+     "FIX": 0,
+     "REJECT": 0
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_08_hard.md",
+     "issue": "The 'dynamic registration approach' (lines 60-62, Option B) shown as an alternative is broken code. Reassigning self.raw_weights in forward() does not properly register it as a parameter for gradient "
+    }
+   ],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_02_easy.md",
+     "issue": "The marked answer (True) is misleading. While frameworks do provide parameter management tools, they only work for parameters properly wrapped in nn.Parameter()"
+    }
+   ],
+   "topIssues": [
+    "Broken dynamic parameter registration code in Q8 (violates PyTorch parameter tracking)",
+    "Misleading answer in Q2 conflating framework capability with automatic application of nn.Parameter()",
+    "Missing nn.Parameter() requirement clarification that contradicts Q5 teaching point",
+    "Inefficient loop-based weighted sum computation instead of vectorized operations",
+    "Non-standard design pattern in Q10 (dropout in training, batch norm in eval) lacks adequate pedagogical explanation"
+   ],
+   "freeVsPro": "Only free tier present; no pro variant to compare. 10 free questions assessed: 8 passing, 1 requiring fixes for misleading explanations, 1 rejected for broken code."
+  },
+  {
+   "topic": "05-builders--06-read-write",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/05-builders--06-read-write.md",
+   "counts": {
+    "PASS": 8,
+    "FIX": 0,
+    "REJECT": 2
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 8,
+     "FIX": 0,
+     "REJECT": 2
+    },
+    "pro": {
+     "PASS": 0,
+     "FIX": 0,
+     "REJECT": 0
+    }
+   },
+   "rejects": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/06-read-write/questions/free/question_09_synthesis_hard.md",
+     "issue": "The TensorFlow I/O example (lines 34-38) is inaccurate. The code shows `np.save()` and `np.load()` as TensorFlow's primary I/O method, but TensorFlow uses `tf.saved_model.save()` or `keras.Model.save("
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/06-read-write/questions/free/question_10_coding_exercise.md",
+     "issue": "In the ModelManager.save_model_version() method (lines 214 and 221), timestamps are generated using `torch.randint(0, 1000000, (1,)).item()` instead of actual timestamps like `time.time()`. This produ"
+    }
+   ],
+   "fixes": [],
+   "topIssues": [
+    "Invalid timestamp generation using random integers instead of time.time() (question_10)",
+    "TensorFlow I/O example misuses np.save/np.load instead of tf.saved_model.save (question_09)",
+    "Hardcoded model constructor breaks generality for different architectures (question_10)",
+    "JAX example conflates JAX with Flax library without clarification (question_09)",
+    "Unsubstantiated performance comparison claims lack model specs and empirical basis (question_09)"
+   ],
+   "freeVsPro": "Only free variant questions present (10 free, 0 pro); no cross-set comparison applicable."
+  },
+  {
+   "topic": "05-builders--07-use-gpu",
+   "reportPath": "/Users/adavydenko/Projects/d2l-questionaire/validation/reports/05-builders--07-use-gpu.md",
+   "counts": {
+    "PASS": 8,
+    "FIX": 4,
+    "REJECT": 0
+   },
+   "byVariant": {
+    "free": {
+     "PASS": 8,
+     "FIX": 4,
+     "REJECT": 0
+    },
+    "pro": {
+     "PASS": 0,
+     "FIX": 0,
+     "REJECT": 0
+    }
+   },
+   "rejects": [],
+   "fixes": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/07-use-gpu/questions/free/question_02_foundational.md",
+     "issue": "The statement that JAX and TensorFlow may default to GPU is factually incorrect. JAX, like PyTorch, defaults to CPU device placement unless explicitly moved. Te"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/07-use-gpu/questions/free/question_06_application.md",
+     "issue": "Option D's TensorFlow syntax is non-standard. The code `with try_gpu(): X = tf.zeros((5, 3))` assumes `try_gpu()` returns a context manager, but standard Tensor"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/07-use-gpu/questions/free/question_08_application.md",
+     "issue": "Solution B (line 84) includes the comment 'More efficient device transfer' but doesn't fully explain that the efficiency gain comes from combining `pin_memory=T"
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/07-use-gpu/questions/free/question_12_coding.md",
+     "issue": "The question asks students to implement cross-framework GPU management (PyTorch + TensorFlow), but the d2l.ai chapter 07-use-gpu focuses on PyTorch only. Studen"
+    }
+   ],
+   "topIssues": [
+    "JAX and TensorFlow default device placement factually incorrect (question_02)",
+    "Cross-framework requirement exceeds chapter scope - TensorFlow knowledge not covered (question_12)",
+    "TensorFlow context manager syntax non-standard and undocumented (question_06)",
+    "Non-blocking transfer efficiency explanation incomplete without pin_memory context (question_08)",
+    "Illustrative example output values may mislead students about expected hardware results"
+   ],
+   "freeVsPro": "Only free-variant questions present (12 total: 8 PASS, 4 FIX, 0 REJECT); pro-variant comparison not applicable."
+  }
+ ]
+}

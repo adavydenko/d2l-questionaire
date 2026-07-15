@@ -1,0 +1,138 @@
+{
+  "unit": "05-builders--07-use-gpu--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "C) Factor of 1000 every decade. The d2l course material specifically mentions that GPU performance has grown by roughly a factor of 1000 per decade since 2000, which is far faster than CPU performance growth and explains why GPUs became the dominant compute platform for deep learning.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Factor of 1000 every decade",
+      "note": "Exact match with the correct answer and correct explanation."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "True. In both PyTorch and MXNet, tensors are created on CPU by default unless you explicitly specify a GPU device. JAX and TensorFlow, on the other hand, will by default place tensors on a GPU if one is available, which is a meaningful difference in behavior that can catch newcomers off guard when mixing frameworks.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "I am fairly sure about PyTorch defaulting to CPU, but I am slightly less certain about the exact default behavior of JAX and TensorFlow in all configurations.",
+      "result": "incorrect",
+      "diagnosis": "student_error",
+      "keyAnswer": "False — all four frameworks (PyTorch, MXNet, JAX, TensorFlow) default to CPU for tensor creation; no major framework silently moves tensors to GPU by default.",
+      "note": "Student answered True; the correct answer is False. JAX and TensorFlow also default to CPU for tensor creation."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "To use GPUs for deep learning, you need at least ONE NVIDIA GPU and must install the NVIDIA driver along with CUDA (toolkit/software). The command nvidia-smi can be used to verify your graphics card information.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The blank asking for 'software' is slightly vague — it could mean CUDA toolkit specifically or could also include cuDNN.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "one NVIDIA GPU, NVIDIA driver, CUDA software, nvidia-smi command",
+      "note": "All four blanks filled correctly. The vagueness concern about 'software' is a reasonable but minor quibble; CUDA is the expected answer."
+    },
+    {
+      "file": "question_04_application.md",
+      "studentAnswer": "Function checks is_available() and device_count() > 2, returns cuda:2 or cpu. Scenarios: (a) GPU 2 available → cuda:2; (b) only 2 GPUs → falls back to CPU; (c) no GPUs → CPU.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Check device_count() > 2 (and optionally is_available()); return cuda:2 if true, else cpu. All three scenarios correctly explained.",
+      "note": "Student added is_available() check alongside device_count(), matching the alternative approach in the key. All scenarios correct."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "RuntimeError due to device mismatch. Solutions: (a) Y.to(device1); (b) X.to(device2). Efficiency depends on where subsequent computation happens; minimise cross-device transfers.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "RuntimeError (device mismatch); two solutions via .to(device); efficiency depends on memory availability and subsequent operations.",
+      "note": "Correct error type, correct solutions, correct efficiency reasoning — matches key."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Option 1: PyTorch - A, MXNet - B, JAX - C, TensorFlow - D.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Option 1: PyTorch-A, MXNet-B, JAX-C, TensorFlow-D",
+      "note": "Exact match with the correct option and correct explanation of each framework's syntax."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Move model with model.to(device); move input with input_tensor.to(device); forgetting either raises RuntimeError; verify with next(model.parameters()).device and input_tensor.device.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "model.to(device); input_tensor.to(device); forgetting either causes RuntimeError; verify via next(model.parameters()).device and tensor.device.",
+      "note": "All four tasks answered correctly and completely. Student correctly used .to(device) and described both error scenarios."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "Issues: (a) loss.item() causes GPU-CPU sync; (b) no pin_memory or non_blocking; (c) no AMP. Fixes: detach or log less often, pin_memory + non_blocking, autocast + GradScaler. Impact: 10-30% from async, AMP can double throughput.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question asks to 'estimate the potential performance impact' which is hard to do precisely without knowing the model size and hardware.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Issue A: loss.item() GIL/sync; Issue B: per-batch .cuda() without pin_memory; Issue C: no device-aware DataLoader. Fixes: reduce print freq, pin_memory+non_blocking, async loading. Impact: 20-80% speedup.",
+      "note": "Student identified all key issues (sync cost of item(), lack of pin_memory/non_blocking) and added AMP as a bonus. Minor difference: student flagged AMP as a separate issue which is beyond the key but valid. Performance estimate is in reasonable range."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "1 replica/GPU (12GB + 12GB overhead), DDP with DistributedSampler, NCCL over InfiniBand, AMP, DDP bucket overlap, PyTorch preferred over TF, checkpoint every N steps with torchrun elastic training.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Very broad design question; the 'architecture diagram' as text is vague; running multiple model variants simultaneously only partially addressed.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1 model/GPU (12GB + 12GB buffer); hierarchical data sharding with pin_memory; NCCL, gradient compression, overlap comm with compute; PyTorch DDP preferred; checkpoint + elastic training for fault tolerance.",
+      "note": "Student's answer covers all five required areas. Minor gap: running multiple model variants (8 concurrent variants) is touched on but not the explicit distribution layout shown in the key. Overall meets the synthesis requirement. Clarity complaint about 'architecture diagram as text' is justified."
+    },
+    {
+      "file": "question_10_synthesis.md",
+      "studentAnswer": "Executive summary plus scenario-by-scenario analysis: Edge→quantize+TensorRT+power monitoring; Lab→MPS/time-slicing+dev velocity; Cloud→spot+auto-scaling+AMP. GIL reference noted as confusing. CPU fallback decision framework provided. Factor-of-1000 irrelevant when power/I/O/latency bound.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "The GIL and data transfer reference is not clearly established in the course material; the question is essay-like and the GIL connection to GPU transfer is confusing.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Compare 3 scenarios on power/cost/flexibility; GIL/transfer impact is minimal on edge, moderate in research, high in production; CPU fallback decision tree; factor-of-1000 irrelevant when power/I/O/latency is the bottleneck; scenario-specific monitoring metrics.",
+      "note": "Student covers all five required analysis dimensions. The GIL concern is justified — the key connects .item() and GIL to GPU transfer overhead but the question wording is loose. Complaint about GIL/transfer principle is a justified unclear_wording issue."
+    },
+    {
+      "file": "question_11_coding.md",
+      "studentAnswer": "Task 1 bugs: no CUDA check, no fallback, print in every batch causes sync. Task 2: move data to GPU once, reduce logging, AMP. Task 3: try/except around cuda() calls, check is_available(), catch OOM. Task 4: memory_allocated/memory_reserved, perf_counter for throughput.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Task 1 asks to 'identify and fix all bugs' but the code issues are mostly performance-related rather than outright correctness bugs, blurring Tasks 1 and 2.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Bugs: no GPU availability check, data created on CPU then moved per-batch, frequent loss.item() calls, no error handling. Fix: try_gpu(), create data on device, reduce print, DataLoader with pin_memory, AMP, robust error handling, monitoring with PerformanceMetrics.",
+      "note": "Student identified the same bugs as the key (no CUDA check, frequent sync from print/item, no fallback). The complaint that Task 1 vs Task 2 boundary is blurry is justified — the key itself mixes correctness and performance bugs in Task 1."
+    },
+    {
+      "file": "question_12_coding.md",
+      "studentAnswer": "Part A: detect CUDA in __init__ with is_available/device_count; get_device returns cuda:N or cpu. Part B: memory_allocated + get_device_properties for MemoryInfo, empty_cache + gc.collect for cleanup. Part C: nn.Sequential 2-layer MLP .to(device), try/except around inference, memory logging before/after.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "PyTorchGPUManager with CUDA detection, get_device(device_id), get_memory_info using memory_allocated/get_device_properties, cleanup_memory with empty_cache+gc.collect, create_model returning nn.Sequential .to(device); practical_example with torch.no_grad() and memory logging.",
+      "note": "Student's approach matches the official solution on all required parts. One minor omission: student did not explicitly mention torch.no_grad() for inference, but otherwise covered every component."
+    }
+  ]
+}

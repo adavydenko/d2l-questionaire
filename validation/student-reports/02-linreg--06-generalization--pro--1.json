@@ -1,0 +1,204 @@
+{
+  "unit": "02-linreg--06-generalization--pro--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational_generalization_definition.md",
+      "studentAnswer": "B) The ability of a model to discover patterns that extend to new, previously unseen data, rather than merely memorizing the training data. Generalization is exactly about this: we want models that capture the underlying structure of the data distribution, not just the specific training examples.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) The ability of a model to discover patterns that extend to new, previously unseen data, rather than merely memorizing the training data.",
+      "note": "Exact match to the key answer with sound justification."
+    },
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "C) A model's ability to perform well on previously unseen data rather than just memorizing training data.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) A model's ability to perform well on previously unseen data rather than just memorizing training data.",
+      "note": "Exact match to key answer with correct reasoning."
+    },
+    {
+      "file": "question_02_foundational_iid_assumption.md",
+      "studentAnswer": "True. The IID assumption says that each data point is drawn independently and from the same underlying distribution. This is crucial because if training and test data come from the same distribution, patterns learned on training data transfer to test data.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True. The IID assumption states training data and test data are drawn independently from identical distributions, crucial for generalization.",
+      "note": "Correct answer with accurate explanation matching the key."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "True. Training error R_emp is computed directly on the labeled training set so it can be calculated exactly. Generalization error R is the expected loss over the entire data distribution and must be estimated using a held-out test set.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True. Training error R_emp can be calculated exactly; generalization error R must be estimated from an independent test set.",
+      "note": "Correct answer with precise mathematical reasoning aligned with the key."
+    },
+    {
+      "file": "question_03_foundational_data_splits.md",
+      "studentAnswer": "1. Training Set: Data used to train the model parameters. 2. Validation Set: for model selection and hyperparameter tuning. 3. Test Set: for unbiased evaluation of the final model; touched only once.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Training Set. 2. Validation Set (model selection, hyperparameter tuning). 3. Test Set (unbiased evaluation, touched only once).",
+      "note": "All blanks correctly filled; answer matches the key in full."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "Underfitting: model too simple, both training and validation error high, generalization gap small. Overfitting: model fits too closely to training data, training error significantly lower than validation error, large generalization gap.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Underfitting: too simple/insufficiently expressive, both errors substantial, small gap. Overfitting: fits closer to training data, training error lower than validation error, large gap.",
+      "note": "Student used 'high' for underfitting errors (key says 'substantial') — substantively equivalent. All key concepts present."
+    },
+    {
+      "file": "question_04_foundational_overfitting_underfitting.md",
+      "studentAnswer": "B) Overfitting: Low training error, high validation error; Underfitting: High training error, high validation error.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Overfitting: Low training error, high validation error; Underfitting: High training error, high validation error.",
+      "note": "Exact match to key answer."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "C) To perform model selection and hyperparameter tuning without overfitting the test set.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) To perform model selection and hyperparameter tuning without overfitting the test set.",
+      "note": "Exact match to key answer with correct reasoning."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "B and C are both largely correct, but B is the single best answer: Degree 3 appears to offer the best balance between bias and variance.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "Both B and C seem correct simultaneously — B says degree 3 is best, C says degree 1 underfits and 8/15 overfit. A student could argue both are true. The question asks which is 'most accurate,' which makes B the clear winner, but C is not wrong either.",
+      "result": "incorrect",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "C) Degree 1 is underfitting, and degrees 8 and 15 are overfitting.",
+      "note": "Student chose B; key is C. The key explanation explicitly notes B is true but C is 'most accurate overall assessment.' The student's complaint is justified: both B and C are factually correct, making this a debatable_key scenario."
+    },
+    {
+      "file": "question_05_foundational_model_complexity.md",
+      "studentAnswer": "A, B, and D. Number of parameters (A), range of values parameters can take (B), degree of polynomial features (D). Dataset size (C) affects generalization but is not a model property. Computational time (E) and training epochs (F) are training hyperparameters.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "B is defensible but some students might not have seen this framing. F (epochs) could arguably affect effective complexity through implicit regularization.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A, B, and D. Number of parameters, range of values parameters can take, degree of polynomial features.",
+      "note": "Perfect match to key answer A, B, D with accurate reasoning for excluding C, E, F."
+    },
+    {
+      "file": "question_06_application_scenario_analysis.md",
+      "studentAnswer": "B) Model A is overfitting, Model B is underfitting, Model C is well-balanced.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Model A is overfitting, Model B is underfitting, Model C is well-balanced.",
+      "note": "Correct identification of all three models with accurate reasoning."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "1. Split 1,000 images into 5 equal folds of 200 images each; rotate train/validation sets. 2. Report mean accuracy 0.81 and std ~0.026. 3. Main advantage: every sample used for both training and validation, more reliable estimate with lower variance, especially important with limited data.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "5 folds of 200 images; mean accuracy 0.81 (81%) ± 2.6%; advantage is full data utilization and more robust estimates for small datasets.",
+      "note": "All three sub-questions answered correctly with accurate arithmetic. Consistent with key."
+    },
+    {
+      "file": "question_07_application_model_selection.md",
+      "studentAnswer": "1. Test set contamination / optimistic bias from using test set for model selection. 2. Train on training set, use validation set to select best model, evaluate chosen model once on test set. 3. Test set independence preserved, reported error is unbiased.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. Test set contamination and optimistic bias. 2. Train→validate→select→test once. 3. Unbiased final evaluation preserves scientific rigor.",
+      "note": "All three parts covered accurately. Student also mentions using k-fold as alternative for limited data, which matches the key's footnote."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "1. IID assumption violated — training and deployment data not identically distributed (temporal distribution shift). 2. New blockbuster releases/trends not in training data; user behavior shifted (COVID-era habits, streaming changes). 3. Continuously retrain with recent data, sliding-window approach, monitor with drift detection.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. IID assumption violated (distribution shift). 2. Temporal shift: changing user preferences, new content types/genres. 3. Online learning, distribution monitoring, regular retraining.",
+      "note": "All three parts correct with substantive specific examples matching the key."
+    },
+    {
+      "file": "question_08_application_kfold_cv.md",
+      "studentAnswer": "The file appears incomplete — missing the actual questions. If required: reserve ~100 samples as test set, apply 5-fold CV on remaining 400 samples (320 train / 80 val per fold), report mean and std of CV accuracy.",
+      "confidence": "low",
+      "clarity": 1,
+      "studentIssues": "The file is incomplete — it contains only setup context but is missing the actual questions to be answered.",
+      "result": "correct",
+      "diagnosis": "missing_context",
+      "keyAnswer": "1. K-fold appropriate due to limited data. 2. Reserve 100 for test, 5-fold CV on 400 (folds of 80), calculate mean/std per model. 3. Select by highest mean, lowest variance; test chosen model on 100.",
+      "note": "The official file DOES contain full questions (lines 22-26). Student's claim that questions are missing is inaccurate. However, the student's improvised answer correctly covers all three required points, so the substantive content is correct."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "1st: A (increase data to 200,000). 2nd: D (early stopping). 3rd: B (L2 weight decay). 4th: C (remove hidden layers).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The ranking is somewhat context-dependent; a case could be made for B before D.",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "1. A (more data), 2. B (weight decay), 3. D (early stopping), 4. C (reduce complexity).",
+      "note": "Student swapped B and D (ranks 2 and 3). Key ranks weight decay above early stopping; student reversed this. The student's note acknowledges the ambiguity, making this a debatable_key."
+    },
+    {
+      "file": "question_09_application_dataset_size_impact.md",
+      "studentAnswer": "The file appears incomplete — missing actual questions. Improvised: Scenario A underfits (logistic regression cannot capture visual patterns); Scenario B overfits (50M-param network). Dataset size matters for complexity choice.",
+      "confidence": "low",
+      "clarity": 1,
+      "studentIssues": "The file is incomplete — ends at line 25 with scenario descriptions but contains no questions.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "1. Scenario A: simple model is likely appropriate (small gap, but underfitting; complex models would overfit 800 samples). Scenario B: 50M params excessive, overfitting. 2. Scenario A: try CNN/transfer learning/augmentation. Scenario B: reduce complexity, add regularization. 3. Small data limits complexity; large data needs regularization.",
+      "note": "The official file DOES contain three full sub-questions (lines 29-33). Student's claim of missing questions is wrong. The improvised answer for Scenario A is partially wrong: the key says the simple model IS appropriate (small gap, conservative), while the student diagnosed it as underfitting needing a more expressive model. Scenario B diagnosis is correct. Sub-questions 2 and 3 were not fully answered."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "Use 3-fold CV; prioritize explainable models (Logistic Regression, Random Forest); use AUC-ROC for class imbalance; select best by CV AUC-ROC; report CV performance as generalization estimate.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The 'cannot afford a separate test set' framing is unusual. Constraint list mixes resource and business requirements without weighting.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Stratified 3-fold CV on all 10,000 samples; use AUC-ROC for imbalance; filter by explainability (Logistic Regression, Random Forest preferred); select best CV model; retrain on all data for deployment.",
+      "note": "Student correctly identified key elements: stratified CV, AUC-ROC metric, explainability filter. Missed explicit mention of stratification and retraining on full data, but core strategy is correct."
+    }
+  ]
+}

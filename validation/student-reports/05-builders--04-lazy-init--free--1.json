@@ -1,0 +1,105 @@
+{
+  "unit": "05-builders--04-lazy-init--free--1",
+  "overallComment": "Student demonstrates strong understanding of lazy initialization fundamentals and practical application patterns. Answers for foundational and mid-level application questions are accurate and well-articulated. The student's clarity complaints about questions 8 and 9 are justified: these questions demand essay-level writing and advanced distributed-systems knowledge that goes well beyond the scope of the d2l lazy-initialization chapter. Question 6's framing about handling 'different resolutions without redefining the network' is also a genuine ambiguity the student correctly flagged.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) The practice of deferring parameter allocation and initialization until the first forward pass with actual data. Lazy initialization means the network structure is defined up front but the actual memory allocation and parameter values are only determined once real input flows through, because that is when the input dimensions become known.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) The practice of deferring parameter allocation and initialization until the first forward pass with actual data.",
+      "note": "Correct answer with accurate explanation of the underlying mechanism."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "True. nn.LazyLinear is exactly this - you skip the in_features argument and PyTorch infers it automatically the first time you call forward with an actual tensor. After that forward pass the layer materializes its weight matrix with the correct shape.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True. nn.LazyLinear allows defining a linear layer without specifying input dimension; it is inferred on the first forward pass.",
+      "note": "Correct answer with accurate description of nn.LazyLinear behavior."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "1. objects / concretely; 2. -1; 3. actual data",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The question exposes its own correct answers at the bottom, which makes it feel like a self-graded worksheet rather than a test question.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. objects / concretely; 2. -1; 3. actual data (or real data, input tensors).",
+      "note": "All three blanks match the official key exactly. Student clarity complaint about answer exposure in the question is justified."
+    },
+    {
+      "file": "question_04_application.md",
+      "studentAnswer": "Part A: PyTorch nn.Sequential with nn.LazyLinear(128), ReLU, LazyLinear(64), ReLU, LazyLinear(10). JAX/Flax: nn.Module with nn.Dense layers, initialized via model.init(key, dummy_input). Part B: PyTorch is stateful/implicit (parameters owned by module), JAX/Flax is functional/explicit (parameters are immutable data passed in and out).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question asks to 'write code' but is worth only 5 points total - unclear how much actual syntax is expected. Also, Flax does not truly do lazy initialization the same way PyTorch does.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "PyTorch: nn.Sequential with nn.LazyLinear layers; JAX/Flax: class-based nn.Module with model.init(key, dummy_input). Key difference: stateful implicit (PyTorch) vs. stateless explicit functional paradigm (JAX/Flax).",
+      "note": "Answer is substantively equivalent to the key on both parts. Student's concern that the 'write code' requirement is ambiguous is a justified clarity complaint."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "Part A: Problem 1 - accessing weight.shape before forward pass fails because weights are not yet materialized. Problem 2 - saving state_dict before initialization saves placeholder state. Part B: Run a dummy forward pass first then access weights and save. Part C: Always run one warm-up forward pass with a representative dummy input immediately after construction before inspecting or saving.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Problem 1: premature parameter access; Problem 2: saving uninitialized placeholder state. Fix: run forward pass with dummy data first. Best practice: explicit warm-up initialization before parameter access or saving.",
+      "note": "All three parts fully match the official key."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Part A: Use nn.LazyLinear for FC layers; Conv layers do not need it. Sequential design with two Conv2d/ReLU/MaxPool blocks then Flatten, LazyLinear(512), ReLU, LazyLinear(10). Beneficial because Flatten output size depends on input resolution. Part B: 224x224 -> FC1 weight (512, 200704); 256x256 -> FC1 weight (512, 262144). Output layer always (10, 512).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question says 'handle images of different resolutions without redefining the network' but in practice a single trained model cannot share weights across different input resolutions for the FC layers.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "CNN with Conv2d layers and nn.LazyLinear for FC1; lazy init beneficial because flattened feature size varies with resolution. For 224x224: FC1 weight (512,200704); for 299x299: (512,350464). Student used 256x256 for second example but the reasoning is correct.",
+      "note": "Core architecture and reasoning are correct. Student's flagged ambiguity about 'same network across resolutions' is a genuine wording issue in the question."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Part A: Advantages include flexible input handling, development efficiency, memory optimization. Disadvantages include first-request latency, uninitialized model cannot be health-checked, harder debugging. Part B: Warm-up forward pass with dummy input (max seq length 512) before accepting traffic. Part C: Load model; create dummy zeros input; run forward; log shapes; save checkpoint; mark ready.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The LSTM scenario is odd for lazy initialization - LSTMs do not typically use nn.LazyLinear and embedding vocab size is known at definition time. Part C does not specify format.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Advantages: flexible input, dev efficiency, memory optimization. Disadvantages: first-request latency, inspection difficulty, debugging complexity. Strategy: warm-up with representative dummy data before serving. Pseudocode: create model, generate dummy tokens, forward pass, validate, save, mark ready.",
+      "note": "Student's answer covers all required points well. Clarity complaint about the LSTM framing being a stretch for lazy init is justified."
+    },
+    {
+      "file": "question_08_synthesis.md",
+      "studentAnswer": "Covers framework philosophy (OOP/implicit PyTorch vs. functional explicit JAX, MXNet fully lazy default), trade-offs (implicit saves boilerplate but delays shape errors; explicit catches issues at init), evolution (explicit early phase -> democratization -> lazy init to lower barrier -> research-first UX shift), future predictions (optional lazy init with static shape analysis / torch.compile symbolic shapes).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question asks for 800-1200 words and references at least 3 frameworks, which is very long for a timed exam on a narrow chapter topic.",
+      "result": "partial",
+      "diagnosis": "too_demanding",
+      "keyAnswer": "Essay analyzing implicit/automatic (PyTorch LazyLinear), explicit/functional (JAX/Flax), hybrid (TensorFlow/Keras) approaches across 4 dimensions: philosophy, trade-offs, evolution, future. Requires 800-1200 words and examples from ≥3 frameworks.",
+      "note": "Student covers all four required dimensions with accurate content but provides an outline (~300 words) rather than the 800-1200 word essay. The question demands disproportionate length for a chapter-level topic; the complaint is justified."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "Part A: Layered lazy init, shard-sequential init, dynamic attention buffer allocation, memory profiler hooks. Part B: All-gather shape sync after local init, two-phase load balancing, checkpoint after materialization for fault tolerance. Part C: Lazy init reduces peak memory proportionally to deferred parameters; overhead is slower first pass; vs eager init and parameter offloading; main bottleneck is post-materialization sync barrier.",
+      "confidence": "low",
+      "clarity": 3,
+      "studentIssues": "Question goes well beyond the d2l lazy-init chapter into advanced distributed systems (FSDP, DeepSpeed). Most sub-parts require knowledge the chapter does not provide. Estimated 15-20 minutes is very long.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "Staged progressive initialization with sequence-length bucketing, adaptive precision, and memory monitoring (Part A); distributed coordination via shape synchronization and parameter ownership mapping with fault tolerance (Part B); quantitative memory analysis comparing lazy progressive vs eager init vs parameter offloading (Part C).",
+      "note": "Student produces reasonable high-level ideas but lacks the technical depth (specific APIs, quantitative estimates) required. The question substantially exceeds the chapter's scope, making the missing_context diagnosis appropriate."
+    }
+  ]
+}

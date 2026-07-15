@@ -1,0 +1,94 @@
+{
+  "unit": "01-preliminaries--02-ndarray--pro--1",
+  "overallComment": "Student demonstrated strong command of core ndarray/tensor concepts across all eight answered questions. Answers on foundational topics (tensor definition, creation functions, indexing, reshape) were precise and matched the official keys closely. Application-level answers (concatenation, in-place memory management, broadcasting) were substantively correct with accurate code and trade-off analysis. The student appropriately flagged two genuine issues: question 6's broadcasting scenario requires explicit reshaping that is not made obvious by the question wording, and question 8 asks about JAX and TensorFlow which are outside the scope of the d2l ndarray chapter. Question 9's 'identify which operations will work' phrasing is misleading because all three presented scenarios are valid.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "C) A (possibly multidimensional) array of numerical values that can be 1D (vector), 2D (matrix), or k-dimensional. A tensor is the general term that encompasses scalars (0D), vectors (1D), matrices (2D), and higher-dimensional arrays. Option A only describes matrices, B only vectors, and D is wrong because tensors exist in TensorFlow, NumPy, and other frameworks too.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) A (possibly multidimensional) array of numerical values — encompasses scalars, vectors, matrices, and higher-dimensional arrays; not limited to PyTorch.",
+      "note": "Student answer matches the key exactly, including correct rebuttals of all distractors."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "1. torch.arange(n) — creates a 1D tensor of values [0, 1, 2, ..., n-1]. 2. torch.zeros(shape) — fills a tensor of the given shape with 0s. 3. torch.ones(shape) — fills a tensor of the given shape with 1s. 4. torch.randn(shape) — samples from a standard normal distribution (mean=0, std=1). These are the core creation functions covered in d2l chapter 2.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "arange(n), zeros(shape), ones(shape), randn(shape) — standard tensor creation functions in PyTorch.",
+      "note": "All four functions named correctly with accurate descriptions."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "B) [[4, 5, 6, 7], [8, 9, 10, 11]] (second and third rows). Python slicing X[1:3] means start at index 1 (inclusive) and stop at index 3 (exclusive), so it selects rows at indices 1 and 2. Since X has 3 rows (indices 0, 1, 2), this returns both the second and third rows as a 2x4 tensor.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) [[4,5,6,7],[8,9,10,11]] — X[1:3] selects rows at indices 1 and 2 (stop index 3 is exclusive), returning a 2×4 tensor.",
+      "note": "Correct answer with accurate explanation of inclusive start / exclusive stop semantics."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "1. x = torch.arange(24); X = x.reshape(2, 3, 4). 2. The resulting shape is torch.Size([2, 3, 4]). 3. To auto-infer one dimension, use -1 in that position: x.reshape(-1, 3, 4) lets PyTorch figure out the first dim is 2, or x.reshape(2, 3, -1) infers the last dim is 4. 4. Reshape is critical in deep learning because different layers (linear, conv, etc.) expect specific tensor shapes, and data often comes in a flat or differently-organized format that needs to be rearranged to match layer expectations — crucially, reshape usually returns a view so no data is copied.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "x.reshape(2,3,4); shape torch.Size([2,3,4]); -1 auto-infers one dimension; reshape is important for layer compatibility, batch processing, and memory efficiency (returns a view).",
+      "note": "All four sub-parts answered correctly. Student correctly used 'usually returns a view' — the key says 'don't copy data, just change the view', which is consistent."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "1. The normalization formula uses elementwise binary operations combined with broadcasting. 2. PyTorch broadcasting aligns shapes from the right: (3,) is treated as (3, 1, 1) conceptually, so each of the 3 channels gets its own mean/std applied across all 224x224 pixel locations. 3. Code: mean_values = torch.tensor([123.7, 116.3, 103.5]).view(3, 1, 1); std_values = torch.tensor([58.4, 57.1, 57.4]).view(3, 1, 1); normalized = (pixel_values - mean_values) / std_values. 4. If shapes were incompatible (e.g., mean had shape (4,) instead of (3,)), PyTorch would raise a RuntimeError at runtime because it cannot align the mismatched dimensions.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The question says broadcasting should handle (3, 224, 224) and (3,) directly, but in practice PyTorch only auto-broadcasts from the right, so (3,) aligns with the last dimension (224), not the first (3). You actually need .view(3,1,1) or similar — the 'correct answer' in the file even acknowledges this. The question could be clearer that direct broadcasting without reshaping may not work as intuitively expected here.",
+      "result": "correct",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "Elementwise ops + broadcasting; reshape (3,) to (3,1,1) via .view() or unsqueeze; each channel normalized by its own mean/std; incompatible shapes raise RuntimeError.",
+      "note": "Student answer is correct and the clarity complaint is justified: the question implies (3,) can directly broadcast over (3,224,224) without reshape, but this is incorrect — PyTorch aligns from the right, making explicit reshape necessary."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "1. Concatenate batch1 and batch2 along axis 0 (the rows/samples axis) because we are adding more samples while keeping the feature dimension (784) unchanged; result shape is (80, 784). 2. Concatenate features1 and features2 along axis 1 (the columns/features axis) because we are appending more features to the same 32 samples; result shape is (32, 25). 3. Code: combined_batches = torch.cat((batch1, batch2), dim=0); combined_features = torch.cat((features1, features2), dim=1). 4. Using the wrong axis would cause a RuntimeError because the non-concatenation dimensions must match exactly — e.g., concatenating (32,784) and (48,784) along dim=1 fails since 32 != 48.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Batch concat on dim=0 → (80,784); feature concat on dim=1 → (32,25); torch.cat with correct dim; wrong axis raises RuntimeError due to shape mismatch.",
+      "note": "All four parts answered correctly with accurate shapes and error reasoning."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "1. Approach C (Y += X; Y += Z) is most memory-efficient because it modifies Y in-place with no intermediate tensors. 2. A: safest/most readable, highest memory; B: moderate memory, overwrites Y; C: fastest/least memory, destroys original Y, can break autograd. 3. In JAX arrays are immutable, all approaches look like A; JIT compiler can optimize memory automatically. 4. In TensorFlow, mutable in-place updates on Variables use Y.assign_add(X).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Parts 3 and 4 ask about JAX and TensorFlow, which were not covered in the d2l preliminaries / ndarray chapter I studied — those focus on PyTorch and briefly NumPy. I know the general idea from other coursework but this feels out of scope for the stated topic.",
+      "result": "correct",
+      "diagnosis": "missing_context",
+      "keyAnswer": "Approach C is most memory efficient (no intermediates); trade-offs per approach; JAX uses immutable arrays, JIT optimizes; TensorFlow uses Y.assign_add(X) for in-place updates on Variables.",
+      "note": "Answers are substantively correct. Student's complaint about JAX/TF scope is justified — these frameworks are not covered in the d2l ndarray chapter being tested."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "All three operations work via broadcasting. 1. queries (8,64,512) + bias (64,1): aligns from right, bias treated as (1,64,1), expands to (8,64,512). 2. attention_scores (8,64,64) + mask (1,64,64): mask's first dim of 1 expands to 8. 3. queries (8,64,512) * scale (scalar): broadcasts to any shape. All three valid.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question asks to 'identify which operations will work' but all three scenarios given actually do work, so there is no negative example to spot. For scenario 1 I initially second-guessed myself because bias (64,1) aligning with the last two dims of (8,64,512) gives (8,64,512) which is fine. The attention mechanism context goes a bit beyond the basic ndarray topic.",
+      "result": "correct",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "All three operations work: (8,64,512)+(64,1) broadcasts to (8,64,512); (8,64,64)+(1,64,64) broadcasts to (8,64,64); scalar broadcasts to any shape.",
+      "note": "Student correctly identified all operations work. Clarity complaint is justified: phrasing 'identify which will work' implies some may not, but all three are valid, creating false ambiguity."
+    }
+  ]
+}

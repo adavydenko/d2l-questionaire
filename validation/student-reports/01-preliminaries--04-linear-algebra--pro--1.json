@@ -1,0 +1,193 @@
+{
+  "unit": "01-preliminaries--04-linear-algebra--pro--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_notation_basics.md",
+      "studentAnswer": "B) Scalars: x, Vectors: bold x, Matrices: bold X. In d2l notation, scalars are lowercase italic (x), vectors are lowercase bold (x), and matrices are uppercase bold (X). Option B matches this convention correctly.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — scalars are ordinary lowercase letters, vectors are bold lowercase, matrices are bold uppercase.",
+      "note": ""
+    },
+    {
+      "file": "question_02_transpose_definition.md",
+      "studentAnswer": "True. If A has dimensions 3x4, then A-transpose has dimensions 4x3 — rows and columns are swapped. The transpose definition says the (i,j) entry of A-transpose equals the (j,i) entry of A, so b_{21} = (A^T)_{21} = a_{12}. Both parts of the statement are correct.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True — A^T is 4x3 and b_{21} = a_{12} by the transpose definition.",
+      "note": ""
+    },
+    {
+      "file": "question_03_vector_space.md",
+      "studentAnswer": "a) The space of all real-valued scalars is denoted by R (the real number line), and we write x in R. b) If x has 5 elements, we write x in R^5. c) In linear algebra, vector elements are indexed starting from 1; in programming like Python, indexing starts from 0.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "a) ℝ; ℝ. b) ℝ^5. c) 1-based (math), 0-based (programming).",
+      "note": ""
+    },
+    {
+      "file": "question_04_symmetric_matrix.md",
+      "studentAnswer": "B. Matrix B is symmetric because it equals its own transpose: the (1,2) and (2,1) entries are both -1, the (1,3) and (3,1) entries are both 0, and the (2,3) and (3,2) entries are both 2. A is not symmetric (2 != 3), C is not square so it cannot be symmetric, and D has 0 in position (1,2) but 2 in position (2,1).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — matrix B satisfies A = A^T; the other matrices are not symmetric.",
+      "note": ""
+    },
+    {
+      "file": "question_05_tensor_order.md",
+      "studentAnswer": "The correct mapping is: Scalar (42) -> 0th-order tensor (A); Vector with 10 elements -> 1st-order tensor (B); 5x7 matrix -> 2nd-order tensor (C); 3D array 2x4x3 -> 3rd-order tensor (D). All four mappings Scalar=A, Vector=B, Matrix=C, 3D-array=D are correct. The question asks to select the option where all mappings are correct, and that is the mapping 1-A, 2-B, 3-C, 4-D.",
+      "confidence": "high",
+      "clarity": 3,
+      "studentIssues": "The question lists tensor orders A/B/C/D but does not give an explicit answer choice like 'Select: A) 1->A, 2->B, 3->C, 4->D'. It's framed as a matching question but formatted as multiple choice without clear answer options. I answered based on the definitions given.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1-A, 2-B, 3-C, 4-D (scalar=0th-order, vector=1st-order, matrix=2nd-order, 3D array=3rd-order).",
+      "note": "Student's clarity complaint is not fully justified — the answer options ARE listed in the file (1-A,2-B,3-C,4-D is the first bullet). The question structure is standard matching formatted as multiple choice."
+    },
+    {
+      "file": "question_06_dot_product.md",
+      "studentAnswer": "a) x^T y = (3)(1) + (-2)(5) + (1)(-3) + (4)(2) = 3 - 10 - 3 + 8 = -2. b) The negative dot product suggests the vectors lean slightly away from each other (obtuse angle), but they are not orthogonal (that would require dot product = 0). The magnitude of -2 is small relative to the vector lengths so the angle is close to 90 degrees. c) With x' = [3,-2,1,0], the dot product becomes (3)(1)+(-2)(5)+(1)(-3)+(0)(2) = 3-10-3+0 = -10. The last term that contributed +8 is removed, making the dot product much more negative.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "a) -2. b) Vectors are obtuse (angle > 90°). c) New dot product is -10, more negative.",
+      "note": ""
+    },
+    {
+      "file": "question_07_matrix_vector.md",
+      "studentAnswer": "a) y = Wx: row 1: 1(2)+0(-1)+(-2)(3) = 2+0-6 = -4; row 2: 2(2)+1(-1)+1(3) = 4-1+3 = 6; row 3: 0(2)+(-1)(-1)+3(3) = 0+1+9 = 10. So y = [-4, 6, 10]. b) Input x is shape [3], W is [3,3], output y is [3]. c) To map from 3 features to 5 features, the weight matrix must have shape [5,3]. d) Each row of W acts as a separate linear filter: row i computes a weighted sum of all input features, producing the i-th output feature. Each row defines what combination of inputs the corresponding output neuron responds to.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "a) [-4, 6, 10]. b) x: 3×1, W: 3×3, y: 3×1. c) Weight matrix should be 5×3. d) Each row computes a dot product with the input, producing one output feature.",
+      "note": ""
+    },
+    {
+      "file": "question_08_vector_norms.md",
+      "studentAnswer": "a) L1 norm = |4|+|-3|+|0|+|12|+|-5| = 4+3+0+12+5 = 24. b) L2 norm = sqrt(16+9+0+144+25) = sqrt(194) ≈ 13.93. c) L-infinity norm = max(4,3,0,12,5) = 12. d) The L2 norm is most sensitive to the outlier 12 because squaring amplifies large values disproportionately (144 out of 194 total). e) L1 regularization promotes sparsity (drives weights to exactly zero, useful for feature selection), while L2 regularization shrinks all weights proportionally and leads to smoother solutions; prefer L1 when you want a sparse model and L2 when all features are potentially useful.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "a) 24. b) sqrt(194)≈13.93. c) 12. d) L2 is most sensitive (quadratic amplification). e) L1 promotes sparsity; L2 promotes small weights without zeroing.",
+      "note": ""
+    },
+    {
+      "file": "question_09_matrix_multiplication.md",
+      "studentAnswer": "a) i) AB: A is 128x512, B is 512x256 — inner dimensions match, valid, result is 128x256. ii) BA: B is 512x256, A is 128x512 — inner dimensions 256 vs 128 do not match, INVALID. iii) ABC: AB gives 128x256, then (128x256)(256x64) is valid, result is 128x64. iv) BCD: BC is (512x256)(256x64)=512x64, then (512x64)(64x10)=512x10, valid. b) AB requires 128*256*512 = 16,777,216 multiplications. c) ABCD represents a four-layer neural network forward pass: A is the batch of inputs (128 samples, 512 features), and each weight matrix projects into progressively smaller spaces until reaching 10 class scores, exactly as in a fully-connected classifier.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "a) AB valid 128×256; BA invalid; ABC valid 128×64; BCD valid 512×10. b) 16,777,216. c) 3-layer forward pass (A=input data, B/C/D=weight matrices).",
+      "note": "Part c is wrong: student says 'four-layer network' and calls A a weight matrix, but A is the batch of input data; the network has 3 weight layers (B, C, D). Parts a and b are fully correct."
+    },
+    {
+      "file": "question_10_frobenius_norm.md",
+      "studentAnswer": "a) ||W||_F = sqrt(0.64+0.09+0.01 + 0.16+0.49+0.04 + 0.01+0.25+0.81) = sqrt(2.50) ≈ 1.581. b) The L2 regularization penalty is lambda * ||W||_F^2 = 0.01 * 2.50 = 0.025. c) W' has Frobenius norm = sqrt(3*1.44) = sqrt(4.32) ≈ 2.079, which is larger than 1.581, so W' has a larger norm; this suggests W' would incur a larger regularization penalty despite being simpler in structure (diagonal). d) The Frobenius norm is easy to compute, differentiable everywhere, treats all elements uniformly, and equals the sum of squared weights which is directly analogous to L2 weight decay — it does not require matrix decomposition like spectral norm.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "a) sqrt(2.50)≈1.58. b) Penalty = (λ/2)*||W||_F^2 = 0.0125 (not 0.025; the standard L2 term uses λ/2). c) W' has larger norm (≈2.08). d) Differentiable, convex, computationally efficient, treats all parameters equally.",
+      "note": "Student correctly computed the Frobenius norm (parts a, c, d) but in part b missed the conventional 1/2 factor: L2 regularization penalty is (λ/2)||W||_F^2 = 0.0125, not λ||W||_F^2 = 0.025."
+    },
+    {
+      "file": "question_11_elementwise_vs_matrix.md",
+      "studentAnswer": "a) Scenario 1 (Hadamard): result is 1000x1000, multiply corresponding elements. Scenario 2 (matrix mult): result is 1000x1000, each element is a dot product of a row and column. Scenario 3 (scalar add): result is 1000x1000, adds 0.1 to every element via broadcasting. b) Scenario 1 (elementwise) requires 10^6 multiplications; Scenario 2 (matrix mult) requires 10^6 * 1000 = 10^9 multiplications — three orders of magnitude more expensive. c) Scenario 3 uses broadcasting: PyTorch automatically expands the scalar to match the matrix shape so no extra memory is allocated. d) Elementwise: applying an activation function (ReLU) or a mask. Matrix multiplication: computing a fully-connected layer's linear transformation. Scalar addition: adding a bias term.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "a) All results are 1000×1000; elementwise multiplies pointwise, matmul uses dot products, scalar add uses broadcasting. b) Elementwise: 10^6 ops; matmul: 10^9 ops (1000× more). c) Broadcasting (no memory expansion). d) Elementwise: dropout/gating; matmul: linear layer; scalar: bias addition.",
+      "note": ""
+    },
+    {
+      "file": "question_12_cumsum_reduction.md",
+      "studentAnswer": "a) i) Sum along axis 0 (column-wise): [2+5+1, 1+2+4, 3+1+2, 4+3+5] = [8, 7, 6, 12], shape [4]. ii) Sum along axis 1 (row-wise): [10, 11, 12], shape [3]. iii) Overall mean: (8+7+6+12)/4 = 33/4... actually total = sum all 12 elements = 33, mean = 33/12 = 2.75. b) Cumsum along axis 1: row 0: [2,3,6,10]; row 1: [5,7,8,11]; row 2: [1,5,7,12]. c) Reduction operations collapse a dimension (e.g. a 3x4 becomes [3] or [4]), whereas cumulative operations keep the same shape but replace each element with the running accumulation along an axis. d) Reduction: computing the mean loss over a batch (axis 0 mean). Cumsum: computing cumulative attention weights or prefix sums in sequence models.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "a) i) [8,7,6,12]; ii) [10,11,12]; iii) 2.75. b) cumsum axis 1 = [[2,3,6,10],[5,7,8,11],[1,5,7,12]]. c) Reductions collapse a dimension; cumulative preserves shape. d) Various valid examples.",
+      "note": ""
+    },
+    {
+      "file": "question_13_architecture_design.md",
+      "studentAnswer": "a) Input is 3072-dim. I propose W1: 3072x512, W2: 512x256, W3: 256x128, W4: 128x100. b) Ops: 3072*512 + 512*256 + 256*128 + 128*100 = 1,572,864 + 131,072 + 32,768 + 12,800 = 1,749,504 multiplications — well under 50M. c) L1 regularization would push many weights to exactly zero, creating sparse weight matrices which could reduce effective capacity but also remove redundant features. L2 would shrink all weights smoothly without zeroing them, better for retaining diffuse information across neurons. d) Wide shallow layers can capture more combinations in one pass but use more parameters and may not learn hierarchical features. Narrow deep layers learn hierarchical abstractions but can suffer from vanishing gradients. Uniform layer sizes waste capacity in later layers; progressive reduction matches decreasing information bottleneck. Wider layers use more memory; deeper layers use more compute per parameter. e) Alternative: W1 3072x256, W2 256x256, W3 256x256, W4 256x100. Ops ≈ 786K + 65K + 65K + 26K ≈ 943K. The first design is wider early-on which helps capture raw pixel combinations; the second is uniform and better when you expect features to be equally complex at all levels.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question says '3 hidden layers' but then asks for W1 through W4 — I interpreted W4 as the output layer weight matrix, meaning hidden layers produce outputs of sizes 512, 256, 128 before the final 100-class output. This is a common ambiguity.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Open design: propose W1–W4 with progressive reduction totaling <50M ops; discuss regularization effects, trade-offs, and an alternative architecture. Key example uses 3072→1024→512→256→100.",
+      "note": "This is an open-ended design question with no unique correct answer. The student's architecture (3072→512→256→128→100) is valid, fits the constraints, and addresses all five sub-parts with accurate reasoning. Student's clarity complaint about '3 hidden layers vs 4 weight matrices' is justified — the question wording is potentially ambiguous."
+    },
+    {
+      "file": "question_14_transformation_analysis.md",
+      "studentAnswer": "a) A (scaling): scales x-axis by 2, y-axis by 0.5, z-axis by 1. Volume scales by det(A) = 1.0, angles are generally not preserved, distances along x grow and along y shrink. B (rotation by pi/4 in xy-plane): preserves lengths and angles, volume preserved (det=1), shape of cube unchanged but rotated 45 degrees. C (shear): x is shifted by 0.5*y, volume is preserved (det=1), but right angles are distorted. b) Frobenius norms: ||A||_F = sqrt(4+0.25+1) ≈ 2.291; ||B||_F = sqrt(cos^2+sin^2+sin^2+cos^2+1) = sqrt(3) ≈ 1.732; ||C||_F = sqrt(1+0.25+1+1) ≈ 1.803. Only rotation (B) preserves L2 norms of vectors since it is an orthogonal matrix (B^T B = I). c) A's eigenvalues are {2, 0.5, 1} — real and positive, no mixing between axes. B's eigenvalues are complex (e^{i*pi/4} and e^{-i*pi/4}) and the third is 1; magnitude 1 reflects norm preservation. C's eigenvalues are all 1 (upper triangular with 1s on diagonal) — shear does not change eigenvalues but does skew geometry. d) Gradient flow: A with large entries (2) could amplify gradients; the 0.5 dimension could cause vanishing. B (rotation) is ideal — it preserves gradient magnitudes so neither explodes nor vanishes. C (shear) creates asymmetric gradient updates. Rotation-like operations relate to orthogonal weight initialization and residual connections. Batch norm normalizes activations which prevents A-type distortions. e) L2 regularization shrinks all elements: A's large 2 entry would be reduced more than small 0.5; B's elements (cos/sin values ~0.707) would be shrunk uniformly, potentially breaking orthogonality. L1 would zero out the small 0.5 entry of A, causing loss of that dimension; for B it might zero near-zero off-diagonals. f) A combination like B then A then C could be used: first rotate to align features, then scale to normalize variance, then shear to introduce cross-feature dependencies. This resembles an affine transformation pipeline.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The eigenvalue analysis part asks for intuition without calculation which is fine, but the question is very long and spans multiple distinct sub-fields (geometry, optimization, regularization, architecture). It feels more like an exam essay requiring graduate-level depth than a chapter-exercise question.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Open essay: analyze A (scaling), B (rotation), C (shear) geometrically; compute Frobenius norms (≈2.29, 1.73, 1.80); describe eigenvalue characteristics; discuss gradient flow implications; compare regularization effects; propose a combination sequence.",
+      "note": "All six sub-parts are answered correctly and in line with the model answer. Student's clarity complaint about excessive breadth and depth is justified — this is a very demanding multi-faceted essay covering geometry, eigenvalues, optimization, and regularization in one question."
+    },
+    {
+      "file": "question_15_numerical_stability.md",
+      "studentAnswer": "a) The matrix W has values ranging from 100 down to 0.01 — a ratio of 10,000, indicating a very high condition number. The product Wx with x=[1,10,0.1]^T: row1=100(1)+0.1(10)+0(0.1)=101; row2=0.1(1)+0.01(10)+0.1(0.1)=0.1+0.1+0.01=0.21; row3=0(1)+0.1(10)+50(0.1)=0+1+5=6. The output spans three orders of magnitude (101 vs 0.21), which can cause floating-point precision issues, and gradients will be wildly different in scale across output dimensions. b) L2 regularization adds 2*lambda2*w_ij to each gradient, proportional to the weight's current value — so the large weights (100, 50) get the biggest absolute updates while 0.01 gets tiny updates. L1 adds lambda1*sign(w_ij), a constant per non-zero weight — it treats all weights equally in update magnitude, which can be destabilizing for large weights. The huge range means learning rates appropriate for small weights cause explosive updates to large ones. c) Three approaches: (1) Gradient clipping — cap gradient norms before applying updates, preventing explosive updates from the large weights. (2) L2 weight normalization or batch normalization — re-normalize the activations to have unit variance, decoupling the weight scale from the output scale. (3) Adaptive learning rates (Adam, RMSProp) — maintain per-parameter learning rates that adapt to gradient magnitude, so large-weight parameters and small-weight parameters each get appropriate step sizes. d) Factorize W = U V^T where U is 3xk and V is 3xk with small k (e.g. k=2). By constraining U and V to have bounded norms, W can represent large values via their product while each factor remains well-conditioned. This forces the condition number of each factor to be reasonable. e) Hybrid approach: keep the large weights (100, 50) as their own explicitly-scaled parameters (like a diagonal scaling matrix D) factored out: W = D * W_normalized, where D = diag(100, 1, 50) and W_normalized is trained with normal initialization. Apply L2 regularization only to W_normalized, keeping D fixed or slowly updated. This maintains model capacity while normalizing the numerical range of the learned parameters.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "This question is extremely long and covers condition numbers, gradient analysis, regularization effects, matrix factorization, and a hybrid design — all in one question. The estimated 18 minutes feels too short. The 'condition number implications' part could use more specifics since formal condition number calculation requires singular value decomposition which wasn't explicitly covered in the chapter.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Open problem: diagnose large condition number (10000:1 ratio), compute Wx=[101,0.21,6], analyze regularization effects, propose three norm-based solutions, design UV^T factorization with bounded norms, and devise hybrid approach preserving large weights.",
+      "note": "All five sub-parts are answered correctly and align well with the model answer framework (Wx product correct, regularization analysis correct, three valid stability solutions, valid factorization approach, and a reasonable hybrid). Student's complaints about question length and missing SVD context for condition number are justified."
+    },
+    {
+      "file": "question_16_debug_code.md",
+      "studentAnswer": "Bug 1 (line ~34): y.T on a 1D tensor is a no-op (transpose of a 1D tensor returns itself), so this 'bug' technically still works — but the style is misleading. torch.dot requires two 1D tensors; y.T of a 1D tensor is still 1D so it actually works. However if y were 2D this would be wrong. Best fix: torch.dot(x, y). Bug 2 (line ~38): torch.norm(x, p=1, dim=1) specifies dim=1 but x is a 1D tensor with no second dimension, causing an error. Fix: torch.norm(x, p=1) or torch.sum(torch.abs(x)). Bug 3 (line ~42): torch.norm(x, p=2) is actually correct for L2 norm of a 1D vector, so this is NOT a bug. Bug 4 (line ~46): torch.mm(W, x) fails because torch.mm expects 2D inputs; x is 1D. Fix: use torch.mv(W, x) for matrix-vector multiplication. Bug 5 (line ~50): torch.norm(W, p='fro', dim=[0,1]) is actually valid syntax in PyTorch — this is not a bug. But if dim is not needed, just torch.norm(W, p='fro') is cleaner. Bug 6 (line ~54): W + torch.ones_like(W) adds a matrix of ones not a scalar 1.0, but the effect is the same as adding 1.0 to all elements, so the result is correct. A simpler fix: W + 1.0. This is more a style issue than a bug. Bug 7 (line ~58): W is [m,d]=[3,5], W.transpose(0,1) is [5,3]. Element-wise multiplication of [3,5] and [5,3] will fail due to shape mismatch. Fix: W * W (element-wise squaring) if intent is W hadamard W, or torch.mm(W, W.T) if matrix product is intended. Correct output dimensions: dot_product=scalar, l1_norm=scalar, l2_norm=scalar, matrix_vector=[3], frobenius=scalar, W_plus_scalar=[3,5], hadamard should be [3,5].",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question labels specific locations as Bug 1 through Bug 7, but not all of them are actual bugs (Bug 3 and possibly Bug 5 are correct). This is slightly misleading — a student might try to 'fix' code that does not need fixing.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Bugs 1 (conceptual y.T), 2 (dim=1 on 1D tensor), 4 (torch.mm on 1D x), 5 (dim parameter incorrect for Frobenius), 7 (shape mismatch W vs W^T). Bugs 3 and 6 are not bugs.",
+      "note": "Student correctly identified Bugs 1, 2, 4, 7 and correctly noted 3 and 6 are not bugs. However, student incorrectly dismissed Bug 5: the key states dim parameter should NOT be specified for Frobenius norm — the student said it is 'valid syntax' and not a bug. This is the one missed real bug."
+    },
+    {
+      "file": "question_17_predict_output.md",
+      "studentAnswer": "Initial shapes: A=torch.Size([2,2]), B=torch.Size([2,2]), x=torch.Size([2]), y=torch.Size([2]). Op1 dot(x,y): x=[1,2], y=[3,-1], result = 1*3+2*(-1)=1, scalar tensor(1.). Op2 mm(A,B): A=[[2,1],[0,3]], B=[[1,-1],[2,0]]. Result[0,0]=2*1+1*2=4, [0,1]=2*(-1)+1*0=-2, [1,0]=0*1+3*2=6, [1,1]=0*(-1)+3*0=0. Result=[[4,-2],[6,0]], shape [2,2]. Op3 A+x: x=[1,2] broadcasts to each row, so [[2+1,1+2],[0+1,3+2]]=[[3,3],[1,5]], shape [2,2]. Op4 mv(A,x): [2*1+1*2, 0*1+3*2]=[4,6], shape [2]. Op5 B*y.unsqueeze(0): y.unsqueeze(0)=[[3,-1]] shape [1,2], B=[[1,-1],[2,0]], elementwise: [[1*3,-1*(-1)],[2*3,0*(-1)]]=[[3,1],[6,0]], shape [2,2]. Op6 frobenius of A=[[2,1],[0,3]]: sqrt(4+1+0+9)=sqrt(14)≈3.7417, scalar. Op7 sum(A,dim=1,keepdim=True): row sums [[2+1],[0+3]]=[[3],[3]], shape [2,1]. Op8 cumsum(A,dim=0): col-wise running sum; row0 stays [[2,1]], row1 becomes [2+0,1+3]=[2,4]. Result=[[2,1],[2,4]], shape [2,2]. Op9 norm(mm(A,B),p=1): mm(A,B)=[[4,-2],[6,0]], L1 norm (sum of abs of all elements) = 4+2+6+0=12, scalar tensor(12.). Op10 A*x.unsqueeze(1): x.unsqueeze(1)=[[1],[2]] shape [2,1], broadcasts across columns. A*[[1],[2]]: row0 multiplied by 1: [2,1]; row1 multiplied by 2: [0,6]. Result=[[2,1],[0,6]], shape [2,2].",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "All 10 operations: dot=1.0; mm=[[4,-2],[6,0]]; A+x=[[3,3],[1,5]]; mv=[4,6]; B*y.unsqueeze(0)=[[3,1],[6,0]]; frobenius≈3.7417; sum keepdim=[[3],[3]]; cumsum=[[2,1],[2,4]]; L1-of-mm=12; A*x.unsqueeze(1)=[[2,1],[0,6]].",
+      "note": ""
+    }
+  ]
+}

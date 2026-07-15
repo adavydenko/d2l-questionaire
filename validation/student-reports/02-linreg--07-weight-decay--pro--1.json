@@ -1,0 +1,160 @@
+{
+  "unit": "02-linreg--07-weight-decay--pro--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) A regularization technique that adds a penalty term to the loss function to prevent overfitting by constraining parameter values. Weight decay adds an L2 penalty on the weights to discourage the model from learning overly large parameter values, which helps prevent overfitting by keeping the model simpler.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — weight decay is an L2 regularization technique that adds a penalty term (lambda/2)||w||^2 to the loss function to constrain parameter magnitudes and prevent overfitting.",
+      "note": "Student correctly identifies answer B and explains the mechanism accurately."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "1. Non-negative (or positive) hyperparameter. 2. Trade-off. 3. Larger. Lambda is a non-negative hyperparameter that controls the trade-off between minimizing prediction loss and minimizing the weight norm. Larger values of lambda constrain weights more considerably.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. nonnegative 2. trade-off 3. Larger — lambda >= 0 controls the balance between prediction loss and weight norm penalty; larger lambda imposes stronger regularization.",
+      "note": "All three blanks are correct; explanation matches the key precisely."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "B) L(w,b) + (lambda/2)||w||^2. The standard L2 regularized objective adds the scaled squared L2 norm of the weights to the original loss. The factor of 1/2 is a convenience that cancels with the 2 that comes out when you take the derivative, giving a clean gradient of lambda*w.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — L(w,b) + (lambda/2)||w||^2; the 1/2 factor is a convenience so the derivative of the penalty is simply lambda*w.",
+      "note": "Correct answer with accurate derivative explanation."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "1. FALSE. 2. TRUE. 3. TRUE. 4. FALSE. Detailed reasoning provided for each, including the (1-eta*lambda) decay factor, Gaussian prior equivalence, and bias-variance trade-off argument against larger lambda always being better.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1. False (biases typically not regularized) 2. True (factor (1-eta*lambda) causes decay) 3. True (Gaussian prior MAP equivalence) 4. False (too-large lambda causes underfitting).",
+      "note": "All four T/F answers match the key. Explanations are accurate and complete."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "Config A (lambda=0) shows overfitting (92% vs 78% accuracy gap). Config B (lambda=0.01) is best for deployment (85% val acc, balanced gap). Config C (lambda=0.1) shows slight underfitting. Recommends B for deployment.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The question presents data but doesn't explicitly state what to do (compare, choose best, etc.). However it is implied from context.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Config A shows strongest overfitting (large train/val gap); Config B is best for deployment (highest val acc 85%); further improvements via fine-tuning lambda, cross-validation, other regularization; lambda increase trades variance for bias.",
+      "note": "Student answers all four sub-questions correctly. Clarity complaint not justified — the question explicitly lists four numbered sub-questions."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Scenario A: HIGH lambda (d>>n, severe overfitting risk, textbook case). Scenario B: LOW to MEDIUM lambda (large dataset, CNN already has built-in regularization). Scenario C: LOW or ZERO lambda (sufficient data, 20 features, interpretability concern).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Scenario A: High lambda (d=1000 >> n=50, severe overfitting risk); Scenario B: Low to Medium (100K examples, CNN regularization, lambda ~0.0001-0.01); Scenario C: Low lambda (good data/feature ratio, interpretability requirement).",
+      "note": "All three recommendations match the key's range recommendations with sound justifications. Minor difference: key suggests low (not zero) for Scenario C, but student notes low or zero with good reasoning about sufficient data."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Recommends Elastic Net primarily (L1 for sparsity/feature selection with 700 features, L2 for stability with correlated features). Also discusses L1 advantages for irrelevant features. Notes Elastic Net handles correlated features better than pure L1.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question does not ask for a specific single answer, so the open-ended nature is fine, but I am less certain about the recommendation system-specific nuances.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Elastic Net is best: L1 component handles feature selection for many irrelevant features, L2 component handles correlated features and improves stability. Key differences: L2 shrinks smoothly without zeroing, L1 promotes sparsity, Elastic Net combines both.",
+      "note": "Student's recommendation of Elastic Net matches the key's recommendation. Analysis of L1/L2/Elastic Net trade-offs is accurate. Confidence self-assessed as medium but answer is substantively correct."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "C) Parameter groups with selective weight decay. Correctly identifies why C is optimal (uses PyTorch built-in, separates weights from biases). Correctly identifies problems with A (applies to all params, uses norm not sum of squares), B (includes biases), D (manual penalty, slightly less efficient). Minor inaccuracy: claims A uses torch.norm which computes norm rather than sum of squares — this is accurate for A but the key point is it includes biases.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C — parameter groups with selective weight decay; applies decay only to weights not biases via PyTorch's built-in optimizer support; A applies to all params including biases; B applies to all; D is functionally correct for exclusion but less efficient.",
+      "note": "Correct answer. Student note about A using torch.norm vs sum of squares is a valid additional critique (A uses L1-like norm object, not squared L2 properly), which is a reasonable observation beyond what the key states. D analysis slightly off: key says D correctly excludes biases but is inefficient; student says D is slightly less numerically efficient due to manual autograd — this is essentially correct."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "Scenario 1: Root cause is large lambda=0.5 + lr=0.1 causing progressive weight shrinkage after epoch 5. Fix: reduce lambda to 0.001-0.01 and lr to 0.01. Scenario 2: lambda=10 catastrophically dominates, weights stay near zero. Fix: reduce lambda by several orders of magnitude. Scenario 3: lr=1.0 is the main culprit for oscillations, not lambda. Fix: reduce lr by 2 orders of magnitude.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Scenario 1: lambda=0.5 too strong combined with lr=0.1 causes weight collapse around epoch 6; reduce both. Scenario 2: lambda=10 prevents any learning, weights stay near zero; reduce by factor of 1000. Scenario 3: lr=1.0 too high causes oscillations; reduce lr by factor of 100, lambda=0.01 is fine.",
+      "note": "All three diagnoses and solutions match the key. Student correctly identifies lr as primary culprit in Scenario 3 and lambda as culprit in Scenarios 1 and 2."
+    },
+    {
+      "file": "question_10_synthesis.md",
+      "studentAnswer": "Covers all 5 sub-parts: layer-specific weight decay (skipping BN), multi-regularization (augmentation, dropout, label smoothing), domain adaptation (hospital-specific BN statistics, domain-adversarial), theoretical justification (Bayesian/bias-variance), validation strategy (leave-one-hospital-out). Moderate depth on each sub-part.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "This question is extremely broad (15+ minutes, 5 sub-parts). The healthcare/domain-shift aspects go well beyond the weight decay chapter material.",
+      "result": "partial",
+      "diagnosis": null,
+      "keyAnswer": "Comprehensive strategy: layer-specific lambda (early 0.0001, deep 0.01, FC 0.001, no bias decay); dropout+BN+augmentation+label smoothing curriculum; domain-adversarial+hospital-specific BN for domain shift; Gaussian prior MAP justification; hospital-stratified nested CV with AUC/sensitivity monitoring.",
+      "note": "Student covers all major sub-topics but at shallower depth than the key's detailed code and specific lambda values. Missing the specific progressive lambda curriculum (0.0001 -> 0.001 -> 0.01) and detailed domain-adversarial code. Clarity complaint is justified — this is an unusually broad essay question for an exam context, going well beyond the chapter's scope."
+    },
+    {
+      "file": "question_11_synthesis.md",
+      "studentAnswer": "Covers PAC learning/VC theory, the 'smaller weights = simpler models' claim with nuance about ReLU+BN scale invariance, optimization vs Bayesian perspectives. Part B: counterproductive with pre-trained models, BN interaction, residual connections. Part C: lottery ticket hypothesis, NTK theory, adaptive weight decay proposals.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Parts B and C reference advanced topics (lottery ticket hypothesis, NTK) not covered in the d2l weight decay chapter. The question seems to assume more background than the chapter provides.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: SRM/Rademacher complexity/PAC-Bayes, scale invariance counterexamples to 'smaller=simpler', optimization vs Bayesian perspectives synthesis. Part B: pre-trained features, BN/residual/attention interaction, transfer learning layer-specific decay. Part C: spectral/info-theoretic regularization, lottery ticket/NTK/double descent, adaptive improvements.",
+      "note": "Student covers all required topics at high quality, closely matching the key's depth. Clarity complaint is justified — this essay goes significantly beyond standard d2l chapter material and the question's scope is arguably too demanding for a timed exam. The student's performance is strong despite the breadth."
+    },
+    {
+      "file": "question_12_synthesis.md",
+      "studentAnswer": "Company A: uniform lambda=0.01 over-regularizes all layers uniformly, interacts poorly with class imbalance (5% harmful). Recommends layer-specific lambda (1e-5 for early, 1e-2 for head). Company B: lambda=0 causes textbook overfitting (98% vs 78%). Recommends lambda~1e-4 to 1e-3. Cross-company: both fail to calibrate lambda to model complexity and dataset size.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Company A's situation (high false positive rate) is somewhat ambiguous in its connection to weight decay specifically — it reads more like a class imbalance problem or decision threshold problem.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Company A: uniform lambda biases head toward majority class due to imbalance; layer-specific lambda with lower values for early layers. Company B: no regularization with 150M params/500K samples causes severe overfitting; introduce lambda~1e-4. Principle: lambda must be calibrated via validation performance, not set arbitrarily.",
+      "note": "Student's analysis is substantively equivalent to the key for both companies. The clarity complaint about Company A's false positive rate connection to weight decay is partially justified — the key itself frames this as a class imbalance interaction, which is a somewhat indirect link to weight decay."
+    },
+    {
+      "file": "question_13_coding.md",
+      "studentAnswer": "Identifies 5 bugs: Bug 1 (double weight decay: optimizer + manual penalty), Bug 2 (manual L2 includes biases), Bug 3 (dropout has no learnable params — dead code), Bug 4 (manual param update after optimizer.step() = triple decay), Bug 5 (inverted parameter grouping: weights in no_decay, biases in decay). Recommends using optimizer built-in with parameter groups.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Bug 1: double weight decay (optimizer + manual loss). Bug 2: l2_penalty includes all params (biases). Bug 3: dropout has no params (dead code). Bug 4: manual weight update after optimizer.step() = triple decay. Bug 5: parameter grouping reversed (weights in no_decay, biases in decay).",
+      "note": "All 5 bugs correctly identified with accurate explanations. Best approach recommendation matches the key."
+    },
+    {
+      "file": "question_14_coding.md",
+      "studentAnswer": "Describes (rather than fully implements) AdaptiveWeightDecay with gradient-norm-based lambda adjustment, rolling validation loss for plateau detection, and depth-based lambda scaling. TrainingMonitor tracks weight norms, gradient norms, effective LR, regularization contribution. Training loop with early stopping and checkpointing described via key code sketch.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Requirements are ambitious for a 15-minute exam — implementing an adaptive optimizer wrapper, training monitor, AND training loop is more like a homework assignment. 'Layer depth' is not well-defined for a generic model.",
+      "result": "partial",
+      "diagnosis": null,
+      "keyAnswer": "Full implementation: AdaptiveWeightDecay class with gradient_threshold, plateau_patience, depth_factor; TrainingMonitor tracking weight/grad norms, effective LR, per-group weight decay; complete training loop with early stopping, checkpointing, ReduceLROnPlateau scheduler.",
+      "note": "Student provides correct conceptual sketch but not a full runnable implementation. The key provides complete, runnable Python code. Clarity complaint is fully justified — this question demands an unusually large amount of working code for a 15-minute exam slot."
+    }
+  ]
+}

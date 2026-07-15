@@ -1,0 +1,116 @@
+{
+  "unit": "04-mlp--02-mlp-implementation--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) 2 weight matrices and 2 bias vectors. A single hidden layer MLP has two layers with learnable parameters: one between the input and hidden layer (W1, b1) and one between the hidden layer and the output (W2, b2), giving exactly 2 weight matrices and 2 bias vectors.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B: 2 weight matrices (W1, W2) and 2 bias vectors (b1, b2) for input→hidden and hidden→output layers.",
+      "note": "Exact match with key; reasoning is complete and accurate."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "The blank should be filled with `maximum`. ReLU is defined as max(0, x), and `torch.maximum(X, a)` compares element-wise between X and the zero tensor `a`, returning the larger value at each position, which is exactly what ReLU does.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "`max` — implement as `torch.max(X, a)` for element-wise maximum against a zeros tensor.",
+      "note": "Key requires `max`; student wrote `maximum`. Both `torch.max(tensor, tensor)` and `torch.maximum` compute element-wise max and produce identical ReLU output. The key's `torch.max` with two tensor args is the older API; `torch.maximum` is the modern PyTorch API for exactly this purpose. The distinction is debatable but the key is specific."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "True. The training loop itself — iterating over mini-batches, computing the loss, calling loss.backward(), and stepping the optimizer — is identical for MLPs and softmax regression. The difference lies only in the model's forward pass (the network has more layers and uses nonlinear activations), but the surrounding training machinery stays the same.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True — the training loop is identical; only the model's forward pass differs.",
+      "note": "Matches key exactly; explanation is accurate and well-framed."
+    },
+    {
+      "file": "question_04_application.md",
+      "studentAnswer": "Part A: Layer 1 (input→hidden): W1 has shape (3072, 512) = 1,572,864 weights + 512 biases. Layer 2 (hidden→output): W2 has shape (512, 20) = 10,240 weights + 20 biases. Total = 1,572,864 + 512 + 10,240 + 20 = 1,583,636 parameters. (Input size = 32*32*3 = 3072 after flattening.) Part B: Modern GPU/CPU hardware operates on SIMD units and memory is loaded in cache lines that are powers of 2 in size. When layer widths are powers of 2, matrix dimensions align perfectly with these hardware boundaries, minimizing wasted lanes and enabling fully-coalesced memory accesses. 512 is already a power of 2, so it is actually quite efficient. If forced to pick a different option, 256 or 1024 would both be equally valid power-of-2 choices.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "Part B asks for an alternative to 512 that is 'more computationally efficient', but 512 is already a power of 2 and is highly efficient. The premise is slightly awkward — any other power of 2 is equally efficient, not strictly more so.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: 1,583,636 total parameters. Part B: Powers of 2 align with SIMD/cache-line hardware; 512 is already 2^9, so 256 or 1024 are equally valid alternatives.",
+      "note": "Parameter calculation is exact. Part B reasoning matches key. Student's clarity complaint about the premise of Part B (asking for 'more efficient' alternative to an already-efficient value) is justified — the key itself acknowledges 512 is already optimal."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "There are two errors. Error 1 — missing reshape/flatten: X arrives with shape (batch_size, height, width) but matmul expects a 2D input. Fix: X = X.reshape(X.shape[0], -1). Error 2 — wrong matmul operand order: W1 has shape (num_hiddens, num_inputs) but torch.matmul(X, self.W1) requires W1 shape (num_inputs, num_hiddens). Fix: use torch.matmul(X, self.W1.T). Same transposition issue for W2. Corrected forward: X = X.reshape(X.shape[0], -1); H = torch.matmul(X, self.W1.T) + self.b1; H = torch.relu(H); return torch.matmul(H, self.W2.T) + self.b2.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Three errors: (1) W1 shape should be (num_inputs, num_hiddens) not (num_hiddens, num_inputs), (2) W2 shape similarly reversed, (3) missing X.reshape before matmul.",
+      "note": "Student's corrected code is functionally correct. Using .T on the wrongly-shaped weights is equivalent to fixing the weight shape; the student identified both the reshape and dimension mismatch issues. The key's framing differs (fix the weight shapes vs. transpose at call site) but the runtime behavior is identical."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Part A: (1) Less boilerplate code. (2) Automatic gradient tracking and optimized backward passes. (3) Easy to swap components, improving maintainability. Part B: Researching novel activation functions or custom gradient behavior that doesn't fit nn.Module API. Part C: 'Lazy' means the input dimension is inferred automatically the first time forward is called, rather than requiring the programmer to specify it at construction time. Reduces shape-mismatch bugs.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Automatic parameter management, built-in optimizations, code maintainability. Part B: Educational/research use, novel layer types, fine-grained debugging. Part C: Lazy init defers weight creation until first forward pass; eliminates need to manually specify input dimensions.",
+      "note": "All three parts align well with the key. Explanations are accurate and complete."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Part A: (1) Increase hidden units (256→512 or add a second hidden layer) for more capacity. (2) Add dropout regularization (rate 0.2–0.5) to reduce overfitting. (3) Reduce the learning rate and/or use a learning rate scheduler. Part B: A single hidden neuron creates an extreme information bottleneck compressing 784 inputs to 1 scalar — effectively worse than a linear classifier. Part C: Start with grid/random search over coarse hyperparameter values, evaluate on validation set, then refine in promising regions.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Increase hidden size, add layers, adjust learning rate/scheduling. Part B: Single neuron creates 1D bottleneck, underfitting worse than linear. Part C: Phased coarse-to-fine grid search with validation evaluation.",
+      "note": "All parts correct. Student suggests dropout as a modification — not explicitly in key's top 3 but a valid approach. Core answers match."
+    },
+    {
+      "file": "question_08_synthesis.md",
+      "studentAnswer": "Part A: MLP requires fixed input size, ~200M parameters for large images, ignores spatial structure — use CNNs with adaptive pooling instead. Part B: From-scratch gives hardware control but takes longer; framework approach is faster to iterate and better for production teams. For production, framework wins unless extreme custom optimization needed. Part C: MLPs lack spatial invariance, struggle with deep networks (vanishing gradients), and can't efficiently process structured data. These limitations drove development of CNNs, batch norm, residual connections, and transformers.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This is a very broad synthesis question that goes well beyond what the d2l MLP implementation chapter covers. It asks about CNNs, mobile deployment, and production systems that haven't been introduced yet at this point in the course.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: MLP is infeasible (201M params for 512x512), no spatial awareness, input-size-inflexible — propose CNN+adaptive pooling. Part B: Scratch has fine-grained control but high cost; framework enables rapid iteration and deployment. Hybrid recommended. Part C: No inductive biases, parameter inefficiency, vanishing gradients, no translation invariance — led to CNNs, ResNets, attention.",
+      "note": "Answer is substantively correct and covers all key points. Student's complaint that the question requires knowledge beyond the chapter is justified — it references CNNs, mobile deployment, and architectures not yet introduced."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "Part A: Chain-rule gradient multiplication; ReLU zeroes gradients for negative units; deeper networks exponentially shrink/explode gradients; Fashion-MNIST not complex enough to benefit. Part B: Search space grows combinatorially; hyperparameters interact non-linearly; each evaluation requires full training run; loss landscape is non-convex. Part C: Neural network design is a combinatorial optimization problem (NAS is NP-hard heuristically), neural network weight optimization is non-convex with no polynomial-time global optimum guarantee.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part C asks for a 'computational complexity class' analysis which is quite abstract and somewhat loosely connected to the chapter material. The question feels like it's reaching for a computer-science-theory framing that the chapter doesn't really set up.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Gradient product shrinks with ||W||<1 per layer, ReLU dead neurons, overfitting risk, Fashion-MNIST too simple for deep nets. Part B: Curse of dimensionality in joint search, non-linear interactions, no gradient for hyperparam search, O(k^d) cost scaling. Part C: Architecture search is NP-hard combinatorial problem; weight optimization is non-convex; frameworks needed to manage O(n) modification complexity.",
+      "note": "All three parts align with the key. Student's complaint about Part C being too abstract is partially justified — the key itself invokes NP-hard complexity theory loosely connected to the chapter content."
+    },
+    {
+      "file": "question_10_coding.md",
+      "studentAnswer": "Part A: Xavier init with (layer_sizes[i+1], layer_sizes[i]) shape and .T in forward matmul. Bias zeros. Dropout layer. Reshape at start of forward. Loop with linear+relu+dropout. Final layer without activation. count_parameters via sum(p.numel() for p in self.parameters()). Part B: Creates model, tests forward pass shape, verifies parameter count, tests gradient computation. Part C: Dropout regularizes by randomly zeroing activations during training; not applied to final layer to avoid corrupting logits; disabled in eval mode for deterministic inference.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The weight transpose convention (row-major vs column-major) could be ambiguous depending on whether weights are stored as (out, in) or (in, out), though Xavier init on (out, in) is standard.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Weights as (in, out) with Xavier init; forward uses x @ weights[i] + biases[i]; relu + dropout in loop; final layer no activation; count_parameters sums numel of all params; tests verify shape, param count, and gradient existence; dropout not on final layer to preserve logits.",
+      "note": "Student's implementation using (out, in) weight shape with .T in forward is functionally equivalent to the key's (in, out) without .T. All conceptual elements are correct. Student's clarity note about transpose convention is a valid observation."
+    }
+  ]
+}

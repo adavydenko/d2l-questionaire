@@ -1,0 +1,116 @@
+{
+  "unit": "05-builders--03-init-param--free--1",
+  "overallComment": "Strong performance across all difficulty levels. Student demonstrates solid understanding of initialization theory, practical application, and debugging. Synthesis questions show depth beyond the core chapter material. Minor uncertainty on framework-specific defaults and edge cases in complex hybrid architectures.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) It ensures numerical stability and effective training by preventing vanishing or exploding gradients. If weights start too large, activations and gradients can blow up exponentially through layers; if they start too small, gradients shrink to near zero and earlier layers stop learning. Proper initialization keeps signal magnitudes in a reasonable range so that gradient descent can actually make progress from the very first step.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B — proper initialization ensures numerical stability and prevents vanishing/exploding gradients.",
+      "note": "Answer matches key exactly; explanation is thorough and accurate."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "False. Different frameworks use different default strategies. For example, PyTorch's nn.Linear uses Kaiming uniform (He) initialization by default for weights, while some older versions of MXNet used Xavier by default, and TensorFlow/Keras has used Glorot uniform as its default. The details—distribution shape, scaling formula, and which layers get which scheme—differ across frameworks, so code that relies on defaults is not portable between them.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "I'm fairly confident the statement is False and that frameworks differ, but I'm a bit fuzzy on the exact defaults for MXNet and Jax/Flax specifically. The d2l book does call this out, though.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "False — frameworks differ: MXNet uses U(-0.07, 0.07); Jax/Flax uses lecun_normal; PyTorch and TensorFlow use their own formulations.",
+      "note": "Core answer (False, frameworks differ) is correct. Student's specific MXNet claim ('older versions used Xavier') slightly inaccurate vs key (U(-0.07,0.07)), but the overall argument is sound. Student's concern about MXNet/Jax specifics is justified."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "1. Normal distribution initialization typically uses a mean of 0 and a standard deviation of 0.01 (a small positive value; the exact number varies but 0.01 is common in examples). 2. In constant initialization, all weights are set to the same scalar value (e.g., 0 or 1), while biases are typically set to 0. 3. Xavier initialization is designed to maintain similar variance of activations and gradients across layers.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "For blank 2 the question says 'same value' for weights and 'typically set to' something for biases—the answer for biases is clearly 0, but the 'constant' weight value is ambiguous (could be 0, 1, or any constant). The question is slightly underspecified on what that constant value is supposed to be.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1: mean=0, std=0.01; 2: constant (or specific value like 1), zero; 3: variance (or scale).",
+      "note": "All three blanks answered correctly. Student's complaint about blank 2 ambiguity is justified — the key itself says 'constant (or specific value like 1)' without committing to one value."
+    },
+    {
+      "file": "question_04_application.md",
+      "studentAnswer": "C) Use Xavier/Glorot initialization or He initialization. Both methods scale the initial weights based on the number of incoming and outgoing connections so that the variance of activations stays roughly constant across layers, which directly combats vanishing gradients. Options A and D (constant=1 or zero) would kill symmetry breaking or cause exploding/vanishing issues, and option B's very small std=0.001 would make gradients even smaller, not larger.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C — Xavier or He initialization; both maintain variance across layers by scaling weights to fan_in/fan_out.",
+      "note": "Correct choice with accurate reasoning for all options."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "1. Weights are initialized with normal (Gaussian) distribution with mean=0 and std=0.02, which is a small-variance random initialization strategy. 2. Biases are initialized to 0.1 (a small positive constant). This is somewhat unusual—the more typical practice is to initialize biases to 0. Setting biases to a small positive value is sometimes done with ReLU networks so neurons are 'on' initially, but it is not the standard default. 3. Only the two nn.Linear layers are affected because the function checks `if type(module) == nn.Linear`; the nn.ReLU layer has no learnable parameters, so it is skipped. 4. One improvement: use different initialization for each linear layer based on its position or activation function—for example, use He (Kaiming) initialization for the first linear layer (followed by ReLU) with std=sqrt(2/fan_in), which better accounts for ReLU's effect on variance, while the current flat std=0.02 doesn't adapt to layer width.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "1: Normal init mean=0, std=0.02; 2: biases=0.1, not typical (standard is 0); 3: both Linear layers; 4: any of Xavier/He, zero bias, per-layer strategy.",
+      "note": "All four parts answered correctly and thoroughly."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "Hidden layer 1 (784->256, ReLU): He (Kaiming) initialization, kaiming_normal_ with mode='fan_in'. Hidden layer 2 (256->128, Tanh): Xavier (Glorot) initialization, xavier_normal_. Output layer (128->10): Xavier or small normal init (std~0.01). All biases initialized to 0.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "ReLU layer: He (kaiming_normal_); Tanh layer: Xavier (xavier_normal_); Output: Xavier or small normal; Biases: zero.",
+      "note": "Matches key exactly for all components. Student also correctly added special considerations about monitoring gradient flow."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "1. Symmetry problem caused by zero weight initialization — all neurons compute identical outputs and receive identical gradients. 2. All neurons in a layer compute the same weighted sum (zero), produce same output, receive same gradient, and update identically — symmetry never breaks, loss stays constant. 3. Replace with random init, e.g. kaiming_normal_ for ReLU layers with constant_(bias, 0).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Symmetry problem from zero init; all neurons identical; fix with random init (kaiming_normal_ or similar) and zeros_(bias).",
+      "note": "All three parts answered correctly and thoroughly."
+    },
+    {
+      "file": "question_08_synthesis.md",
+      "studentAnswer": "1. Normal init: fixed sigma ignores layer width; Xavier: derives std=sqrt(2/(fan_in+fan_out)) requiring Var(output)=Var(input); He: doubles Xavier variance for ReLU to sqrt(2/fan_in). 2. Normal for shallow/fine-tuning; Xavier for tanh/sigmoid; He for ReLU/modern deep nets. 3. Normal fragile (sigma tuning); Xavier suboptimal for ReLU; He suboptimal for non-ReLU; all assume independent Gaussians. 4. BatchNorm reduces init sensitivity; residuals reduce vanishing; FixUp proposes scaled-down residual init; attention uses 1/sqrt(d_k) scaling built-in.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This is a hard, broad question requiring knowledge of batch norm interaction with init that goes somewhat beyond the core init-param section of the d2l chapter. I'm drawing on broader general knowledge here. The question also asks for a 'mathematical formulation for at least one custom strategy,' which is reasonable, but some details on attention init are from general knowledge, not specifically from the d2l section.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Normal: N(0,sigma^2) breaks symmetry, no dimension scaling; Xavier: maintains variance for linear activations; He: scales for ReLU 50% zero-out. Use cases, limitations, and modern technique interactions all addressed.",
+      "note": "Comprehensive answer covering all four required dimensions. Student's complaint that this goes beyond the init-param chapter is justified — the question explicitly asks about batch norm, residuals, and attention."
+    },
+    {
+      "file": "question_09_synthesis.md",
+      "studentAnswer": "CNN: He (kaiming_normal_). LSTM: orthogonal for recurrent weights, Xavier for input weights, forget bias=1, other biases=0. Attention: Xavier for Q/K/V projections. Dense: Xavier or small normal. Math formulation: orthogonal init via SVD (W=U*S*V^T, set W_rec=U). Implementation: use named_parameters() to distinguish weight_ih vs weight_hh, handle forget-gate bias offset. Evaluation: gradient norms per layer after first backward pass; activation statistics per layer.",
+      "confidence": "low",
+      "clarity": 4,
+      "studentIssues": "This question asks about CNN-RNN-Attention hybrids, which goes significantly beyond what the d2l init-param section covers—that section focuses on MLP-style networks. I'm drawing on broader general knowledge here. The question also asks for a 'mathematical formulation for at least one custom strategy,' which is reasonable, but the 12-minute time estimate feels tight for designing all four components carefully. Some of my LSTM details (forget gate bias=1 trick) are from memory of the d2l RNN chapters, not the init-param chapter specifically.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "CNN: He (sqrt(2/fan_in) with kernel folded in); LSTM: orthogonal recurrent + Xavier input + forget bias=1; Attention: scaled Xavier (sqrt(1/(d_model*sqrt(num_heads)))); Dense: temperature-scaled or Xavier; SVD-based orthogonal math formulation; implementation challenges include gate-specific bias offsets.",
+      "note": "Student's answer aligns well with the key on all components. The attention init is less specific than the key's formula but the approach is defensible. Student's complaint about this exceeding d2l chapter scope and being too demanding in 12 minutes is justified."
+    },
+    {
+      "file": "question_10_coding.md",
+      "studentAnswer": "Bugs: 1. Same init (std=0.01) for all layers regardless of activation (layer1 before ReLU needs He; layer2 before Tanh needs Xavier). 2. All biases set to 1.0 (should be 0). 3. named_parameters() iteration doesn't allow per-layer strategy without name-checking. (Possible 4th: std=0.01 too small for layer1 with 784 inputs vs He init ~0.05.) Corrected function: uses 'layer1.weight' for kaiming_normal_, 'layer2.weight' for xavier_normal_, 'layer3.weight' for xavier_normal_, 'bias' for constant_(0.0). Testing: check stats per layer, run forward+backward, verify gradients non-zero, verify layer1.weight != layer2.weight. Analysis: buggy shows tiny gradients and biased neurons; smart shows proper scale per layer and zero biases.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question says 'at least 3 issues' but labels only 2 explicit bugs in comments; students need to infer a 3rd bug themselves (the per-layer strategy problem or the bias value), which is fine but slightly ambiguous. Also, task 4 says 'run both methods and compare'—in an exam setting without a runtime environment this means describing expected results, so the question is a bit impractical as written.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Bug 1: same init ignoring activation type; Bug 2: biases=1.0; Bug 3: no fan_in/fan_out consideration / no layer-type distinction. Smart init uses kaiming for ReLU layers and xavier for tanh/output. Test checks weight stats, gradient flow, symmetry breaking.",
+      "note": "Student correctly identifies all required bugs (3+) and provides a valid corrected implementation and test plan. Complaint about task 4 requiring actual runtime output is justified for an exam setting."
+    }
+  ]
+}

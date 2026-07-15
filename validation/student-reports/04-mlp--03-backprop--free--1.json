@@ -1,0 +1,116 @@
+{
+  "unit": "04-mlp--03-backprop--free--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_easy.md",
+      "studentAnswer": "B) The calculation and storage of intermediate variables from input layer to output layer. Forward propagation is specifically the process of passing data through the network layer by layer, computing and caching intermediate values (like z and h) that will later be needed by backpropagation.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) The calculation and storage of intermediate variables from input layer to output layer.",
+      "note": "Exact match with key; explanation accurately describes the caching role."
+    },
+    {
+      "file": "question_02_easy.md",
+      "studentAnswer": "True. The chain rule is the core mathematical tool that makes backpropagation work. When we have a composed function like J(L(o(h(z(x))))), the chain rule lets us express dJ/dW as a product of local partial derivatives at each layer. Backpropagation traverses the network from the output loss back to the input, multiplying these local gradients together at each step, which is exactly what the chain rule prescribes.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True — backpropagation traverses from output to input using the chain rule to compose local partial derivatives.",
+      "note": "Answer is correct and explanation is accurate and well-articulated."
+    },
+    {
+      "file": "question_03_easy.md",
+      "studentAnswer": "First blank: A) λ/2(||W⁽¹⁾||²F + ||W⁽²⁾||²F). Second blank: B) hyperparameter. Third blank: A) the weight matrices.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A, B, A — s = λ/2(||W⁽¹⁾||²F + ||W⁽²⁾||²F), λ is a hyperparameter, applied to the weight matrices.",
+      "note": "All three blanks correctly identified with accurate supporting explanation."
+    },
+    {
+      "file": "question_04_medium.md",
+      "studentAnswer": "Part A: ∂J/∂W⁽²⁾ = (∂L/∂o)ᵀ h + λW⁽²⁾. Part B: h is required because ∂o/∂W⁽²⁾ = h, so without it the gradient cannot be computed. Part C: dimensions are q×h = 10×128.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "∂J/∂W⁽²⁾ = (∂J/∂o) hᵀ + λW⁽²⁾; h must be stored because it appears in this gradient; dimensions 10×128.",
+      "note": "Substantively equivalent to key; minor notational difference (hᵀ vs hᵀ formulation) does not affect correctness."
+    },
+    {
+      "file": "question_05_medium.md",
+      "studentAnswer": "Part A: described graph x→z→h→r→o with forward/backward arrows. Part B: ∂J/∂W⁽³⁾ = (∂J/∂r) hᵀ + λW⁽³⁾. Part C: original ∂J/∂h = (W⁽²⁾)ᵀ·∂J/∂o; modified ∂J/∂h = (W⁽³⁾)ᵀ·∂J/∂r. Part D: advantage = richer representations; disadvantage = vanishing/exploding gradients and more memory.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Part B notation is a bit ambiguous about whether W⁽²⁾ is still used between r and o or if W⁽³⁾ replaces it; assumed architecture is x→z→h→r→o with W⁽³⁾ at h→r and W⁽²⁾ at r→o.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "∂J/∂W⁽³⁾ = (∂J/∂r) hᵀ + λW⁽³⁾; ∂J/∂h gains an extra matrix multiply through W⁽³⁾; deeper graphs increase capacity but risk vanishing gradients and higher memory.",
+      "note": "All parts correctly answered; architecture interpretation aligns with official key's description of the modified path."
+    },
+    {
+      "file": "question_06_medium.md",
+      "studentAnswer": "Part A: Total ≈ 455 KB (x≈196KB, z=128KB, h=128KB, o≈2.5KB). Part B: all intermediates must be retained for backprop; inference can discard them immediately. Part C: doubling batch size doubles activations (~910 KB), risk of OOM on limited GPU VRAM. Part D: gradient checkpointing and mixed-precision training.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "Question doesn't specify whether to include weight matrices W1 and W2; answered for activations only as the question lists x, z, h, o explicitly.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: 116,352 values × 4 bytes = 465,408 bytes ≈ 454 KB; Part B: all intermediates kept for backprop vs discarded during inference; Part C: doubles to ~908 KB, OOM risk; Part D: gradient checkpointing, smaller batch / gradient accumulation.",
+      "note": "Calculations match the key (454–455 KB range). Strategies in Part D align with key. Student's concern about weights is a non-issue since the key also focuses on activations."
+    },
+    {
+      "file": "question_07_medium.md",
+      "studentAnswer": "Part A: gradient requires h⁽ᵗ⁾ to match the forward pass that produced the current loss. Part B: using h⁽ᵗ⁻¹⁾ gives stale/mismatched gradients causing incorrect updates or divergence. Part C: discarding intermediates makes backprop impossible — ∂J/∂W⁽²⁾ = do·hᵀ needs h. Part D: forward→loss→backward→parameter update.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: gradient uses h⁽ᵗ⁾ from same iteration for consistency with current loss; B: stale h⁽ᵗ⁻¹⁾ causes incorrect gradients / divergence; C: intermediates needed for chain rule — discarding them breaks backprop; D: forward → compute loss → backward → parameter update.",
+      "note": "All four parts align precisely with the key."
+    },
+    {
+      "file": "question_08_hard.md",
+      "studentAnswer": "Part A: skip connections add extra gradient terms summed over all paths; total gradient is sum of path-level products of Jacobians; helps mitigate vanishing gradients. Part B: ∂J/∂Wshared = Σᵢ gradient contributions from all layers; potential instability if scales differ; reduces parameter count. Part C: store activations at checkpointed layers every k layers (~sqrt(N) memory, ~33% compute overhead). Part D: challenge is tracking multiple gradient paths; validate via numerical gradient checking; scalability requires robust AD engine.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "There is a typo in shared weight notation in the question. The question is very broad — essentially asking to design a research-level system in 20 minutes; feels disproportionately long.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: multiple gradient paths sum via chain rule; B: accumulate ∂J/∂Wshared = Σᵢ local gradients before update; C: checkpoint every n layers, recompute segments, ~40-50% memory saving at ~33% compute cost; D: validate with numerical gradient checking, scalability via adaptive strategies.",
+      "note": "Answer is substantively correct on all four parts. Student's complaint about the garbled weight notation in the question is justified (question file contains 'Wₜʰᵃʳᵉᵈᵈᵉᵒᵉ' which is clearly garbled Unicode). The 'too_demanding' concern is also legitimate for a 20-minute exam question covering four complex sub-parts."
+    },
+    {
+      "file": "question_09_hard.md",
+      "studentAnswer": "Part A: comparison matrix across accuracy, complexity, efficiency, scalability, debugging. Part B: numerical for research prototype verification; AD for 175B production; manual for education; manual+AD hybrid for edge; numerical for scientific verification. Part C: AD enabled rapid prototyping and democratization; future limits include memory scaling, dynamic architectures, higher-order derivatives. Part D: AD fails with non-differentiable ops, in-place ops, instability; robust system combines AD + numerical checking + manual fallback.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "This question is extremely broad — comparison matrix, five scenario decisions, historical analysis, future predictions, and critical evaluation all in 25 minutes. Some sub-parts (predicting next 5-10 years of AD) go beyond what a 3rd-year student would be expected to know from a single course section.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: comprehensive matrix (manual=perfect accuracy/high complexity/high error risk; numerical=low complexity/poor efficiency/impractical at scale; AD=exact/good efficiency/excellent scalability); Part B: research prototype→manual+numerical; production→AD; education→manual+AD; edge→manual+lightweight AD; verification→AD+numerical; Part C: AD enabled democratization, future limits: memory/dynamic graphs/higher-order; Part D: AD fails with non-differentiable ops, design combines primary AD + numerical verification.",
+      "note": "Student's answers align with key on all parts. Scenario B diverges slightly (key recommends 'manual derivation + numerical' for research prototype; student recommends 'numerical then switch to AD') but is defensible. Student's 'too_demanding' complaint is justified for a 25-minute single question covering 5 sub-parts including future-prediction."
+    },
+    {
+      "file": "question_10_coding.md",
+      "studentAnswer": "Part A: Bug 1 z=x@W1.t(), Bug 2 h=F.relu(z), Bug 3 o=h@W2.t(). Part B: dW2=do.t()@h+λW2; dh=do@W2; dz=dh.clone() with dz[z<=0]=0; dW1=dz.t()@x+λW1. Part C: reg_term=(λ/2)*(‖W1‖²F+‖W2‖²F). Part D: perturb each parameter by ±ε, compute (loss_plus-loss_minus)/(2ε), compare to analytical gradient.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The question includes the expected solution in the same file so the answer key is visible. Note about do indexing assumes 2D o, consistent after fixing forward.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Fix: z=x@W1.t(), h=F.relu(z), o=h@W2.t(); dW2=do.t()@h+λW2, dh=do@W2, dz=dh masked by z>0, dW1=dz.t()@x+λW1; reg=(λ/2)(‖W1‖²F+‖W2‖²F); gradient check via finite differences.",
+      "note": "All parts exactly match the expected solution. Student's note that the answer key is visible in the file is a valid concern about exam integrity."
+    }
+  ]
+}

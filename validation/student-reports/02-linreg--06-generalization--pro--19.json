@@ -1,0 +1,83 @@
+{
+  "unit": "02-linreg--06-generalization--pro--19",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_10_application_model_complexity_decisions.md",
+      "studentAnswer": "I would choose the degree-3 model. Looking at the table, d=3 gives the best validation MSE (1.45), and the gap between training MSE (1.24) and validation MSE (1.45) is still reasonably small, which suggests it generalizes well without significant overfitting. From d=4 onward, training loss keeps dropping but validation loss rises sharply (1.52, 1.73, 2.14), a classic overfitting signature. The d=2 model is slightly simpler but has a higher validation MSE (1.91) so it is underfitting relative to d=3. On the business side, the retraining time for d=3 is 25 seconds per day, well within practical limits, and inference with 500 parameters is very fast and will easily satisfy the <100ms constraint. The d=4+ models are both overfitting and substantially slower to retrain.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Choose d=3 (lowest val MSE 1.45, acceptable gap, good training time); training MSE decreases monotonically, validation MSE is U-shaped with minimum at d=3; with 1M samples a higher degree (d=4 or d=5) would likely become optimal as more data reduces overfitting risk.",
+      "note": "Parts 1 and 2 are fully correct and well-justified. Part 3 (what to recommend with 1M samples) is entirely absent from the student's answer — that sub-question carries 3 of the 10 available points."
+    },
+    {
+      "file": "question_11_application_validation_usage.md",
+      "studentAnswer": "Scenario A: Appropriate. Using validation accuracy to pick hyperparameters like learning rate is exactly what the validation set is designed for... Scenario B: Inappropriate. Validation performance is not an unbiased estimate... Scenario C: Appropriate. Comparing architectures on the validation set is a legitimate model selection decision... Scenario D: Appropriate. Early stopping based on validation loss is a well-known regularization technique... Scenario E: Inappropriate. After 3 months of iterative tuning guided by validation performance, the validation set is effectively part of the training process.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A=appropriate (hyperparameter tuning), B=inappropriate (use test set for stakeholder reporting), C=appropriate (architecture selection), D=appropriate (early stopping), E=inappropriate (validation set overused after months of iteration).",
+      "note": "All five scenarios classified correctly with accurate and complete reasoning that matches the key."
+    },
+    {
+      "file": "question_12_synthesis_complexity_tradeoffs.md",
+      "studentAnswer": "Application 1: regularized linear/logistic regression or shallow GBT for interpretability + regulatory compliance, L1/L2 reg, cross-validation, calibration. Application 2: transfer learning from pretrained CNN, heavy data augmentation, k-fold CV, threshold tuning for high sensitivity. Application 3: GBT or wide NN, focal loss for class imbalance, feature hashing, temporal holdout for generalization. Comparison: App1 constrained by interpretability, App2 dominated by small-n needing strong inductive bias, App3 has data scale but faces imbalance and coverage issues.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question is well-formed but very open-ended for an exam setting - the 15-minute estimate seems tight for three fully justified analyses.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "App1: moderate complexity, interpretable model (regularized linear/shallow NN), elastic net, stratified CV. App2: high complexity via transfer learning + data augmentation + ensemble, accept complexity due to small data + life-critical nature. App3: optimized moderate complexity (GBT/NN with distillation), large data reduces overfitting risk, balance accuracy with sub-second inference.",
+      "note": "Student's answer covers all required elements well. The 15-minute time estimate complaint is justified for three full analyses at this depth."
+    },
+    {
+      "file": "question_13_coding.md",
+      "studentAnswer": "Task 1 - Issues: (1) degree 15 too high, (2) 2000 epochs with no early stopping, (3) no regularization. Task 2 - Solution A: reduce degree to 3. Solution B: add weight_decay=1e-3 to Adam. Solution C: early stopping on validation loss. Task 3: plot train/val loss curves and fitted curves for each solution.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "The question was cut off before showing the full Task 2 prompt and Tasks 3/4, but the content visible is enough to give a complete answer.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Task 1: (1) degree 15 excessive for cubic true function, (2) no validation/early stopping mechanism, (3) no regularization. Task 2: Solution A=early stopping (split val set, patience counter), Solution B=L2 weight decay in Adam, Solution C=reduced polynomial degree. Task 3: training+validation loss curves and prediction curves per solution. Task 4: early stopping typically best; bias-variance differs per method; scenario-based preferences.",
+      "note": "Task 1 issues correctly identified. Solutions A and C are swapped relative to the key's labeling (key: A=early stopping, C=reduced complexity; student: A=reduced complexity, C=early stopping). No actual code was produced for Task 2; Task 4 analysis questions were not answered. Student's claim the question was cut off is plausible but content was visible enough for a full answer."
+    },
+    {
+      "file": "question_13_synthesis_regularization_evaluation.md",
+      "studentAnswer": "Strategy A (data): strong theoretical foundation, reduces variance; slow but highly effective. Strategy B (dropout+early stopping): well-grounded, fast to deploy, very effective. Strategy C (L1): sound for feature selection, moderately effective. Strategy D (simplify architecture): direct capacity reduction, risky for complex fraud patterns. Ranking: B>A>D>C. Combined approach: start with B, add D modestly, then C, initiate A in parallel.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "A (data collection) most promising — addresses root cause per d2l principle 'more data never hurts'; B second — immediate, proven, complementary; C third — useful if feature dimensionality is problematic; D least — risk of underfitting in complex fraud domain. Ranking A>B>C>D.",
+      "note": "Evaluation of individual strategies is accurate and thorough. Ranking B>A is defensible on practical grounds (speed/immediacy) but diverges from the key's A>B which prioritizes theoretical root-cause resolution."
+    },
+    {
+      "file": "question_14_synthesis_theory_vs_practice.md",
+      "studentAnswer": "Part 1: S1=dataset/covariate shift (different equipment, demographics); S2=IID violation via geography+time, temporal correlation breaks independence; S3=non-stationarity, concept drift, evolving distribution. Part 2: random splits assume same distribution, CV mixes time periods causing look-ahead bias, CV on single site misses cross-site performance. Part 3: S1=DANN/CORAL domain adaptation, multi-site validation; S2=walk-forward CV, adversarial validation; S3=walk-forward optimization, regime-aware modeling, causal inference. Part 4: production ML requires distribution alignment, continuous drift monitoring, move beyond static benchmarks.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question is well-written but very broad - it asks about domain adaptation, causal inference, and time-series methods that go well beyond what the d2l.ai generalization chapter covers directly.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "S1: IID violated via covariate+label shift across hospitals. S2: temporal+geographical non-stationarity, long-tail underrepresentation. S3: temporal non-stationarity, concept drift, adversarial environment. Standard splits fail because they assume static distribution; CV shuffles ignore temporal order. Advanced: domain adversarial training/federated learning (S1); env simulation/meta-learning/temporal splits (S2); online learning/regime detection/walk-forward CV (S3). Broader: design for adaptation, continuous monitoring, graceful degradation.",
+      "note": "Student's answer is substantively correct and comprehensive across all four parts. The complaint that this goes beyond d2l chapter scope is justified — the question explicitly requires advanced techniques not covered in the chapter."
+    },
+    {
+      "file": "question_15_coding_polynomial_analysis.md",
+      "studentAnswer": "PolynomialRegression: store degree, create nn.Linear(degree, 1), forward calls self.linear(x) after PolynomialFeatures expand. train_polynomial_model: fit-transform, Adam optimizer, MSE loss loop, return model+history. evaluate_model: no_grad forward, MSE. k_fold_cv: KFold, loop folds, return mean+std. main: 60/20/20 split, train each degree, print table. Q6: select degree 3 (true function is cubic). Q7: training MSE monotonically decreases, validation MSE U-shaped. Q8: k-fold gives more stable, slightly more conservative estimate than single split.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "PolynomialRegression uses nn.Linear(degree+1, 1) with manual polynomial feature stacking inside forward(); train_polynomial_model uses Adam+MSE loop; evaluate_model uses no_grad; k_fold_cv uses KFold with mean/std; main splits 60/20/20 with two train_test_split calls; Q6=degree 3; Q7=training MSE monotonically decreases, val MSE U-shaped; Q8=k-fold more robust, better uses limited data, less sensitive to specific split.",
+      "note": "Implementation approach is conceptually correct; using sklearn PolynomialFeatures externally with nn.Linear(degree,1) is a valid alternative to the key's internal feature stacking with nn.Linear(degree+1,1). Conceptual questions 6-8 all answered correctly."
+    }
+  ]
+}

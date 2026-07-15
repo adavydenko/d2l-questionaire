@@ -1,0 +1,28 @@
+{
+  "unit": "03-linclass--06-generalization-classification--pro--19",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_19_coding.md",
+      "studentAnswer": "Part A: I would compute empirical error as the fraction of misclassified examples. After validating that both arrays have the same length and contain only binary values, the core logic is: `misclassified = np.sum(predictions != true_labels); return float(misclassified) / len(predictions)`. This directly implements the definition epsilon_D(f) = (1/n) * sum of indicator(f(x_i) != y_i). Part B: For the standard deviation, each prediction is a Bernoulli trial, so the variance of a single indicator is epsilon*(1-epsilon), and by CLT the standard deviation of the sample mean is sqrt(epsilon*(1-epsilon)/n). For the 95% CI I multiply that std_dev by 1.96 and add/subtract from the empirical error, clamping to [0, 1]. Part C: To demonstrate, I would iterate over n = 100, 1000, 10000 with a fixed empirical error of 0.2 and print the shrinking confidence interval widths, then reproduce the chapter's result that ~9604 samples are needed to get a ±0.01 margin at 95% confidence using the worst-case sigma = 0.5.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "calculate_empirical_error counts misclassifications divided by n with input validation; std_dev = sqrt(epsilon*(1-epsilon)/n); 95% CI = empirical_error ± 1.96*std_dev clamped to [0,1]; demonstrate shrinking CIs for n=100/1000/10000 at epsilon=0.2 and reproduce ~9604 sample requirement.",
+      "note": "Student correctly describes all three parts with accurate formulas, correct derivation from Bernoulli variance, correct 1.96 multiplier, clamping, and reproduces the chapter's 9604 sample size result using worst-case sigma=0.5."
+    },
+    {
+      "file": "question_20_coding.md",
+      "studentAnswer": "Part A: Hoeffding's inequality states P(|epsilon_D(f) - epsilon(f)| > delta) <= 2*exp(-2*n*delta^2). Setting 2*exp(-2*n*delta^2) = 1 - confidence and solving gives delta = sqrt(-ln(alpha/2) / (2*n)) where alpha = 1 - confidence. The bound is then [empirical_error - delta, empirical_error + delta] clamped to [0,1]. For required sample size, invert to get n = ceil(-ln(alpha/2) / (2*delta^2)). Part B: For ModelComparison, store the inputs and compute pairwise tests using a normal approximation for the difference of two proportions: SE_diff = sqrt(se1^2 + se2^2), z = diff / SE_diff, p = 2*(1 - Phi(|z|)). For uncorrected testing use alpha directly; for Bonferroni divide alpha by the number of comparisons (n_models choose 2) before comparing p-values. The best model is selected by argmin of test_errors, with a Hoeffding CI, and it is declared significantly better than another model only if the CI intervals do not overlap. Part C: For the false discovery simulation, all n_models models have the same true error, so any significant finding is a false positive. Each simulation round draws binomial observed errors, runs both uncorrected and Bonferroni tests, and tracks whether any significant result appeared. With 20 models there are 190 pairwise comparisons and the theoretical uncorrected false-discovery rate is 1 - 0.95^190 which is nearly 100%, while Bonferroni keeps the family-wise error rate at 5%.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "hoeffding_bound: delta=sqrt(-ln(alpha/2)/(2n)), CI clamped to [0,1]; hoeffding_sample_size: n=ceil(-ln(alpha/2)/(2*delta^2)); ModelComparison uses z-test on difference of proportions, Bonferroni divides alpha by n_choose_2 comparisons, best model via argmin with non-overlapping Hoeffding CIs; simulate_false_discovery draws binomial errors, computes both uncorrected and Bonferroni rates, theoretical rate=1-0.95^n_comparisons.",
+      "note": "Student's answer matches the official solution on all key points: Hoeffding derivation, correct formula inversion for sample size, pairwise z-test approach, Bonferroni correction, best model via argmin with Hoeffding CIs and non-overlap criterion, and correct theoretical FDR formula with 190 comparisons for 20 models."
+    }
+  ]
+}

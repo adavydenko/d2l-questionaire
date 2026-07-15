@@ -1,0 +1,204 @@
+{
+  "unit": "04-mlp--03-backprop--pro--1",
+  "overallComment": "Strong performance across foundational and application questions. The student demonstrates solid conceptual understanding of forward propagation, backpropagation, chain rule, and optimization algorithms. Main weaknesses: confused β₁^t and β₂^t in the Adam bias correction (application_q07), and added an unnecessary batch normalization factor in coding_q02. Several clarity complaints were legitimate, particularly regarding missing weight values in application_q02 and the demanding scope of coding_q03.",
+  "questions": [
+    {
+      "file": "application_q01.md",
+      "studentAnswer": "Forward pass: (1) z1 = W1.T @ x + b1, a1 = relu(z1), 6-element vector. (2) z2 = W2.T @ a1 + b2, a2 = sigmoid(z2), 3-element vector. (3) z3 = W3.T @ a2 + b3, output = softmax(z3). Python: a1 = relu(W1.T @ x + b1); a2 = sigmoid(W2.T @ a1 + b2); out = softmax(W3.T @ a2 + b3). Notes convention ambiguity (W1.T vs x @ W1).",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "Convention ambiguity: row vs column vector affects whether multiplication is Wx or xW.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "z1 = x @ W1 + b1, a1 = ReLU(z1); z2 = a1 @ W2 + b2, a2 = sigmoid(z2); z3 = a2 @ W3 + b3, output = softmax(z3); return activations and cache intermediates.",
+      "note": "Student used W1.T @ x rather than x @ W1 (row-vector convention per key) but correctly noted the ambiguity and the structural computation is identical."
+    },
+    {
+      "file": "application_q02.md",
+      "studentAnswer": "Step 1: dL/dz_out = ŷ - y = -0.2 (via chain through BCE and sigmoid). Step 2: dL/dW_out = [-0.12, -0.08], dL/db_out = -0.2. Step 3: delta_hidden symbolically = W_out^T * delta_out * sigmoid'(a1), cannot be computed numerically without W_out. Step 4: dL/dW_hidden = delta_hidden * x^T symbolically.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "W_out values not provided in the question, so hidden layer gradients cannot be computed numerically. Question asks to 'compute ALL weights and biases' but gives insufficient data.",
+      "result": "partial",
+      "diagnosis": "missing_context",
+      "keyAnswer": "δ_output = ŷ - y = -0.2; ∂L/∂W_output = -0.2 * [0.6, 0.4] = [-0.12, -0.08]; ∂L/∂b_output = -0.2; δ_hidden = W_output^T * (-0.2) * [0.24, 0.24] (symbolic, W_output not given); ∂L/∂W_hidden = δ_hidden * x^T.",
+      "note": "Student's complaint is justified: W_output values are never given, so numeric computation of hidden-layer gradients is impossible. Key also leaves Step 3 symbolic."
+    },
+    {
+      "file": "application_q03.md",
+      "studentAnswer": "B. ∂f/∂x = 2(x+y)sin(x) + (x+y)²cos(x), ∂f/∂y = 2(x+y)sin(x). Correct derivation shown via product rule and chain rule.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B. ∂f/∂x = 2(x+y)sin(x) + (x+y)²cos(x), ∂f/∂y = 2(x+y)sin(x).",
+      "note": "Exact match with correct derivation."
+    },
+    {
+      "file": "application_q04.md",
+      "studentAnswer": "Total elements = 150,528 + 802,816 + 200,704 + 401,408 + 128 + 10 = 1,555,594. Total memory = 1,555,594 * 4 bytes ≈ 6.22 MB.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Batch size not specified — assuming batch_size=1. Unclear whether input is stored as an activation.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Total = 1,555,594 values × 4 bytes = 6,222,376 bytes ≈ 6.22 MB for batch_size=1.",
+      "note": "Exact match. Student's note about batch size not being specified in the question is valid but the key also assumes batch_size=1 implicitly."
+    },
+    {
+      "file": "application_q05.md",
+      "studentAnswer": "Linear(512,256) → ReLU → Linear(256,128) → ReLU → Linear(128,32) → ReLU → Linear(32,10) → Softmax. Dimension check: 512→256 (50%↓) → 128 (constraint) → 32 (75%↓) → 10.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Hidden 1: 512→256 (ReLU); Hidden 2: 256→128 (ReLU); Hidden 3: 128→32 (ReLU); Output: 32→10 (Softmax).",
+      "note": "Exact match."
+    },
+    {
+      "file": "application_q06.md",
+      "studentAnswer": "Layer 2: 0.045 * 0.3 = 0.0135; Layer 1: 0.0135 * 0.3 = 0.004. Solutions: (a) Replace sigmoid with ReLU; (b) Residual/skip connections. Also mentions batch normalization.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Layer 2: 0.0135; Layer 1: 0.004. Solution A: Replace sigmoid with ReLU. Solution B: Residual connections with skip paths.",
+      "note": "Exact match. Batch normalization is a valid bonus solution beyond the two required."
+    },
+    {
+      "file": "application_q07.md",
+      "studentAnswer": "Steps 1-2 correct. Step 3: student claims β₂^100 ≈ 0, so v_hat ≈ v_new (no bias correction for v). Computes final W using uncorrected v_hat. Example: W[0,0] ≈ 0.4992.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Arithmetic tedious for 4 minutes; notes t=100 makes bias correction 'nearly trivial' which is only true for m, not v.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "m_hat ≈ m_new (1-0.9^100 ≈ 1). v_hat = v_new / 0.09521 (1-0.999^100 ≈ 0.0952). W_new[0,0] = 0.5 - 0.001*(0.0820/√0.10503) ≈ 0.49975.",
+      "note": "Student confused β₁^100 ≈ 2.66e-5 (near 0) with β₂^100 ≈ 0.905 (not near 0). v_hat is ~10× v_new, making the final update significantly wrong."
+    },
+    {
+      "file": "application_q08.md",
+      "studentAnswer": "dL/dW[0,0] = 0.1+0.4+0.1+0+0.1+0.6+0.2+0+0.3 = 1.8. Describes approach for remaining 3 elements, notes result is 2×2 gradient matrix.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Arithmetic-heavy for 5 minutes; may have errors in remaining 3 entries.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "∂L/∂W = [[1.8, 1.9], [1.2, 1.1]] via correlation of input X with upstream gradient dL/dY.",
+      "note": "Student's computed dL/dW[0,0]=1.8 matches exactly. The approach and formula are correct. Student did not compute the remaining entries in detail but described the method accurately."
+    },
+    {
+      "file": "application_q09.md",
+      "studentAnswer": "C — ReduceLROnPlateau: reduce lr by 0.1 when loss plateaus for 10 epochs. Reasoning: plateau at epoch 50 matches scenario, adaptive and conservative.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Reduce on plateau: adaptive response to observed stagnation, directly addresses plateau phase starting ~epoch 50.",
+      "note": "Exact match with correct reasoning."
+    },
+    {
+      "file": "application_q10.md",
+      "studentAnswer": "μ = [1.5, 3.5], σ² = [1.25, 1.25], x_hat[0,0] ≈ 0.447. Scale and shift: y = γ * x_hat + β. Batch norm reduces internal covariate shift and stabilizes gradient flow.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "μ=[1.5,3.5], σ²=[1.25,1.25]; x_norm=[[0.447,0.447],[-0.447,-0.447],[1.342,1.342],[-1.342,-1.342]]; Y=γ*x_norm+β.",
+      "note": "Exact match. Student correctly explains backward pass impact on gradient flow."
+    },
+    {
+      "file": "coding_q01.md",
+      "studentAnswer": "Error 1: fc1 should be Linear(784,128), fc2 should be Linear(128,10). Error 2: add ReLU after fc1. Error 3: remove residual addition (shape mismatch). Error 4: return raw logits, apply softmax during inference. Error 5: test_input should be (32,784).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Fix 1: Linear(input_size, hidden_size) and Linear(hidden_size, output_size). Fix 2: h1=F.relu(fc1(x)). Fix 3: output=fc2(h1). Fix 4: return logits not softmax. Fix 5: torch.randn(32,784).",
+      "note": "All 5 errors identified and corrected correctly."
+    },
+    {
+      "file": "coding_q02.md",
+      "studentAnswer": "TODO 1: dW = input.T @ grad_output / batch_size. TODO 2: db = grad_output.sum(dim=0) / batch_size. TODO 3: grad_input = grad_output @ W.T. TODO 4: perturb each weight by epsilon, compare (loss+ - loss-)/(2*eps) to analytical dW.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "Whether to divide by batch_size depends on loss reduction mode; question's loss=y.sum() (sum) suggests no division needed.",
+      "result": "partial",
+      "diagnosis": "ambiguous_question",
+      "keyAnswer": "dW = matmul(input.T, grad_output) [no /batch_size]; db = sum(grad_output, dim=0) [no /batch_size]; grad_input = matmul(grad_output, W.T); numerical check via finite difference.",
+      "note": "Formulas correct in structure; student added /batch_size division not in key. Student flagged the ambiguity but answered incorrectly for the given sum-loss context."
+    },
+    {
+      "file": "coding_q03.md",
+      "studentAnswer": "Gradient checkpointing: use torch.utils.checkpoint.checkpoint(layer, x) for alternating layers. Adaptive batch: catch OOM, halve batch_size, retry. Memory-efficient backward: loss.backward(), zero unneeded grads, gradient accumulation. analyze_memory_performance: use torch.cuda.memory_allocated(). Trade-off: checkpointing doubles compute, halves activation memory.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Very open-ended 15-20 min question requiring PyTorch API specifics beyond basic backprop theory; goes beyond expected scope.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "MemoryEfficientModel with checkpoint() every N layers; MemoryOptimizedTrainer with adaptive_batch_size(), memory_efficient_backward() with gradient accumulation and AMP; analyze_memory_performance comparing baseline vs checkpointing configurations.",
+      "note": "Student's conceptual answers align with the key's full implementation. The complaint about scope is justified — this is a hard design problem at the edge of the syllabus."
+    },
+    {
+      "file": "foundational_q01.md",
+      "studentAnswer": "B. Computation of outputs by passing inputs through layers from input to output.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B.",
+      "note": "Exact match."
+    },
+    {
+      "file": "foundational_q02.md",
+      "studentAnswer": "weight_matrix @ input (or input @ W depending on convention). Core linear transformation is matrix-vector multiplication.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "input × weight (or weight × input, or matrix multiplication).",
+      "note": "Exact match; key explicitly accepts both conventions."
+    },
+    {
+      "file": "foundational_q03.md",
+      "studentAnswer": "True. Backpropagation applies the chain rule in reverse (from output back to input layers).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True.",
+      "note": "Exact match."
+    },
+    {
+      "file": "foundational_q04.md",
+      "studentAnswer": "C. The backward pass computes gradients needed to update network parameters.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C.",
+      "note": "Exact match."
+    },
+    {
+      "file": "foundational_q05.md",
+      "studentAnswer": "B. A computational graph represents the sequence of mathematical operations in the network.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B.",
+      "note": "Exact match."
+    }
+  ]
+}

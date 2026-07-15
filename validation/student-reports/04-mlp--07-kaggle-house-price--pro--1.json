@@ -1,0 +1,171 @@
+{
+  "unit": "04-mlp--07-kaggle-house-price--pro--1",
+  "overallComment": "Strong performance overall. The student demonstrates solid command of the chapter material: preprocessing pipeline, k-fold CV, ensemble prediction, and bug-fixing. The synthesis and design questions (Q6, Q7, Q15) are answered with depth that goes beyond the chapter, but this is appropriate for a 'pro' set. Minor deviations in Q8 (note on where standardization stats should be computed) and Q10 (misidentifies the primary bug framing; also raises a minor np.log issue that is not actually a bug) do not significantly harm those answers. Q12 has a minor alternative interpretation of the asymmetric loss but arrives at the same implementation as the key.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) Ames, Iowa (2006-2010). The d2l chapter explicitly states that the dataset comes from the Ames, Iowa housing market covering roughly 2006-2010, which is what Dean De Cock compiled for the Kaggle competition. Boston Housing is a classic older dataset, and SF/NY are not the source.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Ames, Iowa (2006-2010)",
+      "note": "Exact match with explanation matching the official rationale."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "C) Logarithmic transformation. SalePrice is right-skewed — a few very expensive houses pull the distribution. Taking log makes the distribution more symmetric and also means the model minimizes relative (percentage) error rather than absolute error, which is more natural for prices. Min-max or Z-score normalize but don't fix skew; one-hot encoding is for categoricals.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Logarithmic transformation",
+      "note": "Correct choice with accurate reasoning about relative vs absolute error and competition metric."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "In k-fold cross-validation the training set is divided into k equal parts. During each of the k rounds, (k-1) folds are used for training and 1 fold is used for validation. This guarantees that each data point serves as validation data exactly 1 time.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "k-1 folds for training, 1 fold for validation, exactly 1 time",
+      "note": "Fills all three blanks correctly with precise language matching the key."
+    },
+    {
+      "file": "question_04_application.md",
+      "studentAnswer": "Following the d2l Kaggle approach: (1) Concatenate train and test feature columns before any fitting so statistics are consistent. (2) For the 40 numerical features, fill missing values with the column mean (or median) computed on the combined data. (3) Standardize numerical features (subtract mean, divide by std). (4) For the 20 categorical features, apply one-hot encoding with dummy_na=True so that missing categoricals become their own indicator column. (5) Fill any remaining NaNs with 0. (6) For the target (rental price $500-$8000), apply a log transformation (np.log) to reduce right skew — then exponentiate predictions at inference time.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Handle missing values with mean, standardize numerics, one-hot encode categoricals with dummy_na=True, apply log to target",
+      "note": "Covers all expected components. The mention of 'or median' is a minor extra but doesn't contradict the key. Removing ID column is missed but is a minor omission the key treats as secondary."
+    },
+    {
+      "file": "question_05_application.md",
+      "studentAnswer": "C) Use 5-fold cross-validation, compare average validation scores. With 1200 examples, a single 80/20 split gives a noisy estimate. 10-fold CV leaves only 120 samples per fold for training which is tight for a neural network. 5-fold gives each fold 960 samples for training and 240 for validation. Option D (training error) selects the most overfit model.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Use 5-fold cross-validation, compare average validation scores",
+      "note": "Correct answer with reasoning matching the key exactly, including the 960/240 fold-size argument."
+    },
+    {
+      "file": "question_06_synthesis.md",
+      "studentAnswer": "Proposes (1) Gradient-boosted trees — non-linear interactions, harder to tune; evaluation: same k-fold RMSE. (2) Deeper MLP with dropout — approximates any function, needs careful tuning; evaluation: validation curves. (3) Feature engineering + polynomial interactions — domain knowledge, risk of overfitting; evaluation: feature count vs CV score curve.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question is broad and asks for a fairly detailed essay. I've covered the key points but a full exam answer would be longer.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Three alternatives: Feature Engineering + Polynomial, Gradient Boosting (XGBoost), Advanced Target Engineering / Meta-Learning — each with rationale, drawbacks, and evaluation modification",
+      "note": "Student's three alternatives map well to the key (swaps Alt 3: meta-learning for feature engineering, which is actually key's Alt 1, but all components are substantively covered). Clarity complaint is noted but answer is sufficient."
+    },
+    {
+      "file": "question_07_synthesis.md",
+      "studentAnswer": "Covers: data pipeline with saved preprocessing artifacts, KNN/model-based imputation with missingness flags, ensemble of GBTs and NN, quantile regression / MC dropout for confidence intervals, rolling-window retraining with drift detection, SHAP for explainability, REST API with model versioning and logging.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "This is a very open-ended design question that goes well beyond the Kaggle chapter content into MLOps and production systems. It's a fair synthesis question but references topics not covered in the d2l MLP chapter specifically.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Data pipeline adaptations for real-time use, ensemble model architecture with uncertainty quantification, deployment/monitoring strategy, interpretability via SHAP, edge case handling",
+      "note": "Student covers all five major expected components. Clarity complaint about scope beyond the chapter is justified; the question explicitly requires MLOps knowledge not taught in the chapter."
+    },
+    {
+      "file": "question_08_coding_easy.md",
+      "studentAnswer": "Step 1: fillna with column mean then standardize using (x - mean)/std formula. Step 2: pd.get_dummies(all_features, dummy_na=True). Step 3: X_train = all_features[:n_train].values.astype(np.float32); X_test = all_features[n_train:].values. Step 4: y_train = np.log(train_data['SalePrice'].values). Notes that standardization stats should ideally be computed on train only but chapter computes on combined set.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "fillna with mean, StandardScaler fit_transform on combined numeric features, pd.get_dummies(dummy_na=True), split back with [:n_train], np.log(SalePrice)",
+      "note": "Student implements all steps correctly. Uses manual formula vs StandardScaler — functionally identical. The added note about train-only stats is insightful and shows deeper understanding."
+    },
+    {
+      "file": "question_09_coding_medium.md",
+      "studentAnswer": "Initialize KFold(n_splits=k, shuffle=True, random_state=42). For each fold: slice X and y into train/val tensors, create SimpleLinearModel, set up Adam and MSELoss, run training loop, evaluate with no_grad, compute RMSE, append. Return np.mean(val_losses). Key details: convert numpy to FloatTensor, reshape y to (-1, 1).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "KFold with shuffle and random_state, per-fold model init, Adam optimizer, MSELoss, torch.no_grad() validation, torch.sqrt(MSELoss) for RMSE, return avg_val_loss and list of models",
+      "note": "All key implementation points covered. Student correctly identifies RMSE calculation and tensor reshaping."
+    },
+    {
+      "file": "question_10_coding_medium.md",
+      "studentAnswer": "Identifies bugs: (1) scaler.fit_transform on test instead of scaler.transform — data leakage (critical). (2) pd.get_dummies called separately on train and test — column mismatch. (3) np.log(SalePrice) — notes np.log1p might be safer (minor). Frames Bug 1 around 'numeric_cols index computation' before pivoting to the correct scaler issue. Does not explicitly name the missing dummy_na=True as a bug.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Bug 1: separate train/test preprocessing (should combine first); Bug 2: scaler.fit_transform on test (should be .transform); Bug 3: missing dummy_na=True; Bug 4: separate pd.get_dummies creates feature mismatch",
+      "note": "Student correctly catches the scaler leakage bug and the separate get_dummies bug, but misses the primary structural bug (should concatenate train+test before any preprocessing) and the missing dummy_na=True. The np.log comment is not a real bug. Coverage is ~50% of the 4 key bugs."
+    },
+    {
+      "file": "question_11_coding_medium.md",
+      "studentAnswer": "For ensemble_predict: convert X_test to FloatTensor, loop over models with model.eval() and no_grad(), collect numpy predictions, stack into 2D array. average: np.mean(axis=0); median: np.median(axis=0); weighted: multiply by weight and sum. Apply np.exp() at the end. For weighted_ensemble_predict: normalize weights to sum to 1, compute weighted sum, exponentiate.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "model.eval() + torch.no_grad() for each model, collect predictions, combine with mean/median/weighted average on log-scale predictions, apply np.exp() at end; weighted version normalizes weights first",
+      "note": "All key implementation steps covered correctly including the log-to-original-scale conversion."
+    },
+    {
+      "file": "question_12_coding_hard.md",
+      "studentAnswer": "AsymmetricLoss: errors = y_true - y_pred; loss = torch.where(errors >= 0, alpha * errors**2, (1-alpha) * errors**2); return loss.mean(). QuantileLoss: errors = y_true - y_pred; loss = torch.max(quantile * errors, (quantile - 1) * errors); return loss.mean(). CombinedLoss: store weights, instantiate sub-modules, return weighted sum.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The asymmetric loss formulation I'm using (squared error with different weights) is one reasonable interpretation; another common form is absolute error. The question doesn't specify which formulation, so there might not be a single correct answer.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "AsymmetricLoss: torch.where(residuals >= 0, alpha * residuals**2, beta * residuals**2).mean(); QuantileLoss: torch.where(residuals >= 0, quantile * residuals, (quantile-1) * residuals).mean(); CombinedLoss: weighted sum of three losses",
+      "note": "Student's implementation matches the official solution exactly. The student uses torch.max for quantile loss (equivalent formulation). Clarity complaint about ambiguity in asymmetric loss form is justified — the question hint points to quantile loss formula but doesn't specify squared vs absolute for asymmetric."
+    },
+    {
+      "file": "question_13_coding_hard.md",
+      "studentAnswer": "High-level: __init__ stores hyperparams. load_and_preprocess_data: reads CSVs, concatenates, fills NaN with mean, standardizes, one-hot encodes with dummy_na=True, fills 0s, splits back. create_model: nn.Sequential with Linear-ReLU-Dropout-Linear. train_fold: TensorDataset+DataLoader, Adam+MSELoss, training loop, val RMSE. cross_validate: KFold, calls train_fold. generate_predictions: averages then exponentiates. run_pipeline: chains all steps, saves CSV.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This is a very long question requiring a full class implementation — 25 minutes is tight and it's hard to write complete correct code without running it.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Complete HousePricePipeline class with all 6 methods implementing the full preprocessing, CV training, ensemble prediction, and submission CSV generation pipeline",
+      "note": "Student describes every method with correct logic, matching the official solution's design. Time pressure complaint is justified for a 25-minute exam coding question."
+    },
+    {
+      "file": "question_14_application.md",
+      "studentAnswer": "Submit Approach D (Ensemble, CV 0.135) — best CV score, ensembles generalize better, public score 0.134 aligns well. Risks: public leaderboard uses ~30% of test set (public/private divergence), possible feature engineering leakage in Approach B. Additional experiments: increase to 10-fold CV, check learning curves, submit individual approaches to see if public score matches CV, keep backup submission with simpler approach.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Recommend Approach D (ensemble); risks include overfitting to CV/public set and limited diversity in feature engineering; additional experiments: alternative CV strategies, weighted ensemble, feature importance analysis, backup simpler model",
+      "note": "All three sub-questions answered correctly with reasoning matching the key. The 30% public set point shows competition-specific insight."
+    },
+    {
+      "file": "question_15_application.md",
+      "studentAnswer": "Scenario A: new commercial features (zoning, foot traffic), wider price range still log-transformable, need more model capacity, use economic features; validate with temporal CV. Scenario B: seasonal features, furnishing/lease status, log still appropriate, temporal CV for market trend leakage. Scenario C: new categorical values need fresh encoding, standardization must be refit on local data, fine-tune or retrain depending on data availability, validate against local sales.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question asks for four sub-questions times three scenarios = 12 mini-answers, which is quite a lot. The 12-minute time estimate feels tight and the question is very broad relative to what was actually covered in the chapter.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Each scenario needs: preprocessing modifications (new/different features), model architecture adaptations, new challenges + solutions, validation strategy — all tailored to the specific domain shift",
+      "note": "Student covers preprocessing and model adaptation but is thin on the 'new challenges + solutions' sub-question and validation strategy details for each scenario. The clarity complaint about scope and time is justified — 12 mini-answers in 12 minutes goes well beyond chapter content."
+    }
+  ]
+}

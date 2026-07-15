@@ -1,0 +1,83 @@
+{
+  "unit": "03-linclass--07-environment-and-distribution-shift--pro--1",
+  "overallComment": "Student demonstrates strong conceptual understanding across most topics. Correctly identifies all three shift types, gives the right canonical example for concept shift, produces a thorough comparative analysis, and fills code-completion blanks precisely. The label-shift calculation uses the mathematically correct convention (treating the row-stochastic confusion matrix with C^T) and obtains [0.375, 0.25, 0.375], which verifiably satisfies the system—the official key's stated answer [0.25, 0.39, 0.36] and its claimed matrix inverse are both numerically incorrect. In the debugging question the student correctly finds the sigmoid/BCELoss bug and the shape mismatch but misidentifies zero_grad ordering as a bug (the code's order is actually correct) and misses the weights.detach() requirement from the official key.",
+  "questions": [
+    {
+      "file": "question_01.md",
+      "studentAnswer": "Distribution shift is when the probability distribution of the data changes between training (source) and deployment (target). Formally, the joint distribution P_train(x, y) differs from P_test(x, y). This can happen because the input distribution P(x) changes (covariate shift), the label distribution P(y) changes (label shift), or the conditional relationship P(y|x) or P(x|y) changes (concept shift). It is a fundamental challenge because a model trained to minimise loss on the training distribution may perform poorly when that distribution no longer matches reality.",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The question is multiple-choice but no options are provided in the file, so I answered as open-ended. If options existed I would pick the one describing a mismatch between training and deployment distributions.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B: When the training data distribution p_S(x,y) differs from the test/deployment data distribution p_T(x,y).",
+      "note": "Student's open-ended answer is substantively equivalent to option B and adds correct elaboration on shift subtypes."
+    },
+    {
+      "file": "question_05.md",
+      "studentAnswer": "Concept shift (also called concept drift) is when the relationship between inputs and labels P(y|x) changes over time, even if the input distribution stays the same. The best example among typical multiple-choice options would be: a spam filter trained in 2020 where spammers have adapted new tactics by 2024, so the same email content now has a different label. Another classic example is a sentiment classifier where the word 'sick' changes meaning in slang. Without the actual answer options I pick the scenario where the meaning or label of the same input feature changes, not merely the frequency of inputs.",
+      "confidence": "medium",
+      "clarity": 3,
+      "studentIssues": "No answer choices are provided in the file, so I cannot identify 'which' option is best. I described the concept and the canonical example, but without options this is effectively an open-ended question.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C: Training a spam filter that becomes ineffective as spammers change their tactics.",
+      "note": "Student's canonical example is exactly option C. The clarity complaint is justified: the exam sheet presented this as multiple-choice but answer options were stripped, forcing the student to reconstruct them."
+    },
+    {
+      "file": "question_10.md",
+      "studentAnswer": "Under label shift the key equation is: mu(y_hat) = C^T * p(y), where C[i][j] = P(y_hat=j | y=i) is the confusion matrix computed on the source domain, and mu(y_hat) is the vector of observed prediction frequencies on the target domain. Solving for p(y): p(y) = (C^T)^{-1} * mu(y_hat). With C^T = [[0.8,0.1,0.2],[0.1,0.9,0.1],[0.1,0.0,0.7]] and mu = [0.4, 0.3, 0.3], inverting C^T and multiplying gives p(y) approximately [0.375, 0.250, 0.375]. These sum to 1 as expected, confirming the result. Class 1 (index 1) has relatively less probability in the target domain compared to classes 0 and 2.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "p(y) = [0.25, 0.39, 0.36] via p(y) = C^{-1} mu(y_hat) (official key).",
+      "note": "Official key is wrong. The given C is row-stochastic (C[i,j]=P(ŷ=j|y=i)), so the correct system is C^T p(y) = mu, yielding [0.375, 0.25, 0.375]. The key's answer [0.25, 0.39, 0.36] satisfies neither equation and the key's stated inverse is also incorrect. Student's answer is mathematically correct."
+    },
+    {
+      "file": "question_15.md",
+      "studentAnswer": "Importance reweighting re-weights each source training example by w(x) = p_target(x)/p_source(x) so the weighted loss approximates the target risk. Advantage: no new data labelling needed, works well when distributions overlap. Disadvantage: requires estimating density ratios, weights can be very large (high variance) when distributions are very different, and it only addresses covariate shift. Domain adaptation (e.g. adversarial training or CORAL) aligns feature representations between source and target. Advantage: can handle larger distributional gaps and works without target labels. Disadvantage: more complex to train, can hurt source performance, assumes some shared structure. Complete retraining on target data is the most reliable when labelled target data is available; it removes any assumption about shift type. Disadvantage: expensive, requires collecting and labelling new data. Use importance reweighting when you have moderate overlap and no target labels. Use domain adaptation when the gap is large but structure is shared and you have unlabelled target data. Use retraining when you have enough labelled target data and accuracy is critical.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Importance reweighting: fast/grounded but unstable with large weights. Domain adaptation: handles large shifts but complex. Retraining: optimal but expensive/needs labelled data.",
+      "note": "Student covers all key advantages, disadvantages, and use-case guidance matching the official answer."
+    },
+    {
+      "file": "question_20.md",
+      "studentAnswer": "I would design the framework in four layers. (1) Synthetic benchmarks: generate controlled covariate/label/concept shifts by rotating Gaussians, subsampling class frequencies, or flipping labels in portions of data so ground-truth shift magnitude is known. (2) Real-world datasets: use standard benchmarks like VisDA, WILDS, or UCI tabular sets where source/target splits are well-defined and shift type is documented. (3) Evaluation metrics: beyond target accuracy, report Expected Calibration Error (ECE), Negative Log-Likelihood on target, and for reweighting methods the effective sample size of the weights. Use source-domain accuracy as a sanity check that methods do not hurt source performance. (4) Statistical testing: run each method over multiple random seeds and source/target splits; use paired t-tests or Wilcoxon signed-rank tests with Bonferroni correction for multiple comparisons. Confounding factors to address include model capacity (separate it from correction method), hyperparameter tuning on target (use a held-out target validation set only for early stopping, not method selection), and overlap between source and target (report a distributional distance like MMD alongside results so readers know how hard each setting is).",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question is very broad and open-ended for a single exam question; a full answer could easily be a multi-page research proposal. My answer covers the key ideas but is necessarily high-level.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Framework covering synthetic benchmarks, real-world datasets, multiple metrics (accuracy/calibration/fairness), paired t-tests/Wilcoxon/bootstrap, confounding controls (cross-validation, seeds, dataset normalization), ablation studies, and baselines.",
+      "note": "Student hits all major components. Clarity complaint is justified—a 25-minute open-ended research-design question is demanding for an exam setting."
+    },
+    {
+      "file": "question_23.md",
+      "studentAnswer": "There are at least three bugs. Bug 1: BCELoss expects probabilities in [0,1] but the code feeds raw logits directly from a linear layer. Fix: replace nn.BCELoss() with nn.BCEWithLogitsLoss(), or add a Sigmoid before computing the loss. Bug 2: the target tensor y has shape [N] but logits from the linear layer has shape [N, 1]; this causes a shape mismatch. Fix: reshape logits with logits.squeeze(1) before computing the loss, or reshape y to [N,1]. Bug 3: the importance weight formula is wrong. For a domain classifier predicting P(target|x), the importance weight for covariate shift should be w(x) = P(target|x) / P(source|x) = sigmoid(logit) / (1 - sigmoid(logit)) = exp(logit). This part is actually mathematically correct for a balanced dataset, BUT the weights should be clipped or normalised to avoid extreme values, and the zero_grad() call should come BEFORE loss.backward(), not after -- actually in the code zero_grad() is called before step() but AFTER backward(), which means gradients are zeroed before the optimiser step and the backward pass's gradients are discarded. Fix: move optimizer.zero_grad() to BEFORE loss.backward().",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "On closer reading, optimizer.zero_grad() appears after loss.backward() but before optimizer.step() -- this actually zeroes the gradients that were just computed, so the step uses zero gradients every epoch. This is a subtle bug. I am moderately confident in bugs 1 and 2 but bug 3 (zero_grad ordering) requires careful reading. The weight formula exp(logit) is only correct for balanced classes; the question does not specify class balance, which could be considered an additional issue.",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Bugs: (1) Need sigmoid before BCELoss, (2) y must be float dtype, (3) reshape y to (-1,1) for shape match, (4) clip weights for stability, (5) detach weights from computation graph.",
+      "note": "Student correctly identifies sigmoid/BCELoss bug and shape mismatch (bugs 1 and 3). Student misses float dtype (bug 2) and weights.detach() (bug 5). Student falsely claims zero_grad ordering is wrong—the code has zero_grad before backward, which is correct. Weight clipping is mentioned but detach is not."
+    },
+    {
+      "file": "question_25.md",
+      "studentAnswer": "For the three blanks: (1) y = torch.cat([torch.zeros(len(source_data)), torch.ones(len(target_data))]). (2) The final activation should be nn.Sigmoid() so the output is a probability in [0,1] suitable for binary classification. (3) accuracy = ((predictions > 0.5).float() == y.unsqueeze(1)).float().mean(). If accuracy is significantly above 0.5 (the threshold default is 0.6), it means the classifier can distinguish source from target, indicating distribution shift. The intuition is: if there were no shift, a classifier trained to tell source from target could do no better than chance (0.5 accuracy).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "Minor note: the training loop is omitted ('# Training code here...'), so in practice we need to actually train the classifier before evaluating accuracy -- the skeleton is slightly incomplete but the blanks themselves are clear.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "(1) y = torch.cat([torch.zeros(len(source_data)), torch.ones(len(target_data))]), (2) nn.Sigmoid(), (3) ((predictions > 0.5).float() == y.unsqueeze(1)).float().mean()",
+      "note": "All three blanks match the official answer exactly."
+    }
+  ]
+}

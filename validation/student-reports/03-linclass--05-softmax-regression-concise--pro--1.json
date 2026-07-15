@@ -1,0 +1,182 @@
+{
+  "unit": "03-linclass--05-softmax-regression-concise--pro--1",
+  "overallComment": "Strong performance across all question types. The student demonstrates solid understanding of softmax mechanics, numerical stability, and framework APIs. Minor gaps appear in questions that extend well beyond the course section material (Q12-Q14 synthesis, Q16 Part C), but the student's answers are substantively sound and often cover the key ideas expected. The student's own complaints about question scope (Q13, Q14, Q16 Part C) are well-founded.",
+  "questions": [
+    {
+      "file": "question_01_foundational.md",
+      "studentAnswer": "B) ŷⱼ = exp(oⱼ) / Σₖ(exp(oₖ)). The softmax function takes each raw logit oⱼ, exponentiates it, and divides by the sum of all exponentiated logits to produce a valid probability distribution that sums to 1.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) ŷⱼ = exp(oⱼ) / Σₖ(exp(oₖ))",
+      "note": "Correct selection and explanation matches the key exactly."
+    },
+    {
+      "file": "question_02_foundational.md",
+      "studentAnswer": "True. When the logits oⱼ are large positive numbers (e.g., several hundred), exp(oⱼ) exceeds the representable range of floating-point types like FP32 (max ~3.4e38), causing overflow and producing inf or NaN values. This is why the LogSumExp trick — subtracting the maximum logit before exponentiating — is used to keep values numerically manageable.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True; exp(oⱼ) overflows in FP32 when oⱼ > ~88, producing NaN/inf; LogSumExp trick is the remedy.",
+      "note": "Correct answer with accurate threshold reference (key says >88, student says 'several hundred' but gives correct conceptual explanation)."
+    },
+    {
+      "file": "question_03_foundational.md",
+      "studentAnswer": "1. PyTorch: nn.Sequential(nn.Flatten(), nn.LazyLinear(num_outputs)). 2. TensorFlow: tf.keras.models.Sequential([tf.keras.layers.Flatten(), tf.keras.layers.Dense(num_outputs)]). 3. PyTorch loss: F.cross_entropy(Y_hat, Y, reduction='mean').",
+      "confidence": "high",
+      "clarity": 4,
+      "studentIssues": "The file already reveals the correct answers in a 'Correct Answers' section, making this question self-spoiling.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Flatten, Flatten, cross_entropy",
+      "note": "All three blanks correctly filled. Student's complaint about self-spoiling is justified — the question file includes a visible 'Correct Answers' section."
+    },
+    {
+      "file": "question_04_foundational.md",
+      "studentAnswer": "B) Subtracting the maximum logit from all logits before computing exponentials. By computing exp(oⱼ - max(o)), the largest value becomes exp(0)=1, so no overflow occurs and the softmax output is mathematically identical because the constant cancels in numerator and denominator.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) Subtracting the maximum logit from all logits before computing exponentials.",
+      "note": "Correct with accurate mathematical justification."
+    },
+    {
+      "file": "question_05_foundational.md",
+      "studentAnswer": "Two main reasons: (1) Numerical stability — computing softmax probabilities and then taking log(prob) separately is unstable because log(~0) approaches -inf, whereas the combined log-sum-exp formulation avoids this. (2) Computational efficiency — the fused implementation computes the cross-entropy loss from logits in a single pass, skipping the explicit construction of the full probability vector.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Numerical stability (avoids overflow/underflow via LogSumExp) and computational efficiency (no intermediate probability storage needed).",
+      "note": "Both required advantages correctly identified with solid explanation."
+    },
+    {
+      "file": "question_06_application.md",
+      "studentAnswer": "C) Use BFLOAT16 for compressed representation with acceptable accuracy. BFLOAT16 keeps the same 8-bit exponent as FP32, so it handles the same numeric range and is less prone to overflow than FP16's 5-bit exponent. It halves memory vs FP32.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "BFLOAT16 hardware support on actual mobile/edge chips is limited compared to server GPUs; in practice INT8 is more common for mobile.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "C) Use BFLOAT16 for compressed representation with acceptable accuracy.",
+      "note": "Correct answer matching the key. Student's concern about real-world mobile BFLOAT16 support is technically valid but does not affect the in-course answer."
+    },
+    {
+      "file": "question_07_application.md",
+      "studentAnswer": "Classic overfitting pattern: epochs 1-5 healthy improvement; 6-10 training rises, validation plateaus; 11-15 training high, validation drops. Solutions: (1) L2 weight decay or dropout regularization; (2) Early stopping around epoch 5-6.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Overfitting. Solutions: early stopping (around epoch 6-7) and regularization (L2/dropout).",
+      "note": "Diagnosis and both solutions exactly match the model answer."
+    },
+    {
+      "file": "question_08_application.md",
+      "studentAnswer": "PyTorch: nn.Sequential(nn.Flatten(), nn.LazyLinear(num_outputs)) with F.cross_entropy. Advantage: explicit control. Drawback: more boilerplate. TensorFlow: Sequential([Flatten(), Dense(num_outputs)]) with SparseCategoricalCrossentropy(from_logits=True). Advantage: high-level fit() API. Drawback: 'from_logits=True' easy to forget, silently double-applies softmax.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "PyTorch: nn.Sequential + F.cross_entropy; TF: Sequential + SparseCategoricalCrossentropy(from_logits=True). Each with one advantage and one drawback.",
+      "note": "All five required elements present with accurate API details."
+    },
+    {
+      "file": "question_09_application.md",
+      "studentAnswer": "Root cause: numerical overflow in manual softmax + log path. Debugging: (1) NaN loss — check isfinite on logits, use F.cross_entropy. (2) Gradient explosion — use F.cross_entropy + gradient clipping. (3) Accuracy at random chance — fix NaN first; verify targets are integer indices not one-hot.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Root cause: softmax overflow. Fix: use F.cross_entropy (LogSumExp internally) + gradient clipping + logit monitoring.",
+      "note": "Correctly identifies root cause and provides all three expected fixes. One-hot vs. index check is a useful bonus."
+    },
+    {
+      "file": "question_10_application.md",
+      "studentAnswer": "Recommended LR: 0.1 (material baseline). LR=0.001 too slow; LR=0.01 conservative but functional; LR=0.1 optimal balance; LR=1.0 overshooting/oscillation; LR=10.0 diverges, weights become garbage, random-chance accuracy.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "LR=0.1 is optimal (material baseline). Each other LR explained by its characteristic failure mode.",
+      "note": "Recommendation and all five explanations match the model answer."
+    },
+    {
+      "file": "question_11_application.md",
+      "studentAnswer": "Scenario A (CIFAR-10): Flatten 32x32x3=3072 then Linear->10. Scenario B (MNIST): Flatten 28x28=784 then Linear->10, essentially identical to tutorial. Scenario C (Text, 1000-dim): No flatten needed, just Linear(1000,5) or LazyLinear(5). Recommend LazyLinear and F.cross_entropy for all.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A: (32,32,3)->Flatten->(3072)->Linear->(10); B: (28,28)->Flatten->(784)->Linear->(10); C: (1000)->Linear->(5), no flatten.",
+      "note": "All three architectures correctly specified with dimension calculations."
+    },
+    {
+      "file": "question_12_synthesis.md",
+      "studentAnswer": "Comprehensive essay covering FP64/FP32/BFLOAT16/FP16/INT8 comparison, edge/cloud/research deployment contexts, LogSumExp importance scaling with precision, a 4-step decision framework, and future hardware trends (FP8, mixed precision).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question asks for 300-400 words and 5 sub-points, making it quite demanding for an exam setting. The note about 'future trends' expects knowledge beyond the immediate course material.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Essay: compare FP32/BFLOAT16/FP16; deployment contexts; LogSumExp role scales with precision; decision framework; future hardware trends.",
+      "note": "All five required sub-points addressed with accurate technical content. Student's complaint about scope and word-count demand is justified."
+    },
+    {
+      "file": "question_13_synthesis.md",
+      "studentAnswer": "Proposes SoftmaxRegression API with lazy init, loss accepting raw logits (no accidental double-softmax), model.forward(return_logits=True) for researchers, model.export(precision='bfloat16') for deployment. Discusses PyTorch/Keras limitations, numerical stability baked in, debug=True flag, backward compat via nn.Module wrapper.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "More of a software engineering design question than a deep-learning question. Backward compatibility requirement goes significantly beyond what the d2l section covers.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Design a unified API: beginner ease, researcher flexibility, production readiness, stability-by-design, backward compatibility. Specific code interface with design rationale.",
+      "note": "Covers all five required design elements. Student's complaint about scope beyond d2l section is justified; question is primarily a software engineering exercise."
+    },
+    {
+      "file": "question_14_synthesis.md",
+      "studentAnswer": "Scenario 1 (fraud, 100k/s): INT8/BFLOAT16, micro-batching, low-latency API, AUC-ROC metric. Scenario 2 (plant ID, 10k classes): hierarchical softmax or embedding ANN, INT8/BFLOAT16, top-1/top-5 accuracy. Scenario 3 (streaming, dynamic catalog): two-tower embedding model, sampled softmax for training, recall@K metric.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "Stretches well beyond the d2l section and requires industry systems knowledge (TensorRT, two-tower models, sampled softmax). Feels like a system design interview question.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "For each scenario: scalability challenges, precision trade-offs, system integration, extensions beyond basic softmax, success metrics.",
+      "note": "All three scenarios addressed with all five required dimensions. Student's complaint that the question requires substantial industry knowledge beyond course material is justified."
+    },
+    {
+      "file": "question_15_coding.md",
+      "studentAnswer": "Part A: (1) Manual exp() overflows without max subtraction; (2) log(softmax) is unstable, double-softmax path; (3) LR=10.0 too high; (4) Input scaled x100 amplifies overflow. Part B: Replace predict_proba+compute_loss with F.cross_entropy(forward(x), targets), LR->0.1, normalize input. Part C: assert isfinite on logits, log logits.abs().max(), warn on NaN/increasing loss.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "4 bugs: unstable manual softmax, unstable manual log(probs), LR=10.0, input*100. Fix: F.cross_entropy, LR=0.1, normalize input, gradient clipping. Monitor: isfinite checks, logit range warnings.",
+      "note": "All four bugs identified and all fixes correct. Monitoring approach matches the model answer."
+    },
+    {
+      "file": "question_16_coding.md",
+      "studentAnswer": "Part A: PyTorch computes loss correctly; TF train_step computes loss but does NOT call tape.gradient or apply_gradients — no weight update occurs. Part B: Equivalent parameter count (~3MB); PyTorch uses views for flatten; TF GradientTape adds memory overhead. Part C: Sampled softmax (O(k) training, full inference, slight accuracy noise) and hierarchical softmax (O(sqrt(C)) with two-level grouping, fixed hierarchy may mismatch true class topology).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "TF train_step subtle bug requires careful reading. Part C asks about strategies beyond d2l concise softmax section.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Part A: Both return a scalar loss; TF train_step does not apply gradients (no optimizer.apply_gradients call). Part B: Same parameter memory; TF GradientTape overhead. Part C: hierarchical softmax (O(log C)) and sampled softmax (O(k << C)), each with accuracy trade-offs.",
+      "note": "Student correctly spotted the TF missing gradient-apply bug. Part C strategies match the key. Student's complaint about Part C exceeding course scope is justified."
+    }
+  ]
+}

@@ -4,3 +4,6 @@
 .idea
 .env
 .env.*
+# derived validation artifacts (regenerable)
+validation/exam/
+validation/student-fixes/

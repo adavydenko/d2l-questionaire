@@ -1,0 +1,160 @@
+{
+  "unit": "01-preliminaries--03-pandas--pro--1",
+  "overallComment": "",
+  "questions": [
+    {
+      "file": "question_01_easy_foundational.md",
+      "studentAnswer": "B) To convert messy real-world data into a format suitable for deep learning models. The tutorial explains that real-world data arrives in all kinds of formats with missing values, mixed types, and inconsistencies, so preprocessing is needed to turn that raw data into clean numerical tensors that models can actually consume.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) To convert messy real-world data into a format suitable for deep learning models.",
+      "note": "Exact match with key; explanation correctly references the tutorial's rationale."
+    },
+    {
+      "file": "question_02_easy_foundational.md",
+      "studentAnswer": "read_csv. The complete call is `data = pd.read_csv(data_file)`. This is the standard pandas function for loading comma-separated value files into a DataFrame.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "`read_csv` — `data = pd.read_csv(data_file)`",
+      "note": "Perfect fill-in-the-blank answer with correct elaboration."
+    },
+    {
+      "file": "question_03_easy_foundational.md",
+      "studentAnswer": "True. By default, pandas.read_csv() treats several string tokens including 'NA', 'NaN', 'N/A', '', 'null', and a few others as missing values and automatically converts them to NaN (numpy.nan) in the resulting DataFrame.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "True — 'NA' strings are automatically converted to NaN by pd.read_csv().",
+      "note": "Correct; extra detail about the broader default_na_values list is accurate and enhances the answer."
+    },
+    {
+      "file": "question_04_easy_foundational.md",
+      "studentAnswer": "B) pd.get_dummies(). The tutorial uses pd.get_dummies() to perform one-hot encoding on categorical columns, turning a single column with k distinct categories into k binary indicator columns (or k+1 if dummy_na=True to also flag missing values).",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "B) pd.get_dummies()",
+      "note": "Correct choice with accurate description of dummy_na=True behavior."
+    },
+    {
+      "file": "question_05_medium_application.md",
+      "studentAnswer": "For the numerical column Bedrooms I would use mean imputation: `inputs['Bedrooms'] = inputs['Bedrooms'].fillna(inputs['Bedrooms'].mean())`. This replaces the two NaN entries with the mean of the observed values (3.0 and 4.0 and 2.0, mean = 3.0), which is the approach demonstrated in the tutorial. For the categorical column Neighborhood I would use pd.get_dummies() with dummy_na=True: `inputs = pd.get_dummies(inputs, dummy_na=True)`. This creates binary columns for Urban, Suburban, and Rural, plus an extra NaN indicator column so the model can learn from the fact that the value was missing. Deletion would be risky here because rows 3 has two missing features but still has a Price target, and we only have 5 rows, so discarding rows would throw away too much information.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Step 1 separate inputs/targets with iloc; Step 2 pd.get_dummies(dummy_na=True) for Neighborhood; Step 3 fillna(mean()) for Bedrooms — apply get_dummies first, then fillna.",
+      "note": "Correct strategies for both columns. Minor omission: key specifies get_dummies before fillna (order matters), but the student's answer applies them in the same correct logical order. The mean calculation (3.0) is correct."
+    },
+    {
+      "file": "question_06_medium_application.md",
+      "studentAnswer": "A) A-2, B-1, C-3. PyTorch uses torch.tensor() (snippet 2), TensorFlow uses tf.constant() (snippet 1), and JAX uses jnp.array() (snippet 3). The framework-specific tensor creation functions are straightforward once you know each library's API.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "A) A-2, B-1, C-3",
+      "note": "Exact match with key and correct reasoning for each framework."
+    },
+    {
+      "file": "question_07_medium_application.md",
+      "studentAnswer": "Step 1 - separate features and target: `inputs = data.iloc[:, 0:3]` (columns Feature_A, Feature_B, Feature_C) and `targets = data.iloc[:, 3]` (only Target_1, column index 3). Step 2 - handle the categorical Feature_C: `inputs = pd.get_dummies(inputs, dummy_na=True)`, which converts the string column 'A'/'B'/'C' into binary columns and leaves Feature_A and Feature_B as-is. Step 3 - convert to tensors: `X = torch.tensor(inputs.to_numpy(dtype=float))` and `y = torch.tensor(targets.to_numpy(dtype=float))`. The key decision is using iloc with explicit column ranges to avoid accidentally including Target_2, and applying get_dummies only after separation so the target column is not one-hot encoded.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "iloc[:, 0:3] for inputs, iloc[:, 3] for Target_1; pd.get_dummies(dummy_na=True) for Feature_C; fillna(mean()) for any numerical NaN; torch.tensor for conversion.",
+      "note": "All required steps present. Student skips explicit fillna (no NaN in numerical columns in this dataset), which is acceptable. Tensor conversion code is correct."
+    },
+    {
+      "file": "question_08_medium_application.md",
+      "studentAnswer": "Dataset A (meaningful missingness - test not performed): I would NOT impute. Instead I would use pd.get_dummies() with dummy_na=True to create an explicit 'missing' indicator column, because the absence of a test result is itself clinically meaningful information; imputing a fake value would destroy that signal and could mislead the model. Dataset B (patient age, random data-entry errors): I would use mean or median imputation with fillna(). Age is numerical and the missingness is random, so replacing missing values with the column mean/median is reasonable and keeps those rows in the training set. Median is slightly preferable to mean for age because the distribution can be skewed. Dataset C (hospital department codes, corrupted during transfer): I would use pd.get_dummies(dummy_na=True) to flag the missing entries as their own category, since department is categorical. If the proportion of corrupted entries is very small I might consider deletion instead, but flagging with dummy_na is safer because it retains the rows. Using the wrong strategy on Dataset A (e.g., imputing with mode) could make the model unable to learn that a missing test is a risk signal, potentially causing dangerous misdiagnoses.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "debatable_key",
+      "keyAnswer": "Dataset A: get_dummies(dummy_na=True); Dataset B: fillna(mean()); Dataset C: deletion or get_dummies(dummy_na=False) — corrupted data provides no useful signal so NaN should NOT be its own category.",
+      "note": "A and B are correct. For Dataset C the key says deletion or dummy_na=False (corrupted = no signal); student chose dummy_na=True, which is a reasonable but differing position."
+    },
+    {
+      "file": "question_09_medium_application.md",
+      "studentAnswer": "Here is the complete pipeline with explanations:\n\n```python\nimport pandas as pd\nimport torch\n\n# 1. Load the data\ndata = pd.read_csv('student_data.csv')  # 'NA' auto-converted to NaN\n\n# 2. Separate features from target\ninputs = data.iloc[:, 0:3]   # StudyHours, Subject, Previous_Grade\ntargets = data.iloc[:, 3]    # Final_Score\n\n# 3. Handle missing values\n# Numerical: fill StudyHours NaN with column mean\nnumerical_cols = inputs.select_dtypes(include='number').columns\ninputs[numerical_cols] = inputs[numerical_cols].fillna(inputs[numerical_cols].mean())\n# Categorical: get_dummies on Subject and Previous_Grade with dummy_na=True\ninputs = pd.get_dummies(inputs, dummy_na=True)\n\n# 4. Convert to PyTorch tensors\nX = torch.tensor(inputs.to_numpy(dtype=float))\ny = torch.tensor(targets.to_numpy(dtype=float))\n```\n\nKey decisions: StudyHours is numerical so mean imputation is appropriate; Subject and Previous_Grade are categorical so one-hot encoding with dummy_na=True is used, creating an explicit NaN column so the model can learn from missingness. Final_Score has no missing values so no handling is needed for the target.",
+      "confidence": "high",
+      "clarity": 5,
+      "studentIssues": "",
+      "result": "partial",
+      "diagnosis": "student_error",
+      "keyAnswer": "Load with pd.read_csv; separate with iloc; get_dummies(dummy_na=True) FIRST, then fillna(mean()); torch.tensor(inputs.to_numpy(dtype=float)).",
+      "note": "Student applies numerical fillna before get_dummies, reversing the correct order. The key emphasises get_dummies first so fillna works on all-numerical columns. Logic is otherwise sound."
+    },
+    {
+      "file": "question_10_hard_synthesis.md",
+      "studentAnswer": "1. Trade-offs: Imputation retains all rows, preserving sample size which is critical for deep learning (models are data-hungry), but it introduces artificial values that can distort the learned distribution. Deletion is statistically cleaner when data is missing completely at random (MCAR), but it shrinks the dataset and can introduce selection bias if the missingness is not random (MAR/MNAR). 2. When deletion is preferable: If a feature column is missing 80%+ of values, imputing it essentially fabricates data; dropping the column is more honest. Similarly, if a small fraction of rows (say <5%) have missing values and deletion won't cause class imbalance, row deletion is simple and safe. 3. Potential biases: Mean imputation compresses the variance of the feature - replacing NaNs with the mean reduces the spread, which can make the model underestimate uncertainty and bias coefficients toward zero for that feature. The dummy_na=True approach in get_dummies is actually a form of 'missing as category', which correctly preserves the signal but inflates feature dimensionality and can make the NaN indicator collinear with low-frequency categories. 4. Alternatives: Multiple imputation (e.g., sklearn's IterativeImputer) models the conditional distribution of missing values given observed ones and is more statistically principled. For categorical data, using the mode or a learned embedding for 'unknown' may be better than adding a binary NaN column. For safety-critical contexts, training the model to explicitly handle a 'missing' token (as in transformer-style architectures) can be more robust than preprocessing imputation.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "The question is solid but fairly broad - I'm less sure about the precise statistical terminology for MCAR/MAR/MNAR since the tutorial doesn't cover those distinctions; my answer draws on broader stats knowledge beyond the tutorial.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Compare imputation vs deletion trade-offs; identify when deletion preferable (<5% missing, MCAR); analyze mean-imputation variance reduction and dummy_na dimensionality/overfitting risk; propose alternatives (multiple imputation, model-based, deep-learning masking layers).",
+      "note": "Comprehensive answer covering all four required dimensions. MCAR/MAR/MNAR terminology is used correctly. Student's concern about going beyond tutorial is noted but the answer is well-grounded."
+    },
+    {
+      "file": "question_11_hard_synthesis.md",
+      "studentAnswer": "1. Missing value handling per modality: Camera (corrupted pixels) - spatial interpolation (nearest-neighbor or bilinear) rather than column-wise mean imputation, since pixels have spatial correlation. LiDAR (entire missing scans) - do NOT impute entire scans; flag with a dedicated 'sensor unavailable' mask tensor and fall back to redundant sensors; imputing an entire scan could fabricate obstacles or clear roads. GPS (intermittent loss) - use last known position with a Kalman filter or dead-reckoning for short gaps, plus a binary 'GPS_valid' indicator feature. Weather sensors (maintenance gaps) - mean imputation over a rolling time window is reasonable for slow-changing variables like temperature. Traffic data (regionally unavailable) - treat as a category 'unknown' via one-hot encoding with a missing indicator. 2. Integration: Normalize each modality to a consistent numerical range before combining. Use modality-specific encoders then concatenate (or attention-based fusion) at a late stage so each modality can be independently validated. 3. Framework compatibility: Output NumPy arrays from the preprocessing layer and convert to framework-specific tensors at the model boundary (torch.from_numpy() or tf.convert_to_tensor()), keeping the preprocessing code framework-agnostic. 4. Validation pipeline: After preprocessing, assert no NaN values remain in any tensor, check shape contracts, log missing-value ratios per batch, and trigger alerts if any modality exceeds a missingness threshold (e.g., >20% LiDAR scans missing in a window). 5. Scalability: Implement the pipeline as a stateless transformation function (no mutable global state) so it can be parallelized across worker processes in a DataLoader or tf.data pipeline. Cache preprocessed tensors when possible.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This question goes well beyond the tutorial's scope (pandas CSV preprocessing) into real-time sensor fusion and Kalman filters. My answer uses reasonable engineering judgment but is not grounded purely in the d2l.ai tutorial material.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Per-modality handling (camera: spatial interpolation/frame fallback; LiDAR: temporal interpolation, conservative fallback; GPS: Kalman filter; weather/traffic: get_dummies + conservative defaults); integration, framework-agnostic conversion, validation pipeline, scalability.",
+      "note": "Student's answer matches or exceeds all five required design dimensions. Clarity complaint about scope is justified — the question extends well beyond tutorial material."
+    },
+    {
+      "file": "question_12_hard_synthesis.md",
+      "studentAnswer": "1. Strengths and limitations: The tutorial's approach is excellent for teaching the core conceptual loop (load → separate → impute → encode → tensorize) with minimal boilerplate, which is appropriate for an introductory course. However, in 2025 production settings it is too simplistic: it lacks train/test leakage prevention (you should fit imputation statistics on training data only, then apply to test), no data type validation, no handling of high-cardinality categoricals, and no scaling/normalization step. 2. Gap analysis: Missing concepts include: feature scaling (StandardScaler/MinMaxScaler), preventing data leakage by fitting preprocessing on train split only (sklearn Pipeline pattern), outlier detection and treatment, handling high-cardinality categoricals (target encoding, embeddings), and feature selection. 3. Evolution comparison: Modern MLOps tools (sklearn Pipelines, Hugging Face datasets, Feast, dbt) provide declarative, versioned, reproducible preprocessing graphs that are fitted once and serialized, whereas the tutorial's approach is ad-hoc scripting that is hard to reproduce. AutoML platforms (AutoGluon, H2O.ai) can automatically select imputation strategies. 4. Integration challenges: The tutorial's inline code cannot be serialized as an artifact, versioned in a model registry, or monitored for data drift. Enterprise pipelines require that preprocessing logic is tested, versioned alongside the model, and triggered by schema changes. Scaling to distributed data (Spark, Dask) requires rewriting the pandas code entirely.",
+      "confidence": "medium",
+      "clarity": 5,
+      "studentIssues": "This question requires knowledge of MLOps tooling (Feast, dbt, model registries) that goes beyond the d2l.ai pandas tutorial. I'm drawing on general CS/ML knowledge here, not strictly the course material.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Strengths (simplicity, framework-agnostic, reproducible); limitations (no scaling, data leakage, no versioning, no monitoring); gap analysis (scaling, pipeline orchestration, feature engineering); evolution (sklearn Pipeline, adaptive preprocessing, cross-validation-aware); MLOps integration challenges.",
+      "note": "Student covers all four dimensions with accurate examples. Clarity complaint about needing MLOps knowledge beyond the tutorial is justified."
+    },
+    {
+      "file": "question_13_coding_medium.md",
+      "studentAnswer": "Error 1: `inputs, targets = data.iloc[:, 0:2], data.iloc[:, 3]`. The dataset has columns at indices 0 (Hours), 1 (Subject), 2 (Grade). Index 3 does not exist - this raises an IndexError. The fix is `data.iloc[:, 3]` should be `data.iloc[:, 2]` to select Grade as the target, and `data.iloc[:, 0:2]` is correct for the first two columns as inputs.\n\nError 2: `inputs = inputs.fillna(inputs.mean())`. After this line, inputs still contains the categorical column 'Subject' which has NaN. Calling .mean() on a mixed-type DataFrame will only compute means for numeric columns (Hours), but 'Subject' NaN values will remain unfilled. This is not a crash by itself in newer pandas but is logically wrong because the NaN in Subject is not handled before calling get_dummies. The better order is to call pd.get_dummies() first (or split numerical/categorical handling). Alternatively the error intent may be that fillna(inputs.mean()) throws a warning/error because Subject is non-numeric. Fix: handle numerical and categorical columns separately - fill numeric NaN with mean, then apply get_dummies.\n\nError 3: `y = torch.tensor(targets.to_numpy(dtype=int))`. The targets column (Grade: 85, 90, 78, 92) is integer-valued, so dtype=int works. However, most PyTorch loss functions for regression expect float tensors. The fix is `dtype=float` to match X. (Alternatively if this is a classification task dtype=int/long would be needed, but to be consistent with X the answer is float.)\n\nCorrected code would produce X of shape (4, 4) after get_dummies expands Subject into Math/Science columns plus NaN indicators, and y of shape (4,).",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question says '3 deliberate mistakes' but the indexing error (iloc[:, 3] on a 3-column DataFrame) is a clear bug, while the other two are more subtle/debatable. The 'Error 2' label is placed on fillna but the actual issue is order of operations with mixed types, which could also be considered the intent of the dummy_na line below it. The question is slightly ambiguous about which exact lines are the three errors.",
+      "result": "correct",
+      "diagnosis": null,
+      "keyAnswer": "Error 1 = order of operations (fillna before get_dummies); Error 2 = wrong target index iloc[:, 3] should be iloc[:, 2]; Error 3 = dtype=int should be dtype=float.",
+      "note": "Student identifies all three bugs correctly but labels them in a different order than the key. Content is fully correct. Clarity complaint is partially justified — the key's Error 1/2 labeling is counter-intuitive since the iloc index bug appears on a different line than labeled."
+    },
+    {
+      "file": "question_14_coding_hard.md",
+      "studentAnswer": "Approach: The class stores the strategy and framework in __init__, fits imputation statistics (mean/median/mode) on training data in fit_transform, one-hot encodes categoricals, and dispatches tensor conversion by framework. Key code sketch:\n\n```python\nclass AdvancedPreprocessor:\n    def __init__(self, numerical_strategy='mean', framework='pytorch'):\n        self.numerical_strategy = numerical_strategy\n        self.framework = framework\n        self.stats = {}\n        self.dummy_columns = None\n\n    def fit_transform(self, csv_path, target_column, categorical_columns=None):\n        data = pd.read_csv(csv_path)\n        if data.empty: raise ValueError('Dataset is empty')\n        targets = data[target_column]\n        inputs = data.drop(columns=[target_column])\n        num_cols = inputs.select_dtypes(include='number').columns\n        for col in num_cols:\n            ratio = inputs[col].isna().mean()\n            self.stats[col] = {'missing_ratio': ratio}\n            if ratio == 1.0:\n                inputs[col] = 0  # entire column missing fallback\n            elif self.numerical_strategy == 'mean':\n                inputs[col] = inputs[col].fillna(inputs[col].mean())\n            elif self.numerical_strategy == 'median':\n                inputs[col] = inputs[col].fillna(inputs[col].median())\n            elif self.numerical_strategy == 'mode':\n                inputs[col] = inputs[col].fillna(inputs[col].mode()[0])\n            else:\n                raise ValueError(f'Unknown strategy: {self.numerical_strategy}')\n        inputs = pd.get_dummies(inputs, dummy_na=True)\n        self.dummy_columns = inputs.columns.tolist()\n        X_np = inputs.to_numpy(dtype=float)\n        y_np = targets.to_numpy(dtype=float)\n        if self.framework == 'pytorch':\n            import torch\n            return torch.tensor(X_np), torch.tensor(y_np)\n        elif self.framework == 'tensorflow':\n            import tensorflow as tf\n            return tf.constant(X_np), tf.constant(y_np)\n        elif self.framework == 'jax':\n            import jax.numpy as jnp\n            return jnp.array(X_np), jnp.array(y_np)\n        else:\n            return X_np, y_np  # numpy fallback\n\n    def get_preprocessing_stats(self):\n        return self.stats\n\n    def reverse_categorical_encoding(self, encoded_data):\n        # encoded_data is a numpy array; rebuild DataFrame with dummy_columns then reverse\n        df = pd.DataFrame(encoded_data, columns=self.dummy_columns)\n        # For each original categorical, argmax across its dummy columns\n        return df  # simplified; full inverse requires tracking original cat columns\n```\n\nThe reverse_categorical_encoding method is the hardest part - you need to store which dummy columns came from which original categorical, then for each row take argmax across those columns to recover the original label. This is doable but requires bookkeeping of the original column names before get_dummies.",
+      "confidence": "medium",
+      "clarity": 4,
+      "studentIssues": "The question asks for a 'production-ready' class in what amounts to a 12-minute coding exercise, which is quite ambitious. The reverse_categorical_encoding requirement is tricky because pd.get_dummies does not store the inverse mapping - you need extra bookkeeping that the template doesn't hint at. The scope is significantly larger than anything shown in the tutorial.",
+      "result": "partial",
+      "diagnosis": "too_demanding",
+      "keyAnswer": "Full AdvancedPreprocessor class with __init__ (strategy/framework validation + availability check), fit_transform (load, validate, separate, drop all-missing, get_dummies, fillna per strategy, log stats, convert to framework tensor), get_preprocessing_stats, reverse_categorical_encoding (argmax over dummy cols with categorical_mappings).",
+      "note": "Core logic (init, fit_transform, multi-framework dispatch, edge cases) is correct. reverse_categorical_encoding is only sketched. 12-minute production-class requirement is genuinely too demanding for a tutorial-level exam; clarity complaint is justified."
+    }
+  ]
+}
