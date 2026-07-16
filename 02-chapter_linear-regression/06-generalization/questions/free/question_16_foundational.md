@@ -1,4 +1,4 @@
-# Question 1: IID Assumption (Foundational)
+# Question 16: IID Assumption (Foundational)
 
 **Question Type:** Multiple Choice  
 **Difficulty Level:** Easy  

@@ -1,0 +1,14 @@
+{
+ "topic": "05-chapter_builders-guide/05-custom-layer",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_04_medium.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_06_medium.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_04_medium.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_06_medium.md",
+   "sim": 0.8
+  }
+ ]
+}

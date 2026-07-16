@@ -1,0 +1,14 @@
+{
+ "topic": "01-chapter_preliminaries/05 - calculus",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_11_coding.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_12_coding.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_11_coding.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_12_coding.md",
+   "sim": 0.81
+  }
+ ]
+}

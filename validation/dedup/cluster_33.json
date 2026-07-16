@@ -1,0 +1,14 @@
+{
+ "topic": "04-chapter_multilayer-perceptrons/05-generalization-deep",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/free/question_01_easy.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/free/question_04_easy.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/free/question_01_easy.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/free/question_04_easy.md",
+   "sim": 0.79
+  }
+ ]
+}

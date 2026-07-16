@@ -1,0 +1,69 @@
+{
+ "topic": "05-chapter_builders-guide/04-lazy-init",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_01.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_02.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_03.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_04.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_05.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_06.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_questions.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_01.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_questions.md",
+   "sim": 1.0
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_01.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_02.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_01.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_03.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_06.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_questions.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_01.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_04.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_02.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_questions.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_03.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_questions.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_04.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_questions.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_03.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_04.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_04.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_05.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_03.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_05.md",
+   "sim": 0.72
+  }
+ ]
+}

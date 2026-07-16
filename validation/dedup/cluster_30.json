@@ -1,0 +1,14 @@
+{
+ "topic": "04-chapter_multilayer-perceptrons/01-mlp",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_18_synthesis.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_21_coding.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_18_synthesis.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_21_coding.md",
+   "sim": 0.75
+  }
+ ]
+}

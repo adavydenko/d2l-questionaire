@@ -1,0 +1,14 @@
+{
+ "topic": "02-chapter_linear-regression/07-weight-decay",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_01_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_04_foundational.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_04_foundational.md",
+   "sim": 0.73
+  }
+ ]
+}

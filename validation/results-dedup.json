@@ -1,0 +1,1104 @@
+{
+ "totals": {
+  "keep": 172,
+  "reworked": 10,
+  "deleted": 0
+ },
+ "clusters": [
+  {
+   "id": "cluster_01--02-ndarray",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
+     "action": "keep",
+     "note": "MCQ on tensor definition; similarities to other files are boilerplate-driven, not conceptual duplicates."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+     "action": "reworked",
+     "note": "Was fill-in-the-blank naming the same four creation functions as pro/q02 (sim=0.91, near-exact); reworked to a predict-the-output MCQ tracing shapes and sums of arange/zeros_like/ones expressions."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_03_foundational.md",
+     "action": "keep",
+     "note": "Single True/False on reshape not changing element count; different from pro/q03 which covers four distinct T/F property statements."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+     "action": "keep",
+     "note": "MCQ asking which of three equivalent slicing forms for a 3D tensor are correct; different angle (equivalence identification) from pro/q04 (predict output of X[1:3] on a concrete matrix)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_05_foundational.md",
+     "action": "keep",
+     "note": "MCQ on identifying which shape pair broadcasts; distinct concept from other foundational questions."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_06_application.md",
+     "action": "keep",
+     "note": "Scenario-based MCQ predicting the shape and values after a sequence of cat+add ops; different scenario and direction from q07/q16."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+     "action": "keep",
+     "note": "Short-answer on diagnosing and fixing memory-inefficient in-place ops; distinct from q16 (debugging batch norm bugs) and q17 (implementing chunked cosine similarity)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_08_application.md",
+     "action": "keep",
+     "note": "Problem-solving question on reshaping channel_means/stds for broadcasting with a 4D image batch; different scenario from pro/q06 which uses a 3D single image with explicit error analysis."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_09_application.md",
+     "action": "keep",
+     "note": "Scenario-based question on PyTorch-NumPy memory sharing (numpy/from_numpy/copy); tests conversion and shared-memory semantics, not covered elsewhere."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_10_application.md",
+     "action": "keep",
+     "note": "Applied problem on multi-axis aggregation (mean/argmax over a 3D student-scores tensor); distinct from q11 which focuses on boolean logical operations."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_11_application.md",
+     "action": "keep",
+     "note": "Applied problem on boolean masking and logical operations over sensor data; different operation type and scenario from q10 (numeric aggregation) and pro/q07 (concatenation)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_12_application.md",
+     "action": "keep",
+     "note": "Comparative analysis of tensor mutability across PyTorch/JAX/TensorFlow; unique cross-framework design-philosophy angle not duplicated elsewhere."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_13_synthesis.md",
+     "action": "keep",
+     "note": "Hard design problem for patch-based processing of 8K images integrating broadcasting, memory management, and streaming; synthesis-level, clearly distinct from q17."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_16_coding.md",
+     "action": "keep",
+     "note": "Debugging question: find and fix four bugs in a batch norm function; different Bloom level and scenario from q07 (explain in-place ops) and q17 (implement algorithm)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_17_coding.md",
+     "action": "keep",
+     "note": "Implementation challenge: chunked cosine similarity generator with top-k retrieval; hard algorithmic question clearly distinct from q07/q16."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+     "action": "keep",
+     "note": "MCQ on tensor definition; high similarity scores to q04 and others are boilerplate-driven, not conceptual overlap."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_02_foundational.md",
+     "action": "keep",
+     "note": "Fill-in-the-blank on four creation functions; kept as the stronger/authoritative version; free/q02 was reworked instead."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_03_foundational.md",
+     "action": "keep",
+     "note": "Four-statement T/F covering numel, cross-framework shape format, element-count calculation, and axis meaning; broader than free/q03 and tests different sub-concepts."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+     "action": "keep",
+     "note": "MCQ predicting the output of X[1:3] on a concrete 3x4 matrix; different angle from free/q04 (equivalence of slicing forms on a 3D tensor)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_05_application.md",
+     "action": "keep",
+     "note": "Short-answer on reshaping arange(24) for a 3D neural network input with -1 inference; distinct reshape-application angle not duplicated in free tier."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_06_application.md",
+     "action": "keep",
+     "note": "Scenario-based problem on image normalization broadcasting failure and required reshape for (3,224,224) tensor; different from free/q08 (4D batch with both reshape and efficiency explanation)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_07_application.md",
+     "action": "keep",
+     "note": "Practical problem on combining batches and features via cat along the correct axis; distinct from free/q06 (predict values after cat+add), q10, and q11."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_09_application.md",
+     "action": "keep",
+     "note": "Complex broadcasting analysis in a transformer attention context (queries+bias, scores+mask, queries*scale) with step-by-step shape tracing; clearly distinct from free/q05 (identify compatible shape pairs)."
+    }
+   ]
+  },
+  {
+   "id": "cluster_02--03-pandas",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/free/question_01_easy.md",
+     "action": "keep",
+     "note": "Tests `pd.read_csv()` API identification - distinct concept from all other files in cluster."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/free/question_02_easy.md",
+     "action": "keep",
+     "note": "Tests NaN representation of missing values - distinct concept; similarity with Q01/Q03 is structural boilerplate only."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/free/question_03_easy.md",
+     "action": "keep",
+     "note": "Tests input-target separation in supervised learning - completely different concept from Q01 and Q02 despite boilerplate-driven similarity score."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/free/question_04_medium.md",
+     "action": "keep",
+     "note": "Tests one-hot encoding column count with dummy_na=True - distinct concept from Q06 (tensor conversion)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/free/question_06_medium.md",
+     "action": "keep",
+     "note": "Tests DataFrame-to-tensor conversion pipeline across frameworks - distinct concept from Q04 (one-hot encoding)."
+    }
+   ]
+  },
+  {
+   "id": "cluster_03--03-pandas",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/free/question_07_medium.md",
+     "action": "keep",
+     "note": "Design-from-scratch pipeline question (Bloom: apply/synthesize) - genuinely different angle from q10's debug task; different dataset (employee) and different cognitive demand."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/free/question_10_coding.md",
+     "action": "keep",
+     "note": "Debug-a-broken-pipeline question with shape prediction (Bloom: analyze/evaluate) - genuinely different angle from q10's open design task; different dataset (housing) and structured multi-part format tests distinct skills."
+    }
+   ]
+  },
+  {
+   "id": "cluster_04--05-calculus",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_01_foundational.md",
+     "action": "keep",
+     "note": "Kept as-is; tests the formal limit definition of the derivative (MCQ, identify correct formula) \u2014 the strongest version of this concept in this pair."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_02_foundational.md",
+     "action": "keep",
+     "note": "Kept as-is; fill-in-the-blank on basic derivative rules (constant, power, exponential, log) \u2014 different format and concept from all other files."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_03_foundational.md",
+     "action": "keep",
+     "note": "Kept as-is; True/False on partial derivative notation (treat other variables as constants) \u2014 different format and concept from all other files."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_04_foundational.md",
+     "action": "reworked",
+     "note": "Reworked from MCQ 'pick the correct gradient formula' (near-identical format to Q1's derivative-definition MCQ, sim=0.87) into a True/False question testing whether parameters move *with* or *against* the gradient in gradient descent \u2014 same gradient concept, different angle (apply/predict direction of update rather than recall the formula)."
+    }
+   ]
+  },
+  {
+   "id": "cluster_05--05-calculus",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_05_application.md",
+     "action": "keep",
+     "note": "Tests univariate differentiation (power rule), numerical limit verification via finite-differences table, and tangent-line geometry \u2014 distinct concept and angle from all other files in the cluster."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_06_application.md",
+     "action": "keep",
+     "note": "Tests multivariate partial derivatives and gradient of a plain scalar function with geometric interpretation (steepest-ascent direction) \u2014 distinct concept from Q05 (univariate), Q07 (chain rule backprop), and Q08 (matrix-vector gradient rules); high similarity scores are driven by shared markdown template boilerplate, not near-identical question text."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_07_application.md",
+     "action": "keep",
+     "note": "Tests the chain rule applied to a concrete neural-network forward/backward-pass scenario (sigmoid activation, squared loss, numerical weight-gradient value) \u2014 genuinely different concept and context from Q06 (plain gradient) and Q08 (matrix calculus rules)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_08_application.md",
+     "action": "keep",
+     "note": "Tests matrix-vector gradient identities (sum of Ax entries, L2 norm, quadratic form xTAx) \u2014 distinct algebraic content and Bloom level (apply matrix calculus rules) from all other files; no near-identical formulation with any pair."
+    }
+   ]
+  },
+  {
+   "id": "cluster_06--05-calculus",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_11_coding.md",
+     "action": "keep",
+     "note": "Tests finite-difference numerical gradient vs. hand-derived analytical gradient for a linear L2 loss in NumPy \u2014 accuracy and timing comparison. Distinct concept and angle; no changes needed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_12_coding.md",
+     "action": "reworked",
+     "note": "Reworked from 'implement autograd vs. analytical gradient and compare' (structurally near-identical to Q11) into a diagnose-and-fix task: students instrument a 5-layer polynomial network, derive the chain-rule gradient product symbolically, identify vanishing-gradient root cause in the initialization, and implement a fix \u2014 shifting from Bloom apply to evaluate/create."
+    }
+   ]
+  },
+  {
+   "id": "cluster_07--05-calculus",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_01.md",
+     "action": "keep",
+     "note": "MCQ asking students to identify the correct limit-based definition of a derivative; distinct from all other questions."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_02.md",
+     "action": "keep",
+     "note": "True/False verifying four basic derivative rules (constant, power, exponential, logarithm); concept and format are unique in the cluster."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_03.md",
+     "action": "keep",
+     "note": "Fill-in-blank on the definition of partial derivatives (treating other variables as constants); different concept and format from Q01 and Q04 despite high similarity score driven by shared template vocabulary."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_04.md",
+     "action": "keep",
+     "note": "MCQ on the construction of the gradient vector as a column of partial derivatives; tests a distinct concept from Q01 (univariate derivative) and Q05 (chain rule purpose)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_05.md",
+     "action": "keep",
+     "note": "MCQ on the purpose of the chain rule for backpropagation; uniquely targets the chain rule and is not near-verbatim with any other question."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_07.md",
+     "action": "keep",
+     "note": "Application question: compute three partial derivatives of an MSE loss with fixed input values; different scenario and mathematical structure from Q08 and Q11."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_08.md",
+     "action": "keep",
+     "note": "Application question: derive gradient of a matrix quadratic form using matrix differentiation rules and identify the descent direction at a given point; distinct from Q10 (loss comparison) and Q11 (iterative GD steps)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_10.md",
+     "action": "keep",
+     "note": "Application question: compare MSE vs MAE gradient behavior (magnitude, convergence near target); different scenario and focus from Q08 and Q11."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_11.md",
+     "action": "keep",
+     "note": "Application question: execute two gradient descent iterations on a 2D quadratic and analyze convergence; different task (step-by-step GD execution) from Q08 (gradient formula + direction) and Q10 (loss function comparison)."
+    }
+   ]
+  },
+  {
+   "id": "cluster_08--06-autograd",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_01_foundational.md",
+     "action": "keep",
+     "note": "Asks 'what is the primary purpose of autograd?' as MCQ - tests definitional/purpose knowledge; not near-identical to any other file."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_02_foundational.md",
+     "action": "keep",
+     "note": "Asks fill-in-blank about chain rule, primal-value storage, and reverse-vs-forward modes - tests mechanical understanding, a genuinely different angle from Q01's purpose question."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_07_application.md",
+     "action": "keep",
+     "note": "Tests gradient detachment (.detach / tf.stop_gradient) and controlled gradient-flow manipulation - distinct concept from Q08's dynamic control flow."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_08_application.md",
+     "action": "keep",
+     "note": "Tests dynamic control flow (while loops, if/else) through a concrete code-prediction and algebraic derivation task - distinct from Q07's detachment topic; high sim scores (0.73-0.76) are inflated by shared question template, not near-identical question text."
+    }
+   ]
+  },
+  {
+   "id": "cluster_09--06-autograd",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_05_application.md",
+     "action": "keep",
+     "note": "Tests basic gradient computation for y=2x^Tx with PyTorch code and gradient accumulation pitfall; distinct concept from q09/q10."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_09_application.md",
+     "action": "keep",
+     "note": "Tests cross-framework comparison (PyTorch vs JAX), functional vs imperative philosophy, and scenario-based framework selection; distinct angle from q05/q10."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_10_application.md",
+     "action": "keep",
+     "note": "Tests dynamic control flow applied to a real NMT scenario (variable-length sequences, detach(), static vs dynamic graph trade-offs); distinct angle from q05/q09."
+    }
+   ]
+  },
+  {
+   "id": "cluster_10--07-probability",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_01_foundational.md",
+     "action": "keep",
+     "note": "Tests Frequentist vs Bayesian probability interpretation; distinct concept and formulation from all other files in the cluster."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_02_foundational.md",
+     "action": "keep",
+     "note": "Tests continuous random variable PDF semantics (density vs. probability); completely different concept and question type (True/False) from the other two files."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_04_foundational.md",
+     "action": "keep",
+     "note": "Tests aleatoric vs epistemic uncertainty in ML; despite structural similarity score of 0.82 with question_01, the concept, scenario, and all answer options are fully distinct - no near-identical formulation exists."
+    }
+   ]
+  },
+  {
+   "id": "cluster_11--07-probability",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_05_application.md",
+     "action": "keep",
+     "note": "Tests Bayes' theorem via a spam-detection scenario; conceptually distinct from all other files in the cluster."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_08_application.md",
+     "action": "keep",
+     "note": "Tests marginalization, conditional probability, and independence testing via a joint distribution table; conceptually distinct from all other files."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_09_application.md",
+     "action": "keep",
+     "note": "Tests Central Limit Theorem and confidence-interval-based sample size determination; conceptually distinct from all other files."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_11_application.md",
+     "action": "keep",
+     "note": "Tests Law of Large Numbers and Chebyshev's inequality; conceptually distinct from all other files. Similarity scores (0.73-0.74) are driven by shared markdown template and deep-learning framing, not by near-identical question formulations."
+    }
+   ]
+  },
+  {
+   "id": "cluster_12--07-probability",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_15_coding.md",
+     "action": "keep",
+     "note": "Tests Law of Large Numbers via coin-toss simulation and Bayes' theorem in a medical-diagnosis context; foundational medium-difficulty question with no formulation overlap with Q16."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_16_coding.md",
+     "action": "keep",
+     "note": "Tests neural-network uncertainty quantification (MC Dropout, aleatoric vs. epistemic decomposition, heteroscedastic NLL loss) at hard difficulty; a genuinely different angle from Q15 despite the 0.72 structural-similarity score."
+    }
+   ]
+  },
+  {
+   "id": "cluster_13--08-lookup-api",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_05_application.md",
+     "action": "keep",
+     "note": "Tests command recall: write three specific dir()/help() commands to explore torch.optim - a genuinely different angle (recall/identify) from Q11's implementation task."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_07_application.md",
+     "action": "keep",
+     "note": "Tests debugging/diagnosis: use help() to identify wrong parameter names in broken torch.ones() call - a different scenario and Bloom level from the other two questions."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_11_coding.md",
+     "action": "keep",
+     "note": "Tests code implementation: write a full explore_module() function using dir() + inspect with classification and grouping - higher Bloom level (create) than Q05's command-recall task, different format and complexity."
+    }
+   ]
+  },
+  {
+   "id": "cluster_14--08-lookup-api",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_01_foundational.md",
+     "action": "reworked",
+     "note": "Was near-identical to Q4 (both MCQ: which built-in lists module names? \u2192 dir()). Reworked to test the next step in the workflow: given a name found via dir(), which built-in reads its documentation? \u2192 help(). New angle: sequential API-discovery workflow, different Bloom level (application rather than recall)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_02_foundational.md",
+     "action": "keep",
+     "note": "Tests a distinct sub-concept: the convention of ignoring double-underscore names when reading dir() output. No near-exact overlap with Q1 (reworked) or Q4."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_04_foundational.md",
+     "action": "keep",
+     "note": "Better-written MCQ on which built-in lists module names (dir()); kept unchanged as the canonical question for that concept."
+    }
+   ]
+  },
+  {
+   "id": "cluster_15--08-lookup-api",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_06_application.md",
+     "action": "keep",
+     "note": "Tests why DL frameworks default to float32 vs NumPy float64 \u2014 a dtype-defaults and memory/GPU trade-off question; distinct concept from Q8."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_08_application.md",
+     "action": "keep",
+     "note": "Tests API exploration via dir() on random number modules across frameworks \u2014 a cross-framework API discovery and comparison question; distinct concept from Q6. Similarity score 0.74 is driven by shared template headings, not substantive overlap."
+    }
+   ]
+  },
+  {
+   "id": "cluster_16--01-linear-regression",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
+     "action": "keep",
+     "note": "Unique angle: terminology MC identifying 'features' vs. labels/targets/parameters; no near-exact match with any other question."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
+     "action": "keep",
+     "note": "Unique angle: fill-in-blank on mathematical notation (subscript/superscript indices, y-hat, design matrix dimensions)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+     "action": "keep",
+     "note": "Unique angle: True/False testing the three essential properties of a well-defined loss function."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
+     "action": "keep",
+     "note": "Unique angle: select-all-that-apply on linear regression assumptions (linearity + Gaussian noise), distinct from q12 which derives why those assumptions matter."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_05_application.md",
+     "action": "keep",
+     "note": "Unique angle: numeric gradient descent update computation given explicit gradients, learning rate, and current parameters."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+     "action": "keep",
+     "note": "Unique angle: ranking minibatch sizes from best to worst for a GPU training scenario with memory constraints."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_08_application.md",
+     "action": "keep",
+     "note": "Unique angle: classification exercise distinguishing parameters (w, b, feature coefficients) from hyperparameters (lr, batch size, epochs, clipping threshold)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
+     "action": "keep",
+     "note": "Unique angle: compute MSE and RMSE from a given prediction table and interpret error magnitudes in context."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_10_synthesis.md",
+     "action": "keep",
+     "note": "Unique angle: open-ended essay comparing analytic normal equations, full-batch GD, and minibatch SGD across five dimensions with scenario examples."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_12_synthesis.md",
+     "action": "keep",
+     "note": "Unique angle: mathematical derivation proving MLE under Gaussian noise is equivalent to MSE minimization, plus implications for non-Gaussian noise."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_13_coding.md",
+     "action": "keep",
+     "note": "Unique angle: identify-and-fix bugs in PyTorch gradient descent code (missing grad zero, in-place update, no_grad context)."
+    }
+   ]
+  },
+  {
+   "id": "cluster_17--05-linear-regression-concise",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_02_foundational.md",
+     "action": "keep",
+     "note": "Tests recall of MSE definition and framework API names (fill-in-the-blank, Bloom: Remember); not near-identical to Q10 \u2014 different format, angle, and Bloom level."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_10_application.md",
+     "action": "keep",
+     "note": "Tests scenario-based selection between MSE and Huber loss (comparative analysis, Bloom: Analyze); genuinely different angle from Q02 \u2014 policy requires keeping questions that cover the same concept from different angles."
+    }
+   ]
+  },
+  {
+   "id": "cluster_18--06-generalization",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_01_foundational - 2.md",
+     "action": "keep",
+     "note": "Tests IID definition (MCQ); distinct from q01_foundational.md which tests generalization goal \u2014 different concepts despite name collision."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_01_foundational.md",
+     "action": "keep",
+     "note": "Tests primary goal of generalization (MCQ); not a duplicate of q01_foundational - 2.md which covers IID definition."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_02_foundational - 2.md",
+     "action": "keep",
+     "note": "Tests math formulas for training/generalization error (fill-in); q02_foundational.md uses word fill-in for the same definitions \u2014 different format and level of specificity."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_02_foundational.md",
+     "action": "keep",
+     "note": "Tests conceptual definitions of training/generalization/test error with verbal fill-in; complementary to q02_foundational - 2.md which tests math formulas."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_03_foundational - 2.md",
+     "action": "keep",
+     "note": "True/False on overfitting definition; q03_foundational.md covers IID assumption \u2014 distinct concepts, both foundational."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_03_foundational.md",
+     "action": "keep",
+     "note": "True/False on IID assumption always being satisfied (False \u2014 real-world violations); distinct from q03_foundational - 2.md which defines overfitting."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_04_application.md",
+     "action": "keep",
+     "note": "MCQ with polynomial-degree error table (100 examples, degrees 1/3/10/50/99); q05_application - 2.md is open-ended with 3 parts and 20 examples \u2014 different format and depth."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_04_foundational.md",
+     "action": "keep",
+     "note": "MCQ on factors indicating higher model complexity; distinct topic from all other foundational MCQs in the cluster."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_05_application - 2.md",
+     "action": "keep",
+     "note": "Open-ended polynomial scenario (20 points, degrees 1/3/19); q04_application.md is MCQ with table, q05_application.md covers cross-validation \u2014 all different angles."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_05_application.md",
+     "action": "keep",
+     "note": "Cross-validation methodology for 500-example medical dataset (3-part problem-solving); different concept from polynomial scenario files."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_06_application - 2.md",
+     "action": "keep",
+     "note": "5-fold CV procedure, advantages, and computational cost for 100-patient dataset (short answer); q06_application.md tests data-size vs model-complexity tradeoff \u2014 different concepts."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_06_application.md",
+     "action": "keep",
+     "note": "Scenario analysis predicting which model generalizes better across two data-size regimes (1k vs 1M examples); distinct from q07_application - 2.md which ranks four scenarios by overfitting risk."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_07_application - 2.md",
+     "action": "keep",
+     "note": "Ranks four image-classification scenarios (500/50k images x linear/DNN) by overfitting risk; direction differs from q06_application.md which asks which model generalizes better."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_07_application.md",
+     "action": "reworked",
+     "note": "Reworked from retrospective churn-model failure diagnosis (near-identical to q09_application.md) into a prospective pipeline design-critique: identify IID violations in a house-price prediction plan, predict the direction of test-set error bias, and propose a corrective change."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_08_synthesis.md",
+     "action": "keep",
+     "note": "Essay comparing three modeling approaches (linear+features, ensemble, moderate+CV) for a 2000-example medical constraint scenario; no near-duplicate in the cluster."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_09_application.md",
+     "action": "keep",
+     "note": "Retrospective fraud-detection distribution-shift scenario (2022-23 train, 2024 deploy); kept as the stronger/more rigorous question; q07_application.md was reworked to differentiate."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_09_synthesis.md",
+     "action": "keep",
+     "note": "Mathematical bias-variance analysis of specific polynomial degrees given a known quadratic true function, including O(p/n) sample-complexity calculation; distinct from q11_synthesis.md which interprets train/test error tables."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_10_coding.md",
+     "action": "keep",
+     "note": "Complete-the-TODOs PyTorch K-fold CV for polynomial regression; q14_coding.md is a fix-the-bugs sklearn Ridge exercise \u2014 different frameworks, tasks, and models."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_11_synthesis.md",
+     "action": "keep",
+     "note": "Analytical generalization-gap decomposition (dataset size, complexity, regularization effects) plus train/test error table interpretation; distinct from q09_synthesis.md's computational polynomial analysis."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_12_foundational.md",
+     "action": "keep",
+     "note": "MCQ on test-set contamination from model selection; unique concept in the cluster, no near-verbatim duplicate."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_13_coding.md",
+     "action": "keep",
+     "note": "Polynomial overfitting experiment with sklearn Pipeline (sin function, degrees 1/3/9/15, train/test split); q14_coding.md focuses on K-fold CV bug-fixing with Ridge \u2014 different tasks."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_14_coding.md",
+     "action": "keep",
+     "note": "Debug a buggy K-fold CV implementation and implement train-test split comparison (sklearn Ridge); distinct from q10_coding.md and q13_coding.md in task type and model."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_15_foundational.md",
+     "action": "keep",
+     "note": "MCQ on the primary purpose of the validation set in a three-way data split; unique concept in the cluster."
+    }
+   ]
+  },
+  {
+   "id": "cluster_19--07-weight-decay",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_08_application.md",
+     "action": "keep",
+     "note": "Tests manual-vs-optimizer weight decay within PyTorch from a mechanistic/equivalence angle; genuinely different from Q10."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_10_application.md",
+     "action": "keep",
+     "note": "Tests cross-framework weight decay comparison (PyTorch vs TensorFlow/Keras vs JAX/Optax) from an ecosystem/flexibility angle; genuinely different from Q08."
+    }
+   ]
+  },
+  {
+   "id": "cluster_20--07-weight-decay",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_07_application.md",
+     "action": "keep",
+     "note": "Strongest formulation for \u03bb-selection: gives a concrete error table and asks the student to pick the optimal \u03bb and explain the bias-variance extremes \u2014 kept as the reference."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_09_application.md",
+     "action": "reworked",
+     "note": "Shifted from 'diagnose why weight decay is needed' (near-identical framing to Q07) to a diagnose-error angle: a colleague has already applied \u03bb=0.001 and declared the model ready \u2014 student must identify three flaws in their reasoning (gap still too large, no systematic \u03bb search, L1 vs L2 for regulatory interpretability)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_13_application.md",
+     "action": "keep",
+     "note": "Completely different angle: compares how SGD, Adam, and AdamW implement weight decay differently and why AdamW uses decoupled weight decay \u2014 no overlap with the other questions."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_14_application.md",
+     "action": "keep",
+     "note": "Completely different angle: sparse recommendation-system embeddings and the cold-start problem, where equal-\u03bb regularization biases against new items \u2014 distinct domain and concept from all other questions."
+    }
+   ]
+  },
+  {
+   "id": "cluster_21--07-weight-decay",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_01_foundational.md",
+     "action": "keep",
+     "note": "Asks about the primary purpose of weight decay (conceptual/definitional angle); formulation and answer choices are distinct from Q4."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_04_foundational.md",
+     "action": "keep",
+     "note": "Asks about the effect of increasing \u03bb in the weight decay formula (parametric/directional reasoning angle); tests the same broad concept but from a different, non-overlapping perspective."
+    }
+   ]
+  },
+  {
+   "id": "cluster_22--01-softmax-regression",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_01_foundational.md",
+     "action": "keep",
+     "note": "Stronger question: MCQ with plausible distractors testing the purpose of softmax (converts logits to a probability distribution); kept unchanged as the reference question."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_02_foundational.md",
+     "action": "reworked",
+     "note": "Reworked from 'verify that softmax outputs sum to 1' (near-identical angle to Q1) to a True/False question on numerical stability: whether direct exp(z)/sum(exp(z)) is always safe, introducing the max-subtraction stabilization trick \u2014 a different concept at the same difficulty level."
+    }
+   ]
+  },
+  {
+   "id": "cluster_23--01-softmax-regression",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_07_application.md",
+     "action": "keep",
+     "note": "Tests numerical stability and the log-sum-exp trick \u2014 a distinct concept from question_13; different angle, different knowledge, no near-identical formulation."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_13_application.md",
+     "action": "keep",
+     "note": "Tests practical training diagnostics (overfitting, class imbalance, slow convergence) \u2014 a completely different concept from question_07; similarity score of 0.73 is driven by shared scenario framing, not shared knowledge being tested."
+    }
+   ]
+  },
+  {
+   "id": "cluster_24--05-softmax-regression-concise",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/free/question_01.md",
+     "action": "keep",
+     "note": "Stronger, more focused question; kept unchanged \u2014 tests the purpose of the Flatten layer."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/free/question_04.md",
+     "action": "reworked",
+     "note": "Reworked from 'identify model structure (also Flatten-centric)' to 'explain why explicit nn.Softmax() is omitted \u2014 numerical stability via CrossEntropyLoss' \u2014 a different concept, reversed angle (identify-omission vs. identify-inclusion), different Bloom level (understand why, not recognize what)."
+    }
+   ]
+  },
+  {
+   "id": "cluster_25--06-generalization-classification",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_01_foundational.md",
+     "action": "keep",
+     "note": "Tests the definition of empirical vs population error \u2014 distinct concept from all other files in the cluster."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_02_foundational.md",
+     "action": "keep",
+     "note": "Tests CLT convergence rate O(1/sqrt(n)) and sample complexity \u2014 distinct concept from all other files."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_04_foundational.md",
+     "action": "keep",
+     "note": "Tests VC dimension definition and shattering \u2014 distinct concept from all other files."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_16_foundational.md",
+     "action": "keep",
+     "note": "Tests why Hoeffding finite-sample bounds are more conservative than CLT asymptotic bounds \u2014 distinct concept from all other files."
+    }
+   ]
+  },
+  {
+   "id": "cluster_26--06-generalization-classification",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_09_synthesis.md",
+     "action": "keep",
+     "note": "Kept unchanged \u2014 the stronger anchor question; asks students to write an essay explaining the generalization paradox (why deep networks generalize despite high VC dimension)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_10_synthesis.md",
+     "action": "reworked",
+     "note": "Pivoted from 'critique the claim that VC theory is useless' (heavily overlapping answer key with Q9) to 'interpret a double-descent experiment' \u2014 a scenario-based predict-and-explain task that tests the same generalization concepts (implicit regularization, over-parameterization, failure of classical bounds) from a concrete empirical angle rather than a theoretical critique angle."
+    }
+   ]
+  },
+  {
+   "id": "cluster_27--06-generalization-classification",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_05_application.md",
+     "action": "keep",
+     "note": "Short-answer question asking students to diagnose two failure modes (multiple hypothesis testing + adaptive overfitting) when 20 models share one test set - a different angle and Bloom level from Q15."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_15_application.md",
+     "action": "keep",
+     "note": "Comparative-analysis question asking students to evaluate three concrete evaluation methodologies (holdout, CV, nested) across five dimensions and recommend one - a different format, direction, and Bloom level from Q05."
+    }
+   ]
+  },
+  {
+   "id": "cluster_28--07-environment-and-distribution-shift",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_01_easy.md",
+     "action": "keep",
+     "note": "MCQ defining distribution shift in general; distinct from all other files despite structural similarity."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_02_easy.md",
+     "action": "keep",
+     "note": "Fill-in-the-blank recalling the three named types of shift; unique format and concept."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_03_easy.md",
+     "action": "keep",
+     "note": "True/False on empirical vs. true risk; tests a distinct concept not tested by any other file."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_04_easy.md",
+     "action": "keep",
+     "note": "MCQ identifying which distribution stays fixed under covariate shift; distinct from q01 and q06 in concept tested."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_05_easy.md",
+     "action": "keep",
+     "note": "True/False on the class-conditional stability assumption of label shift; different concept from q03 and q04."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_06_easy.md",
+     "action": "keep",
+     "note": "MCQ identifying a real-world example of concept shift; tests recognition/application, not definition."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_07_easy.md",
+     "action": "keep",
+     "note": "Fill-in-the-blank for the importance-weight formula beta_i = p(x)/q(x); distinct concept from q02."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_08_easy.md",
+     "action": "keep",
+     "note": "MCQ distinguishing online vs. batch learning paradigm; unique topic in the cluster."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_10_medium.md",
+     "action": "keep",
+     "note": "Procedural problem-solving for covariate shift correction algorithm (conceptual steps); different from q24 coding implementation."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_11_medium.md",
+     "action": "keep",
+     "note": "Comparative analysis of two scenarios (face recognition vs. sentiment) to identify covariate vs. label shift and suggest corrections; different from q18 which uses causality framing."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_12_medium.md",
+     "action": "keep",
+     "note": "Numerical computation using the confusion-matrix linear system to estimate target label distribution; distinct computational exercise."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_13_medium.md",
+     "action": "keep",
+     "note": "Case-study analysis of spurious correlations and synthetic data failure (texture problem); distinct from q11 and q18."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_14_medium.md",
+     "action": "keep",
+     "note": "Comparative analysis of batch vs. online learning trade-offs across four application scenarios; unique paradigm-comparison angle."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_15_medium.md",
+     "action": "keep",
+     "note": "Scenario analysis of runaway feedback loops and fairness (predictive policing); unique ethical/feedback-loop angle."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_16_medium.md",
+     "action": "keep",
+     "note": "Problem-solving on detecting and handling nonstationary distributions (spam filter monitoring); distinct detection/monitoring angle."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_17_medium.md",
+     "action": "keep",
+     "note": "Critical analysis of importance-weighting failure modes (q(x)=0 case, common-support assumption); tests limitations rather than application."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_18_medium.md",
+     "action": "keep",
+     "note": "Causal-reasoning applied to select shift-type assumption across four domains; distinct causality angle from q11's distribution-change framing."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_24_coding.md",
+     "action": "keep",
+     "note": "Coding implementation of covariate shift correction (domain classifier + weighted loss in PyTorch); different shift type and different code structure from q25."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_25_coding.md",
+     "action": "keep",
+     "note": "Coding implementation of label shift correction (confusion matrix method in PyTorch); tests a different algorithm and shift type from q24."
+    }
+   ]
+  },
+  {
+   "id": "cluster_29--01-mlp",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_01_foundational.md",
+     "action": "keep",
+     "note": "Tests MLP acronym and definition (recall level); distinct from all other files in concept and format."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_02_foundational.md",
+     "action": "keep",
+     "note": "Tests why activation functions are necessary via affine-composition argument (fill-in-blank); distinct concept from Q03 (ReLU differentiability) and Q06 (forward-pass equations)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_03_foundational.md",
+     "action": "keep",
+     "note": "Tests ReLU differentiability (True/False, recall level); distinct from Q09 which analyzes gradient flow in deep networks at a much higher Bloom level."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_04_foundational.md",
+     "action": "keep",
+     "note": "Tests sigmoid vs. tanh output ranges (multiple choice); entirely different concept from all other files."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_05_foundational.md",
+     "action": "keep",
+     "note": "Tests basic recall of the universal approximation theorem (multiple choice, easy); distinct from Q15 which demands a 400-600 word critical synthesis essay at a much higher Bloom level."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_06_foundational.md",
+     "action": "keep",
+     "note": "Tests the MLP forward-pass equations H = sigma(XW+b), O = HW+b (fill-in-blank, compute direction); distinct from Q02 which tests the conceptual reason activations are needed."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_09_application.md",
+     "action": "keep",
+     "note": "Multi-part analytical problem comparing gradient behaviour of ReLU/Sigmoid/Tanh across 8 layers with a numerical table and dead-neuron diagnosis; tests analysis level, not mere recall tested by Q03."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_15_synthesis.md",
+     "action": "keep",
+     "note": "Hard essay requiring critical evaluation of a nuanced claim about UAT and depth vs. width; tests synthesis/evaluation Bloom levels far above Q05's recall-level multiple-choice on UAT."
+    }
+   ]
+  },
+  {
+   "id": "cluster_30--01-mlp",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_18_synthesis.md",
+     "action": "keep",
+     "note": "Architecture selection scenario (design/analysis essay): choose among 3 MLP architectures for autonomous vehicle perception under real-time and safety constraints - tests system-level trade-off reasoning."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_21_coding.md",
+     "action": "keep",
+     "note": "Code-level optimization challenge: diagnose bottlenecks in a given SlowMLP implementation and rewrite it with vectorized ops, proper batching, quantization, and pruning - tests implementation and debugging skills, a genuinely different angle from Q18's architectural decision-making."
+    }
+   ]
+  },
+  {
+   "id": "cluster_31--01-mlp",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_08_application.md",
+     "action": "keep",
+     "note": "Tests a distinct concept at a conceptual/mathematical level: no activation functions cause a multi-layer network to collapse algebraically to a single affine transformation. Formulation is not near-identical to q10 or q20."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_10_application.md",
+     "action": "keep",
+     "note": "Tests depth-vs-width design trade-offs for a constrained deployment scenario; entirely different angle and answer structure from q08 and q20. Overlap with q08 is vocabulary-level only (shared MLP terminology)."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_20_coding.md",
+     "action": "keep",
+     "note": "Tests practical PyTorch debugging at a code level (ModuleList, weight init, loss function, gradient monitoring); entirely different Bloom level and format from q08's conceptual/math proof. Similarity score of 0.73 reflects shared domain vocabulary, not near-identical formulation."
+    }
+   ]
+  },
+  {
+   "id": "cluster_32--04-numerical-stability-and-init",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_01_foundational.md",
+     "action": "keep",
+     "note": "Definitional MCQ on vanishing gradient; different format and angle from all other files in the cluster."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_02_foundational.md",
+     "action": "keep",
+     "note": "True/False on sigmoid saturation as the mechanism behind vanishing gradients; tests a specific property rather than a definition, distinct angle from Q01."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_04_application.md",
+     "action": "keep",
+     "note": "Multi-part open-ended scenario diagnosing vanishing gradients in a 10-layer network plus Xavier calculation; different format, Bloom level, and direction from all other files."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_05_application.md",
+     "action": "keep",
+     "note": "Diagnostic MCQ on exploding gradients from N(0,1) initialization; tests the complementary (exploding) phenomenon, not vanishing gradients, so it is genuinely distinct from Q01, Q02, and Q04."
+    }
+   ]
+  },
+  {
+   "id": "cluster_33--05-generalization-deep",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/free/question_01_easy.md",
+     "action": "keep",
+     "note": "Tests the definition of the generalization gap (training vs test performance difference); distinct concept from question_04."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/free/question_04_easy.md",
+     "action": "keep",
+     "note": "Tests the no-free-lunch theorem and inductive biases; different concept and angle from question_01 despite shared generalization topic."
+    }
+   ]
+  },
+  {
+   "id": "cluster_34--04-lazy-init",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_01.md",
+     "action": "keep",
+     "note": "Definition MCQ ('what is lazy init?'); unique angle not duplicated by any other standalone file. Overlap with lazy_init_questions.md is structural (bank embeds this question by design) not a peer-question duplicate."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_02.md",
+     "action": "keep",
+     "note": "True/False question testing a common misconception (memory reduction as the primary benefit); genuinely different angle from Q01's conceptual definition."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_03.md",
+     "action": "keep",
+     "note": "Code-reading MCQ about the exact timing of parameter materialization in a PyTorch LazyConv2d/LazyLinear model; different modality and angle from all other standalone questions."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_04.md",
+     "action": "keep",
+     "note": "Framework-comparison essay (TF/Keras vs PyTorch default behaviours); unique scope and format not covered by any other standalone question."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_05.md",
+     "action": "keep",
+     "note": "Multi-part debugging/problem-solving scenario (state_dict serialization error before parameter materialization); tests troubleshooting skills not addressed elsewhere."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_06.md",
+     "action": "keep",
+     "note": "Hard synthesis/analysis essay covering the full software lifecycle trade-offs for a production system; higher Bloom level than any other standalone question."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_questions.md",
+     "action": "keep",
+     "note": "Instructor-only question bank aggregating all 8 questions (including Q7 case-study and Q8 coding exercise that have no standalone files); high similarity scores to Q01-Q06 are structural (bank embeds them by design) not peer-question duplication. File header explicitly marks it as non-student-facing."
+    }
+   ]
+  },
+  {
+   "id": "cluster_35--05-custom-layer",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_04_medium.md",
+     "action": "keep",
+     "note": "Kept unchanged: asks students to design a parameter-free normalization layer from scratch, covering base class, forward formula, rationale, and sequential integration."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_06_medium.md",
+     "action": "reworked",
+     "note": "Reworked from 'implement a parameter-free GLU layer' to a bug-diagnosis angle: students spot that plain tensors are not registered as nn.Parameter, fix the LearnedAffine layer, and verify parameter count \u2014 testing parameterized custom layers instead of repeating the parameter-free concept."
+    }
+   ]
+  },
+  {
+   "id": "cluster_36--05-custom-layer",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_01_easy.md",
+     "action": "keep",
+     "note": "Tests motivation for custom layers (when/why to create them); genuinely different angle from Q2."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_02_easy.md",
+     "action": "keep",
+     "note": "Tests parameter registration mechanics (nn.Parameter() vs raw tensor); genuinely different angle from Q1 \u2014 implementation detail, not motivation."
+    }
+   ]
+  },
+  {
+   "id": "cluster_37--06-read-write",
+   "actions": [
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/06-read-write/questions/free/question_05_application_medium.md",
+     "action": "keep",
+     "note": "Tests model-parameter loading workflow (state dict + architecture reconstruction + eval mode) via a debug/fix scenario \u2014 distinct concept and format from Q6."
+    },
+    {
+     "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/06-read-write/questions/free/question_06_application_medium.md",
+     "action": "keep",
+     "note": "Tests cross-framework tensor interoperability (PyTorch \u2192 NumPy \u2192 TensorFlow) via multiple choice \u2014 different concept, different angle, different format from Q5; 0.74 similarity is surface-level vocabulary overlap, not conceptual duplication."
+    }
+   ]
+  }
+ ]
+}

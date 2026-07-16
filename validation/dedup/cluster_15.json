@@ -1,0 +1,14 @@
+{
+ "topic": "01-chapter_preliminaries/08 - lookup-api",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_06_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_08_application.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_06_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_08_application.md",
+   "sim": 0.74
+  }
+ ]
+}

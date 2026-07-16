@@ -1,12 +1,127 @@
 {
   "totals": {
     "topics": 30,
-    "questions": 859,
-    "free": 411,
-    "pro": 448,
-    "flagged_by_lint": 400
+    "questions": 877,
+    "free": 412,
+    "pro": 465,
+    "flagged_by_lint": 391
   },
   "flagged": [
+    {
+      "file": "01-chapter_preliminaries/01 - index/questions/pro/00_COMPLETE_INDEX.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": "-",
+      "stem": "",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation",
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "01-chapter_preliminaries/01 - index/questions/pro/application_06_data_preprocessing.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Scenario-based Short Answer",
+      "stem": "",
+      "issues": [
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "01-chapter_preliminaries/01 - index/questions/pro/application_07_linear_algebra.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Practical Problem with Multiple Parts",
+      "stem": "",
+      "issues": [
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "01-chapter_preliminaries/01 - index/questions/pro/application_09_broadcasting_problem.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Practical Problem with Code Analysis",
+      "stem": "",
+      "issues": [
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "01-chapter_preliminaries/01 - index/questions/pro/application_10_probability_ml.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Scenario-based Analysis with Calculations",
+      "stem": "",
+      "issues": [
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "01-chapter_preliminaries/01 - index/questions/pro/application_11_documentation_api.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Practical Scenario with Problem-Solving",
+      "stem": "",
+      "issues": [
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "01-chapter_preliminaries/01 - index/questions/pro/coding_15_debugging_pipeline.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": "Code Debugging and Fix",
+      "stem": "",
+      "issues": [
+        "missing section: explanation",
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "01-chapter_preliminaries/01 - index/questions/pro/coding_16_custom_attention.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Implementation Design with Gradient Support",
+      "stem": "",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "01-chapter_preliminaries/01 - index/questions/pro/synthesis_12_system_design.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Complex Design Essay",
+      "stem": "",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "01-chapter_preliminaries/01 - index/questions/pro/synthesis_13_framework_analysis.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Comparative Analysis Essay",
+      "stem": "",
+      "issues": [
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "01-chapter_preliminaries/01 - index/questions/pro/synthesis_14_optimization_design.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Multiple Choice (Single Best Answer)",
+      "stem": "",
+      "issues": [
+        "missing section: explanation"
+      ]
+    },
     {
       "file": "01-chapter_preliminaries/02 - ndarray/questions/free/question_set_summary.md",
       "empty": false,
@@ -15,8 +130,7 @@
       "stem": "",
       "issues": [
         "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
+        "missing section: explanation"
       ]
     },
     {
@@ -48,7 +162,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Complex Design Problem",
-      "stem": "question type complex design problem difficulty level hard learning objective test ability to synthesize knowledge across frameworks and design integration solutions estimated time 10 minutes",
+      "stem": "question type complex design problem difficulty level hard learning objective test ability to synthesize knowledge across frameworks and design integration solutions estimated time 10 minutes prerequisite note this question goes beyond chapter 2 ndarray basics it requires familiarity with multiple ml frameworks gradient handling and production system design patterns covered in later chapters review chapters on automatic differentiation deep learning frameworks and model training before attempting this question",
       "issues": [
         "missing section: answer",
         "missing section: explanation"
@@ -281,7 +395,6 @@
       "issues": [
         "missing section: answer",
         "missing section: explanation",
-        "artifact: minimax_signature",
         "no difficulty label"
       ]
     },
@@ -290,7 +403,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Essay/Analysis Question",
-      "stem": "question type essay analysis question difficulty level hard learning objective synthesize calculus concepts to analyze optimization in deep learning estimated time 20 minutes",
+      "stem": "question type essay analysis question difficulty level hard learning objective synthesize calculus concepts to analyze optimization in deep learning estimated time 35 minutes scope note advanced synthesis question drawing on material beyond this chapter backpropagation algorithm computational graphs and neural network architecture concepts intended as bonus project work rather than a timed exam item",
       "issues": [
         "missing section: explanation"
       ]
@@ -300,7 +413,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Critical Analysis Essay",
-      "stem": "question type critical analysis essay difficulty level hard learning objective evaluate and compare different approaches to function optimization using calculus principles estimated time 25 minutes",
+      "stem": "question type critical analysis essay difficulty level hard learning objective evaluate and compare different approaches to function optimization using calculus principles estimated time 45 minutes scope note advanced synthesis question drawing on material beyond this chapter computational complexity theory numerical analysis and production ml systems intended as bonus project work rather than a timed exam item",
       "issues": [
         "missing section: explanation"
       ]
@@ -321,7 +434,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Advanced Programming Exercise",
-      "stem": "question type advanced programming exercise difficulty level hard learning objective implement and understand automatic differentiation in complex scenarios estimated time 35 minutes",
+      "stem": "question type advanced programming exercise difficulty level hard learning objective diagnose and interpret gradient flow problems using calculus principles in a deep network with custom activations estimated time 35 minutes",
       "issues": [
         "missing section: answer",
         "missing section: explanation"
@@ -354,7 +467,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Critical Analysis and Design",
-      "stem": "difficulty level hard learning objective test deep understanding of autograd design trade offs and ability to evaluate different approaches question type critical analysis and design estimated time 15 20 minutes",
+      "stem": "difficulty level hard learning objective test deep understanding of autograd design trade offs and ability to evaluate different approaches question type critical analysis and design estimated time 35 45 minutes scope note advanced synthesis question drawing on material beyond this chapter programming language design compiler optimization systems level memory management and api design intended as bonus project work rather than a timed exam item a rubric for part a through part d is provided below each part s answer",
       "issues": [
         "missing section: explanation"
       ]
@@ -373,8 +486,8 @@
       "file": "01-chapter_preliminaries/06 - autograd/questions/free/question_13_synthesis.md",
       "empty": false,
       "difficulty": "hard",
-      "qtype": "Strategic Analysis and Prediction",
-      "stem": "difficulty level hard learning objective test ability to evaluate the broader impact of automatic differentiation on machine learning and predict future developments question type strategic analysis and prediction estimated time 20 25 minutes",
+      "qtype": "Strategic Analysis and Comparison",
+      "stem": "difficulty level hard learning objective test ability to evaluate automatic differentiation design decisions and their consequences for usability correctness and performance question type strategic analysis and comparison estimated time 45 60 minutes scope note advanced synthesis question drawing on material beyond this chapter framework design history reverse mode vs forward mode ad theory gradient checkpointing and mini autograd engine implementation intended as bonus project work rather than a timed exam item significant content overlap with q11 framework design trade offs and q12 optimizat",
       "issues": [
         "missing section: explanation"
       ]
@@ -390,54 +503,13 @@
       ]
     },
     {
-      "file": "01-chapter_preliminaries/06 - autograd/questions/pro/question_01_foundational_autograd_definition.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "01-chapter_preliminaries/06 - autograd/questions/pro/question_02_foundational_computational_graph.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "True/False with Explanation",
-      "stem": "",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "01-chapter_preliminaries/06 - autograd/questions/pro/question_03_foundational_basic_steps.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Fill-in-the-blank / Ordering",
-      "stem": "",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "01-chapter_preliminaries/06 - autograd/questions/pro/question_04_foundational_framework_differences.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
       "file": "01-chapter_preliminaries/06 - autograd/questions/pro/question_05_application_gradient_calculation.md",
       "empty": false,
       "difficulty": "medium",
       "qtype": "Short Answer / Calculation",
       "stem": "",
       "issues": [
-        "missing section: explanation",
-        "artifact: minimax_signature"
+        "missing section: explanation"
       ]
     },
     {
@@ -447,8 +519,7 @@
       "qtype": "Problem Solving / Scenario",
       "stem": "",
       "issues": [
-        "missing section: explanation",
-        "artifact: minimax_signature"
+        "missing section: explanation"
       ]
     },
     {
@@ -458,8 +529,7 @@
       "qtype": "Scenario Analysis",
       "stem": "",
       "issues": [
-        "missing section: explanation",
-        "artifact: minimax_signature"
+        "missing section: explanation"
       ]
     },
     {
@@ -469,8 +539,7 @@
       "qtype": "Case Study Analysis",
       "stem": "",
       "issues": [
-        "missing section: explanation",
-        "artifact: minimax_signature"
+        "missing section: explanation"
       ]
     },
     {
@@ -480,8 +549,7 @@
       "qtype": "Troubleshooting / Problem Solving",
       "stem": "",
       "issues": [
-        "missing section: explanation",
-        "artifact: minimax_signature"
+        "missing section: explanation"
       ]
     },
     {
@@ -491,8 +559,7 @@
       "qtype": "Essay / Analysis",
       "stem": "",
       "issues": [
-        "missing section: explanation",
-        "artifact: minimax_signature"
+        "missing section: explanation"
       ]
     },
     {
@@ -502,8 +569,7 @@
       "qtype": "Complex Scenario / Design Problem",
       "stem": "",
       "issues": [
-        "missing section: explanation",
-        "artifact: minimax_signature"
+        "missing section: explanation"
       ]
     },
     {
@@ -513,8 +579,7 @@
       "qtype": "Coding Exercise with Analysis",
       "stem": "",
       "issues": [
-        "missing section: explanation",
-        "artifact: minimax_signature"
+        "missing section: explanation"
       ]
     },
     {
@@ -582,7 +647,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Essay/Analysis",
-      "stem": "difficulty level hard question type essay analysis learning objective synthesize and compare different philosophical approaches to uncertainty in machine learning estimated time 15 minutes",
+      "stem": "difficulty level hard question type essay analysis learning objective synthesize and compare different philosophical approaches to uncertainty in machine learning estimated time 30 minutes scope note advanced synthesis question drawing on material beyond a single probability chapter bayesian inference frequentist statistics machine learning methodology clinical ai intended as a take home or project question rather than a timed exam item",
       "issues": [
         "missing section: answer",
         "missing section: explanation"
@@ -592,8 +657,8 @@
       "file": "01-chapter_preliminaries/07 - probability/questions/free/question_13_synthesis.md",
       "empty": false,
       "difficulty": "hard",
-      "qtype": "Complex Design Problem  \\n",
-      "stem": "difficulty level hard question type complex design problem n learning objective integrate multiple probability concepts to design a real world system n estimated time 20 minutes",
+      "qtype": "Complex Design Problem",
+      "stem": "difficulty level hard question type complex design problem learning objective integrate multiple probability concepts to design a real world system estimated time 20 minutes",
       "issues": [
         "missing section: answer",
         "missing section: explanation"
@@ -604,7 +669,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Critical Analysis Essay",
-      "stem": "difficulty level hard question type critical analysis essay learning objective evaluate and critique the role of probability theory in contemporary deep learning estimated time 18 minutes",
+      "stem": "difficulty level hard question type critical analysis essay learning objective evaluate and critique the role of probability theory in contemporary deep learning estimated time 60 minutes scope note advanced synthesis question drawing on material well beyond an introductory probability chapter bayesian deep learning pac bayes theory information bottleneck manifold theory neural tangent kernels cutting edge research on scaling laws and foundation models intended as a graduate seminar essay or capstone project assignment rather than a timed exam item",
       "issues": [
         "missing section: answer",
         "missing section: explanation"
@@ -660,7 +725,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Essay/Design Problem",
-      "stem": "difficulty level hard question type essay design problem learning objective evaluate and synthesize api design principles and their implications estimated time 12 minutes",
+      "stem": "difficulty level hard question type essay design problem learning objective evaluate and synthesize api design principles and their implications estimated time 20 minutes scope note advanced synthesis question parts 1 2 draw directly on this chapter s api exploration techniques dir help parts 3 4 draw on software engineering experience and curriculum design knowledge that go beyond this chapter s learning objectives intended as a take home or bonus project exercise rather than a timed exam item",
       "issues": [
         "missing section: explanation"
       ]
@@ -670,7 +735,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Complex Scenario Analysis",
-      "stem": "difficulty level hard question type complex scenario analysis learning objective synthesize multiple concepts to solve complex real world problems estimated time 10 minutes",
+      "stem": "difficulty level hard question type complex scenario analysis learning objective synthesize multiple concepts to solve complex real world problems estimated time 20 minutes scope note advanced synthesis question drawing on material beyond this chapter automated code analysis software migration strategies cross framework tooling engineering parts 1 2 are grounded in the chapter s dir help techniques and are appropriate for timed exam use part 3 hybrid human automation architecture design is intended as a bonus project exercise rather than a timed exam item",
       "issues": [
         "missing section: explanation"
       ]
@@ -828,7 +893,6 @@
       "issues": [
         "missing section: answer",
         "missing section: explanation",
-        "artifact: minimax_signature",
         "no difficulty label"
       ]
     },
@@ -876,8 +940,8 @@
       "file": "02-chapter_linear-regression/01-linear-regression/questions/free/question_11_synthesis.md",
       "empty": false,
       "difficulty": "hard",
-      "qtype": "Design Problem",
-      "stem": "difficulty level hard question type design problem learning objective test understanding of linear regression as a neural network and ability to extend concepts estimated time 12 minutes",
+      "qtype": "Synthesis & Analysis",
+      "stem": "difficulty level hard question type synthesis analysis learning objective test understanding of linear regression as a neural network and ability to extend concepts estimated time 35 minutes scope note advanced synthesis question drawing on material beyond this chapter multi task learning backpropagation binary classification and connections to transformers cnns resnets intended as bonus project work rather than a timed exam item",
       "issues": [
         "missing section: explanation"
       ]
@@ -921,7 +985,6 @@
       "issues": [
         "missing section: answer",
         "missing section: explanation",
-        "artifact: minimax_signature",
         "no difficulty label"
       ]
     },
@@ -1013,7 +1076,6 @@
       "stem": "this comprehensive question set contains 10 carefully designed questions that test different levels of understanding according to bloom s taxonomy distributed as follows",
       "issues": [
         "missing section: explanation",
-        "artifact: minimax_signature",
         "no difficulty label"
       ]
     },
@@ -1071,8 +1133,8 @@
       "file": "02-chapter_linear-regression/06-generalization/questions/free/question_07_application.md",
       "empty": false,
       "difficulty": "medium",
-      "qtype": "Case Study Analysis",
-      "stem": "question type case study analysis difficulty level medium learning objective apply generalization concepts to industry relevant scenario estimated time 6 7 minutes",
+      "qtype": "Design Critique",
+      "stem": "question type design critique difficulty level medium learning objective identify iid violations in a proposed data collection and deployment plan before they cause failures estimated time 6 7 minutes",
       "issues": [
         "missing section: explanation"
       ]
@@ -1154,7 +1216,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Complex Case Study",
-      "stem": "question type complex case study difficulty level hard learning objective synthesize generalization concepts to solve complex real world problems estimated time 15 minutes",
+      "stem": "question type complex case study difficulty level hard learning objective synthesize generalization concepts to solve complex real world problems estimated time 40 minutes scope note advanced synthesis question drawing on material beyond this chapter domain adaptation transfer learning safety critical ml deployment project management intended as bonus project work rather than a timed exam item",
       "issues": [
         "missing section: answer",
         "missing section: explanation"
@@ -1191,7 +1253,6 @@
       "issues": [
         "missing section: answer",
         "missing section: explanation",
-        "artifact: minimax_signature",
         "no difficulty label"
       ]
     },
@@ -1274,7 +1335,7 @@
       "empty": false,
       "difficulty": "easy",
       "qtype": "Fill-in-the-blank",
-      "stem": "question type fill in the blank difficulty level easy learning objective test knowledge of l2 norm mathematical definition",
+      "stem": "question type fill in the blank difficulty level easy learning objective test knowledge of the squared l2 norm mathematical definition",
       "issues": [
         "missing section: explanation"
       ]
@@ -1333,8 +1394,8 @@
       "file": "02-chapter_linear-regression/07-weight-decay/questions/free/question_09_application.md",
       "empty": false,
       "difficulty": "medium",
-      "qtype": "Case Study Analysis",
-      "stem": "question type case study analysis difficulty level medium learning objective apply weight decay concepts to realistic machine learning scenarios",
+      "qtype": "Error Diagnosis and Correction",
+      "stem": "question type error diagnosis and correction difficulty level medium learning objective identify and correct incorrect applications of weight decay in a medical ai context",
       "issues": [
         "missing section: explanation"
       ]
@@ -1416,7 +1477,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Design Problem",
-      "stem": "question type design problem difficulty level hard learning objective synthesize knowledge to design novel regularization approaches",
+      "stem": "question type design problem difficulty level hard learning objective synthesize knowledge to design novel regularization approaches scope note advanced synthesis question drawing on material beyond this chapter novel neural architectures regularization theory for dynamic systems bayesian priors nas continual learning and computational complexity analysis intended as bonus project work rather than a timed exam item",
       "issues": [
         "missing section: answer",
         "missing section: explanation"
@@ -1573,8 +1634,7 @@
       "stem": "total questions 14 questions distribution foundational easy 5 questions 36 target 30 application medium 7 questions 50 target 40 synthesis analysis hard 2 questions 14 target 20 coding questions 2 questions 14 target 10 note question 13 bridges application and analysis levels",
       "issues": [
         "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
+        "missing section: explanation"
       ]
     },
     {
@@ -1774,7 +1834,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": null,
-      "stem": "type analysis and evaluation difficulty hard learning objective critically evaluate the strengths and limitations of statistical learning theory estimated time 10 minutes",
+      "stem": "type analysis and evaluation difficulty hard learning objective interpret experimental generalization behavior in light of classical and modern learning theory estimated time 10 minutes",
       "issues": [
         "missing section: explanation"
       ]
@@ -1784,7 +1844,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": null,
-      "stem": "type design problem difficulty hard learning objective design solutions to prevent adaptive overfitting in iterative model development estimated time 15 minutes",
+      "stem": "type synthesis problem difficulty hard learning objective design solutions to prevent adaptive overfitting in iterative model development estimated time 40 minutes scope note advanced synthesis question drawing on material beyond this chapter mlops system design sequential hypothesis testing production deployment pipelines and concept drift monitoring intended as bonus project work rather than a timed exam item partial answers addressing two or three of the five areas with sound reasoning are appropriate in an exam setting",
       "issues": [
         "missing section: explanation"
       ]
@@ -1814,7 +1874,7 @@
       "empty": false,
       "difficulty": "medium",
       "qtype": null,
-      "stem": "type coding exercise with analysis difficulty medium hard learning objective explore the generalization puzzle in deep learning through experimentation estimated time 25 minutes",
+      "stem": "type coding exercise with analysis difficulty medium hard learning objective explore the generalization puzzle in deep learning through experimentation estimated time 50 minutes scope note advanced implementation question that requires familiarity with pytorch cnn design data loading and full training loops material that goes beyond what is covered in this chapter alone intended as a bonus project task rather than a timed exam item in an exam setting a high quality written description of each function s design and the expected experimental outcome is an acceptable substitute for working code",
       "issues": [
         "missing section: explanation"
       ]
@@ -1983,7 +2043,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": null,
-      "stem": "type advanced synthesis difficulty hard learning objective integrate meta learning concepts with distribution shift correction estimated time 10 minutes",
+      "stem": "type advanced synthesis difficulty hard learning objective integrate meta learning concepts with distribution shift correction estimated time 10 minutes scope note advanced synthesis question drawing on material beyond d2l chapter 3 7 specifically meta learning maml few shot learning bayesian deep learning and continual learning intended as bonus project work rather than a timed exam item",
       "issues": [
         "missing section: explanation"
       ]
@@ -1993,7 +2053,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": null,
-      "stem": "type advanced analysis difficulty hard learning objective integrate causal reasoning with distribution shift correction estimated time 12 minutes",
+      "stem": "type advanced analysis difficulty hard learning objective integrate causal reasoning with distribution shift correction estimated time 12 minutes scope note advanced synthesis question drawing on material beyond d2l chapter 3 7 specifically causal graphical models do calculus instrumental variables structural causal models and pearl s causal hierarchy intended as bonus project work rather than a timed exam item",
       "issues": [
         "missing section: explanation"
       ]
@@ -2003,7 +2063,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": null,
-      "stem": "type complex integration problem difficulty hard learning objective synthesize temporal modeling with distribution shift concepts estimated time 10 minutes",
+      "stem": "type complex integration problem difficulty hard learning objective synthesize temporal modeling with distribution shift concepts estimated time 30 minutes scope note advanced synthesis question drawing on material beyond d2l chapter 3 7 specifically cusum and hmm based change point detection from signal processing econometrics pelt algorithm from the ruptures library chow test for structural breaks and hierarchical temporal neural architectures intended as bonus project work rather than a timed exam item",
       "issues": [
         "missing section: explanation"
       ]
@@ -2042,76 +2102,6 @@
         "missing section: answer",
         "missing section: explanation",
         "no difficulty label"
-      ]
-    },
-    {
-      "file": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_01.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_05.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_10.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Problem Solving",
-      "stem": "",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_15.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Comparative Analysis",
-      "stem": "",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_20.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Research Design",
-      "stem": "",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_23.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Code Debugging",
-      "stem": "",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/pro/question_25.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Code Completion",
-      "stem": "",
-      "issues": [
-        "artifact: minimax_signature"
       ]
     },
     {
@@ -2209,7 +2199,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Critical Analysis Essay",
-      "stem": "question type critical analysis essay difficulty level hard learning objective test ability to critically evaluate the evolution of ideas and connect historical context to modern practice",
+      "stem": "question type critical analysis essay difficulty level hard learning objective test ability to critically evaluate the evolution of ideas and connect historical context to modern practice scope note advanced synthesis question drawing on material beyond this chapter history of ml kernel methods decision trees information theory of generalisation intended as bonus project work rather than a timed exam item",
       "issues": [
         "missing section: explanation"
       ]
@@ -2263,7 +2253,6 @@
       "issues": [
         "missing section: answer",
         "missing section: explanation",
-        "artifact: minimax_signature",
         "no difficulty label"
       ]
     },
@@ -2289,16 +2278,6 @@
         "missing section: question",
         "missing section: answer",
         "missing section: explanation",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_25_coding.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": "Coding Exercise",
-      "stem": "",
-      "issues": [
         "no difficulty label"
       ]
     },
@@ -2380,6 +2359,19 @@
       "stem": "",
       "issues": [
         "missing section: answer",
+        "missing section: explanation",
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "04-chapter_multilayer-perceptrons/03-backprop/questions/free/question_10_coding_answer_key.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": null,
+      "stem": "instructor use only do not distribute to students",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation",
         "no difficulty label"
       ]
     },
@@ -2393,7 +2385,6 @@
         "missing section: question",
         "missing section: answer",
         "missing section: explanation",
-        "artifact: minimax_signature",
         "no difficulty label"
       ]
     },
@@ -2498,7 +2489,7 @@
       "empty": false,
       "difficulty": "medium",
       "qtype": "Short Answer Comparison",
-      "stem": "difficulty level medium question type short answer comparison learning objective compare and evaluate different initialization strategies estimated time 7 minutes",
+      "stem": "difficulty level medium question type short answer comparison learning objective compare and evaluate different initialization strategies estimated time 12 minutes scope note this question covers three networks in sequence each part builds on chapter material xavier glorot and he initialization activation specific variance analysis the per network breakdown keeps each sub part self contained allocate roughly 3 min per network for parts 1 2 and 3 min for the part 3 calculation",
       "issues": [
         "missing section: explanation"
       ]
@@ -2508,7 +2499,7 @@
       "empty": false,
       "difficulty": "medium",
       "qtype": "Case Study Analysis",
-      "stem": "difficulty level medium question type case study analysis learning objective apply numerical stability concepts to practical deep learning scenarios estimated time 10 minutes",
+      "stem": "difficulty level medium question type case study analysis learning objective apply numerical stability concepts to practical deep learning scenarios estimated time 10 minutes context for students this question applies the gradient stability principles from this chapter vanishing exploding gradients initialization forward backward variance to a convolutional network scenario you do not need prior knowledge of cnn specific operations treat each convolutional layer as an ordinary weight layer for the purpose of gradient analysis batch normalization bn in this question works by re centering and re",
       "issues": [
         "missing section: explanation"
       ]
@@ -2518,7 +2509,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Design and Justification",
-      "stem": "difficulty level hard question type design and justification learning objective synthesize multiple concepts to design robust initialization strategies estimated time 15 minutes",
+      "stem": "difficulty level hard question type design and justification learning objective synthesize multiple concepts to design robust initialization strategies estimated time 30 minutes scope note advanced synthesis question drawing on material beyond this chapter adaptive input layers layer normalization swish gelu activations continuous online learning and production ml systems intended as bonus project work rather than a timed exam item part 4 prove mathematically in particular requires graduate level derivation for a standard exam setting substitute explain conceptually for prove mathematically in",
       "issues": [
         "missing section: explanation"
       ]
@@ -2528,7 +2519,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Research and Analysis",
-      "stem": "difficulty level hard question type research and analysis learning objective critically evaluate and synthesize initialization research estimated time 20 minutes",
+      "stem": "difficulty level hard question type research and analysis learning objective critically evaluate and synthesize initialization research estimated time 40 minutes scope note advanced synthesis question drawing on material beyond this chapter peer review methodology transformer and rnn gradient dynamics graph neural networks and graduate level experimental design intended as bonus project work rather than a timed exam item part 4 include mathematical justification for why these experiments would fail requires deriving exponential depth scaling arguments that go beyond chapter scope for a standar",
       "issues": [
         "missing section: explanation"
       ]
@@ -2660,7 +2651,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": null,
-      "stem": "type essay design problem difficulty level hard learning objective synthesize multiple concepts to analyze fundamental questions about deep learning generalization",
+      "stem": "type essay design problem difficulty level hard learning objective synthesize multiple concepts to analyze fundamental questions about deep learning generalization scope note advanced synthesis question drawing on material beyond this chapter safety critical systems engineering regulatory frameworks for ai formal verification methods uncertainty quantification intended as bonus project work rather than a timed exam item students who have not studied those areas should treat sub questions 3 and 4 as optional extensions",
       "issues": [
         "missing section: explanation"
       ]
@@ -2726,7 +2717,6 @@
       "issues": [
         "missing section: answer",
         "missing section: explanation",
-        "artifact: minimax_signature",
         "no difficulty label"
       ]
     },
@@ -2970,966 +2960,7 @@
       "issues": [
         "missing section: answer",
         "missing section: explanation",
-        "artifact: minimax_signature",
         "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_00.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": null,
-      "stem": "foundational easy 3 questions application medium 4 questions synthesis analysis hard 2 questions coding exercise 1 question",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_01.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level easy learning objective understand the fundamental difference between layers with and without parameters estimated time 3 minutes related concepts parameter management trainable parameters layer architecture",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_02.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "True/False with Explanation",
-      "stem": "question type true false with explanation difficulty level easy learning objective recognize the importance of base class inheritance in custom layer implementation estimated time 4 minutes related concepts object oriented programming framework architecture nn module inheritance",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_03.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level easy learning objective identify the purpose and structure of the forward method in custom layers estimated time 3 minutes related concepts forward propagation method overriding tensor operations",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_04.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Scenario-based Multiple Choice",
-      "stem": "question type scenario based multiple choice difficulty level medium learning objective apply knowledge of parameter management in designing custom layers estimated time 6 minutes related concepts parameter initialization nn parameter parameter registration memory management",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_05.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Code Analysis",
-      "stem": "question type code analysis difficulty level medium learning objective analyze forward propagation implementation and identify potential issues estimated time 7 minutes related concepts forward propagation tensor operations gradient flow method implementation",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_06.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Design Problem",
-      "stem": "question type design problem difficulty level medium learning objective design appropriate layer structure for specific requirements estimated time 8 minutes related concepts layer composition parameter sharing modular design architectural decisions",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_07.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Debugging Scenario",
-      "stem": "question type debugging scenario difficulty level medium learning objective troubleshoot common issues in custom layer implementation estimated time 7 minutes related concepts parameter registration device management debugging techniques tensor operations",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_08.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Comparative Analysis",
-      "stem": "question type comparative analysis difficulty level hard learning objective analyze and compare layer implementation approaches across different scenarios estimated time 12 minutes related concepts framework comparison design patterns performance considerations abstraction levels",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_09.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Architecture Design Challenge",
-      "stem": "question type architecture design challenge difficulty level hard learning objective synthesize knowledge to design complex custom layers with multiple requirements estimated time 15 minutes related concepts layer composition parameter sharing computational efficiency gradient flow architectural patterns",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_10.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Practical Implementation",
-      "stem": "question type practical implementation difficulty level medium hard learning objective implement a complete custom layer with proper parameter management and forward propagation estimated time 25 minutes related concepts custom layer implementation parameter initialization activation functions gradient flow",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_questions.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "foundational easy 3 questions application medium 4 questions synthesis analysis hard 2 questions coding exercise 1 question",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/init_param_question_01.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/init_param_question_02.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/init_param_question_03.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "True/False",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/init_param_question_04.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Multiple Choice",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/init_param_question_05.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Short Answer",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/init_param_question_06.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Multiple Choice",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/init_param_question_07.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Short Answer",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/init_param_question_08.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Essay/Analysis",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/init_param_question_09.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Problem Solving",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/init_param_question_10.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Coding Exercise",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/init_param_questions.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "target audience 3rd year computer science students with basic python pytorch knowledge chapter focus parameter initialization in deep learning total questions 10 distribution 3 foundational easy 4 application medium 2 synthesis analysis hard 1 coding exercise",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_00.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": null,
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_01.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level easy learning objective students will understand the basic concept of lazy initialization in deep learning frameworks estimated time 3 minutes",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_02.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "True/False with Explanation",
-      "stem": "question type true false with explanation difficulty level easy learning objective students will identify the primary benefits of lazy initialization in neural network design estimated time 4 minutes",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_03.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level medium learning objective students will analyze how lazy initialization affects model definition and usage patterns estimated time 5 minutes",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_04.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Short Answer",
-      "stem": "question type short answer difficulty level medium learning objective students will compare lazy initialization implementations across different frameworks estimated time 6 minutes",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_05.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Problem Solving",
-      "stem": "question type problem solving difficulty level medium learning objective students will troubleshoot common issues related to lazy initialization in practical scenarios estimated time 8 minutes",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_06.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Essay/Analysis",
-      "stem": "question type essay analysis difficulty level hard learning objective students will critically analyze the trade offs and implications of lazy initialization in complex deep learning systems estimated time 12 minutes",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_07.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Case Study Analysis",
-      "stem": "question type case study analysis difficulty level hard learning objective students will evaluate how lazy initialization affects advanced deep learning architectures and training strategies estimated time 10 minutes",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_08.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Programming Exercise",
-      "stem": "question type programming exercise difficulty level medium hard learning objective students will implement and debug lazy initialization patterns while demonstrating understanding of shape inference mechanisms estimated time 15 minutes",
-      "issues": [
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/model_construction_question_01.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/model_construction_question_02.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "True/False with Explanation",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/model_construction_question_03.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Fill in the blank",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/model_construction_question_04.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Code Analysis",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/model_construction_question_05.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Code Implementation",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/model_construction_question_06.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Problem Solving",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/model_construction_question_07.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Debug and Fix",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/model_construction_question_08.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Design Analysis",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/model_construction_question_09.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Architecture Optimization",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/model_construction_question_10.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": "Hands-on Implementation",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/model_construction_questions.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level easy foundational learning objective understand the basic abstractions in pytorch model construction estimated time 3 minutes related concepts core abstractions pytorch hierarchy neural network components question text which of the following represents the correct hierarchical relationship of pytorch abstractions from smallest to largest component answer options a model module layer neuron b neuron layer module model c layer neuron module model d module layer neuron model correct answer b neuron layer module model detailed explanation in pytorch s",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_00.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": null,
-      "stem": "foundational easy 3 questions application medium 4 questions synthesis analysis hard 2 questions coding exercise 1 question",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_01.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level foundational easy learning objective understand the differences between key parameter access methods in pytorch estimated time 5 minutes question text in pytorch what is the key difference between model parameters and model named parameters answer options a parameters returns only weights while named parameters returns only biases b parameters returns parameter tensors only while named parameters returns tuples of name parameter c parameters includes gradients while named parameters does not d parameters works only with sequential models while nam",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_02.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level foundational easy learning objective understand gradient access and initialization in pytorch estimated time 4 minutes question text when you first create a pytorch model and before running any backpropagation what is the value of model parameters 0 grad answer options a an empty tensor with the same shape as the parameter b a tensor filled with zeros c a tensor filled with ones d none correct answer d detailed explanation when a pytorch model is first created the grad attribute of all parameters is none gradients are only allocated and computed w",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_03.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": "Short Answer",
-      "stem": "question type short answer difficulty level foundational easy learning objective understand the purpose and usage of state dict method estimated time 6 minutes question text explain the primary purpose of model state dict and how it differs from model parameters provide one practical use case for each method correct answer purpose of state dict the state dict method returns a python dictionary that maps each layer to its learnable parameters storing both parameter names and their current values it s designed for model persistence saving loading and includes all model state information differen",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_04.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": "Application Problem",
-      "stem": "question type application problem difficulty level application medium learning objective implement and understand tied parameters across different parts of a model estimated time 12 minutes question text you re building an autoencoder where you want the decoder weights to be the transpose of the encoder weights tied parameters given an encoder layer encoder nn linear 784 128 how would you implement a decoder layer that shares parameters with the encoder explain why this parameter sharing is beneficial and what happens to gradients during backpropagation correct answer python",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_05.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": "Application Problem",
-      "stem": "question type application problem difficulty level application medium learning objective manage parameter freezing for transfer learning scenarios estimated time 10 minutes question text you re fine tuning a pre trained resnet model for a new classification task you want to freeze all parameters except the final classification layer write code to accomplish this and explain how to verify that only the desired parameters will be updated during training correct answer python import torch import torch nn as nn from torchvision import models",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_06.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": "Analysis Problem",
-      "stem": "question type analysis problem difficulty level application medium learning objective compare parameter access patterns across different deep learning frameworks estimated time 15 minutes question text compare and contrast how pytorch tensorflow and jax handle parameter access and management discuss the implications of their different approaches for model debugging parameter sharing and gradient computation correct answer pytorch approach parameter access direct object oriented access model layer weight parameter storage parameters are attributes of modules stored as nn parameter objects gradi",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_07.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": "Application Problem",
-      "stem": "question type application problem difficulty level application medium learning objective implement and understand parameter constraints using pytorch parametrizations estimated time 18 minutes question text you need to implement a neural network layer where the weight matrix must be symmetric w w t using pytorch s parametrization framework implement this constraint and explain how it affects parameter storage and gradient computation correct answer python import torch import torch nn as nn from torch nn utils import parametrize",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_08.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Synthesis/Analysis",
-      "stem": "question type synthesis analysis difficulty level hard learning objective analyze complex parameter relationships and their training implications estimated time 25 minutes question text consider a multi task learning scenario where you have a shared backbone network and multiple task specific heads you want to implement adaptive parameter sharing where some layers can be frozen some are fully shared and others have task specific components design a parameter management strategy that allows dynamic control over sharing patterns during training analyze the computational and memory implications o",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_09.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Synthesis/Analysis",
-      "stem": "question type synthesis analysis difficulty level hard learning objective understand the complete parameter lifecycle and optimize memory usage estimated time 30 minutes question text analyze the complete lifecycle of parameters in a pytorch model from initialization through training to deployment consider initialization strategies gradient accumulation patterns memory allocation deallocation checkpointing implications and optimization for deployment propose a comprehensive parameter management strategy for a large scale model with billions of parameters correct answer parameter lifecycle anal",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_10.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": "Coding Exercise",
-      "stem": "question type coding exercise difficulty level coding exercise learning objective implement a complete parameter management system with monitoring and optimization features estimated time 45 minutes question text implement a comprehensive parametermonitor class that tracks parameter statistics during training detects potential issues vanishing exploding gradients dead neurons and provides optimization recommendations your implementation should include 1 parameter statistics tracking mean std min max for weights and gradients 2 gradient health monitoring detect vanishing exploding gradients 3 p",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/parameters_questions.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Multiple Choice",
-      "stem": "foundational easy 3 questions application medium 4 questions synthesis analysis hard 2 questions coding exercise 1 question",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/read_write_question_01.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/read_write_question_02.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Fill in the Blank",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/read_write_question_03.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "True/False",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/read_write_question_04.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Code Analysis",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/read_write_question_05.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Practical Implementation",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/read_write_question_06.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Multiple Choice",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/read_write_question_07.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Code Completion",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/read_write_question_08.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Design Problem",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/read_write_question_09.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Critical Analysis",
-      "stem": "",
-      "issues": [
-        "missing section: question",
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/read_write_questions.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level easy learning objective understand basic tensor saving and loading operations in pytorch estimated time 3 minutes question text which pytorch function is used to save a tensor to disk answer options a torch save b torch dump c torch export d torch write correct answer a torch save detailed explanation torch save is the primary function in pytorch for saving tensors models and other objects to disk it uses python s pickle protocol to serialize objects the function can save individual tensors model state dictionaries entire models or any other pytho",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_00.md",
-      "empty": false,
-      "difficulty": null,
-      "qtype": null,
-      "stem": "foundational easy 3 questions application medium 5 questions synthesis analysis hard 2 questions coding exercise 1 question",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature",
-        "no difficulty label"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_01.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level easy learning objective understand the fundamental architectural differences between cpu and gpu for deep learning computations estimated time 3 minutes question text which of the following best explains why gpus are generally preferred over cpus for training deep neural networks answer options a gpus have higher clock speeds than cpus b gpus have more cores optimized for parallel processing of simple operations c gpus consume less power than cpus d gpus have larger cache memory than cpus correct answer b detailed explanation gpus are preferred fo",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_02.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level easy learning objective understand basic concepts of tensor device allocation in pytorch estimated time 4 minutes question text in pytorch what happens when you create a tensor without specifying a device answer options a the tensor is automatically allocated to the gpu if available b the tensor is allocated to cpu memory by default c pytorch raises an error requiring explicit device specification d the tensor is allocated to the device with the most available memory correct answer b detailed explanation by default pytorch tensors are created on t",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_03.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level easy learning objective understand basic gpu memory management concepts estimated time 3 minutes question text what is the primary limitation when working with gpu memory compared to system ram answer options a gpu memory is slower than system ram b gpu memory capacity is typically much smaller than system ram c gpu memory cannot store floating point numbers d gpu memory requires special data structures correct answer b detailed explanation the primary limitation of gpu memory is its typically smaller capacity compared to system ram while modern g",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_04.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level medium learning objective analyze the implications and best practices for transferring tensors between devices estimated time 5 minutes question text consider the following pytorch code snippet python",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_05.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Short Answer",
-      "stem": "question type short answer difficulty level medium learning objective understand the process and considerations for deploying neural networks on gpu estimated time 6 minutes question text explain the three essential steps required to properly deploy a pre trained neural network model for gpu inference and identify one potential pitfall to avoid during this process correct answer the three essential steps are 1 move model to gpu use model to cuda or model cuda to transfer all model parameters and buffers to gpu memory 2 set evaluation mode use model eval to disable dropout batch normalization u",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_06.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level medium learning objective understand and apply co location requirements for gpu operations estimated time 5 minutes question text you have a model with some layers on gpu 0 and others on gpu 1 what is the most efficient approach for handling intermediate tensor transfers during forward pass answer options a keep all intermediate tensors on cpu and transfer only when needed b use to device calls for each intermediate tensor as it s passed between layers c implement pipeline parallelism with asynchronous transfers and overlapped computation d move t",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_07.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Multiple Choice",
-      "stem": "question type multiple choice difficulty level medium learning objective evaluate different strategies for optimizing gpu memory usage estimated time 6 minutes question text your training process is running out of gpu memory rank the following optimization strategies from most to least effective in terms of memory savings assume all are applicable 1 gradient accumulation 2 mixed precision training fp16 3 gradient checkpointing 4 reducing batch size answer options a 4 2 3 1 b 3 2 1 4 c 2 4 3 1 d 1 3 2 4 correct answer b detailed explanation the ranking from most to least memory savings is gradi",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_08.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Short Answer",
-      "stem": "question type short answer difficulty level medium learning objective identify and analyze common performance bottlenecks in gpu deep learning workflows estimated time 7 minutes question text a data scientist reports that their gpu utilization is only 30 during training despite having a large model and sufficient gpu memory list three potential causes for this low utilization and suggest one diagnostic method for identifying the actual bottleneck correct answer three potential causes 1 data loading bottleneck cpu preprocessing or i o operations are slower than gpu computation causing the gpu t",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_09.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Essay/Analysis",
-      "stem": "question type essay analysis difficulty level hard learning objective synthesize knowledge of memory management to solve complex optimization scenarios estimated time 12 minutes question text you re training a transformer model with 1b parameters on a gpu with 16gb memory the model weights require 4gb but you re getting out of memory errors with a batch size of 8 analyze this scenario and propose a comprehensive solution that considers 1 memory allocation breakdown 2 specific optimization techniques and 3 trade offs of your approach correct answer memory allocation breakdown model weights 4gb ",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_10.md",
-      "empty": false,
-      "difficulty": "hard",
-      "qtype": "Case Study Analysis",
-      "stem": "question type case study analysis difficulty level hard learning objective evaluate and design complex multi gpu training strategies estimated time 15 minutes question text a research team wants to train a 10b parameter language model using 8 gpus each with 24gb memory they re considering three approaches 1 data parallel with gradient synchronization 2 model parallel splitting layers across gpus 3 hybrid approach combining both analyze each approach considering memory efficiency communication overhead and implementation complexity recommend the optimal strategy and justify your choice correct ",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_11.md",
-      "empty": false,
-      "difficulty": "medium",
-      "qtype": "Coding Exercise",
-      "stem": "question type coding exercise difficulty level medium learning objective implement proper gpu usage patterns in pytorch with error handling and optimization estimated time 20 minutes question text write a pytorch function gpu inference that 1 takes a model input tensor and optional device parameter 2 handles device placement automatically cpu fallback if gpu unavailable 3 implements proper memory management clears cache after inference 4 returns results on cpu regardless of computation device 5 includes appropriate error handling provide test code demonstrating your function with a simple neur",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation",
-        "artifact: minimax_signature"
-      ]
-    },
-    {
-      "file": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_questions.md",
-      "empty": false,
-      "difficulty": "easy",
-      "qtype": "Multiple Choice",
-      "stem": "foundational easy 3 questions application medium 5 questions synthesis analysis hard 2 questions coding exercise 1 question",
-      "issues": [
-        "missing section: answer",
-        "missing section: explanation"
       ]
     },
     {
@@ -3979,6 +3010,138 @@
       "qtype": null,
       "stem": "",
       "issues": [
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/01-model-construction/questions/pro/model_construction_question_01.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/01-model-construction/questions/pro/model_construction_question_02.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "True/False with Explanation",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/01-model-construction/questions/pro/model_construction_question_03.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Fill in the blank",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/01-model-construction/questions/pro/model_construction_question_04.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Code Analysis",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/01-model-construction/questions/pro/model_construction_question_05.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Code Implementation",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/01-model-construction/questions/pro/model_construction_question_06.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Problem Solving",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/01-model-construction/questions/pro/model_construction_question_07.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Debug and Fix",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/01-model-construction/questions/pro/model_construction_question_08.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Design Analysis",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/01-model-construction/questions/pro/model_construction_question_09.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Architecture Optimization",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/01-model-construction/questions/pro/model_construction_question_10.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": "Hands-on Implementation",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation",
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/01-model-construction/questions/pro/model_construction_questions.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level easy foundational learning objective understand the basic abstractions in pytorch model construction estimated time 3 minutes related concepts core abstractions pytorch hierarchy neural network components question text which of the following represents the correct hierarchical relationship of pytorch abstractions from smallest to largest component answer options a model module layer neuron b neuron layer module model c layer neuron module model d module layer neuron model correct answer b neuron layer module model detailed explanation in pytorch s",
+      "issues": [
+        "missing section: answer",
         "missing section: explanation"
       ]
     },
@@ -4071,6 +3234,146 @@
       ]
     },
     {
+      "file": "05-chapter_builders-guide/02-parameters/questions/pro/parameters_question_00.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level synthesis analysis hard learning objective predict how pytorch represents shared tied parameters in a model s state dictionary and understand the implications for parameter counting estimated time 8 minutes related concepts parameter sharing state dict named parameters memory aliasing question text consider the following pytorch model in which the encoder s embedding weight is tied to the decoder s output projection weight a common technique in language models which of the following statements correctly describes the contents and behaviour of sd s",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation",
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/02-parameters/questions/pro/parameters_question_01.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level foundational easy learning objective understand the differences between key parameter access methods in pytorch estimated time 5 minutes question text in pytorch what is the key difference between model parameters and model named parameters select the single best answer from options a d below answer options a parameters returns only weights while named parameters returns only biases b parameters returns parameter tensors only while named parameters returns tuples of name parameter c parameters includes gradients while named parameters does not d p",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation",
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/02-parameters/questions/pro/parameters_question_02.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level foundational easy learning objective understand gradient access and initialization in pytorch estimated time 4 minutes question text when you first create a pytorch model and before running any backpropagation what is the value of next iter model parameters grad select the single best answer from options a d below note model parameters returns a generator so it cannot be subscripted with 0 use next iter model parameters to obtain the first parameter tensor answer options a an empty tensor with the same shape as the parameter b a tensor filled with",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation",
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/02-parameters/questions/pro/parameters_question_03.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": "Short Answer",
+      "stem": "question type short answer difficulty level foundational easy learning objective understand the purpose and usage of state dict method estimated time 6 minutes question text explain the primary purpose of model state dict and how it differs from model parameters provide one practical use case for each method correct answer purpose of state dict the state dict method returns a python dictionary that maps each layer to its learnable parameters storing both parameter names and their current values it s designed for model persistence saving loading and includes all model state information differen",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation",
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/02-parameters/questions/pro/parameters_question_04.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": "Application Problem",
+      "stem": "question type application problem difficulty level application medium learning objective implement and understand tied parameters across different parts of a model estimated time 12 minutes question text you re building an autoencoder where you want the decoder weights to be the transpose of the encoder weights tied parameters given an encoder layer encoder nn linear 784 128 how would you implement a decoder layer that shares parameters with the encoder explain why this parameter sharing is beneficial and what happens to gradients during backpropagation correct answer python import torch impor",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation",
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/02-parameters/questions/pro/parameters_question_05.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": "Application Problem",
+      "stem": "question type application problem difficulty level application medium learning objective manage parameter freezing for transfer learning scenarios estimated time 10 minutes question text you re fine tuning a pre trained resnet model for a new classification task you want to freeze all parameters except the final classification layer write code to accomplish this and explain how to verify that only the desired parameters will be updated during training correct answer python import torch import torch nn as nn from torchvision import models",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation",
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/02-parameters/questions/pro/parameters_question_06.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": "Analysis Problem",
+      "stem": "question type analysis problem difficulty level application medium learning objective compare parameter access patterns across different deep learning frameworks estimated time 15 minutes question text compare and contrast how pytorch tensorflow and jax handle parameter access and management discuss the implications of their different approaches for model debugging parameter sharing and gradient computation correct answer pytorch approach parameter access direct object oriented access model layer weight parameter storage parameters are attributes of modules stored as nn parameter objects gradi",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation",
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/02-parameters/questions/pro/parameters_question_07.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": "Application Problem",
+      "stem": "question type application problem difficulty level application medium learning objective implement and understand parameter constraints using pytorch parametrizations estimated time 18 minutes question text you need to implement a neural network layer where the weight matrix must be symmetric w w t using pytorch s parametrization framework implement this constraint and explain how it affects parameter storage and gradient computation correct answer python import torch import torch nn as nn from torch nn utils import parametrize",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation",
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/02-parameters/questions/pro/parameters_question_08.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Synthesis/Analysis",
+      "stem": "question type synthesis analysis difficulty level hard learning objective analyze complex parameter relationships and their training implications estimated time 25 minutes question text consider a multi task learning scenario with a shared backbone network and multiple task specific heads you want to implement parameter sharing with runtime configurable freezing defined as follows frozen parameters requires grad false not updated by the optimizer fully shared parameters requires grad true updated at a single base learning rate shared across all tasks task specific parameters requires grad true",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/02-parameters/questions/pro/parameters_question_09.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Synthesis/Analysis",
+      "stem": "question type synthesis analysis difficulty level hard learning objective understand the complete parameter lifecycle and optimize memory usage estimated time 60 minutes scope note advanced synthesis question drawing on material beyond this chapter distributed training zero fsdp optimizer sharding onnx export torchscript compilation dynamic quantization intended as bonus project work rather than a timed exam item for a standard exam students should address only the initialization and checkpointing phases the billion parameter strategy section is optional bonus question text analyze the complet",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/02-parameters/questions/pro/parameters_question_10.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Coding Exercise",
+      "stem": "question type coding exercise difficulty level hard learning objective implement a complete parameter management system with monitoring and optimization features estimated time 45 minutes question text implement a comprehensive parametermonitor class that tracks parameter statistics during training detects potential issues vanishing exploding gradients dead neurons and provides optimization recommendations your implementation should include 1 parameter statistics tracking mean std min max for weights and gradients 2 gradient health monitoring detect vanishing exploding gradients 3 parameter up",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/02-parameters/questions/pro/parameters_questions.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Multiple Choice",
+      "stem": "foundational easy 3 questions application medium 4 questions synthesis analysis hard 2 questions coding exercise 1 question",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
       "file": "05-chapter_builders-guide/03-init-param/questions/free/question_06_application.md",
       "empty": false,
       "difficulty": "medium",
@@ -4117,6 +3420,137 @@
       "qtype": "Programming Exercise",
       "stem": "",
       "issues": [
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/03-init-param/questions/pro/init_param_question_01.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/03-init-param/questions/pro/init_param_question_02.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/03-init-param/questions/pro/init_param_question_03.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "True/False",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/03-init-param/questions/pro/init_param_question_04.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Multiple Choice",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/03-init-param/questions/pro/init_param_question_05.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Short Answer",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/03-init-param/questions/pro/init_param_question_06.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Multiple Choice",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/03-init-param/questions/pro/init_param_question_07.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Short Answer",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/03-init-param/questions/pro/init_param_question_08.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Essay/Analysis",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/03-init-param/questions/pro/init_param_question_09.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Problem Solving",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/03-init-param/questions/pro/init_param_question_10.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Coding Exercise",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/03-init-param/questions/pro/init_param_questions.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "target audience 3rd year computer science students with basic python pytorch knowledge chapter focus parameter initialization in deep learning total questions 10 distribution 3 foundational easy 4 application medium 2 synthesis analysis hard 1 coding exercise",
+      "issues": [
+        "missing section: answer",
         "missing section: explanation"
       ]
     },
@@ -4236,7 +3670,7 @@
       "empty": false,
       "difficulty": "hard",
       "qtype": "Analysis and Evaluation",
-      "stem": "question type analysis and evaluation difficulty level hard learning objective test ability to critically evaluate and integrate multiple concepts including trade offs and design decisions",
+      "stem": "question type analysis and evaluation difficulty level hard learning objective test ability to critically evaluate and integrate multiple concepts including trade offs and design decisions scope note advanced synthesis question drawing on material beyond this chapter software architecture principles deployment pipelines team practices intended as bonus project work rather than a timed exam item",
       "issues": [
         "missing section: explanation"
       ]
@@ -4262,8 +3696,139 @@
       "issues": [
         "missing section: answer",
         "missing section: explanation",
-        "artifact: minimax_signature",
         "no difficulty label"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/05-custom-layer/questions/pro/custom_layer_question_00.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level easy learning objective identify the minimum interface required to implement a valid custom layer by subclassing nn module in pytorch estimated time 3 minutes related concepts nn module custom layers forward method init object oriented design",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/05-custom-layer/questions/pro/custom_layer_question_01.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level easy learning objective understand the fundamental difference between layers with and without parameters estimated time 3 minutes related concepts parameter management trainable parameters layer architecture",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/05-custom-layer/questions/pro/custom_layer_question_02.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "True/False with Explanation",
+      "stem": "question type true false with explanation difficulty level easy learning objective recognize the importance of base class inheritance in custom layer implementation estimated time 4 minutes related concepts object oriented programming framework architecture nn module inheritance",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/05-custom-layer/questions/pro/custom_layer_question_03.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level easy learning objective identify the purpose and structure of the forward method in custom layers estimated time 3 minutes related concepts forward propagation method overriding tensor operations",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/05-custom-layer/questions/pro/custom_layer_question_04.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Scenario-based Multiple Choice",
+      "stem": "question type scenario based multiple choice difficulty level medium learning objective apply knowledge of parameter management in designing custom layers estimated time 6 minutes related concepts parameter initialization nn parameter parameter registration memory management",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/05-custom-layer/questions/pro/custom_layer_question_05.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Code Analysis",
+      "stem": "question type code analysis difficulty level medium learning objective analyze forward propagation implementation and identify potential issues estimated time 7 minutes related concepts forward propagation tensor operations gradient flow method implementation",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/05-custom-layer/questions/pro/custom_layer_question_06.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Design Problem",
+      "stem": "question type design problem difficulty level medium learning objective design appropriate layer structure for specific requirements estimated time 8 minutes related concepts layer composition parameter sharing modular design architectural decisions",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/05-custom-layer/questions/pro/custom_layer_question_07.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Debugging Scenario",
+      "stem": "question type debugging scenario difficulty level medium learning objective troubleshoot common issues in custom layer implementation estimated time 7 minutes related concepts parameter registration device management debugging techniques tensor operations",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/05-custom-layer/questions/pro/custom_layer_question_08.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Comparative Analysis",
+      "stem": "question type comparative analysis difficulty level hard learning objective analyze and compare layer implementation approaches across different scenarios estimated time 12 minutes related concepts framework comparison design patterns performance considerations abstraction levels",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/05-custom-layer/questions/pro/custom_layer_question_09.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Architecture Design Challenge",
+      "stem": "question type architecture design challenge difficulty level hard learning objective synthesize knowledge to design complex custom layers with multiple requirements estimated time 15 minutes related concepts layer composition parameter sharing computational efficiency gradient flow architectural patterns",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/05-custom-layer/questions/pro/custom_layer_question_10.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Practical Implementation",
+      "stem": "question type practical implementation difficulty level medium hard learning objective implement a complete custom layer with proper parameter management and forward propagation estimated time 25 minutes related concepts custom layer implementation parameter initialization activation functions gradient flow",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/05-custom-layer/questions/pro/custom_layer_questions.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "foundational easy questions 1 3 10 pts each application medium questions 4 7 15 pts each synthesis analysis hard questions 8 9 20 pts each coding exercise question 10 30 pts total 160 points",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
       ]
     },
     {
@@ -4319,6 +3884,125 @@
       ]
     },
     {
+      "file": "05-chapter_builders-guide/06-read-write/questions/pro/read_write_question_01.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/06-read-write/questions/pro/read_write_question_02.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Fill in the Blank",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/06-read-write/questions/pro/read_write_question_03.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "True/False",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/06-read-write/questions/pro/read_write_question_04.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Code Analysis",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/06-read-write/questions/pro/read_write_question_05.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Practical Implementation",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/06-read-write/questions/pro/read_write_question_06.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Multiple Choice",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/06-read-write/questions/pro/read_write_question_07.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Code Completion",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/06-read-write/questions/pro/read_write_question_08.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Design Problem",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/06-read-write/questions/pro/read_write_question_09.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Critical Analysis",
+      "stem": "",
+      "issues": [
+        "missing section: question",
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/06-read-write/questions/pro/read_write_questions.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level easy learning objective understand basic tensor saving and loading operations in pytorch estimated time 3 minutes question text which pytorch function is used to save a tensor to disk select exactly one option from the list below answer options a torch save b torch dump c torch export d torch write correct answer a torch save detailed explanation torch save is the primary function in pytorch for saving tensors models and other objects to disk it uses python s pickle protocol to serialize objects the function can save individual tensors model state",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
       "file": "05-chapter_builders-guide/07-use-gpu/questions/free/question_12_coding.md",
       "empty": false,
       "difficulty": null,
@@ -4327,16 +4011,152 @@
       "issues": [
         "no difficulty label"
       ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_question_00.md",
+      "empty": false,
+      "difficulty": null,
+      "qtype": null,
+      "stem": "you are training a neural network in pytorch on a machine with one gpu consider the following code snippet assuming a gpu is available what happens when model x is called and what is the correct fix",
+      "issues": [
+        "no difficulty label"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_question_01.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level easy learning objective understand the fundamental architectural differences between cpu and gpu for deep learning computations estimated time 3 minutes question text which of the following best explains why gpus are generally preferred over cpus for training deep neural networks select exactly one answer from the options below answer options a gpus have higher clock speeds than cpus b gpus have more cores optimized for parallel processing of simple operations c gpus consume less power than cpus d gpus have larger cache memory than cpus correct an",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_question_02.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level easy learning objective understand basic concepts of tensor device allocation in pytorch estimated time 4 minutes question text in pytorch what happens when you create a tensor without specifying a device select exactly one answer from the options below answer options a the tensor is automatically allocated to the gpu if available b the tensor is allocated to cpu memory by default c pytorch raises an error requiring explicit device specification d the tensor is allocated to the device with the most available memory correct answer b detailed explan",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_question_03.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level easy learning objective understand basic gpu memory management concepts estimated time 3 minutes question text what is the primary limitation when working with gpu memory compared to system ram select exactly one answer from the options below answer options a gpu memory is slower than system ram b gpu memory capacity is typically much smaller than system ram c gpu memory cannot store floating point numbers d gpu memory requires special data structures correct answer b detailed explanation the primary limitation of gpu memory is its typically small",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_question_04.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level medium learning objective analyze the implications and best practices for transferring tensors between devices estimated time 5 minutes question text consider the following pytorch code snippet python",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_question_05.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Short Answer",
+      "stem": "question type short answer difficulty level medium learning objective understand the process and considerations for deploying neural networks on gpu estimated time 6 minutes question text explain the three essential steps required to properly deploy a pre trained neural network model for gpu inference and identify one potential pitfall to avoid during this process correct answer the three essential steps are 1 move model to gpu use model to cuda or model cuda to transfer all model parameters and buffers to gpu memory 2 set evaluation mode use model eval to disable dropout batch normalization u",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_question_06.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level medium learning objective understand and apply co location requirements for gpu operations estimated time 5 minutes question text you have a model with some layers on gpu 0 and others on gpu 1 what is the most efficient approach for handling intermediate tensor transfers during forward pass assuming the model is too large to fit on a single gpu select exactly one answer from the options below answer options a keep all intermediate tensors on cpu and route transfers through cpu memory b insert synchronous to device calls for each intermediate tenso",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_question_07.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Multiple Choice",
+      "stem": "question type multiple choice difficulty level medium learning objective evaluate different strategies for optimizing gpu memory usage estimated time 6 minutes question text your training process is running out of gpu memory you want to recover memory while keeping the effective batch size constant i e the number of samples whose gradients are averaged per parameter update must not change rank the following optimization strategies from most to least effective in terms of gpu memory savings under this constraint assume all are applicable 1 gradient accumulation 2 mixed precision training fp16 3",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_question_08.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Short Answer",
+      "stem": "question type short answer difficulty level medium learning objective identify and analyze common performance bottlenecks in gpu deep learning workflows estimated time 7 minutes question text a data scientist reports that their gpu utilization is only 30 during training despite having a large model and sufficient gpu memory list three potential causes for this low utilization and suggest one diagnostic method for identifying the actual bottleneck correct answer three potential causes 1 data loading bottleneck cpu preprocessing or i o operations are slower than gpu computation causing the gpu t",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_question_09.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Essay/Analysis",
+      "stem": "question type essay analysis difficulty level hard learning objective synthesize knowledge of memory management to solve complex optimization scenarios estimated time 12 minutes question text you re training a transformer model with 1b parameters on a gpu with 16gb memory the model uses the adam optimizer the model weights require 4gb but you re getting out of memory errors with a batch size of 8 analyze this scenario and propose a comprehensive solution that considers 1 memory allocation breakdown 2 specific optimization techniques and 3 trade offs of your approach correct answer memory alloc",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_question_10.md",
+      "empty": false,
+      "difficulty": "hard",
+      "qtype": "Case Study Analysis",
+      "stem": "question type case study analysis difficulty level hard learning objective evaluate and design complex multi gpu training strategies estimated time 25 minutes scope note advanced synthesis question drawing on material beyond a single chapter distributed systems interconnect topology production ml infrastructure intended as a bonus or project question rather than a standard timed exam item assume nvlink within each server node and 100 gb s ethernet between nodes unless stated otherwise both pipeline parallel and tensor parallel hybrid answers are accepted see correct answer question text a rese",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_question_11.md",
+      "empty": false,
+      "difficulty": "medium",
+      "qtype": "Coding Exercise",
+      "stem": "question type coding exercise difficulty level medium learning objective implement proper gpu usage patterns in pytorch with error handling and optimization estimated time 20 minutes question text write a pytorch function gpu inference that 1 takes a model input tensor and optional device parameter 2 handles device placement automatically cpu fallback if gpu unavailable 3 implements proper memory management clears cache after inference 4 returns results on cpu regardless of computation device 5 includes appropriate error handling provide test code demonstrating your function with a simple neur",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
+    },
+    {
+      "file": "05-chapter_builders-guide/07-use-gpu/questions/pro/use_gpu_questions.md",
+      "empty": false,
+      "difficulty": "easy",
+      "qtype": "Multiple Choice",
+      "stem": "foundational easy 3 questions application medium 5 questions synthesis analysis hard 2 questions coding exercise 1 question",
+      "issues": [
+        "missing section: answer",
+        "missing section: explanation"
+      ]
     }
   ],
   "near_duplicates": {
     "01-chapter_preliminaries/02 - ndarray": [
-      {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_02_foundational.md",
-        "similarity": 0.91,
-        "pair": "free/pro"
-      },
       {
         "a": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
         "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
@@ -4374,6 +4194,24 @@
         "pair": "free/free"
       },
       {
+        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+        "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+        "similarity": 0.8,
+        "pair": "free/pro"
+      },
+      {
+        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+        "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+        "similarity": 0.79,
+        "pair": "free/free"
+      },
+      {
+        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+        "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_06_application.md",
+        "similarity": 0.79,
+        "pair": "free/free"
+      },
+      {
         "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_10_application.md",
         "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_11_application.md",
         "similarity": 0.79,
@@ -4402,6 +4240,12 @@
         "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
         "similarity": 0.78,
         "pair": "pro/pro"
+      },
+      {
+        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+        "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+        "similarity": 0.77,
+        "pair": "free/pro"
       },
       {
         "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_03_foundational.md",
@@ -4441,12 +4285,12 @@
       },
       {
         "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+        "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
         "similarity": 0.76,
-        "pair": "free/pro"
+        "pair": "free/free"
       },
       {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
         "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
         "similarity": 0.76,
         "pair": "free/pro"
@@ -4483,7 +4327,7 @@
       },
       {
         "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+        "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_02_foundational.md",
         "similarity": 0.75,
         "pair": "free/pro"
       },
@@ -4536,10 +4380,10 @@
         "pair": "pro/pro"
       },
       {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_07_application.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_08_application.md",
-        "similarity": 0.75,
-        "pair": "pro/pro"
+        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+        "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_05_foundational.md",
+        "similarity": 0.74,
+        "pair": "free/free"
       },
       {
         "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_03_foundational.md",
@@ -4585,19 +4429,7 @@
       },
       {
         "a": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_08_application.md",
-        "similarity": 0.74,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
         "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_09_application.md",
-        "similarity": 0.74,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_06_application.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_08_application.md",
         "similarity": 0.74,
         "pair": "pro/pro"
       },
@@ -4621,21 +4453,9 @@
       },
       {
         "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+        "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
         "similarity": 0.73,
         "pair": "free/free"
-      },
-      {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_11_application.md",
-        "similarity": 0.73,
-        "pair": "free/free"
-      },
-      {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_03_foundational.md",
-        "similarity": 0.73,
-        "pair": "free/pro"
       },
       {
         "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_03_foundational.md",
@@ -4681,19 +4501,7 @@
       },
       {
         "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_12_application.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_08_application.md",
-        "similarity": 0.73,
-        "pair": "free/pro"
-      },
-      {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_12_application.md",
         "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_09_application.md",
-        "similarity": 0.73,
-        "pair": "free/pro"
-      },
-      {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_14_synthesis.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/pro/question_10_synthesis.md",
         "similarity": 0.73,
         "pair": "free/pro"
       },
@@ -4717,31 +4525,7 @@
       },
       {
         "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
-        "similarity": 0.72,
-        "pair": "free/free"
-      },
-      {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
         "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_17_coding.md",
-        "similarity": 0.72,
-        "pair": "free/free"
-      },
-      {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_03_foundational.md",
-        "similarity": 0.72,
-        "pair": "free/free"
-      },
-      {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
-        "similarity": 0.72,
-        "pair": "free/free"
-      },
-      {
-        "a": "01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
-        "b": "01-chapter_preliminaries/02 - ndarray/questions/free/question_16_coding.md",
         "similarity": 0.72,
         "pair": "free/free"
       },
@@ -4822,26 +4606,20 @@
     ],
     "01-chapter_preliminaries/05 - calculus": [
       {
-        "a": "01-chapter_preliminaries/05 - calculus/questions/free/question_01_foundational.md",
-        "b": "01-chapter_preliminaries/05 - calculus/questions/free/question_04_foundational.md",
-        "similarity": 0.87,
-        "pair": "free/free"
-      },
-      {
         "a": "01-chapter_preliminaries/05 - calculus/questions/free/question_06_application.md",
         "b": "01-chapter_preliminaries/05 - calculus/questions/free/question_07_application.md",
         "similarity": 0.82,
         "pair": "free/free"
       },
       {
-        "a": "01-chapter_preliminaries/05 - calculus/questions/free/question_06_application.md",
-        "b": "01-chapter_preliminaries/05 - calculus/questions/free/question_08_application.md",
+        "a": "01-chapter_preliminaries/05 - calculus/questions/free/question_03_foundational.md",
+        "b": "01-chapter_preliminaries/05 - calculus/questions/free/question_04_foundational.md",
         "similarity": 0.81,
         "pair": "free/free"
       },
       {
-        "a": "01-chapter_preliminaries/05 - calculus/questions/free/question_11_coding.md",
-        "b": "01-chapter_preliminaries/05 - calculus/questions/free/question_12_coding.md",
+        "a": "01-chapter_preliminaries/05 - calculus/questions/free/question_06_application.md",
+        "b": "01-chapter_preliminaries/05 - calculus/questions/free/question_08_application.md",
         "similarity": 0.81,
         "pair": "free/free"
       },
@@ -4900,7 +4678,7 @@
         "pair": "free/free"
       },
       {
-        "a": "01-chapter_preliminaries/05 - calculus/questions/free/question_03_foundational.md",
+        "a": "01-chapter_preliminaries/05 - calculus/questions/free/question_01_foundational.md",
         "b": "01-chapter_preliminaries/05 - calculus/questions/free/question_04_foundational.md",
         "similarity": 0.75,
         "pair": "free/free"
@@ -4920,12 +4698,6 @@
       {
         "a": "01-chapter_preliminaries/05 - calculus/questions/free/question_01_foundational.md",
         "b": "01-chapter_preliminaries/05 - calculus/questions/free/question_02_foundational.md",
-        "similarity": 0.74,
-        "pair": "free/free"
-      },
-      {
-        "a": "01-chapter_preliminaries/05 - calculus/questions/free/question_02_foundational.md",
-        "b": "01-chapter_preliminaries/05 - calculus/questions/free/question_04_foundational.md",
         "similarity": 0.74,
         "pair": "free/free"
       },
@@ -4975,8 +4747,8 @@
     "01-chapter_preliminaries/06 - autograd": [
       {
         "a": "01-chapter_preliminaries/06 - autograd/questions/free/question_01_foundational.md",
-        "b": "01-chapter_preliminaries/06 - autograd/questions/free/question_04_foundational.md",
-        "similarity": 0.8,
+        "b": "01-chapter_preliminaries/06 - autograd/questions/free/question_02_foundational.md",
+        "similarity": 0.81,
         "pair": "free/free"
       },
       {
@@ -4986,39 +4758,21 @@
         "pair": "free/free"
       },
       {
-        "a": "01-chapter_preliminaries/06 - autograd/questions/free/question_04_foundational.md",
-        "b": "01-chapter_preliminaries/06 - autograd/questions/free/question_09_application.md",
-        "similarity": 0.77,
-        "pair": "free/free"
-      },
-      {
         "a": "01-chapter_preliminaries/06 - autograd/questions/free/question_01_foundational.md",
         "b": "01-chapter_preliminaries/06 - autograd/questions/free/question_08_application.md",
         "similarity": 0.76,
         "pair": "free/free"
       },
       {
-        "a": "01-chapter_preliminaries/06 - autograd/questions/free/question_01_foundational.md",
-        "b": "01-chapter_preliminaries/06 - autograd/questions/free/question_02_foundational.md",
-        "similarity": 0.75,
-        "pair": "free/free"
-      },
-      {
         "a": "01-chapter_preliminaries/06 - autograd/questions/free/question_02_foundational.md",
-        "b": "01-chapter_preliminaries/06 - autograd/questions/free/question_04_foundational.md",
-        "similarity": 0.74,
+        "b": "01-chapter_preliminaries/06 - autograd/questions/free/question_08_application.md",
+        "similarity": 0.75,
         "pair": "free/free"
       },
       {
         "a": "01-chapter_preliminaries/06 - autograd/questions/free/question_07_application.md",
         "b": "01-chapter_preliminaries/06 - autograd/questions/free/question_08_application.md",
         "similarity": 0.73,
-        "pair": "free/free"
-      },
-      {
-        "a": "01-chapter_preliminaries/06 - autograd/questions/free/question_02_foundational.md",
-        "b": "01-chapter_preliminaries/06 - autograd/questions/free/question_08_application.md",
-        "similarity": 0.72,
         "pair": "free/free"
       },
       {
@@ -5038,12 +4792,6 @@
       {
         "a": "01-chapter_preliminaries/07 - probability/questions/free/question_01_foundational.md",
         "b": "01-chapter_preliminaries/07 - probability/questions/free/question_02_foundational.md",
-        "similarity": 0.76,
-        "pair": "free/free"
-      },
-      {
-        "a": "01-chapter_preliminaries/07 - probability/questions/free/question_04_foundational.md",
-        "b": "01-chapter_preliminaries/07 - probability/questions/free/question_12_synthesis.md",
         "similarity": 0.76,
         "pair": "free/free"
       },
@@ -5074,6 +4822,12 @@
     ],
     "01-chapter_preliminaries/08 - lookup-api": [
       {
+        "a": "01-chapter_preliminaries/08 - lookup-api/questions/free/question_01_foundational.md",
+        "b": "01-chapter_preliminaries/08 - lookup-api/questions/free/question_04_foundational.md",
+        "similarity": 0.83,
+        "pair": "free/free"
+      },
+      {
         "a": "01-chapter_preliminaries/08 - lookup-api/questions/free/question_05_application.md",
         "b": "01-chapter_preliminaries/08 - lookup-api/questions/free/question_11_coding.md",
         "similarity": 0.79,
@@ -5086,31 +4840,13 @@
         "pair": "free/free"
       },
       {
-        "a": "01-chapter_preliminaries/08 - lookup-api/questions/free/question_01_foundational.md",
-        "b": "01-chapter_preliminaries/08 - lookup-api/questions/free/question_04_foundational.md",
-        "similarity": 0.74,
-        "pair": "free/free"
-      },
-      {
         "a": "01-chapter_preliminaries/08 - lookup-api/questions/free/question_06_application.md",
         "b": "01-chapter_preliminaries/08 - lookup-api/questions/free/question_08_application.md",
         "similarity": 0.74,
         "pair": "free/free"
-      },
-      {
-        "a": "01-chapter_preliminaries/08 - lookup-api/questions/free/question_01_foundational.md",
-        "b": "01-chapter_preliminaries/08 - lookup-api/questions/free/question_02_foundational.md",
-        "similarity": 0.72,
-        "pair": "free/free"
       }
     ],
     "02-chapter_linear-regression/01-linear-regression": [
-      {
-        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
-        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
-        "similarity": 0.87,
-        "pair": "free/free"
-      },
       {
         "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
         "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
@@ -5118,14 +4854,8 @@
         "pair": "free/free"
       },
       {
-        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
         "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
-        "similarity": 0.81,
-        "pair": "free/free"
-      },
-      {
-        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
-        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_12_synthesis.md",
         "similarity": 0.81,
         "pair": "free/free"
       },
@@ -5142,39 +4872,39 @@
         "pair": "free/free"
       },
       {
-        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
-        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
+        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
         "similarity": 0.79,
+        "pair": "free/free"
+      },
+      {
+        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+        "similarity": 0.78,
         "pair": "free/free"
       },
       {
         "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
-        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
-        "similarity": 0.79,
-        "pair": "free/free"
-      },
-      {
-        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
-        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_12_synthesis.md",
         "similarity": 0.78,
         "pair": "free/free"
       },
       {
         "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
-        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
-        "similarity": 0.78,
+        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_08_application.md",
+        "similarity": 0.77,
         "pair": "free/free"
       },
       {
         "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
-        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_11_synthesis.md",
-        "similarity": 0.77,
+        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
+        "similarity": 0.76,
         "pair": "free/free"
       },
       {
-        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
-        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
-        "similarity": 0.77,
+        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
+        "similarity": 0.76,
         "pair": "free/free"
       },
       {
@@ -5185,8 +4915,20 @@
       },
       {
         "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_05_application.md",
+        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+        "similarity": 0.76,
+        "pair": "free/free"
+      },
+      {
+        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_05_application.md",
         "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_08_application.md",
         "similarity": 0.76,
+        "pair": "free/free"
+      },
+      {
+        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
+        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+        "similarity": 0.75,
         "pair": "free/free"
       },
       {
@@ -5214,20 +4956,8 @@
         "pair": "free/free"
       },
       {
-        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
-        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_11_synthesis.md",
-        "similarity": 0.74,
-        "pair": "free/free"
-      },
-      {
         "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
         "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_05_application.md",
-        "similarity": 0.74,
-        "pair": "free/free"
-      },
-      {
-        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
-        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
         "similarity": 0.74,
         "pair": "free/free"
       },
@@ -5251,6 +4981,12 @@
       },
       {
         "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
+        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+        "similarity": 0.73,
+        "pair": "free/free"
+      },
+      {
+        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
         "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
         "similarity": 0.73,
         "pair": "free/free"
@@ -5258,12 +4994,6 @@
       {
         "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
         "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_12_synthesis.md",
-        "similarity": 0.73,
-        "pair": "free/free"
-      },
-      {
-        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
-        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_08_application.md",
         "similarity": 0.73,
         "pair": "free/free"
       },
@@ -5276,12 +5006,6 @@
       {
         "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
         "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_10_synthesis.md",
-        "similarity": 0.72,
-        "pair": "free/free"
-      },
-      {
-        "a": "02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
-        "b": "02-chapter_linear-regression/01-linear-regression/questions/free/question_08_application.md",
         "similarity": 0.72,
         "pair": "free/free"
       },
@@ -5470,12 +5194,6 @@
         "pair": "free/free"
       },
       {
-        "a": "02-chapter_linear-regression/06-generalization/questions/free/question_08_synthesis.md",
-        "b": "02-chapter_linear-regression/06-generalization/questions/free/question_12_synthesis.md",
-        "similarity": 0.76,
-        "pair": "free/free"
-      },
-      {
         "a": "02-chapter_linear-regression/06-generalization/questions/free/question_09_synthesis.md",
         "b": "02-chapter_linear-regression/06-generalization/questions/free/question_11_synthesis.md",
         "similarity": 0.76,
@@ -5496,12 +5214,6 @@
       {
         "a": "02-chapter_linear-regression/06-generalization/questions/free/question_04_foundational.md",
         "b": "02-chapter_linear-regression/06-generalization/questions/free/question_15_foundational.md",
-        "similarity": 0.75,
-        "pair": "free/free"
-      },
-      {
-        "a": "02-chapter_linear-regression/06-generalization/questions/free/question_07_application.md",
-        "b": "02-chapter_linear-regression/06-generalization/questions/free/question_09_application.md",
         "similarity": 0.75,
         "pair": "free/free"
       },
@@ -5554,12 +5266,6 @@
         "pair": "free/free"
       },
       {
-        "a": "02-chapter_linear-regression/06-generalization/questions/free/question_07_application.md",
-        "b": "02-chapter_linear-regression/06-generalization/questions/free/question_12_synthesis.md",
-        "similarity": 0.74,
-        "pair": "free/free"
-      },
-      {
         "a": "02-chapter_linear-regression/06-generalization/questions/free/question_08_synthesis.md",
         "b": "02-chapter_linear-regression/06-generalization/questions/free/question_11_synthesis.md",
         "similarity": 0.74,
@@ -5580,12 +5286,6 @@
       {
         "a": "02-chapter_linear-regression/06-generalization/questions/free/question_05_application.md",
         "b": "02-chapter_linear-regression/06-generalization/questions/free/question_06_application.md",
-        "similarity": 0.73,
-        "pair": "free/free"
-      },
-      {
-        "a": "02-chapter_linear-regression/06-generalization/questions/free/question_06_application - 2.md",
-        "b": "02-chapter_linear-regression/06-generalization/questions/free/question_07_application.md",
         "similarity": 0.73,
         "pair": "free/free"
       },
@@ -5634,18 +5334,6 @@
         "pair": "free/free"
       },
       {
-        "a": "02-chapter_linear-regression/07-weight-decay/questions/free/question_07_application.md",
-        "b": "02-chapter_linear-regression/07-weight-decay/questions/free/question_09_application.md",
-        "similarity": 0.75,
-        "pair": "free/free"
-      },
-      {
-        "a": "02-chapter_linear-regression/07-weight-decay/questions/free/question_09_application.md",
-        "b": "02-chapter_linear-regression/07-weight-decay/questions/free/question_14_application.md",
-        "similarity": 0.75,
-        "pair": "free/free"
-      },
-      {
         "a": "02-chapter_linear-regression/07-weight-decay/questions/free/question_01_foundational.md",
         "b": "02-chapter_linear-regression/07-weight-decay/questions/free/question_04_foundational.md",
         "similarity": 0.73,
@@ -5666,9 +5354,9 @@
     ],
     "03-chapter_linear-classification/01-softmax-regression": [
       {
-        "a": "03-chapter_linear-classification/01-softmax-regression/questions/free/question_01_foundational.md",
-        "b": "03-chapter_linear-classification/01-softmax-regression/questions/free/question_02_foundational.md",
-        "similarity": 0.75,
+        "a": "03-chapter_linear-classification/01-softmax-regression/questions/free/question_02_foundational.md",
+        "b": "03-chapter_linear-classification/01-softmax-regression/questions/free/question_07_application.md",
+        "similarity": 0.77,
         "pair": "free/free"
       },
       {
@@ -5682,7 +5370,7 @@
       {
         "a": "03-chapter_linear-classification/05-softmax-regression-concise/questions/free/question_01.md",
         "b": "03-chapter_linear-classification/05-softmax-regression-concise/questions/free/question_04.md",
-        "similarity": 0.79,
+        "similarity": 0.73,
         "pair": "free/free"
       }
     ],
@@ -5690,12 +5378,6 @@
       {
         "a": "03-chapter_linear-classification/06-generalization-classification/questions/free/question_02_foundational.md",
         "b": "03-chapter_linear-classification/06-generalization-classification/questions/free/question_04_foundational.md",
-        "similarity": 0.75,
-        "pair": "free/free"
-      },
-      {
-        "a": "03-chapter_linear-classification/06-generalization-classification/questions/free/question_09_synthesis.md",
-        "b": "03-chapter_linear-classification/06-generalization-classification/questions/free/question_10_synthesis.md",
         "similarity": 0.75,
         "pair": "free/free"
       },
@@ -5719,12 +5401,6 @@
       }
     ],
     "03-chapter_linear-classification/07-environment-and-distribution-shift": [
-      {
-        "a": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_21_hard.md",
-        "b": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_22_hard.md",
-        "similarity": 0.89,
-        "pair": "free/free"
-      },
       {
         "a": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_24_coding.md",
         "b": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_25_coding.md",
@@ -5798,12 +5474,6 @@
         "pair": "free/free"
       },
       {
-        "a": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_21_hard.md",
-        "b": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_23_hard.md",
-        "similarity": 0.75,
-        "pair": "free/free"
-      },
-      {
         "a": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_01_easy.md",
         "b": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_05_easy.md",
         "similarity": 0.74,
@@ -5824,12 +5494,6 @@
       {
         "a": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_04_easy.md",
         "b": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_08_easy.md",
-        "similarity": 0.74,
-        "pair": "free/free"
-      },
-      {
-        "a": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_13_medium.md",
-        "b": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_22_hard.md",
         "similarity": 0.74,
         "pair": "free/free"
       },
@@ -5861,18 +5525,6 @@
         "a": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_13_medium.md",
         "b": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_14_medium.md",
         "similarity": 0.73,
-        "pair": "free/free"
-      },
-      {
-        "a": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_22_hard.md",
-        "b": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_23_hard.md",
-        "similarity": 0.73,
-        "pair": "free/free"
-      },
-      {
-        "a": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_01_easy.md",
-        "b": "03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_23_hard.md",
-        "similarity": 0.72,
         "pair": "free/free"
       },
       {
@@ -5994,26 +5646,8 @@
         "pair": "free/free"
       },
       {
-        "a": "04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_04_application.md",
-        "b": "04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_07_application.md",
-        "similarity": 0.74,
-        "pair": "free/free"
-      },
-      {
-        "a": "04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_06_application.md",
-        "b": "04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_09_synthesis.md",
-        "similarity": 0.74,
-        "pair": "free/free"
-      },
-      {
         "a": "04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_02_foundational.md",
         "b": "04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_05_application.md",
-        "similarity": 0.73,
-        "pair": "free/free"
-      },
-      {
-        "a": "04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_06_application.md",
-        "b": "04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_08_synthesis.md",
         "similarity": 0.73,
         "pair": "free/free"
       }
@@ -6026,171 +5660,75 @@
         "pair": "free/free"
       }
     ],
-    "05-chapter_builders-guide/00-all": [
+    "05-chapter_builders-guide/04-lazy-init": [
       {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_00.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_questions.md",
+        "a": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_01.md",
+        "b": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_questions.md",
         "similarity": 1.0,
         "pair": "pro/pro"
       },
       {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_00.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_00.md",
-        "similarity": 1.0,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_00.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/parameters_questions.md",
-        "similarity": 1.0,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_questions.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_00.md",
-        "similarity": 1.0,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_questions.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/parameters_questions.md",
-        "similarity": 1.0,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_01.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_questions.md",
-        "similarity": 1.0,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_00.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/parameters_questions.md",
-        "similarity": 1.0,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_00.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_questions.md",
-        "similarity": 1.0,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_00.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_00.md",
-        "similarity": 0.99,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_question_00.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_questions.md",
-        "similarity": 0.99,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_questions.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_00.md",
-        "similarity": 0.99,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/custom_layer_questions.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_questions.md",
-        "similarity": 0.99,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_00.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_00.md",
-        "similarity": 0.99,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/parameters_question_00.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_questions.md",
-        "similarity": 0.99,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/parameters_questions.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_question_00.md",
-        "similarity": 0.99,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/parameters_questions.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/use_gpu_questions.md",
-        "similarity": 0.99,
-        "pair": "pro/pro"
-      },
-      {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_01.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_02.md",
+        "a": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_01.md",
+        "b": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_02.md",
         "similarity": 0.75,
         "pair": "pro/pro"
       },
       {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_01.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_03.md",
+        "a": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_01.md",
+        "b": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_03.md",
         "similarity": 0.75,
         "pair": "pro/pro"
       },
       {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_06.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_questions.md",
+        "a": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_06.md",
+        "b": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_questions.md",
         "similarity": 0.75,
         "pair": "pro/pro"
       },
       {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_01.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_04.md",
+        "a": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_01.md",
+        "b": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_04.md",
         "similarity": 0.74,
         "pair": "pro/pro"
       },
       {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_02.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_questions.md",
+        "a": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_02.md",
+        "b": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_questions.md",
         "similarity": 0.74,
         "pair": "pro/pro"
       },
       {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_03.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_questions.md",
+        "a": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_03.md",
+        "b": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_questions.md",
         "similarity": 0.74,
         "pair": "pro/pro"
       },
       {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_04.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_questions.md",
+        "a": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_04.md",
+        "b": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_questions.md",
         "similarity": 0.74,
         "pair": "pro/pro"
       },
       {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_03.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_04.md",
+        "a": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_03.md",
+        "b": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_04.md",
         "similarity": 0.73,
         "pair": "pro/pro"
       },
       {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_03.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_05.md",
-        "similarity": 0.72,
+        "a": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_04.md",
+        "b": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_05.md",
+        "similarity": 0.73,
         "pair": "pro/pro"
       },
       {
-        "a": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_04.md",
-        "b": "05-chapter_builders-guide/00-all/questions/pro/lazy_init_question_05.md",
+        "a": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_03.md",
+        "b": "05-chapter_builders-guide/04-lazy-init/questions/pro/lazy_init_question_05.md",
         "similarity": 0.72,
         "pair": "pro/pro"
       }
     ],
     "05-chapter_builders-guide/05-custom-layer": [
-      {
-        "a": "05-chapter_builders-guide/05-custom-layer/questions/free/question_04_medium.md",
-        "b": "05-chapter_builders-guide/05-custom-layer/questions/free/question_06_medium.md",
-        "similarity": 0.8,
-        "pair": "free/free"
-      },
       {
         "a": "05-chapter_builders-guide/05-custom-layer/questions/free/question_01_easy.md",
         "b": "05-chapter_builders-guide/05-custom-layer/questions/free/question_02_easy.md",
@@ -6208,6 +5746,18 @@
     ]
   },
   "difficulty_distribution": {
+    "01-chapter_preliminaries/01 - index [pro]": {
+      "total": 17,
+      "easy": 5,
+      "medium": 7,
+      "hard": 3,
+      "unlabeled": 2,
+      "pct": {
+        "easy": 0.29,
+        "medium": 0.41,
+        "hard": 0.18
+      }
+    },
     "01-chapter_preliminaries/02 - ndarray [free]": {
       "total": 18,
       "easy": 5,
@@ -6583,12 +6133,12 @@
     "04-chapter_multilayer-perceptrons/01-mlp [pro]": {
       "total": 28,
       "easy": 7,
-      "medium": 14,
+      "medium": 15,
       "hard": 4,
-      "unlabeled": 3,
+      "unlabeled": 2,
       "pct": {
         "easy": 0.25,
-        "medium": 0.5,
+        "medium": 0.54,
         "hard": 0.14
       }
     },
@@ -6617,15 +6167,15 @@
       }
     },
     "04-chapter_multilayer-perceptrons/03-backprop [free]": {
-      "total": 10,
+      "total": 11,
       "easy": 3,
       "medium": 4,
       "hard": 2,
-      "unlabeled": 1,
+      "unlabeled": 2,
       "pct": {
-        "easy": 0.3,
-        "medium": 0.4,
-        "hard": 0.2
+        "easy": 0.27,
+        "medium": 0.36,
+        "hard": 0.18
       }
     },
     "04-chapter_multilayer-perceptrons/03-backprop [pro]": {
@@ -6736,18 +6286,6 @@
         "hard": 0.25
       }
     },
-    "05-chapter_builders-guide/00-all [pro]": {
-      "total": 79,
-      "easy": 23,
-      "medium": 28,
-      "hard": 15,
-      "unlabeled": 13,
-      "pct": {
-        "easy": 0.29,
-        "medium": 0.35,
-        "hard": 0.19
-      }
-    },
     "05-chapter_builders-guide/01-model-construction [free]": {
       "total": 11,
       "easy": 3,
@@ -6757,6 +6295,18 @@
       "pct": {
         "easy": 0.27,
         "medium": 0.55,
+        "hard": 0.18
+      }
+    },
+    "05-chapter_builders-guide/01-model-construction [pro]": {
+      "total": 11,
+      "easy": 4,
+      "medium": 4,
+      "hard": 2,
+      "unlabeled": 1,
+      "pct": {
+        "easy": 0.36,
+        "medium": 0.36,
         "hard": 0.18
       }
     },
@@ -6772,6 +6322,18 @@
         "hard": 0.17
       }
     },
+    "05-chapter_builders-guide/02-parameters [pro]": {
+      "total": 12,
+      "easy": 0,
+      "medium": 0,
+      "hard": 4,
+      "unlabeled": 8,
+      "pct": {
+        "easy": 0.0,
+        "medium": 0.0,
+        "hard": 0.33
+      }
+    },
     "05-chapter_builders-guide/03-init-param [free]": {
       "total": 10,
       "easy": 3,
@@ -6782,6 +6344,18 @@
         "easy": 0.3,
         "medium": 0.5,
         "hard": 0.2
+      }
+    },
+    "05-chapter_builders-guide/03-init-param [pro]": {
+      "total": 11,
+      "easy": 4,
+      "medium": 5,
+      "hard": 2,
+      "unlabeled": 0,
+      "pct": {
+        "easy": 0.36,
+        "medium": 0.45,
+        "hard": 0.18
       }
     },
     "05-chapter_builders-guide/04-lazy-init [free]": {
@@ -6796,6 +6370,18 @@
         "hard": 0.2
       }
     },
+    "05-chapter_builders-guide/04-lazy-init [pro]": {
+      "total": 10,
+      "easy": 3,
+      "medium": 4,
+      "hard": 3,
+      "unlabeled": 0,
+      "pct": {
+        "easy": 0.3,
+        "medium": 0.4,
+        "hard": 0.3
+      }
+    },
     "05-chapter_builders-guide/05-custom-layer [free]": {
       "total": 11,
       "easy": 3,
@@ -6806,6 +6392,18 @@
         "easy": 0.27,
         "medium": 0.36,
         "hard": 0.18
+      }
+    },
+    "05-chapter_builders-guide/05-custom-layer [pro]": {
+      "total": 12,
+      "easy": 5,
+      "medium": 5,
+      "hard": 2,
+      "unlabeled": 0,
+      "pct": {
+        "easy": 0.42,
+        "medium": 0.42,
+        "hard": 0.17
       }
     },
     "05-chapter_builders-guide/06-read-write [free]": {
@@ -6820,6 +6418,18 @@
         "hard": 0.18
       }
     },
+    "05-chapter_builders-guide/06-read-write [pro]": {
+      "total": 10,
+      "easy": 4,
+      "medium": 4,
+      "hard": 2,
+      "unlabeled": 0,
+      "pct": {
+        "easy": 0.4,
+        "medium": 0.4,
+        "hard": 0.2
+      }
+    },
     "05-chapter_builders-guide/07-use-gpu [free]": {
       "total": 12,
       "easy": 3,
@@ -6830,6 +6440,18 @@
         "easy": 0.25,
         "medium": 0.5,
         "hard": 0.17
+      }
+    },
+    "05-chapter_builders-guide/07-use-gpu [pro]": {
+      "total": 13,
+      "easy": 4,
+      "medium": 6,
+      "hard": 2,
+      "unlabeled": 1,
+      "pct": {
+        "easy": 0.31,
+        "medium": 0.46,
+        "hard": 0.15
       }
     }
   },

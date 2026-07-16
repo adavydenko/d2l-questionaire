@@ -1,0 +1,14 @@
+{
+ "topic": "03-chapter_linear-classification/05-softmax-regression-concise",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/free/question_01.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/free/question_04.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/free/question_01.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/free/question_04.md",
+   "sim": 0.79
+  }
+ ]
+}

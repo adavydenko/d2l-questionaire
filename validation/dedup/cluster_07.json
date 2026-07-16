@@ -1,0 +1,81 @@
+{
+ "topic": "01-chapter_preliminaries/05 - calculus",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_01.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_02.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_03.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_04.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_05.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_07.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_08.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_10.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_11.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_01.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_03.md",
+   "sim": 0.81
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_04.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_05.md",
+   "sim": 0.81
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_01.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_04.md",
+   "sim": 0.79
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_08.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_10.md",
+   "sim": 0.79
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_03.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_07.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_08.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_11.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_02.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_03.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_03.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_04.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_01.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_05.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_03.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_05.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_04.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_11.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_07.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_08.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_02.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_05.md",
+   "sim": 0.72
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "topic": "01-chapter_preliminaries/02 - ndarray",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_03_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_05_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_06_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_08_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_09_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_10_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_11_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_12_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_13_synthesis.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_16_coding.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_17_coding.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_02_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_03_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_05_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_06_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_07_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_09_application.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_02_foundational.md",
+   "sim": 0.91
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+   "sim": 0.89
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+   "sim": 0.88
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_03_foundational.md",
+   "sim": 0.85
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+   "sim": 0.85
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_16_coding.md",
+   "sim": 0.82
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_17_coding.md",
+   "sim": 0.82
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_10_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_11_application.md",
+   "sim": 0.79
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+   "sim": 0.79
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_05_foundational.md",
+   "sim": 0.78
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_03_foundational.md",
+   "sim": 0.78
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+   "sim": 0.78
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+   "sim": 0.77
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_05_foundational.md",
+   "sim": 0.77
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_06_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+   "sim": 0.77
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_06_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_16_coding.md",
+   "sim": 0.77
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_11_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_07_application.md",
+   "sim": 0.77
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_02_foundational.md",
+   "sim": 0.77
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_05_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_10_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_06_application.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_13_synthesis.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_17_coding.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_07_application.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_05_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_06_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_09_application.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_08_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_10_application.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_08_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_06_application.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_10_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_07_application.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_03_foundational.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_09_application.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_11_application.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_06_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_09_application.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_12_application.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_05_application.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_08_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_07_application.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_07_application.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_04_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_09_application.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_06_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_11_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_03_foundational.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_09_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_06_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_17_coding.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_11_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_09_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_12_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_09_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_13_synthesis.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_11_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_16_coding.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_12_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_09_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_16_coding.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_17_coding.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_09_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_07_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+   "sim": 0.72
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_17_coding.md",
+   "sim": 0.72
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_03_foundational.md",
+   "sim": 0.72
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+   "sim": 0.72
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_16_coding.md",
+   "sim": 0.72
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_04_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_12_application.md",
+   "sim": 0.72
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_05_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+   "sim": 0.72
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_05_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_08_application.md",
+   "sim": 0.72
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_07_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_13_synthesis.md",
+   "sim": 0.72
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_08_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_11_application.md",
+   "sim": 0.72
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_05_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_06_application.md",
+   "sim": 0.72
+  }
+ ]
+}

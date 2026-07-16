@@ -1,0 +1,14 @@
+{
+ "topic": "03-chapter_linear-classification/01-softmax-regression",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_01_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_02_foundational.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_02_foundational.md",
+   "sim": 0.75
+  }
+ ]
+}

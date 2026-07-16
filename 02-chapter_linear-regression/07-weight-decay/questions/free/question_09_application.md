@@ -1,105 +1,72 @@
-# Question 9: Real-World Application Scenario
+# Question 9: Diagnosing a Flawed Regularization Strategy
 
-**Question Type**: Case Study Analysis  
+**Question Type**: Error Diagnosis and Correction  
 **Difficulty Level**: Medium  
-**Learning Objective**: Apply weight decay concepts to realistic machine learning scenarios
+**Learning Objective**: Identify and correct incorrect applications of weight decay in a medical AI context
 
 ## Question Text
 
-You're working for a medical AI company developing a model to predict patient treatment outcomes. The dataset has the following characteristics:
+A colleague at a medical AI company has built a logistic regression model to predict patient treatment outcomes. The dataset has:
 
 - **Training data**: 500 patient records
 - **Features**: 2,000 genetic markers, lab values, and clinical measurements
 - **Target**: Binary outcome (treatment success/failure)
-- **Constraint**: Model must be interpretable for regulatory approval
-- **Current issue**: Model achieves 99% training accuracy but only 60% test accuracy
+
+Your colleague reports: "I applied weight decay with λ = 0.001 and the model improved — training accuracy dropped from 99% to 85%, and test accuracy rose from 60% to 74%. The model is now ready for regulatory submission."
+
+However, a senior engineer flags three potential problems with this conclusion.
 
 **Answer all three parts below:**
 
-**Part A**: Why is weight decay particularly relevant for this scenario?
+**Part A**: Training accuracy fell from 99% to 85% and test accuracy rose from 60% to 74%. Is closing this training-test gap sufficient to conclude that overfitting has been resolved? What would you check instead?
 
-**Part B**: Beyond just applying weight decay, what other considerations should influence your regularization strategy?
+**Part B**: The colleague chose λ = 0.001 because "it was the first value that showed improvement." Describe what is wrong with this selection process and how it should be done correctly.
 
-**Part C**: How would you set up an experiment to find the optimal regularization approach?
+**Part C**: The colleague used L2 weight decay (ridge). A reviewer argues that for a model destined for regulatory approval, L1 regularization (lasso) would have been a better first choice. Evaluate this argument — when is the reviewer right, and when might L2 still be preferred?
 
 *(This question has three required parts: A, B, and C. All three must be answered.)*
 
 ## Correct Answers
 
-**Part A**: Weight decay is highly relevant because:
+**Part A**: The gap has narrowed but that alone is not sufficient evidence:
 
-1. **High-dimensional data**: 2,000 features >> 500 examples creates severe overfitting risk
-2. **Clear overfitting signs**: 99% training vs 60% test accuracy indicates model is memorizing training data
-3. **Medical domain**: Overfitting can lead to dangerous false confidence in predictions
-4. **Regulatory requirements**: Simpler, more generalizable models are easier to interpret and validate
+1. **Absolute gap still large**: Training 85% vs test 74% is an 11-point gap; a well-regularized model on this data should show a much smaller gap (ideally < 5 points)
+2. **What to check instead**:
+   - Plot validation error across a range of λ values — has the validation error actually reached its minimum, or is it still decreasing?
+   - Use cross-validation (not a single train/test split) to confirm the improvement is stable and not due to a lucky split
+   - Examine whether the model's confidence (predicted probabilities) is well-calibrated, not just its accuracy
+3. **Risk in medical contexts**: Declaring a model "ready" based on a single improved metric can lead to dangerous over-confidence in clinical deployment
 
-**Part B**: Additional considerations:
+**Part B**: Problems with the "first value that showed improvement" approach:
 
-**L1 vs L2 regularization**:
-- **L1 (Lasso)**: Better for interpretability as it performs automatic feature selection
-- **L2 (Ridge)**: Better for stability but keeps all features
-- **Elastic Net**: Combination might be optimal
+- **No systematic search**: λ = 0.001 may be far from optimal; a higher λ might reduce the gap further while a much lower λ might perform equivalently with less bias
+- **Correct approach**:
+  - Define a logarithmic grid, e.g., λ ∈ {1e-4, 1e-3, 1e-2, 1e-1, 1.0}
+  - Evaluate each value using stratified k-fold cross-validation (k = 5) to maintain class balance
+  - Select the λ that minimizes validation error, then confirm on a held-out test set that was never used during search
+  - Never use the test set to select λ — this constitutes data leakage and inflates reported performance
 
-**Medical-specific concerns**:
-- **Feature groups**: Some genetic markers might be correlated; group regularization could be useful
-- **Domain knowledge**: Clinical features might be more important than genetic markers
-- **Fairness**: Ensure regularization doesn't bias against certain patient populations
+**Part C**: Evaluating L1 vs L2 for regulatory contexts:
 
-**Regulatory requirements**:
-- **Reproducibility**: Regularization should lead to stable, reproducible models
-- **Explainability**: Simpler models with fewer active features are easier to explain
+**When the reviewer is right (L1 preferred)**:
+- **Interpretability**: L1 drives many weights exactly to zero, producing a sparse model with a small subset of active features — far easier to explain to regulators than a dense model using all 2,000 features
+- **Feature selection**: Regulators often want to know which specific genetic markers or lab values drive the prediction; L1 surfaces this directly
+- **Audit trail**: A model with 50 active features is more auditable than one using all 2,000
 
-**Part C**: Experimental setup:
-
-**1. Cross-validation strategy**:
-```
-- Stratified k-fold CV (k=5) to maintain class balance
-- Separate test set held out for final evaluation
-- Patient-based splitting (not sample-based) to avoid data leakage
-```
-
-**2. Hyperparameter grid**:
-```python
-param_grid = {
-    'l1_ratio': [0.0, 0.1, 0.5, 0.9, 1.0],  # Elastic Net mixing
-    'alpha': [1e-4, 1e-3, 1e-2, 1e-1, 1.0]   # Regularization strength
-}
-```
-
-**3. Evaluation metrics**:
-- **Primary**: AUC-ROC (handles class imbalance)
-- **Secondary**: Precision, Recall, F1-score
-- **Interpretability**: Number of selected features
-- **Stability**: Consistency across CV folds
-
-**4. Implementation approach**:
-```python
-# Example structure
-from sklearn.linear_model import ElasticNet
-from sklearn.model_selection import GridSearchCV
-
-model = ElasticNet()
-gs = GridSearchCV(model, param_grid, 
-                  cv=5, scoring='roc_auc',
-                  return_train_score=True)
-```
-
-## Expected Outcomes
-
-- **Optimal regularization** should reduce the training-test gap significantly
-- **Feature count** should decrease substantially (from 2000 to hundreds)
-- **Test performance** should improve while training performance decreases
-- **Model stability** should increase across different data splits
+**When L2 might still be preferred**:
+- **Correlated features**: If genetic markers are highly correlated (common in genomic data), L1 arbitrarily picks one from each correlated group and discards the rest, which can be misleading; L2 spreads weight across the group more stably
+- **Predictive performance**: L2 often achieves better predictive accuracy when many features have small but genuine effects
+- **Compromise**: Elastic Net (combining L1 and L2) is frequently the best choice — it provides sparsity for interpretability while handling correlated features more robustly
 
 ## Estimated Time
 15-18 minutes
 
 ## Related Concepts
-- Medical AI applications
-- High-dimensional data challenges
-- Model interpretability
-- Regulatory compliance in ML
-- Cross-validation strategies
+- Bias-variance tradeoff
+- Hyperparameter selection via cross-validation
+- L1 vs L2 regularization (lasso vs ridge)
 - Elastic Net regularization
-- Feature selection
-- Model evaluation metrics
+- Model interpretability and regulatory compliance
+- Calibration vs accuracy
+- Data leakage in model selection
+- Medical AI evaluation standards

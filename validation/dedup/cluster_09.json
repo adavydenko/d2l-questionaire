@@ -1,0 +1,20 @@
+{
+ "topic": "01-chapter_preliminaries/06 - autograd",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_05_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_09_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_10_application.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_05_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_10_application.md",
+   "sim": 0.78
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_09_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_10_application.md",
+   "sim": 0.72
+  }
+ ]
+}

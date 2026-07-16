@@ -1,43 +1,33 @@
-# Question 4: Foundational - Gradient Definition
+# Question 4: Foundational - Gradient Direction and Descent
 
-**Question Type:** Multiple Choice  
+**Question Type:** True/False with explanation  
 **Difficulty Level:** Easy  
-**Learning Objective:** Test understanding of gradient as a vector of partial derivatives  
+**Learning Objective:** Test understanding of what the gradient direction implies for optimization  
 **Estimated Time:** 4 minutes
 
 ## Question:
-For a function $f(x_1, x_2, x_3)$, what is the correct representation of its gradient $\nabla f$?
-
-A) $\nabla f = \frac{\partial f}{\partial x_1} + \frac{\partial f}{\partial x_2} + \frac{\partial f}{\partial x_3}$
-
-B) $\nabla f = \left[\frac{\partial f}{\partial x_1}, \frac{\partial f}{\partial x_2}, \frac{\partial f}{\partial x_3}\right]^T$
-
-C) $\nabla f = \frac{\partial f}{\partial x_1} \cdot \frac{\partial f}{\partial x_2} \cdot \frac{\partial f}{\partial x_3}$
-
-D) $\nabla f = \left|\frac{\partial f}{\partial x_1}\right| + \left|\frac{\partial f}{\partial x_2}\right| + \left|\frac{\partial f}{\partial x_3}\right|$
+**True or False:** In gradient descent, model parameters are updated by moving in the direction of the gradient $\nabla_{\mathbf{w}} L(\mathbf{w})$ of the loss function.
 
 ## Correct Answer:
-**B) $\nabla f = \left[\frac{\partial f}{\partial x_1}, \frac{\partial f}{\partial x_2}, \frac{\partial f}{\partial x_3}\right]^T$**
+**False**
 
 ## Detailed Explanation:
 
-**Correct Answer (B):** The gradient is a vector (column vector, hence the transpose notation) containing all partial derivatives of the function with respect to each variable. The general form is:
-$$\nabla_{\mathbf{x}}f(\mathbf{x}) = \left[\frac{\partial f}{\partial x_1}, \frac{\partial f}{\partial x_2}, \ldots, \frac{\partial f}{\partial x_n}\right]^T$$
+**Why False:** Gradient descent moves parameters in the *opposite* direction of the gradient — that is, it subtracts a scaled gradient from the current parameters:
 
-**Incorrect Answers:**
-- **A)** This is a scalar sum of partial derivatives, not a vector
-- **C)** This is a product of partial derivatives, not a vector
-- **D)** This is a sum of absolute values, not the gradient vector
+$$\mathbf{w} \leftarrow \mathbf{w} - \eta \, \nabla_{\mathbf{w}} L(\mathbf{w})$$
 
-**Example:**
-For $f(x_1, x_2) = x_1^2 + 3x_1x_2 + x_2^2$:
-$$\nabla f = \begin{bmatrix} 2x_1 + 3x_2 \\ 3x_1 + 2x_2 \end{bmatrix}$$
+where $\eta > 0$ is the learning rate.
+
+The gradient $\nabla_{\mathbf{w}} L(\mathbf{w})$ points in the direction of **steepest increase** of the loss. To *minimize* the loss we must move in the direction of steepest *decrease*, which is exactly $-\nabla_{\mathbf{w}} L(\mathbf{w})$.
+
+**Example:** For $L(w) = w^2$, the gradient is $\frac{dL}{dw} = 2w$. Starting at $w = 3$, the gradient is positive (pointing right toward larger $w$), but to reduce the loss we step left: $w \leftarrow 3 - \eta \cdot 6$.
 
 ## Related Concepts:
-- Vector calculus
-- Direction of steepest ascent/descent
+- Gradient as direction of steepest ascent
+- Learning rate and step size
 - Gradient descent optimization
 - Parameter updates in neural networks
 
 ## Reference Material:
-The gradient vector points in the direction of steepest increase of the function, making it fundamental for optimization algorithms in machine learning.
+The gradient vector points in the direction of steepest increase of the function. Gradient descent exploits this by taking steps in the negative gradient direction to minimize loss functions in deep learning.

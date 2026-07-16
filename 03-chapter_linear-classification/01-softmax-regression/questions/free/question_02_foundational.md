@@ -1,31 +1,32 @@
-# Question 2: Mathematical Properties of Softmax
+# Question 2: Softmax Numerical Stability
 
 **Type:** True/False  
 **Difficulty Level:** Easy  
-**Learning Objective:** Test understanding of softmax mathematical properties
+**Learning Objective:** Test understanding of numerical stability in softmax computation
 
 ## Question:
-True or False: The softmax function ensures that all output values are between 0 and 1, and they sum to exactly 1.
+True or False: Computing softmax directly as exp(zᵢ) / Σⱼ exp(zⱼ) is always numerically safe, regardless of how large or small the input values zᵢ are.
 
 ## Correct Answer:
-True
+False
 
 ## Detailed Explanation:
-**True:** The softmax function has two key mathematical properties:
-1. **Range constraint:** Each output value σ(z)ᵢ is in the range (0, 1) due to the exponential function always being positive
-2. **Probability constraint:** The sum of all outputs equals 1: Σᵢ σ(z)ᵢ = 1
+**False:** Direct computation of softmax can suffer from numerical overflow or underflow when input values are very large or very small:
 
-Mathematically, for input vector z, softmax is defined as:
-σ(z)ᵢ = exp(zᵢ) / Σⱼ exp(zⱼ)
+1. **Overflow risk:** If any zᵢ is very large (e.g., 1000), exp(zᵢ) exceeds the floating-point maximum, producing `inf`.
+2. **Underflow risk:** If all zᵢ are very negative, exp(zᵢ) rounds to 0 for all classes, making the denominator 0 and producing `nan`.
 
-These properties make softmax output a valid probability distribution, which is essential for multiclass classification tasks.
+The standard fix is to subtract the maximum logit before exponentiating:
+σ(z)ᵢ = exp(zᵢ - max(z)) / Σⱼ exp(zⱼ - max(z))
+
+This is mathematically equivalent (the constant cancels) but keeps intermediate values in a safe numerical range. Modern deep-learning frameworks apply this stabilization automatically when computing softmax.
 
 ## Related Concepts:
-- Probability distributions
-- Mathematical properties of exponential function
-- Normalization
-- Valid probability constraints
+- Floating-point overflow and underflow
+- Numerically stable softmax
+- Log-sum-exp trick
+- Implementation vs. mathematical definition
 
 **Estimated Time:** 1.5 minutes
 
-**Reference:** Mathematical definition of softmax from d2l.ai Chapter 4.1
+**Reference:** Numerical stability of softmax from d2l.ai Chapter 4.1

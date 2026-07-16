@@ -1,0 +1,26 @@
+{
+ "topic": "01-chapter_preliminaries/07 - probability",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_05_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_08_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_09_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_11_application.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_08_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_11_application.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_05_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_09_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_05_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_11_application.md",
+   "sim": 0.73
+  }
+ ]
+}

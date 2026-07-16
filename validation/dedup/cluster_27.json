@@ -1,0 +1,14 @@
+{
+ "topic": "03-chapter_linear-classification/06-generalization-classification",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_05_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_15_application.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_05_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_15_application.md",
+   "sim": 0.74
+  }
+ ]
+}

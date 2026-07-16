@@ -2,63 +2,63 @@
 
 **Question Type:** Short Answer with Code  
 **Difficulty Level:** Medium  
-**Learning Objective:** Test ability to implement custom layers for specific mathematical operations
+**Learning Objective:** Test ability to implement custom layers with learnable parameters and understand parameter registration
 
 ## Question Text
 
-You need to create a custom layer that implements a "Gated Linear Unit" (GLU) operation. A GLU takes an input tensor, splits it in half along the last dimension, applies a sigmoid activation to the second half, and then element-wise multiplies the first half by the sigmoid-activated second half.
+A colleague has written the following custom PyTorch layer that is intended to apply a learned per-feature scale and shift (similar to a simplified layer normalization affine transform) to a fixed-size input:
 
-Mathematically: `GLU(X) = X[:, :n//2] * sigmoid(X[:, n//2:])`
+```python
+class LearnedAffine(nn.Module):
+    def __init__(self, num_features):
+        super().__init__()
+        self.gamma = torch.ones(num_features)
+        self.beta = torch.zeros(num_features)
 
-1. Implement this as a PyTorch custom layer
-2. Explain why this layer doesn't need learnable parameters
-3. What would be the output shape if the input shape is `(batch_size, 256)`?
+    def forward(self, X):
+        return self.gamma * X + self.beta
+```
+
+1. Identify the bug in this implementation that will prevent `gamma` and `beta` from being updated during training.
+2. Show the corrected implementation.
+3. After the fix, write a one-line check (using a built-in `nn.Module` method) that confirms the layer has exactly `2 * num_features` trainable scalar values.
 
 ## Expected Answer
 
-1. **Implementation:**
-```python
-import torch
-import torch.nn as nn
-import torch.nn.functional as F
+1. **Bug:** `self.gamma` and `self.beta` are stored as plain `torch.Tensor` attributes, not as `nn.Parameter` objects. Plain tensors are not registered in the module's parameter list, so the optimizer will never receive gradients for them and they will not be updated during training.
 
-class GatedLinearUnit(nn.Module):
-    def __init__(self):
+2. **Corrected implementation:**
+```python
+class LearnedAffine(nn.Module):
+    def __init__(self, num_features):
         super().__init__()
-    
+        self.gamma = nn.Parameter(torch.ones(num_features))
+        self.beta = nn.Parameter(torch.zeros(num_features))
+
     def forward(self, X):
-        # Split input in half along the last dimension
-        n = X.shape[-1]
-        first_half = X[:, :n//2]
-        second_half = X[:, n//2:]
-        
-        # Apply sigmoid to second half and multiply with first half
-        return first_half * torch.sigmoid(second_half)
+        return self.gamma * X + self.beta
 ```
 
-2. **Why no learnable parameters:** The GLU operation is a fixed mathematical transformation that doesn't require any learnable weights or biases. It only involves:
-   - Tensor slicing (deterministic)
-   - Sigmoid activation (fixed function)
-   - Element-wise multiplication (deterministic)
-   
-   All these operations are based on the input data itself, not on parameters that need to be learned during training.
-
-3. **Output shape:** If input shape is `(batch_size, 256)`, the output shape would be `(batch_size, 128)` because:
-   - First half: `(batch_size, 128)` 
-   - Second half: `(batch_size, 128)`
-   - Result: `(batch_size, 128)` after element-wise multiplication
+3. **One-line check:**
+```python
+assert sum(p.numel() for p in layer.parameters()) == 2 * num_features
+```
+   Alternatively: `print(sum(p.numel() for p in layer.parameters()))` and confirm it prints `2 * num_features`.
 
 ## Detailed Explanation
 
-The Gated Linear Unit is used in models like GLU networks and some transformer variants. It provides a way to control information flow by using part of the input as a gate for the other part. This is similar to attention mechanisms but applied at the feature level.
+This question highlights the distinction between plain tensors and registered parameters in `nn.Module`. Wrapping a tensor in `nn.Parameter` accomplishes two things:
+- It sets `requires_grad=True` by default, enabling gradient computation.
+- It registers the tensor with the module so that `model.parameters()` (and therefore the optimizer) can find it.
+
+Forgetting `nn.Parameter` is a common silent bug: the forward pass runs without error, but the weights never change, which can look like a convergence problem rather than an implementation error.
 
 ## Estimated Time to Answer
 6-8 minutes
 
 ## Related Concepts/Topics
-- Gating mechanisms in neural networks
-- Tensor slicing and indexing
-- Sigmoid activation function
-- Element-wise operations
-- Information flow control in deep learning
-- GLU variants in modern architectures
+- `nn.Parameter` vs plain tensors
+- Parameter registration in `nn.Module`
+- `model.parameters()` and optimizer integration
+- Learned affine transforms (scale and shift)
+- Diagnosing silent training bugs

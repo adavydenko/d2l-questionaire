@@ -1,4 +1,4 @@
-# Question 2: Training vs. Generalization Error (Foundational)
+# Question 17: Training vs. Generalization Error (Foundational)
 
 **Question Type:** Fill-in-the-blank  
 **Difficulty Level:** Easy  

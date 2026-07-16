@@ -1,0 +1,158 @@
+{
+ "topic": "02-chapter_linear-regression/01-linear-regression",
+ "files": [
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_05_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_08_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_10_synthesis.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_12_synthesis.md",
+  "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_13_coding.md"
+ ],
+ "pairs": [
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
+   "sim": 0.84
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
+   "sim": 0.81
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+   "sim": 0.8
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+   "sim": 0.79
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
+   "sim": 0.79
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+   "sim": 0.78
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_12_synthesis.md",
+   "sim": 0.78
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_08_application.md",
+   "sim": 0.77
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_04_foundational.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_12_synthesis.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_05_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_05_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_08_application.md",
+   "sim": 0.76
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_12_synthesis.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_05_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_05_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_13_coding.md",
+   "sim": 0.75
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_05_application.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_08_application.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_12_synthesis.md",
+   "sim": 0.74
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_06_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_02_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_12_synthesis.md",
+   "sim": 0.73
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_01_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_05_application.md",
+   "sim": 0.72
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_03_foundational.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_10_synthesis.md",
+   "sim": 0.72
+  },
+  {
+   "a": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_08_application.md",
+   "b": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_09_application.md",
+   "sim": 0.72
+  }
+ ]
+}

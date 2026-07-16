@@ -1,61 +1,49 @@
-# Question 7: Real-World Generalization Challenge
+# Question 7: Evaluating a Proposed ML Pipeline for IID Violations
 
-**Question Type:** Case Study Analysis  
+**Question Type:** Design Critique  
 **Difficulty Level:** Medium  
-**Learning Objective:** Apply generalization concepts to industry-relevant scenario
+**Learning Objective:** Identify IID violations in a proposed data collection and deployment plan before they cause failures
 **Estimated Time:** 6-7 minutes
 
 ## Question:
-A startup is developing a machine learning model to predict customer churn for their mobile app. They collected data from January 2024 to March 2024 (10,000 users) and trained a model that achieves 95% accuracy on their test set. However, when deployed in August 2024, the model's accuracy drops to 70%.
+A team is planning the following pipeline to build a house-price prediction model:
 
-Analyze this situation using concepts from the generalization chapter:
+- **Data collection:** Scrape 50,000 listings from a single real-estate website during one week in July 2025. Use listing price as the label.
+- **Train/test split:** Sort listings by price, take the cheapest 80% as training data, and keep the most expensive 20% as the test set.
+- **Deployment target:** Predict prices for listings posted on competing real-estate platforms across different cities, starting in January 2026.
 
-1. What fundamental assumption may have been violated?
-2. Identify at least three potential causes for the performance drop
-3. Suggest two strategies to improve the model's real-world performance
+Evaluate this pipeline from a generalization standpoint:
+
+**Part 1:** List TWO specific ways the proposed setup may violate the IID assumption. For each violation, name whether it is a sampling bias, covariate shift, or concept drift.
+
+**Part 2:** Predict the likely direction of the model's error on the test set compared to its true generalization error on the deployment target. Will the test-set error be an over-estimate or under-estimate of deployment error, and why?
+
+**Part 3:** Propose ONE concrete change to the data collection or splitting strategy that would bring the evaluation closer to the IID ideal.
 
 ## Correct Answer:
 
-### 1. Fundamental Assumption Violated:
-**IID Assumption:** The training/test data (Jan-Mar 2024) and deployment data (Aug 2024) are likely not from identical distributions, violating the Independent and Identically Distributed assumption.
+### Part 1: IID Violations
 
-### 2. Potential Causes for Performance Drop:
+**Violation 1 — Sampling bias (single source):**
+All training data comes from one website during one week. The deployment target is multiple competing platforms in different cities. The feature distribution (listing style, price ranges, geographic coverage) on those platforms may differ systematically from the training source. This is a form of **covariate shift**: P(X) at training time differs from P(X) at deployment time.
 
-**Temporal Distribution Shift:**
-- User behavior patterns changed over 5 months
-- Seasonal effects (spring vs summer usage patterns)
-- App updates or feature changes between training and deployment
+**Violation 2 — Non-random train/test split:**
+Sorting by price and using the cheapest 80% for training means the test set contains only high-price listings. The training and test splits are not drawn independently from the same distribution. This is a **sampling bias**: the test set is not a representative i.i.d. sample from the same distribution as the training set.
 
-**Concept Drift:**
-- Economic conditions affecting user retention (e.g., inflation, job market)
-- Competitive landscape changes (new apps entering market)
-- User demographics shifting over time
+(Other acceptable answers: the one-week collection window may miss seasonal price variation — covariate shift; the six-month gap between data collection and deployment may involve price-level changes — concept drift.)
 
-**Selection Bias in Training Data:**
-- Training period may not be representative of typical user behavior
-- Survivorship bias (only users who stayed 3+ months included)
-- Early adopter effects (different behavior than later users)
+### Part 2: Direction of Error
 
-**External Factors:**
-- Marketing campaign changes affecting user acquisition
-- Platform updates (iOS/Android) affecting app performance
-- Macro-economic or social events influencing mobile usage
+The test-set error will likely be an **under-estimate** of the true deployment error.
 
-### 3. Strategies to Improve Real-World Performance:
+Because the test set consists of the most expensive listings (a restricted, unrepresentative slice), the model may appear to generalize well within that narrow high-price regime while failing on the broader distribution of prices and geographies seen at deployment. Additionally, listings from a single source in July 2025 may not reflect price dynamics in January 2026 (seasonal effects, market changes), further inflating the gap between apparent test performance and actual deployment performance.
 
-**Strategy 1: Continuous Learning/Model Updates**
-- Implement regular model retraining with recent data
-- Use online learning techniques to adapt to distribution shifts
-- Monitor performance metrics and trigger retraining when accuracy drops
+### Part 3: Corrective Change
 
-**Strategy 2: Robust Feature Engineering**
-- Focus on features less susceptible to temporal drift
-- Include time-aware features or seasonal components
-- Use domain adaptation techniques to handle distribution shift
-- Implement ensemble methods combining multiple models trained on different time periods
+**Collect data from multiple platforms and cities** and use a **random (or stratified-random) train/test split** rather than a price-sorted one. This ensures both splits are drawn i.i.d. from the same distribution. If temporal generalization is important, a time-based holdout (train on earlier months, test on a later month) would be more honest than a random split, but still beats the price-sorted approach.
 
 ## Related Concepts:
-- Distribution shift and concept drift
-- Temporal validation strategies
-- Online learning and model updating
-- Robust machine learning in production
+- IID assumption and its practical violations
+- Covariate shift and concept drift
+- Sampling bias in data collection
+- Representative train/test splitting strategies

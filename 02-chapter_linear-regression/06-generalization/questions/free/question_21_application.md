@@ -1,4 +1,4 @@
-# Question 7: Dataset Size Impact Analysis (Application)
+# Question 21: Dataset Size Impact Analysis (Application)
 
 **Question Type:** Scenario Analysis  
 **Difficulty Level:** Medium  
