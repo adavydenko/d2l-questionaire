@@ -160,10 +160,10 @@ def overfitting_experiment():
 
 **Typical Output:**
 ```
-Degree 1: Train MSE = 0.1523, Test MSE = 0.1891
-Degree 3: Train MSE = 0.0845, Test MSE = 0.1234  
-Degree 9: Train MSE = 0.0123, Test MSE = 0.3456
-Degree 15: Train MSE = 0.0001, Test MSE = 1.2345
+Degree 1: Train MSE = 0.1775, Test MSE = 0.3884
+Degree 3: Train MSE = 0.0604, Test MSE = 0.0937
+Degree 9: Train MSE = 0.0549, Test MSE = 53889.9773
+Degree 15: Train MSE = 0.0494, Test MSE = 49368583.3887
 ```
 
 **Analysis Questions Answers:**

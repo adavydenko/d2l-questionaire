@@ -158,29 +158,33 @@ def test_custom_layer():
     
     # Solution 4: Numerical gradient check
     def numerical_gradient_check():
-        eps = 1e-7
+        # Use eps=1e-5 (float32 safe) and no_grad + detached x to avoid
+        # autograd interference when in-place modifying layer.W
+        eps = 1e-5
+        x_det = x.detach()
         
         # Check weight gradients
-        for i in range(layer.W.shape[0]):
-            for j in range(layer.W.shape[1]):
-                # Perturb weight
-                layer.W[i, j] += eps
-                loss_plus = layer.forward(x).sum()
-                
-                layer.W[i, j] -= 2 * eps
-                loss_minus = layer.forward(x).sum()
-                
-                # Restore original weight
-                layer.W[i, j] += eps
-                
-                # Numerical gradient
-                numerical_grad = (loss_plus - loss_minus) / (2 * eps)
-                analytical_grad = layer.dW[i, j]
-                
-                # Check if close
-                diff = abs(numerical_grad - analytical_grad)
-                print(f"Weight [{i},{j}]: Numerical={numerical_grad:.6f}, "
-                      f"Analytical={analytical_grad:.6f}, Diff={diff:.8f}")
+        with torch.no_grad():
+            for i in range(layer.W.shape[0]):
+                for j in range(layer.W.shape[1]):
+                    # Perturb weight
+                    layer.W[i, j] += eps
+                    loss_plus = layer.forward(x_det).sum()
+                    
+                    layer.W[i, j] -= 2 * eps
+                    loss_minus = layer.forward(x_det).sum()
+                    
+                    # Restore original weight
+                    layer.W[i, j] += eps
+                    
+                    # Numerical gradient
+                    numerical_grad = (loss_plus - loss_minus) / (2 * eps)
+                    analytical_grad = layer.dW[i, j]
+                    
+                    # Check if close
+                    diff = abs(numerical_grad - analytical_grad)
+                    print(f"Weight [{i},{j}]: Numerical={numerical_grad:.6f}, "
+                          f"Analytical={analytical_grad:.6f}, Diff={diff:.8f}")
     
     numerical_gradient_check()
 

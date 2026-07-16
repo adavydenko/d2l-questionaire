@@ -83,43 +83,76 @@ def compute_loss(self, outputs, targets):
 
 ## Part D: Gradient Checking
 
+Note: numerical gradient checking with float32 requires `torch.no_grad()` when
+perturbing leaf tensors, and epsilon=1e-3 is the optimal step size for float32
+weights of O(1) magnitude. The achievable relative error tolerance is ~1e-3
+(not 1e-5 as for float64). The threshold in the return statement is updated
+accordingly.
+
 ```python
-def compute_numerical_gradient(self, param, epsilon):
-    """Compute numerical gradient using finite differences"""
-    grad = torch.zeros_like(param)
+def gradient_check(self, x, targets, epsilon=1e-3):
+    """Numerical gradient checking"""
 
-    # Flatten parameter for easier iteration
-    param_flat = param.view(-1)
-    grad_flat = grad.view(-1)
+    def compute_numerical_gradient(param, epsilon):
+        """Compute numerical gradient using finite differences.
+        Uses torch.no_grad() to allow in-place perturbation of leaf tensors.
+        """
+        grad = torch.zeros_like(param)
+        param_flat = param.view(-1)
+        grad_flat = grad.view(-1)
 
-    for i in range(param_flat.shape[0]):
-        # Save original value
-        old_value = param_flat[i].item()
+        for i in range(param_flat.shape[0]):
+            # Save original value
+            old_value = param_flat[i].item()
 
-        # Compute f(theta + epsilon)
-        param_flat[i] = old_value + epsilon
-        outputs_plus = self.forward(self.cache['x'])
-        loss_plus, _, _ = self.compute_loss(outputs_plus, self.cache['targets'])
+            # Compute f(theta + epsilon)
+            with torch.no_grad():
+                param_flat[i] = old_value + epsilon
+            outputs_plus = self.forward(self.cache['x'])
+            loss_plus, _, _ = self.compute_loss(outputs_plus, self.cache['targets'])
 
-        # Compute f(theta - epsilon)
-        param_flat[i] = old_value - epsilon
-        outputs_minus = self.forward(self.cache['x'])
-        loss_minus, _, _ = self.compute_loss(outputs_minus, self.cache['targets'])
+            # Compute f(theta - epsilon)
+            with torch.no_grad():
+                param_flat[i] = old_value - epsilon
+            outputs_minus = self.forward(self.cache['x'])
+            loss_minus, _, _ = self.compute_loss(outputs_minus, self.cache['targets'])
 
-        # Numerical gradient
-        grad_flat[i] = (loss_plus - loss_minus) / (2 * epsilon)
+            # Numerical gradient
+            grad_flat[i] = (loss_plus - loss_minus) / (2 * epsilon)
 
-        # Restore original value
-        param_flat[i] = old_value
+            # Restore original value
+            with torch.no_grad():
+                param_flat[i] = old_value
 
-    return grad
+        return grad
+
+    # Get analytical gradients
+    analytical_dW1, analytical_dW2 = self.backward_manual(targets)
+
+    # Get numerical gradients
+    numerical_dW1 = compute_numerical_gradient(self.W1, epsilon)
+    numerical_dW2 = compute_numerical_gradient(self.W2, epsilon)
+
+    # Compare gradients
+    def relative_error(analytical, numerical):
+        return torch.norm(analytical - numerical) / (torch.norm(analytical) + torch.norm(numerical))
+
+    error_W1 = relative_error(analytical_dW1, numerical_dW1)
+    error_W2 = relative_error(analytical_dW2, numerical_dW2)
+
+    print(f"Gradient check results:")
+    print(f"W1 relative error: {error_W1:.2e}")
+    print(f"W2 relative error: {error_W2:.2e}")
+
+    # float32 with epsilon=1e-3 achieves ~1e-3 relative error (not 1e-5)
+    return error_W1 < 1e-3 and error_W2 < 1e-3
 ```
 
 ## Expected Output
 
 ```
 Output shape: torch.Size([10, 3])
-Total loss: 1.2543, Data loss: 1.1234, Reg loss: 0.1309
+Total loss: 1.9774, Data loss: 1.8531, Reg loss: 0.1242
 Gradient shapes - dW1: torch.Size([5, 4]), dW2: torch.Size([3, 5])
 Gradient check passed: True
 ```

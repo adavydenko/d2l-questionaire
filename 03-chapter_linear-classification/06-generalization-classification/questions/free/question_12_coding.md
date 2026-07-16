@@ -248,15 +248,15 @@ Empirical error: 0.1000 (expected: 0.1000)
 
 95% Confidence Intervals:
 Asymptotic: [0.0814, 0.1186] (margin: ±0.0186)
-Hoeffding:  [0.0738, 0.1262] (margin: ±0.0262)
+Hoeffding:  [0.0571, 0.1429] (margin: ±0.0429)
 
 Samples needed for ±1% margin at 95% confidence:
 Asymptotic method: 9,604 samples
-Hoeffding method:  14,979 samples
+Hoeffding method:  18,445 samples
 
 Chapter verification:
 10,000 samples for ±1% (asymptotic): 9,604
-15,000 samples for ±1% (Hoeffding): 14,979
+15,000 samples for ±1% (Hoeffding): 18,445
 ```
 
 ## Key Learning Points

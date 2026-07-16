@@ -70,7 +70,7 @@ x = torch.tensor([1.0, 2.0], requires_grad=True)
 y = buggy_implementation(x)
 loss = y.sum()
 loss.backward()
-print(x.grad)  # tensor([0., 0.]) - Wrong!
+print(x.grad)  # tensor([ 0.0000, -0.5769]) - Wrong!
 ```
 
 **Part C: Advanced Analysis (optional bonus)**
@@ -113,18 +113,21 @@ def custom_function(x):
 
 def analytical_gradient(x):
     """
-    df/dx = (2*sin(x)/x + log(x^2)*cos(x)) - x^(-2)
+    df/dx for f(x) = 2*log(|x|)*sin(x) + 1/|x|
+    Chain rule through |x| introduces sign(x):
+    df/dx = sign(x)*(2*sin(x)/|x|) + 2*log(|x|)*cos(x) + sign(x)*(-1/|x|^2)
     """
     x_clamped = torch.clamp(torch.abs(x), min=1e-7)
+    sign_x = torch.sign(x)
     
-    # First term: 2*sin(x)/x
-    term1 = 2 * torch.sin(x) / x_clamped
+    # First term: sign(x)*2*sin(x)/|x|
+    term1 = sign_x * 2 * torch.sin(x) / x_clamped
     
     # Second term: log(x^2)*cos(x) = 2*log(|x|)*cos(x)
     term2 = 2 * torch.log(x_clamped) * torch.cos(x)
     
-    # Third term: -x^(-2)
-    term3 = -1.0 / (x_clamped ** 2)
+    # Third term: sign(x)*(-1/|x|^2)
+    term3 = sign_x * (-1.0 / (x_clamped ** 2))
     
     return term1 + term2 + term3
 
@@ -177,13 +180,14 @@ if __name__ == "__main__":
 
 **Issues Identified**:
 
-1. **Issue 1**: `x_detached = x.detach()` breaks the computational graph
+1. **Issue 1**: `x_detached = x.detach()` breaks the computational graph for `log_term` and `inverse_term`
    - `detach()` removes the tensor from gradient computation
-   - Operations on `x_detached` don't contribute to gradients
+   - Operations on `x_detached` don't contribute to gradients for those terms
 
 2. **Issue 2**: Using `x_detached` in `inverse_term` computation
    - This term becomes a constant with respect to the original `x`
    - No gradients flow through this path
+   - However, `sin_term = torch.sin(x)` still uses the original `x`, so partial gradients **do** flow through `log_term * sin_term` when `log_term != 0` (e.g., for x=2: gradient ≈ -0.5769); only when `log_term == 0` (e.g., x=1: log(1²)=0) does that term contribute zero gradient
 
 **Corrected Implementation**:
 ```python

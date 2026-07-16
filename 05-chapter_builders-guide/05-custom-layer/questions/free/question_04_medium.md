@@ -19,7 +19,7 @@ A researcher wants to create a custom layer that normalizes input data by dividi
 
 2. **Forward method return:** 
    ```python
-   return X / torch.max(torch.abs(X))
+return X / torch.max(torch.abs(X))
    ```
    This divides each element by the maximum absolute value in the tensor.
 
@@ -27,12 +27,12 @@ A researcher wants to create a custom layer that normalizes input data by dividi
 
 4. **Integration into sequential model:**
    ```python
-   net = nn.Sequential(
-       nn.Linear(input_size, hidden_size),
-       CustomNormalizationLayer(),  # Our custom layer
-       nn.ReLU(),
-       nn.Linear(hidden_size, output_size)
-   )
+net = nn.Sequential(
+    nn.Linear(input_size, hidden_size),
+    CustomNormalizationLayer(),  # Our custom layer
+    nn.ReLU(),
+    nn.Linear(hidden_size, output_size)
+)
    ```
 
 ## Detailed Explanation

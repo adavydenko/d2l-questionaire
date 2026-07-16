@@ -33,13 +33,13 @@ For each scenario, identify the most likely dropout-related cause and provide a 
 **Solution**:
 1. **Ensure dropout is disabled during testing/inference**:
    ```python
-   model.eval()  # PyTorch
-   # or
-   model.training = False  # Manual control
+model.eval()  # PyTorch
+# or
+model.training = False  # Manual control
    ```
 2. **Verify rescaling is applied during training**:
    ```python
-   h_prime = h / (1 - dropout_prob)  # For kept neurons
+h_prime = h / (1 - dropout_prob)  # For kept neurons
    ```
 
 ### Scenario 2: Oscillating Training Loss

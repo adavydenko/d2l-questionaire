@@ -41,8 +41,8 @@ def numerical_gradient(w, x, y, h=1e-5):
     grad = np.zeros_like(w)
     
     # TODO: Implement finite difference gradient computation
-    # For each parameter w[i], compute: (f(w + h*e_i) - f(w)) / h
-    # where e_i is the unit vector in direction i
+    # For each parameter w[i], compute: (f(w + h*e_i) - f(w - h*e_i)) / (2*h)
+    # where e_i is the unit vector in direction i (central difference formula)
     
     return grad
 ```
@@ -96,12 +96,14 @@ def numerical_gradient(w, x, y, h=1e-5):
     grad = np.zeros_like(w)
     
     for i in range(len(w)):
-        # Create perturbation vector
+        # Create perturbation vectors
         w_plus = w.copy()
         w_plus[i] += h
+        w_minus = w.copy()
+        w_minus[i] -= h
         
-        # Compute finite difference
-        grad[i] = (loss_function(w_plus, x, y) - loss_function(w, x, y)) / h
+        # Compute central difference (more accurate than forward difference)
+        grad[i] = (loss_function(w_plus, x, y) - loss_function(w_minus, x, y)) / (2 * h)
     
     return grad
 ```
@@ -169,24 +171,25 @@ def compare_methods():
 ```
 Numerical gradient: [1.2  -0.6   0.6 ]
 Analytical gradient: [1.2  -0.6   0.6 ]
-Difference (error): [1.19904087e-11 5.99520433e-12 0.00000000e+00]
-Max error: 1.1990408665951691e-11
+Difference (error): [~1e-12 ~3e-12 ~3e-12]  (platform-dependent floating-point noise)
+Max error: ~1e-12 to 1e-11  (platform-dependent; well within machine precision)
 
 Timing Comparison (10000 runs):
-Numerical method: 0.2150 seconds
-Analytical method: 0.0450 seconds
-Speedup: 4.78x
+Numerical method: 0.0499 seconds  (approximate; varies by hardware)
+Analytical method: 0.0076 seconds  (approximate; varies by hardware)
+Speedup: ~5-7x  (approximate; varies by hardware)
 ```
 
 ## Discussion Points:
 
 ### Accuracy Analysis (2 points)
 - **Numerical Error:** Small but non-zero due to finite difference approximation
-- **Machine Precision:** Errors on the order of 1e-11 are due to floating-point precision
+- **Central Difference:** Using (f(w+h) - f(w-h)) / (2h) gives O(h²) accuracy vs O(h) for forward difference
+- **Machine Precision:** Errors on the order of 1e-12 to 1e-11 are due to floating-point rounding; exact values vary by platform
 - **Step Size Sensitivity:** Smaller h gives more accurate gradients but may cause numerical instability
 
 ### Performance Analysis (2 points)
-- **Computational Cost:** Numerical method requires n+1 function evaluations vs 1 for analytical
+- **Computational Cost:** Numerical method requires 2n function evaluations vs 1 for analytical (central difference needs both w_plus and w_minus)
 - **Scalability:** Performance difference increases with parameter count
 - **Memory Usage:** Analytical method is more memory efficient
 

@@ -49,7 +49,7 @@ help(dist.Bernoulli.sample)
 ```
 
 **4. Jupyter notebook quick access:**
-```python
+```text
 # For documentation:
 dist.Bernoulli?
 

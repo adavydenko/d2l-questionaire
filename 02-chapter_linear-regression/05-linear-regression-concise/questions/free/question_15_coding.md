@@ -112,14 +112,14 @@ class AdvancedLinearRegression(d2l.Module):
             
             # Store metrics
             self.training_metrics['batch_mse'].append(mse_loss.item())
-            self.training_metrics['batch_l1_penalty'].append(l1_penalty.item())
+            self.training_metrics['batch_l1_penalty'].append(l1_penalty.item() if isinstance(l1_penalty, torch.Tensor) else float(l1_penalty))
             self.training_metrics['batch_rmse_per_target'].append(rmse_per_target.cpu())
             
     def configure_optimizers(self):
         optimizer = torch.optim.SGD(self.parameters(), lr=self.current_lr)
         return optimizer
         
-    def training_step(self, batch, batch_idx):
+    def training_step(self, batch):
         """Override training step to implement learning rate scheduling"""
         X, y = batch
         y_hat = self.forward(X)

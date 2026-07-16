@@ -86,7 +86,7 @@ with torch.no_grad():
 ### Issues Identified:
 
 #### Issue 1: **Excessive Model Complexity**
-**Problem:** Network has ~750,000 parameters for only 500 training examples (1500:1 parameter-to-data ratio)
+**Problem:** Network has ~642,000 parameters for only 500 training examples (~1284:1 parameter-to-data ratio)
 **Why it causes overfitting:** Model has far more capacity than needed, can easily memorize training data
 
 #### Issue 2: **Large Batch Size** 
@@ -235,7 +235,7 @@ plt.show()
 
 ### Key Improvements:
 
-1. **Reduced Model Complexity:** ~3,000 parameters vs 750,000 (better data-to-parameter ratio)
+1. **Reduced Model Complexity:** ~3,969 parameters vs 641,901 (better data-to-parameter ratio)
 2. **Dropout Regularization:** Prevents co-adaptation of neurons
 3. **Weight Decay:** L2 regularization on parameters
 4. **Smaller Batch Size:** Provides stochastic regularization

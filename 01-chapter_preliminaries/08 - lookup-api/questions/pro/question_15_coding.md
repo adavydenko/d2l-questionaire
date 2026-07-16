@@ -226,22 +226,22 @@ if __name__ == "__main__":
 
 1. **API Exploration Commands Used:**
    ```python
-   # Used to fix PyTorch bugs:
-   help(torch.ones)
-   
-   # Used to implement TensorFlow:
-   help(tf.ones)
-   
-   # Used to implement JAX:
-   help(jnp.ones)
-   
-   # Used to discover random functions:
-   dir(torch)
-   help(torch.rand)
-   
-   # Used to check function existence:
-   dir(torch)
-   ```
+# Used to fix PyTorch bugs:
+help(torch.ones)
+
+# Used to implement TensorFlow:
+help(tf.ones)
+
+# Used to implement JAX:
+help(jnp.ones)
+
+# Used to discover random functions:
+dir(torch)
+help(torch.rand)
+
+# Used to check function existence:
+dir(torch)
+```
 
 2. **Framework Differences Discovered:**
    - **Parameter naming:** PyTorch uses `dtype`, `device`; TensorFlow uses similar; JAX follows NumPy

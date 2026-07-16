@@ -104,7 +104,7 @@ $$\mathbf{w}^* = (\mathbf{X}^\top\mathbf{X} + \lambda \mathbf{I})^{-1}\mathbf{X}
 # Step 1: Compute X^T X
 A = X.T @ X  # Shape: (10000, 10000), Cost: O(n*d^2) = O(10^13)
 # Step 2: Add regularization
-A_reg = A + lambda * I  # Cost: O(d^2) = O(10^8)
+A_reg = A + lambda_reg * I  # Cost: O(d^2) = O(10^8)
 # Step 3: Compute X^T y
 b = X.T @ y  # Shape: (10000,), Cost: O(n*d) = O(10^9)
 # Step 4: Solve linear system
@@ -123,7 +123,7 @@ w = np.linalg.solve(A_reg, b)  # Cost: O(d^3) = O(10^12)
 # Compute SVD of X
 U, S, Vt = np.linalg.svd(X, full_matrices=False)  # X = U S V^T
 # Solve using SVD
-w = Vt.T @ np.diag(S / (S**2 + lambda)) @ U.T @ y
+w = Vt.T @ np.diag(S / (S**2 + lambda_reg)) @ U.T @ y
 ```
 
 **Complexity Analysis**:

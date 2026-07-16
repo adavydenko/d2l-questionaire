@@ -27,8 +27,8 @@ import numpy as np
 class SimpleMLPWithBackprop:
     def __init__(self, input_dim, hidden_dim, output_dim, reg_lambda=0.01):
         # Initialize weights randomly
-        self.W1 = torch.randn(hidden_dim, input_dim, requires_grad=True) * 0.01
-        self.W2 = torch.randn(output_dim, hidden_dim, requires_grad=True) * 0.01
+        self.W1 = torch.randn(hidden_dim, input_dim, requires_grad=True)
+        self.W2 = torch.randn(output_dim, hidden_dim, requires_grad=True)
         self.reg_lambda = reg_lambda
         
         # Store intermediate values for backprop

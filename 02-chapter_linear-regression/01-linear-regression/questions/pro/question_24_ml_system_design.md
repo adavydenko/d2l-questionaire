@@ -99,7 +99,7 @@ Describe how the system integrates with business operations and how you would va
 **1. Temporal Features:**
 
 **Time-based Features:**
-```python
+```text
 # Cyclical encoding for temporal patterns
 hour_sin = sin(2π * hour / 24)
 hour_cos = cos(2π * hour / 24)

@@ -192,7 +192,7 @@ metrics = {
 - **Hardware utilization:** Measure actual vs. theoretical performance
 
 **Expected Outcomes:**
-```
+```text
 Small problems (< 1K samples): From-scratch ≈ Frameworks
 Medium problems (1K-100K): Frameworks > From-scratch
 Large problems (> 100K): Frameworks >> From-scratch (especially GPU)
@@ -224,7 +224,7 @@ High dimensions: Frameworks >> From-scratch (vectorization benefits)
 **Recommended Teaching Progression:**
 
 **Phase 1: Foundations (Manual Implementation)**
-```python
+```text
 # Week 1-2: Core concepts
 - Implement gradient descent from scratch
 - Manual matrix operations
@@ -232,7 +232,7 @@ High dimensions: Frameworks >> From-scratch (vectorization benefits)
 ```
 
 **Phase 2: Framework Introduction**
-```python
+```text
 # Week 3-4: High-level APIs
 - PyTorch/TensorFlow basics
 - Compare results with manual implementation
@@ -240,7 +240,7 @@ High dimensions: Frameworks >> From-scratch (vectorization benefits)
 ```
 
 **Phase 3: Integration**
-```python
+```text
 # Week 5-6: Best practices
 - When to use each approach
 - Framework customization

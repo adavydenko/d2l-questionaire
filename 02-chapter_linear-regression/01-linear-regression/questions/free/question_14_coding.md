@@ -234,40 +234,44 @@ if __name__ == "__main__":
 
 ## Expected Output
 
+> **Note:** Exact loss values vary across runs because `DataLoader` uses `shuffle=True` without a fixed generator seed. The values below are representative; your output will be close but not identical.
+
 ```
 True weights: tensor([ 1.5000, -2.0000,  0.5000])
 True bias: 0.3
 
 ==================================================
 Training model...
-Epoch [20/200], Loss: 0.045231
-Epoch [40/200], Loss: 0.012456
-Epoch [60/200], Loss: 0.010789
-Epoch [80/200], Loss: 0.010234
-Epoch [100/200], Loss: 0.009987
-Epoch [120/200], Loss: 0.009876
-Epoch [140/200], Loss: 0.009821
-Epoch [160/200], Loss: 0.009798
-Epoch [180/200], Loss: 0.009789
-Epoch [200/200], Loss: 0.009785
+Epoch [20/200], Loss: 0.009676
+Epoch [40/200], Loss: 0.009435
+Epoch [60/200], Loss: 0.009538
+Epoch [80/200], Loss: 0.009354
+Epoch [100/200], Loss: 0.009730
+Epoch [120/200], Loss: 0.009626
+Epoch [140/200], Loss: 0.009340
+Epoch [160/200], Loss: 0.009342
+Epoch [180/200], Loss: 0.009671
+Epoch [200/200], Loss: 0.009379
 
 ==================================================
 Training completed!
-Learned weights: tensor([ 1.4998, -1.9995,  0.4997])
-Learned bias: tensor([0.2998])
-Final loss: 0.009785
+Learned weights: tensor([ 1.5037, -1.9971,  0.5050])
+Learned bias: tensor([0.3016])
+Final loss: 0.009379
 
 Parameter errors:
-Weight error (L2 norm): 0.000577
-Bias error: 0.000234
+Weight error (L2 norm): 0.006839
+Bias error: 0.001646
 
 Prediction test on 5 samples:
-Sample 1: Predicted=-0.123, True=-0.124
-Sample 2: Predicted=2.456, True=2.458
+Sample 1: Predicted=..., True=...
+Sample 2: Predicted=..., True=...
 ...
 
-Final MSE on training data: 0.009785
+Final MSE on training data: ~0.009458
 ```
+
+**What to look for:** All epoch losses should be in the range ~0.009–0.011 (well-converged from epoch 1 onward). Weight and bias errors should be well below 0.01, satisfying the evaluation criterion.
 
 ## Key Implementation Details
 

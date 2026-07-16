@@ -130,6 +130,9 @@ class CustomMLP(nn.Module):
 ```python
 # Test the implementation
 def test_custom_mlp():
+    # Set seed for reproducibility
+    torch.manual_seed(42)
+    
     # Create MLP for Fashion-MNIST: 784 → 512 → 256 → 10
     model = CustomMLP(input_size=784, hidden_sizes=[512, 256], num_classes=10)
     
@@ -191,11 +194,11 @@ Model created successfully
 Total parameters: 535818
 Input shape: torch.Size([32, 28, 28])
 Output shape: torch.Size([32, 10])
-Loss: 2.3026
+Loss: 3.3260
 Gradients computed successfully
-Weight 0 gradient norm: 0.0234
-Weight 1 gradient norm: 0.0145
-Weight 2 gradient norm: 0.0089
+Weight 0 gradient norm: 5.4658
+Weight 1 gradient norm: 5.3765
+Weight 2 gradient norm: 4.3581
 Evaluation mode output shape: torch.Size([32, 10])
 Parameter count verified: 535818
 All tests passed!

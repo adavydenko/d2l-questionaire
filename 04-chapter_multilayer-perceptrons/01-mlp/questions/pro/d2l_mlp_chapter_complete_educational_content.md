@@ -158,7 +158,7 @@ ReLU(x) = max(x, 0)
 #### Code Examples:
 
 **PyTorch Implementation:**
-```python
+```text
 %matplotlib inline
 import torch
 from d2l import torch as d2l

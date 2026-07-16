@@ -38,7 +38,7 @@ def generate_data(n_samples=200, noise=0.3):
     y = 1.5 * X.ravel() - 0.5 * X.ravel()**2 + 0.3 * X.ravel()**3 + np.random.normal(0, noise, n_samples)
     return X, y
 
-X, y = generate_data(n_samples=200, noise=0.3)
+X, y = generate_data(n_samples=30, noise=0.3)
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
 
 # Create polynomial features (degree 15 - too high!)
@@ -156,7 +156,7 @@ Explanation: ___________
 print("\n=== TASK 2A: EARLY STOPPING ===")
 
 def train_with_early_stopping(X_train, y_train, patience=50):
-    # X_train is the polynomial-featured matrix (shape [140, 15]).
+    # X_train is the polynomial-featured matrix (shape [21, 15]).
     # Split train into train/validation
     X_tr, X_val, y_tr, y_val = train_test_split(X_train, y_train, test_size=0.2, random_state=42)
     
@@ -169,7 +169,7 @@ def train_with_early_stopping(X_train, y_train, patience=50):
 print("\n=== TASK 2B: L2 REGULARIZATION ===")
 
 def train_with_regularization(X_train, y_train, weight_decay=0.01):
-    # X_train is the polynomial-featured matrix (shape [140, 15]).
+    # X_train is the polynomial-featured matrix (shape [21, 15]).
     # TODO: Implement L2 regularization (train for 2000 epochs).
     # Your code here
     
@@ -179,7 +179,7 @@ def train_with_regularization(X_train, y_train, weight_decay=0.01):
 print("\n=== TASK 2C: REDUCED COMPLEXITY ===")
 
 def train_with_reduced_complexity(X_train, y_train, degree=5):
-    # X_train is the original 1D feature array (shape [140, 1]); this function applies PolynomialFeatures internally.
+    # X_train is the original 1D feature array (shape [21, 1]); this function applies PolynomialFeatures internally.
     # TODO: Implement with lower polynomial degree (train for 2000 epochs).
     # Your code here
     
@@ -220,9 +220,9 @@ print("\n=== TASK 4: ANALYSIS ===")
 ### Task 1: Overfitting Issues Identification
 
 **Issue 1: Excessive Model Complexity**
-- Polynomial degree 15 with only 140 training samples (after train/test split)
-- Creates ~15 features for a simple cubic relationship
-- Model has more parameters than necessary to capture the underlying pattern
+- Polynomial degree 15 with only 21 training samples (after train/test split)
+- Creates 15 features for only 21 training samples — more parameters than can be reliably estimated
+- Model has near as many free parameters as data points, making it trivial to memorize noise
 
 **Issue 2: No Validation Set or Early Stopping**
 - Training for fixed 2000 epochs without monitoring generalization
@@ -290,7 +290,7 @@ def train_with_early_stopping(X_train, y_train, patience=50):
     return model, train_losses, val_losses
 
 # Solution B: L2 Regularization
-# X_train is the polynomial-featured matrix (shape [140, 15]).
+# X_train is the polynomial-featured matrix (shape [21, 15]).
 def train_with_regularization(X_train, y_train, weight_decay=0.01):
     X_train_tensor = torch.FloatTensor(X_train)
     y_train_tensor = torch.FloatTensor(y_train)
@@ -311,7 +311,7 @@ def train_with_regularization(X_train, y_train, weight_decay=0.01):
     return model, train_losses
 
 # Solution C: Reduced Complexity
-# X_train is the original 1D feature array (shape [140, 1]); PolynomialFeatures is applied internally.
+# X_train is the original 1D feature array (shape [21, 1]); PolynomialFeatures is applied internally.
 def train_with_reduced_complexity(X_train, y_train, degree=5):
     poly_features = PolynomialFeatures(degree=degree, include_bias=False)
     X_train_poly = poly_features.fit_transform(X_train)

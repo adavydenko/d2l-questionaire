@@ -161,10 +161,10 @@ class SimpleAutograd:
         if self._backward_fn is not None:
             self._backward_fn(gradient)
         
-        # Recursively call backward on children
+        # Recursively call backward on children, passing the accumulated gradient
         for child in self._children:
-            if child.requires_grad:
-                child.backward()
+            if child.requires_grad and child.grad is not None:
+                child.backward(child.grad)
     
     def zero_grad(self):
         """Reset gradient to None"""

@@ -61,13 +61,13 @@ def explore_module(module) -> Dict[str, Any]:
                     result['public_classes'].append({
                         'name': attr_name,
                         'type': 'class',
-                        'doc': getattr(attr_obj, '__doc__', 'No documentation')[:100]
+                        'doc': (getattr(attr_obj, '__doc__', None) or 'No documentation')[:100]
                     })
                 elif inspect.isfunction(attr_obj) or callable(attr_obj):
                     result['public_functions'].append({
                         'name': attr_name,
                         'type': 'function',
-                        'doc': getattr(attr_obj, '__doc__', 'No documentation')[:100]
+                        'doc': (getattr(attr_obj, '__doc__', None) or 'No documentation')[:100]
                     })
                     
                     # Group by common prefixes
@@ -117,18 +117,19 @@ if __name__ == "__main__":
 ```
 Module: torch.nn.functional
 Total attributes: 200+
-Public functions: 150+
+Public functions: 130+
 Public classes: 5+
 Private/internal items: 30+
 
 Function groups:
-  conv: 8 functions
-  linear: 3 functions
-  dropout: 4 functions
-  activation: 20+ functions
-  loss: 15+ functions
+  misc: 40+ functions
+  adaptive: 9 functions
+  conv: 4 functions
+  max: 9 functions
   ...
 ```
+
+Note: Exact counts depend on the PyTorch version. Functions without underscores (e.g., `relu`, `dropout`, `conv1d`) fall into the `misc` group because the prefix-splitting logic only activates when `_` appears in the name.
 
 ## Evaluation Criteria
 

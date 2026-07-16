@@ -92,7 +92,7 @@ def test_adaptive_dropout():
     adaptive_layer = AdaptiveDropout(initial_p=0.3)
     
     # Simulate training with changing validation loss
-    val_losses = [1.0, 0.8, 0.7, 0.75, 0.8, 0.85]  # Overfitting pattern
+    val_losses = [0.5, 0.55, 0.60, 0.65, 0.70, 0.75]  # Overfitting pattern (rising)
     history = []
     for loss in val_losses:
         history.append(loss)
@@ -197,53 +197,30 @@ import torch
 import torch.nn as nn
 
 class AdaptiveDropout(nn.Module):
-    def __init__(self, initial_p=0.5, min_p=0.1, max_p=0.8, 
-                 adaptation_rate=0.1, patience=3):
+    def __init__(self, initial_p=0.5, min_p=0.1, max_p=0.8, step=0.05):
         super().__init__()
         self.current_p = initial_p
         self.min_p = min_p
         self.max_p = max_p
-        self.adaptation_rate = adaptation_rate
-        self.patience = patience
-        
-        # Tracking variables
-        self.best_loss = float('inf')
-        self.no_improve_count = 0
-        self.loss_history = []
+        self.step = step
         
     def update_dropout_rate(self, validation_loss_history):
         """
-        Update dropout probability based on validation performance
-        
-        Strategy:
-        - Increase dropout if validation loss is increasing (overfitting)
-        - Decrease dropout if both training and validation are high (underfitting)
-        - Use smoothed loss trends to avoid noise
+        Update dropout probability based on validation loss trend.
+
+        Uses the last three values (or fewer if not yet available).
+        If loss is rising (last value > first of the three): increase current_p by step.
+        If loss is falling (last value < first of the three): decrease current_p by step.
+        Always clamps current_p to [min_p, max_p].
         """
-        if len(validation_loss_history) < 2:
+        last = validation_loss_history[-3:]  # Last 3 values (or fewer)
+        if len(last) < 2:
             return
         
-        current_loss = validation_loss_history[-1]
-        self.loss_history.extend(validation_loss_history)
-        
-        # Keep only recent history
-        if len(self.loss_history) > 10:
-            self.loss_history = self.loss_history[-10:]
-        
-        # Detect overfitting: validation loss increasing
-        if len(self.loss_history) >= 3:
-            recent_trend = np.polyfit(range(len(self.loss_history)), 
-                                    self.loss_history, 1)[0]
-            
-            if recent_trend > 0:  # Loss increasing (overfitting)
-                self.current_p = min(self.max_p, 
-                                   self.current_p + self.adaptation_rate)
-                print(f"Overfitting detected, increasing dropout to {self.current_p:.3f}")
-            
-            elif recent_trend < -0.01 and current_loss > 0.5:  # High loss, decreasing
-                self.current_p = max(self.min_p, 
-                                   self.current_p - self.adaptation_rate)
-                print(f"Underfitting suspected, decreasing dropout to {self.current_p:.3f}")
+        if last[-1] > last[0]:  # Loss rising → overfitting → increase dropout
+            self.current_p = min(self.max_p, self.current_p + self.step)
+        elif last[-1] < last[0]:  # Loss falling → decrease dropout
+            self.current_p = max(self.min_p, self.current_p - self.step)
     
     def forward(self, x):
         if not self.training:
@@ -252,7 +229,7 @@ class AdaptiveDropout(nn.Module):
         if self.current_p == 0:
             return x
         
-        # Apply dropout with current probability
+        # Apply inverted dropout with current probability
         mask = torch.rand_like(x) > self.current_p
         return x * mask.float() / (1 - self.current_p)
 
@@ -273,9 +250,9 @@ class EnhancedAdaptiveDropout(AdaptiveDropout):
         
         # Determine desired change in dropout probability
         if loss_grad > 0.01:  # Overfitting
-            desired_change = self.adaptation_rate
+            desired_change = self.step
         elif loss_grad < -0.01 and recent_losses[-1] > 0.3:  # Underfitting
-            desired_change = -self.adaptation_rate
+            desired_change = -self.step
         else:
             desired_change = 0
         
@@ -291,11 +268,11 @@ def test_adaptive_dropout():
     Test the adaptive dropout implementation
     """
     print("Testing Basic Adaptive Dropout:")
-    adaptive_layer = AdaptiveDropout(initial_p=0.3, adaptation_rate=0.05)
+    adaptive_layer = AdaptiveDropout(initial_p=0.3)
     
     # Simulate training scenarios
     scenarios = {
-        "Overfitting": [1.0, 0.8, 0.7, 0.75, 0.8, 0.85, 0.9],
+        "Overfitting": [0.5, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80],  # Consistently rising
         "Good Training": [1.0, 0.8, 0.6, 0.4, 0.3, 0.25, 0.2],
         "Underfitting": [2.0, 1.9, 1.8, 1.75, 1.7, 1.68, 1.65]
     }
@@ -303,10 +280,11 @@ def test_adaptive_dropout():
     for scenario_name, val_losses in scenarios.items():
         print(f"\n{scenario_name} Scenario:")
         adaptive_layer.current_p = 0.3  # Reset
-        adaptive_layer.loss_history = []
+        history = []
         
         for i, loss in enumerate(val_losses):
-            adaptive_layer.update_dropout_rate([loss])
+            history.append(loss)
+            adaptive_layer.update_dropout_rate(history)  # Pass full history
             print(f"  Epoch {i+1}: Val Loss={loss:.3f}, "
                   f"Dropout={adaptive_layer.current_p:.3f}")
 

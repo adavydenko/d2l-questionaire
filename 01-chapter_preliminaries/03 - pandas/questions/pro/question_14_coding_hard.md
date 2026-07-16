@@ -439,7 +439,7 @@ y tensor: [8.5 7.2 9.1 6.8 8. ]
 Preprocessing Statistics:
 Original shape: (5, 5)
 Final shape: (5, 6)
-Missing ratio before: 0.200
+Missing ratio before: 0.250
 Missing ratio after: 0.000
 ```
 

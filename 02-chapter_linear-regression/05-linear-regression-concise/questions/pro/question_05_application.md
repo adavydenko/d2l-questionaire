@@ -108,8 +108,8 @@ y_scaled = np.column_stack([y_temp_scaled.flatten(), y_hum_scaled.flatten()])
 **2. Regularization & Model Optimization:**
 - **Regularization:** Apply L1/L2 regularization to prevent overfitting on small dataset
   ```python
-  optimizer = torch.optim.SGD(model.parameters(), lr=0.01, weight_decay=1e-4)
-  ```
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01, weight_decay=1e-4)
+```
 - **Cross-validation:** Use k-fold cross-validation to better utilize limited data
 - **Learning rate scheduling:** Use adaptive learning rates for better convergence
 - **Early stopping:** Monitor validation loss to prevent overfitting

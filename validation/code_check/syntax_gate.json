@@ -1,0 +1,467 @@
+{
+ "files_with_code": 333,
+ "python_blocks": 1175,
+ "syntax_errors": [],
+ "coding_inventory": [
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/01 - index/questions/pro/coding_15_debugging_pipeline.md",
+   "blocks": 17,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/01 - index/questions/pro/coding_16_custom_attention.md",
+   "blocks": 4,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_16_coding.md",
+   "blocks": 8,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/free/question_17_coding.md",
+   "blocks": 6,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/02 - ndarray/questions/pro/question_12_coding.md",
+   "blocks": 5,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/free/question_10_coding.md",
+   "blocks": 3,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/pro/question_09_medium_application.md",
+   "blocks": 1,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/pro/question_13_coding_medium.md",
+   "blocks": 5,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/03 - pandas/questions/pro/question_14_coding_hard.md",
+   "blocks": 2,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/free/question_10_coding_medium.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/free/question_11_coding_hard.md",
+   "blocks": 7,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/04 - linear-algebra/questions/pro/question_17_predict_output.md",
+   "blocks": 1,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_11_coding.md",
+   "blocks": 7,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/free/question_12_coding.md",
+   "blocks": 7,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/05 - calculus/questions/pro/question_15.md",
+   "blocks": 7,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_14_coding_basic.md",
+   "blocks": 8,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/free/question_15_coding_advanced.md",
+   "blocks": 8,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/06 - autograd/questions/pro/question_12_coding_practical_implementation.md",
+   "blocks": 5,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_15_coding.md",
+   "blocks": 4,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/free/question_16_coding.md",
+   "blocks": 5,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/pro/question_15_coding.md",
+   "blocks": 6,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/07 - probability/questions/pro/question_16_coding.md",
+   "blocks": 3,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_11_coding.md",
+   "blocks": 1,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/free/question_12_coding.md",
+   "blocks": 2,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_15_coding.md",
+   "blocks": 3,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/01-chapter_preliminaries/08 - lookup-api/questions/pro/question_16_coding.md",
+   "blocks": 3,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_13_coding.md",
+   "blocks": 3,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/free/question_14_coding.md",
+   "blocks": 2,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/01-linear-regression/questions/pro/question_27_pytorch_implementation.md",
+   "blocks": 2,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_14_coding.md",
+   "blocks": 9,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/free/question_15_coding.md",
+   "blocks": 3,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/05-linear-regression-concise/questions/pro/question_10_coding.md",
+   "blocks": 5,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_10_coding.md",
+   "blocks": 2,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_11_coding.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_13_coding.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/free/question_14_coding.md",
+   "blocks": 2,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_13_coding.md",
+   "blocks": 3,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/06-generalization/questions/pro/question_15_coding_polynomial_analysis.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_19_coding.md",
+   "blocks": 4,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/free/question_20_coding.md",
+   "blocks": 3,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/pro/question_13_coding.md",
+   "blocks": 8,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/02-chapter_linear-regression/07-weight-decay/questions/pro/question_14_coding.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_11_coding.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/01-softmax-regression/questions/free/question_12_coding.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/pro/question_11_application.md",
+   "blocks": 3,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/pro/question_15_coding.md",
+   "blocks": 7,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/05-softmax-regression-concise/questions/pro/question_16_coding.md",
+   "blocks": 12,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_12_coding.md",
+   "blocks": 2,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/free/question_14_coding.md",
+   "blocks": 2,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/pro/question_19_coding.md",
+   "blocks": 6,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/06-generalization-classification/questions/pro/question_20_coding.md",
+   "blocks": 6,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_24_coding.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/03-chapter_linear-classification/07-environment-and-distribution-shift/questions/free/question_25_coding.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_19_coding.md",
+   "blocks": 2,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_20_coding.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/free/question_21_coding.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_19_application.md",
+   "blocks": 1,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_25_coding.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/01-mlp/questions/pro/question_26_coding.md",
+   "blocks": 1,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/free/question_10_coding.md",
+   "blocks": 3,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/02-mlp-implementation/questions/pro/question_10_coding.md",
+   "blocks": 7,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/free/question_10_coding.md",
+   "blocks": 1,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/free/question_10_coding_answer_key.md",
+   "blocks": 4,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/coding_q01.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/coding_q02.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/03-backprop/questions/pro/coding_q03.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/free/question_10_coding.md",
+   "blocks": 6,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/04-numerical-stability-and-init/questions/pro/question_10_coding_exercise.md",
+   "blocks": 3,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/free/question_12_coding.md",
+   "blocks": 6,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/05-generalization-deep/questions/pro/question_10_coding.md",
+   "blocks": 6,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/free/question_11_coding.md",
+   "blocks": 7,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/free/question_12_coding.md",
+   "blocks": 4,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/pro/question_13_coding_pytorch_implementation.md",
+   "blocks": 10,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/06-dropout/questions/pro/question_14_coding_practical_analysis.md",
+   "blocks": 4,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/free/question_12_coding.md",
+   "blocks": 11,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/free/question_13_coding.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_08_coding_easy.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_09_coding_medium.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_10_coding_medium.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_11_coding_medium.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_12_coding_hard.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/04-chapter_multilayer-perceptrons/07-kaggle-house-price/questions/pro/question_13_coding_hard.md",
+   "blocks": 2,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/01-model-construction/questions/free/question_09_coding_debug.md",
+   "blocks": 6,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/01-model-construction/questions/free/question_10_coding_implementation.md",
+   "blocks": 6,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/02-parameters/questions/free/question_12_coding_exercise.md",
+   "blocks": 3,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/03-init-param/questions/free/question_10_coding.md",
+   "blocks": 3,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/free/question_06_application.md",
+   "blocks": 2,
+   "has_output_claim": true
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/04-lazy-init/questions/free/question_10_coding.md",
+   "blocks": 4,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/05-custom-layer/questions/free/question_10_coding.md",
+   "blocks": 4,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/06-read-write/questions/free/question_10_coding_exercise.md",
+   "blocks": 4,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/07-use-gpu/questions/free/question_11_coding.md",
+   "blocks": 5,
+   "has_output_claim": false
+  },
+  {
+   "file": "/Users/adavydenko/Projects/d2l-questionaire/05-chapter_builders-guide/07-use-gpu/questions/free/question_12_coding.md",
+   "blocks": 2,
+   "has_output_claim": false
+  }
+ ]
+}

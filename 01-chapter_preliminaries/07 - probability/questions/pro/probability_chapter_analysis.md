@@ -132,7 +132,7 @@ This analysis examines Chapter 2.6 "Probability and Statistics" from the "Dive i
 The chapter provides identical implementations across four major deep learning frameworks:
 
 #### PyTorch Implementation
-```python
+```text
 %matplotlib inline
 import random
 import torch

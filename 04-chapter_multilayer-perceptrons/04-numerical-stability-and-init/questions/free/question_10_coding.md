@@ -285,7 +285,7 @@ plt.legend()
 plt.title('Gradient Norms by Layer (Final Epoch)')
 ```
 
-**Expected result:** Normal initialization shows exponentially decaying gradients toward early layers, while Xavier maintains more balanced gradients.
+**Expected result:** With normal initialization (std=1.0) in a deep sigmoid network, large weights cause activation saturation that can keep gradient norms relatively uniform across layers. Xavier initialization, being properly scaled for balanced forward-pass variance, may show exponentially decaying gradients (vanishing) toward early layers in very deep sigmoid networks. In either case, the key practical takeaway is that both approaches struggle at depth with sigmoid, and Xavier generally provides a better starting point for optimization than a naively large std.
 
 **3. Exploding Gradients (4 points):**
 

@@ -141,13 +141,13 @@ if __name__ == "__main__":
 
 2. **Numerical Instability (Issue 2):**
    ```python
-   # What happens with double softmax:
-   logits = [2.0, 1.0, 0.5]
-   softmax_output = [0.57, 0.31, 0.12]  # First softmax
-   
-   # CrossEntropyLoss applies softmax again:
-   # log(softmax([0.57, 0.31, 0.12]))
-   # This compresses the probability distribution further
+# What happens with double softmax:
+logits = [2.0, 1.0, 0.5]
+softmax_output = [0.57, 0.31, 0.12]  # First softmax
+
+# CrossEntropyLoss applies softmax again:
+# log(softmax([0.57, 0.31, 0.12]))
+# This compresses the probability distribution further
    ```
    - Probabilities become too concentrated
    - Gradients become very small (vanishing gradient effect)

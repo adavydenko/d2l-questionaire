@@ -27,8 +27,8 @@ Provide a brief explanation for your answer.
 
 4. **Evidence from code:** The training code is identical:
    ```python
-   model = MLP(num_outputs=10, num_hiddens=256, lr=0.1)
-   trainer.fit(model, data)
+model = MLP(num_outputs=10, num_hiddens=256, lr=0.1)
+trainer.fit(model, data)
    ```
 
 ## Why this matters:

@@ -21,44 +21,44 @@ Design a step-by-step preprocessing pipeline to prepare this data for a machine 
 **Step-by-step preprocessing pipeline:**
 
 1. **Load the data:**
-   ```python
-   import pandas as pd
-   data = pd.read_csv('employee_data.csv')
-   ```
+```python
+import pandas as pd
+data = pd.read_csv('employee_data.csv')
+```
 
 2. **Separate inputs and targets:**
-   ```python
-   # Exclude EmployeeID (identifier) and Salary (target)
-   inputs = data[['Department', 'YearsExperience']]  # or data.iloc[:, 1:3]
-   targets = data['Salary']  # or data.iloc[:, 2]
-   ```
+```python
+# Exclude EmployeeID (identifier) and Salary (target)
+inputs = data[['Department', 'YearsExperience']]  # or data.iloc[:, 1:3]
+targets = data['Salary']  # or data.iloc[:, 2]
+```
 
 3. **Handle missing values in inputs:**
-   ```python
-   # Treat NaN in categorical 'Department' as separate category
-   inputs = pd.get_dummies(inputs, dummy_na=True)
-   
-   # Impute missing 'YearsExperience' with mean
-   inputs = inputs.fillna(inputs.mean())
-   ```
+```python
+# Treat NaN in categorical 'Department' as separate category
+inputs = pd.get_dummies(inputs, dummy_na=True)
+
+# Impute missing 'YearsExperience' with mean
+inputs = inputs.fillna(inputs.mean())
+```
 
 4. **Handle missing values in targets:**
-   ```python
-   # Option 1: Remove rows with missing target values
-   mask = ~targets.isna()
-   inputs = inputs[mask]
-   targets = targets[mask]
-   
-   # Option 2: Impute target with mean (if appropriate)
-   # targets = targets.fillna(targets.mean())
-   ```
+```python
+# Option 1: Remove rows with missing target values
+mask = ~targets.isna()
+inputs = inputs[mask]
+targets = targets[mask]
+
+# Option 2: Impute target with mean (if appropriate)
+# targets = targets.fillna(targets.mean())
+```
 
 5. **Convert to tensors:**
-   ```python
-   import torch
-   X = torch.tensor(inputs.to_numpy(dtype=float))
-   y = torch.tensor(targets.to_numpy(dtype=float))
-   ```
+```python
+import torch
+X = torch.tensor(inputs.to_numpy(dtype=float))
+y = torch.tensor(targets.to_numpy(dtype=float))
+```
 
 ## Detailed Explanation:
 **Key decisions in the pipeline:**

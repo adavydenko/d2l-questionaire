@@ -257,11 +257,11 @@ print(f"Bedrooms: mean={X[:, 1].mean():.2f}, std={X[:, 1].std():.2f}")
 print(f"Bathrooms: mean={X[:, 2].mean():.2f}, std={X[:, 2].std():.2f}")
 print(f"Age: mean={X[:, 3].mean():.2f}, std={X[:, 3].std():.2f}")
 
-# Output shows:
-# Size (sqft): mean=2000.00, std=500.00  (large scale)
-# Bedrooms: mean=3.00, std=1.41          (small scale)
-# Bathrooms: mean=2.00, std=0.82         (small scale) 
-# Age: mean=25.50, std=14.43             (medium scale)
+# Output shows (approximate, depends on seed):
+# Size (sqft): mean=2015.31, std=481.96  (large scale)
+# Bedrooms: mean=3.03, std=1.42          (small scale)
+# Bathrooms: mean=2.03, std=0.81         (small scale) 
+# Age: mean=24.08, std=14.07             (medium scale)
 ```
 
 **Problem:** Features have vastly different scales (sqft ~2000, bedrooms ~3), causing:
@@ -313,7 +313,8 @@ def train_model_improved(model, X, y, num_epochs=20, batch_size=64):
         print(f"Epoch {epoch+1}/{num_epochs}, Loss: {avg_loss:.4f}")
         
         # Early convergence check
-        if avg_loss < 1000:  # Good convergence for scaled data
+        # Note: y is unscaled (~350k range), so MSE noise floor is ~1e8
+        if avg_loss < 1.5e8:  # Good convergence for scaled X, unscaled y
             print(f"Converged early at epoch {epoch+1}")
             break
     

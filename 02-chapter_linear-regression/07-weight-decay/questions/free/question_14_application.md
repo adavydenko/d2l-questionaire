@@ -176,7 +176,7 @@ metrics = {
 ```
 
 **A/B testing framework**:
-```python
+```text
 # Test different regularization strategies
 test_groups = {
     'control': StandardRegularization(lambda=0.01),

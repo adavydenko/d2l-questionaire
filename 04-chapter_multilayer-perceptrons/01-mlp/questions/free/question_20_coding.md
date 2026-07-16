@@ -336,7 +336,13 @@ class ImprovedMLP(nn.Module):
             
             # Forward pass with monitoring every 10 epochs
             monitor = (epoch % 10 == 0)
-            outputs = self.forward(X, monitor_activations=monitor)
+            forward_result = self.forward(X, monitor_activations=monitor)
+            
+            # Unpack tuple when monitoring is active
+            if monitor:
+                outputs, _ = forward_result
+            else:
+                outputs = forward_result
             
             # Compute loss
             loss = criterion(outputs, y)

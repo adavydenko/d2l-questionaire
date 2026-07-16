@@ -295,7 +295,7 @@ Under these conditions, OLS is:
 - **Well-conditioned features**: Stable parameter estimation
 
 **Degradation Patterns:**
-```
+```text
 Bias increases when:
 - True relationship is non-linear
 - Important features omitted
@@ -327,7 +327,7 @@ y = base_sales * (1 + ad_spend_effect) * (1 + seasonality_effect)
 ```
 
 **Periodic Relationships:**
-```python
+```text
 # Example: Temperature patterns
 y = A * sin(2π * day_of_year / 365) + B * cos(2π * day_of_year / 365)
 # Needs trigonometric feature engineering
@@ -356,7 +356,7 @@ y = A * sin(2π * day_of_year / 365) + B * cos(2π * day_of_year / 365)
 - **Regime changes**: Different behavior in different conditions
 
 **Decision Framework:**
-```
+```text
 1. Are residual plots showing clear patterns?
    → YES: Consider non-linear models
 

@@ -129,7 +129,7 @@ def smart_custom_init(model):
             if module.bias is not None:
                 nn.init.zeros_(module.bias)
     
-    print(f"✓ Initialized {sum(1 for _ in model.named_modules() if isinstance(_, nn.Linear))} Linear layers")
+    print(f"✓ Initialized {sum(1 for _, m in model.named_modules() if isinstance(m, nn.Linear))} Linear layers")
 
 def validate_initialization(model, model_name="Model"):
     """

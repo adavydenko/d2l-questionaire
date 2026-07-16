@@ -115,7 +115,7 @@ class MemoryEfficientModel(nn.Module):
         for i, layer in enumerate(self.layers):
             if self.use_checkpointing and i % self.checkpoint_interval == 0 and i > 0:
                 # Use gradient checkpointing to trade compute for memory
-                x = checkpoint(self._checkpoint_forward, x, layer)
+                x = checkpoint(self._checkpoint_forward, x, layer, use_reentrant=False)
             else:
                 x = F.relu(layer(x))
         
@@ -261,11 +261,15 @@ def analyze_memory_performance():
         end_time = time.time()
         peak_memory = torch.cuda.max_memory_allocated() / 1024 / 1024 if torch.cuda.is_available() else 0
         
+        memory_before = metrics['memory_before']
+        memory_after = metrics['memory_after']
+        memory_efficiency = memory_after / memory_before if memory_before > 0 else float('nan')
+
         results[config['name']] = {
             'execution_time': end_time - start_time,
             'peak_memory_mb': peak_memory,
             'final_loss': metrics['loss'],
-            'memory_efficiency': metrics['memory_after'] / metrics['memory_before']
+            'memory_efficiency': memory_efficiency
         }
         
         print(f"  Execution time: {results[config['name']]['execution_time']:.3f}s")

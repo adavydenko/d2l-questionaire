@@ -131,8 +131,10 @@ def test_batch_norm():
         f"Mean not zero: {feature_means.abs().max().item()}"
     
     # Test 3: Each feature should have approximately unit variance
+    # Note: atol=1e-4 accounts for the epsilon=1e-5 in the denominator,
+    # which causes std to deviate from exactly 1 by ~epsilon/std (order of 1e-5).
     feature_stds = normalized.std(dim=0)
-    assert torch.allclose(feature_stds, torch.ones_like(feature_stds), atol=1e-6), \
+    assert torch.allclose(feature_stds, torch.ones_like(feature_stds), atol=1e-4), \
         f"Std not one: {(feature_stds - 1).abs().max().item()}"
     
     # Test 4: Verify no sample's normalized values are identical to input
@@ -150,7 +152,13 @@ test_batch_norm()
 
 If you run the buggy version, you would encounter:
 
-**Error from Bug 4 (most immediate):**
+**Error from Bug 3 (most immediate):**
+```
+RuntimeError: The size of tensor a (128) must match the size of tensor b (32) at non-singleton dimension 1
+```
+**Reason:** `X` has shape `(32, 128)` and `mean`/`std` have shape `(32,)`. PyTorch broadcasting aligns from the right, so it tries to match dimension 1 of `X` (size 128) with `mean` (size 32), which fails. Execution never reaches Bug 4.
+
+**Bug 4 error (AttributeError) would appear only if Bugs 1–3 were fixed first:**
 ```
 AttributeError: 'Tensor' object has no attribute 'copy'
 ```

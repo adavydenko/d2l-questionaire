@@ -64,46 +64,46 @@ model = MedicalSoftmaxRegression(num_classes=5)
 
 1. **Addressing Class Imbalance:**
    ```python
-   # Weighted loss function
-   class_weights = torch.tensor([0.5, 2.0, 3.0, 4.0, 2.5])  # Adjust based on data
-   criterion = nn.CrossEntropyLoss(weight=class_weights)
-   
-   # Alternative: Focal Loss for hard examples
-   # Use balanced accuracy and F1-score metrics
-   ```
+# Weighted loss function
+class_weights = torch.tensor([0.5, 2.0, 3.0, 4.0, 2.5])  # Adjust based on data
+criterion = nn.CrossEntropyLoss(weight=class_weights)
+
+# Alternative: Focal Loss for hard examples
+# Use balanced accuracy and F1-score metrics
+```
 
 2. **High-Stakes Decision Support:**
    ```python
-   # Add confidence estimation
-   def predict_with_confidence(model, x):
-       logits = model(x)
-       probabilities = F.softmax(logits, dim=1)
-       confidence = torch.max(probabilities, dim=1)[0]
-       predictions = torch.argmax(probabilities, dim=1)
-       return predictions, confidence
-   
-   # Implement uncertainty thresholds
-   # Flag low-confidence predictions for human review
-   ```
+# Add confidence estimation
+def predict_with_confidence(model, x):
+    logits = model(x)
+    probabilities = F.softmax(logits, dim=1)
+    confidence = torch.max(probabilities, dim=1)[0]
+    predictions = torch.argmax(probabilities, dim=1)
+    return predictions, confidence
+
+# Implement uncertainty thresholds
+# Flag low-confidence predictions for human review
+```
 
 3. **Managing High Dimensionality:**
    ```python
-   # Option 1: Image preprocessing
-   transform = transforms.Compose([
-       transforms.Resize((128, 128)),  # Reduce to 128x128
-       transforms.Normalize(mean=[0.5], std=[0.5])
-   ])
-   
-   # Option 2: Add regularization
-   class RegularizedModel(nn.Module):
-       def __init__(self):
-           super().__init__()
-           self.flatten = nn.Flatten()
-           self.dropout1 = nn.Dropout(0.5)
-           self.linear = nn.Linear(128 * 128, 5)
-           
-   # Option 3: Use feature extraction (PCA/autoencoder)
-   ```
+# Option 1: Image preprocessing
+transform = transforms.Compose([
+    transforms.Resize((128, 128)),  # Reduce to 128x128
+    transforms.Normalize(mean=[0.5], std=[0.5])
+])
+
+# Option 2: Add regularization
+class RegularizedModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.flatten = nn.Flatten()
+        self.dropout1 = nn.Dropout(0.5)
+        self.linear = nn.Linear(128 * 128, 5)
+
+# Option 3: Use feature extraction (PCA/autoencoder)
+```
 
 ## Detailed Explanation
 

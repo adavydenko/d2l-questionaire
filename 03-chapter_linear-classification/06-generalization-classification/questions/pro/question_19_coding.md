@@ -188,7 +188,7 @@ def test_implementation():
     
     # Example 2: Random classifier (50% error)
     random_pred = np.array([1, 1, 0, 0, 1, 0, 1, 0])
-    random_true = np.array([0, 1, 1, 0, 0, 1, 0, 1])
+    random_true = np.array([0, 1, 1, 0, 1, 0, 0, 1])
     error2 = calculate_empirical_error(random_pred, random_true)
     print(f"Random classifier error: {error2:.3f}")  # Should be 0.5
     

@@ -23,8 +23,8 @@ Using the documentation exploration techniques from the material, describe the s
 
 1. **Get function documentation:**
    ```python
-   help(torch.ones)
-   ```
+help(torch.ones)
+```
    
 2. **Analyze the error:** The `help()` output reveals the correct parameter names:
    - `device` is correct
@@ -33,12 +33,12 @@ Using the documentation exploration techniques from the material, describe the s
 
 3. **Corrected code:**
    ```python
-   # Option 1: Positional arguments
-   tensor = torch.ones(2, 3, device='cuda', dtype=torch.float64)
-   
-   # Option 2: Using size parameter (not standard)
-   tensor = torch.ones(*[2,3], device='cuda', dtype=torch.float64)
-   ```
+# Option 1: Positional arguments
+tensor = torch.ones(2, 3, device='cuda', dtype=torch.float64)
+
+# Option 2: Using size parameter (not standard)
+tensor = torch.ones(*[2,3], device='cuda', dtype=torch.float64)
+```
 
 **Additional debugging steps:**
 - Check available devices: `help(torch.cuda)` or `torch.cuda.is_available()`

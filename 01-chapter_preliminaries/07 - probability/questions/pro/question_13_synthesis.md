@@ -235,7 +235,7 @@ This would increase expected revenue above $50k while staying within risk limits
 - **Infrastructure failures**: Cloud outages can impact entire portfolio
 
 **Modified Portfolio Approach:**
-```python
+```text
 # Pseudo-code for tail-risk-aware portfolio
 Objective: Maximize E[Return] - λ × CVaR_95% - μ × MaxDrawdown
 

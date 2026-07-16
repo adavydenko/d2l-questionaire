@@ -121,14 +121,14 @@ y shape: torch.Size([4])
 X tensor:
 tensor([[2.5000, 1.0000, 0.0000, 0.0000],
         [2.6667, 0.0000, 1.0000, 0.0000],
-        [2.6667, 0.0000, 0.0000, 1.0000],
+        [4.0000, 0.0000, 0.0000, 1.0000],
         [1.5000, 1.0000, 0.0000, 0.0000]])
 y tensor: tensor([85., 90., 78., 92.])
 ```
 
 **Explanation of Output:**
 - **X shape [4, 4]**: 4 rows, 4 columns after one-hot encoding
-  - Column 0: Hours (2.5, 2.67, 2.67, 1.5) - missing value filled with mean (2.67)
+  - Column 0: Hours (2.5, 2.67, 4.0, 1.5) - row 1's missing Hours value filled with mean (2.67); row 2's Hours=4.0 is not missing
   - Column 1: Subject_Math (1, 0, 0, 1)
   - Column 2: Subject_Science (0, 1, 0, 0) 
   - Column 3: Subject_nan (0, 0, 1, 0) - for missing 'Science' value

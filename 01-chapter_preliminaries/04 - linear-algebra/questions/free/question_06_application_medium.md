@@ -48,7 +48,7 @@ $$\text{similarity}(\mathbf{u}, \mathbf{m}) = \frac{\mathbf{u}^\top \mathbf{m}}{
 - **Robust**: Less sensitive to vector magnitude differences
 
 **Step-by-step calculation**:
-```python
+```text
 # Normalize vectors to unit length
 u_norm = u_alice / ||u_alice||_2
 m_norm = m_movie / ||m_movie||_2
@@ -94,7 +94,7 @@ Cosine similarity:
 - Movie matrix: $\mathbf{M} \in \mathbb{R}^{5000 \times 50}$ (each row is a movie)
 
 **Computation**:
-```python
+```text
 # Normalize all vectors
 U_norm = U / ||U||_2  # Row-wise normalization
 M_norm = M / ||M||_2  # Row-wise normalization

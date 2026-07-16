@@ -67,6 +67,7 @@ for period in periods:
     # Compare regularization strategies
     # Metrics: MAPE, RMSE, directional accuracy
     # Focus on baseline prediction accuracy
+    evaluate_strategies(period)  # outline: implement per strategy
 ```
 
 ### 3. NLP Sentiment Analysis

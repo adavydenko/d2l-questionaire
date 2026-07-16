@@ -310,19 +310,19 @@ if __name__ == "__main__":
 ### Convergence Analysis:
 ```
 Testing Coin Toss Simulation:
-Final probability estimate: 0.5013
+Final probability estimate: 0.5240
 
 Convergence Analysis:
 error_at_100: 0.030000
 theoretical_se_100: 0.050000
-error_at_1000: 0.008000
+error_at_1000: 0.024000
 theoretical_se_1000: 0.015811
-error_at_5000: 0.002800
+error_at_5000: 0.004800
 theoretical_se_5000: 0.007071
-error_at_10000: 0.001300
+error_at_10000: 0.000800
 theoretical_se_10000: 0.005000
-final_error: 0.001300
-max_error: 0.080000
+final_error: 0.000800
+max_error: 0.500000
 ```
 
 ### Bayes' Theorem Analysis:
@@ -333,13 +333,13 @@ Test Parameters: Sensitivity = 0.95, Specificity = 0.98
 
 Common disease (10% prevalence):
   Prior probability of disease: 0.1000 (10.00%)
-  Posterior if test POSITIVE: 0.8391 (83.9%)
-  Posterior if test NEGATIVE: 0.0053 (0.53%)
+  Posterior if test POSITIVE: 0.8407 (84.1%)
+  Posterior if test NEGATIVE: 0.005637 (0.5637%)
 
 Rare disease (0.1% prevalence):
-  Prior probability of disease: 0.0010 (0.10%)  
-  Posterior if test POSITIVE: 0.0459 (4.6%)
-  Posterior if test NEGATIVE: 0.0000 (0.0005%)
+  Prior probability of disease: 0.0010 (0.10%)
+  Posterior if test POSITIVE: 0.0454 (4.5%)
+  Posterior if test NEGATIVE: 0.000051 (0.0051%)
   ⚠️  Base rate fallacy: Even with positive test, disease probability < 50%!
 
 Very rare disease (0.01% prevalence):

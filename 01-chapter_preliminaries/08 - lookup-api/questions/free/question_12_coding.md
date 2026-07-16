@@ -91,7 +91,7 @@ def show_debugging_process():
 if __name__ == "__main__":
     result = create_and_analyze_tensor()
     print("Function completed successfully!")
-    print(f"Found {len(result[3])} ReLU-related functions: {result[3]}")
+    print(f"Found {len(result[3])} ReLU-related functions: {result[3]}")  # 8 functions in torch 2.13+
     show_debugging_process()
 ```
 
@@ -121,7 +121,7 @@ if __name__ == "__main__":
 ## Expected Output
 ```
 Function completed successfully!
-Found 6 ReLU-related functions: ['relu', 'relu6', 'leaky_relu', 'prelu', 'rrelu', 'elu']
+Found 8 ReLU-related functions: ['leaky_relu', 'leaky_relu_', 'prelu', 'relu', 'relu6', 'relu_', 'rrelu', 'rrelu_']
 Debugging commands used:
 1. help(torch.ones) - to see correct parameter names
 2. help(torch.zeros) - to see device specifications

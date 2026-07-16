@@ -119,11 +119,12 @@ class LazyBatchNorm2d(nn.Module):
         self.initialized = False
         
         # Pre-declare attributes to avoid AttributeError
+        # Use register_buffer(None) so register_buffer can be called again later
         self.weight = None
         self.bias = None
-        self.running_mean = None
-        self.running_var = None
-        self.num_batches_tracked = None
+        self.register_buffer('running_mean', None)
+        self.register_buffer('running_var', None)
+        self.register_buffer('num_batches_tracked', None)
         
     def _initialize(self, num_features, device, dtype):
         """Initialize parameters once input shape is known"""
@@ -138,9 +139,9 @@ class LazyBatchNorm2d(nn.Module):
             self.register_buffer('running_var', torch.ones(num_features, device=device, dtype=dtype))
             self.register_buffer('num_batches_tracked', torch.tensor(0, dtype=torch.long, device=device))
         else:
-            self.running_mean = None
-            self.running_var = None
-            self.num_batches_tracked = None
+            self.register_buffer('running_mean', None)
+            self.register_buffer('running_var', None)
+            self.register_buffer('num_batches_tracked', None)
             
         self.initialized = True
     
@@ -189,11 +190,12 @@ class LazyBatchNorm2d(nn.Module):
         self.init_callback = init_callback
         
         # Pre-declare attributes
+        # Use register_buffer(None) so register_buffer can be called again later
         self.weight = None
         self.bias = None
-        self.running_mean = None
-        self.running_var = None
-        self.num_batches_tracked = None
+        self.register_buffer('running_mean', None)
+        self.register_buffer('running_var', None)
+        self.register_buffer('num_batches_tracked', None)
         self.num_features = None
         
     def _initialize(self, num_features, device, dtype):

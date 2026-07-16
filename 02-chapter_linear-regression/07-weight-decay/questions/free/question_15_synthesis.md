@@ -111,6 +111,7 @@ class HierarchicalRegularization:
     def update_lambda(self, weights, data_likelihood):
         # Update λ based on current weights and data fit
         # More complex but adapts to data characteristics
+        pass
 ```
 
 4. **Multi-level Priors**:

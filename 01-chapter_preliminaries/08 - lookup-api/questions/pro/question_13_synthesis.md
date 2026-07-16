@@ -114,16 +114,16 @@
 
 1. **Layered help() System:**
    ```python
-   help(deepflow.ones)        # Standard detailed help
-   help(deepflow.ones, brief=True)  # Quick parameter reference
-   help(deepflow.ones, examples=True) # Extended examples
-   ```
+help(deepflow.ones)        # Standard detailed help
+help(deepflow.ones, brief=True)  # Quick parameter reference
+help(deepflow.ones, examples=True) # Extended examples
+```
 
 2. **Enhanced dir() Integration:**
    ```python
-   dir(deepflow.tensor, category='creation')  # Filtered discovery
-   dir(deepflow.tensor, similar_to='ones')    # Related function discovery
-   ```
+dir(deepflow.tensor, category='creation')  # Filtered discovery
+dir(deepflow.tensor, similar_to='ones')    # Related function discovery
+```
 
 3. **Smart Cross-Referencing:**
    - `help()` output includes references to related functions found via `dir()`

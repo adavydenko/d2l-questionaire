@@ -118,7 +118,7 @@ else:
 **Adaptive regularization**:
 ```python
 # Monitor validation performance and adjust
-if val_loss_plateau > 5_epochs:
+if val_loss_plateau > 5:
     # Increase regularization to prevent overfitting
     increase_weight_decay(factor=1.5)
 ```

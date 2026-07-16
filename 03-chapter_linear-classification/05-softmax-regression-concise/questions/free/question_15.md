@@ -341,7 +341,7 @@ exp_values = [exp(100), exp(200), exp(300)]
 ```
 
 **Why Stable Succeeds:**
-```python
+```text
 # With logits = [100, 200, 300]
 max_val = 300
 shifted = [100-300, 200-300, 300-300] = [-200, -100, 0]

@@ -64,7 +64,7 @@ print(f"Number of parameters: {sum(p.numel() for p in model.parameters())}")
 ### Identified Errors:
 
 #### **Error 1: Missing `super().__init__()` call**
-```python
+```text
 # ❌ Missing
 def __init__(self, input_size, encoding_size):
     # super().__init__() is missing!

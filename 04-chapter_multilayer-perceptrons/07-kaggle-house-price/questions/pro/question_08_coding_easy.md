@@ -30,7 +30,7 @@ def preprocess_house_data(train_data, test_data):
     all_features = pd.concat((train_data.iloc[:, 1:-1], test_data.iloc[:, 1:]))
     
     # Step 1: Handle missing numerical values
-    numeric_features = all_features.dtypes[all_features.dtypes != 'object'].index
+    numeric_features = all_features.select_dtypes(include=[np.number]).columns
     # TODO: Replace missing values with mean and standardize
     
     # Step 2: One-hot encode categorical features
@@ -69,7 +69,7 @@ def preprocess_house_data(train_data, test_data):
     all_features = pd.concat((train_data.iloc[:, 1:-1], test_data.iloc[:, 1:]))
     
     # Step 1: Handle missing numerical values
-    numeric_features = all_features.dtypes[all_features.dtypes != 'object'].index
+    numeric_features = all_features.select_dtypes(include=[np.number]).columns
     all_features[numeric_features] = all_features[numeric_features].fillna(
         all_features[numeric_features].mean())
     
@@ -86,8 +86,8 @@ def preprocess_house_data(train_data, test_data):
     
     # Step 3: Split back into train and test
     n_train = train_data.shape[0]
-    X_train = all_features[:n_train].values
-    X_test = all_features[n_train:].values
+    X_train = all_features[:n_train].values.astype(float)
+    X_test = all_features[n_train:].values.astype(float)
     
     # Step 4: Extract and transform target
     y_train = np.log(train_data['SalePrice'].values)

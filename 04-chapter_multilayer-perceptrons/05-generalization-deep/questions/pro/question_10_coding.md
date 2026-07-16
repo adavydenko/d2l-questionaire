@@ -181,6 +181,8 @@ experiments = {
 
 ### Part A Solution:
 ```python
+import copy
+
 class EarlyStopping:
     def __init__(self, patience=5, min_delta=0.001, restore_best_weights=True):
         self.patience = patience
@@ -195,7 +197,7 @@ class EarlyStopping:
             self.best_loss = val_loss
             self.counter = 0
             if self.restore_best_weights:
-                self.best_weights = model.state_dict().copy()
+                self.best_weights = copy.deepcopy(model.state_dict())
         else:
             self.counter += 1
             

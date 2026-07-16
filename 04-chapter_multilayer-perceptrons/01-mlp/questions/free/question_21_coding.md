@@ -286,8 +286,12 @@ class QuantizedMLP(nn.Module):
         After this call the model weights and activations are in INT8
         and the model runs faster on CPU with slight accuracy loss.
         """
+        import platform
         self.eval()
-        self.qconfig = torch.quantization.get_default_qconfig('fbgemm')
+        # Use 'qnnpack' on macOS/ARM; 'fbgemm' on Linux/Windows x86
+        backend = 'qnnpack' if platform.system() == 'Darwin' else 'fbgemm'
+        torch.backends.quantized.engine = backend
+        self.qconfig = torch.quantization.get_default_qconfig(backend)
         torch.quantization.prepare(self, inplace=True)
 
         # Calibration: feed representative data so observers record ranges

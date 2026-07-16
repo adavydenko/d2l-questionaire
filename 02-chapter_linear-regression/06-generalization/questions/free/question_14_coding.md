@@ -260,23 +260,23 @@ def compare_validation_methods():
 Comparing validation methods...
 
 K-Fold Cross-Validation (k=5):
-  Best hyperparameters: {'alpha': 1.0}
-  Time taken: 0.0156 seconds
+  Best hyperparameters: {'alpha': 0.01}
+  Time taken: 0.0114 seconds
   Computational cost: 5x model training
 
 Simple Train-Test Split:
-  Best hyperparameters: {'alpha': 0.1}
-  Time taken: 0.0032 seconds
+  Best hyperparameters: {'alpha': 0.01}
+  Time taken: 0.0016 seconds
   Computational cost: 1x model training
 
-Speed ratio: K-fold is 4.9x slower
+Speed ratio: K-fold is ~7x slower
 
 Stability Analysis:
-  Alpha 0.01: Mean MSE = 245.3421 ± 45.2341
-  Alpha 0.1: Mean MSE = 156.7834 ± 23.1234
-  Alpha 1.0: Mean MSE = 147.2341 ± 18.9876
-  Alpha 10.0: Mean MSE = 152.4567 ± 21.3456
-  Alpha 100.0: Mean MSE = 189.7654 ± 35.6789
+  Alpha 0.01: Mean MSE = 107.7890 ± 11.9901
+  Alpha 0.1: Mean MSE = 107.8537 ± 12.0984
+  Alpha 1.0: Mean MSE = 109.8930 ± 13.7714
+  Alpha 10.0: Mean MSE = 250.0583 ± 66.5955
+  Alpha 100.0: Mean MSE = 5305.0766 ± 1589.2048
 ```
 
 **Key Learning Points:**

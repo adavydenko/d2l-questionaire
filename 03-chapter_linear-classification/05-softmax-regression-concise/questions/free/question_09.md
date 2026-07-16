@@ -57,19 +57,19 @@ for X, y in dataloader:
 
 1. **Check Data and Model Devices:**
    ```python
-   print(f"Model device: {next(model.parameters()).device}")
-   print(f"Data device: {X.device}")
-   ```
+print(f"Model device: {next(model.parameters()).device}")
+print(f"Data device: {X.device}")
+```
 
 2. **Monitor Gradient Norms:**
    ```python
-   total_norm = 0
-   for p in model.parameters():
-       param_norm = p.grad.data.norm(2)
-       total_norm += param_norm.item() ** 2
-   total_norm = total_norm ** (1. / 2)
-   print(f"Gradient norm: {total_norm}")
-   ```
+total_norm = 0
+for p in model.parameters():
+    param_norm = p.grad.data.norm(2)
+    total_norm += param_norm.item() ** 2
+total_norm = total_norm ** (1. / 2)
+print(f"Gradient norm: {total_norm}")
+```
 
 3. **Validate Loss Function:**
    - Test with known inputs
