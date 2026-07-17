@@ -1,6 +1,8 @@
 # Code Verification Report
 
-Every coding question's code was **executed** (not just read) in a pinned local environment (`validation/requirements.txt`: torch 2.13.0, pandas 3.0.3, numpy 2.5.1, Python 3.13, CPU). For each of the 92 coding files, an agent assembled a self-contained harness (`validation/code_check/harness/`), ran it, and compared real output against every testable claim in the answer key; confirmed mismatches were fixed in the question and re-run to prove the corrected values. A repo-wide syntax gate (`ast.parse` on all 1190 fenced python blocks) ran first; 28 files with mislabeled/misindented fences were cleaned.
+Every coding question's code was **executed** (not just read) in a pinned local environment (`validation/requirements.txt`: torch 2.13.0, pandas 3.0.3, numpy 2.5.1, Python 3.13, CPU). For each of the 92 coding files, an agent assembled a self-contained harness, ran it, and compared real output against every testable claim in the answer key; confirmed mismatches were fixed in the question and re-run to prove the corrected values. A repo-wide syntax gate (`ast.parse` on all 1190 fenced python blocks) ran first; 28 files with mislabeled/misindented fences were cleaned.
+
+**Harness layout (updated):** each harness now lives NEXT TO its question as `<question>.harness.py` (same basename, same folder) and carries a header with the question's SHA-256 at verification time. Tooling lives in `validation/harness/`: `check_sync.py` detects drift (STALE/ORPHANED/UNCOVERED; `--run` executes all in-sync harnesses; `--stamp` re-stamps after re-verification) and `syntax_gate.py` re-checks all code blocks. After editing any coding question: re-run its sibling harness, update it if claims changed, then `check_sync.py --stamp <harness>`.
 
 | Outcome | Files |
 |---|---|

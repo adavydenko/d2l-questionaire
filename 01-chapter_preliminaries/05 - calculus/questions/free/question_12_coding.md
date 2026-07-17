@@ -82,7 +82,7 @@ print("Activation norms:", act_norms)
 
 ### Part C: Explain and Fix (7 points)
 
-Using the chain rule, write out the symbolic expression for $\partial L / \partial a_1$ (gradient w.r.t. parameter $a$ in the **first** polynomial layer) in terms of the intermediate activations $h_k$ and the parameters. Then:
+Using the chain rule, write out the symbolic expression for $\partial L / \partial d_1$ (gradient w.r.t. parameter $d$ in the **first** polynomial layer — chosen because its local derivative $\partial h_1 / \partial d_1 = 1$, so the expression isolates the chain-rule product) in terms of the intermediate activations $h_k$ and the parameters. Then:
 
 1. Identify which factor in that expression causes the gradient to be small for the given initialization.
 2. Propose **one concrete code change** (e.g., to the initialization or the polynomial form) that would make the gradient of the first layer comparable in magnitude to that of the last layer. Implement it and show the updated gradient norms.
@@ -145,26 +145,29 @@ def single_training_step(net, x, y):
     return loss.item(), grad_norms, act_norms
 ```
 
-### Expected Output (approximate):
+### Expected Output (with `torch.manual_seed(0)`; values approximate):
 ```
-Gradient norms:
-  layers.0.a: ~1e-6 to 1e-5   (early layer — very small)
-  layers.4.a: ~1e-2 to 1e-1   (late layer — much larger)
-  out.weight: ~1e-1
+Gradient norms (parameter d — local derivative is 1, so this isolates the chain product):
+  layers.0.d: ~8.5e-7    (early layer — vanishing)
+  layers.2.d: ~7.0e-5
+  layers.4.d: ~6.9e-3    (late layer — about 10^4 times larger)
+  out.bias:   ~0.93
 
 Activation norms (h_0..h_5):
-  0.5, ~0.06, ~0.008, ~0.001, ...   (shrinking toward zero)
+  0.5, 0.0875, 0.0096, 0.00097, 9.7e-5, 9.7e-6   (shrinking ~10x per layer)
 ```
+
+**Note on `a` and `b`:** their gradients show the *opposite* layer pattern (e.g. `layers.0.a` ≈ 1e-7 but `layers.4.a` ≈ 6e-15). That is because $\partial f/\partial a = h^3$ and $\partial f/\partial b = h^2$, and the collapsing activations crush these local factors in late layers even harder than the chain product crushes early ones. Both are symptoms of the same gradient-flow pathology; `d` (and the input gradient) shows the classic "early layers vanish" signature cleanly.
 
 ### Part C Solution:
 
 **Chain rule derivation:**
 
-$$\frac{\partial L}{\partial a_1} = \frac{\partial L}{\partial h_5} \cdot \prod_{k=2}^{5} f_k'(h_{k-1}) \cdot h_0^3$$
+$$\frac{\partial L}{\partial d_1} = \frac{\partial L}{\partial h_5} \cdot \prod_{k=2}^{5} f_k'(h_{k-1})$$
 
-where $f_k'(h) = 3a_k h^2 + 2b_k h + c_k$.
+where $f_k'(h) = 3a_k h^2 + 2b_k h + c_k$ (the local derivative $\partial h_1/\partial d_1 = 1$).
 
-**Root cause:** With the given initialization ($a = b = 0.1$, $c = 0.1$, $x = 0.5$), each factor $f'(h) \approx c = 0.1$ (since $h$ is small). Multiplying five such factors gives $0.1^5 = 10^{-5}$, so the gradient vanishes exponentially through depth — a manifestation of the **vanishing gradient** phenomenon explained by the chain rule product.
+**Root cause:** With the given initialization ($a = b = c = 0.1$, $x = 0.5$), each factor $f'(h) \approx c = 0.1$ (since $h$ is small). The product of the four intervening factors is $\approx 0.1^4 = 10^{-4}$, so the first layer's gradient is about four orders of magnitude smaller than the last layer's ($8.5\cdot10^{-7}$ vs $6.9\cdot10^{-3}$ in the seeded run) — the **vanishing gradient** phenomenon, read directly off the chain-rule product.
 
 **Fix (one option) — initialize $c = 1.0$ so the linear term keeps the derivative near 1:**
 
