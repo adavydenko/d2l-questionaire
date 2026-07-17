@@ -36,6 +36,46 @@ validation/requirements.txt`. Answer keys are verified against the pinned
 versions in `validation/requirements.txt` — if you bump them, run the full
 `--run` gate and fix any refuted keys.
 
+## QA pipeline for new or edited questions
+
+Reusable multi-agent workflows live in `.claude/workflows/` (invoke via the
+Workflow tool by name; each script's `whenToUse` documents its args). For a
+batch of new questions in one or more topics, run the stages in this order —
+scoped to the affected topics only, not the whole repo:
+
+1. **Mechanical gates** (deterministic, run first):
+   `python3 validation/lint.py` (structure, artifacts, near-duplicate pairs)
+   and `python3 validation/harness/syntax_gate.py` (every python block parses).
+2. **`validate-questions`** — Haiku validators (8-criteria rubric, batches of
+   5) + adversarial verifiers on every critical/major finding; writes
+   per-topic reports to `validation/reports/`.
+3. **`fix-questions`** — Sonnet fixers repair every FIX/REJECT from the
+   reports; each edit re-checked, one retry, leftovers surfaced for manual
+   review. Fixers must recompute values themselves (suggested fixes are hints).
+4. **Code questions** — `check_sync.py` lists new coding questions as
+   UNCOVERED; run **`code-verification`** on them: it writes the sibling
+   `*.harness.py`, executes every claim in the pinned venv, fixes refuted
+   keys, re-runs. Then stamp: `check_sync.py --stamp <harness>`.
+5. **`student-experiment`** — build answer-free exam sheets with
+   `python3 validation/make_exam.py "<topic dir>" ...`, pass the printed
+   units to the workflow (Sonnet students sit the test, graders diagnose
+   every miss as student_error / ambiguous_question / debatable_key /
+   missing_context). Then **`fix-student-flags`** on the non-student-error
+   flags (worklists built from `validation/student-reports/*.json`).
+6. **`dedup-questions`** — refresh `validation/lint.py`, cluster the
+   near-duplicate pairs involving new files, run the workflow. Policy:
+   different angles on one concept = keep; near-exact formulations = rework
+   one into a new angle; delete only literal copies.
+7. **Final gates before commit:** `check_sync.py` exits 0; `syntax_gate.py`
+   clean; update `validation/` reports/logs for the audit trail.
+
+Calibration notes that took iteration to learn (do not regress): validators
+must not reject questions merely for referencing "the chapter" (students
+studied it); verifiers must never cite remembered d2l.ai text as ground
+truth; report counts are computed in the workflow script, not by reporter
+agents; the lint similarity metric over-fires on pro-format files (shared
+`## Question Details` boilerplate) — duplicate judgments require reading.
+
 ## Quality conventions
 
 - An answer key's numbers must come from execution, not derivation by hand or
